@@ -1,5 +1,35 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+
+export const PUBLIC_FIELDS = new Set('athlete_portrait attribute_states autograph base_card brand card_number case_hit club commerce competition condition_status country display_note grade_claim grading image_verification images insert_name insert_status league manufacturer national_team navigation_conflict one_of_one parallel_color parallel_context parallel_finish parallel_pattern parallel_validation player position print_run product public_id relic rookie_claim rookie_verified season serial_number serial_numerator short_print sport story subset team tier variation variation_status verification'.split(' '));
+const attributeFields = new Set('brand base_card insert_status autograph relic variation_status parallel_color parallel_pattern parallel_finish parallel_validation print_run serial_numerator one_of_one short_print case_hit grading condition_status national_team image_verification availability'.split(' '));
+const requireThat = (ok,message) => { if(!ok) throw Error('Collectibles public catalog: '+message); };
+export function validatePublicCatalog(catalog,policy) {
+  requireThat(Object.keys(catalog).every(k=>['schema','mode','items','bundles','stories','notice'].includes(k)),'unapproved root field');
+  requireThat(catalog.schema==='ola-public-collection-v1' && catalog.mode==='public','wrong data contract');
+  requireThat(catalog.items?.length===1782 && policy.record_count===1782,'approved checkpoint count changed');
+  requireThat(new Set(catalog.items.map(x=>x.public_id)).size===1782,'duplicate public record identifiers');
+  for(const item of catalog.items) {
+    requireThat(Object.keys(item).every(k=>PUBLIC_FIELDS.has(k)),'unapproved item field');
+    for(const [key,value] of Object.entries(item)) if(!['athlete_portrait','attribute_states','parallel_context','images','commerce','story','rookie_verified','navigation_conflict'].includes(key)) requireThat(value===null || typeof value==='string','unexpected nested value');
+    requireThat(/^COL-[A-F0-9]{16}$/.test(item.public_id),'internal/raw identifier');
+    requireThat(item.commerce===null && item.story===null && item.images?.length===0,'unapproved sale/story/exact-card imagery');
+    requireThat(Object.keys(item.attribute_states||{}).every(k=>attributeFields.has(k)),'unapproved nested attribute');
+    requireThat(Object.keys(item.parallel_context||{}).every(k=>['manufacturer','product','season','recorded_name','checklist_validation'].includes(k)),'unapproved nested context');
+    const p=item.athlete_portrait;
+    if(p) {
+      const keys='creator license license_url source_url identity_source url source_type not_a_card_photo display_label credit_label use'.split(' ');
+      requireThat(Object.keys(p).every(k=>keys.includes(k)),'unapproved portrait field');
+      requireThat(/^assets\/athletes\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(p.url),'private/external portrait endpoint');
+      requireThat(/^CC BY(?:-SA)? [1-4]\.0$|^CC0$|^Public domain$/i.test(p.license) && p.license_url.startsWith('https://creativecommons.org/'),'image rights unverified');
+      requireThat(p.source_url.startsWith('https://commons.wikimedia.org/wiki/File:') && p.creator && p.not_a_card_photo===true,'portrait provenance incomplete');
+    }
+  }
+  for(const field of ['bundles','stories'])requireThat(catalog[field]?.length===0,'unreviewed public content');
+  requireThat(!/"(?:cost\w*|price\w*|seller|order_number|receipt\w*|owner_id|notes|storage|pc_tags|owner_context)"\s*:/i.test(JSON.stringify(catalog)),'private financial/operational field leaked');
+  return true;
+}
 
 // Protect the recovered product, not merely a responding doorway URL.
 export function verifyCollectiblesArchive() {
@@ -12,9 +42,12 @@ export function verifyCollectiblesArchive() {
   requireThat(html.includes('https://ola-hq.github.io/ola-hq/'), 'canonical HQ return missing');
   for (const marker of ['consumer-preview.js', '.ts.net', 'localhost', '127.0.0.1', 'LOCAL PREVIEW']) requireThat(!html.includes(marker), 'private or retired entry marker ' + marker);
   const catalog = JSON.parse(read('catalog.json'));
-  requireThat(catalog.schema === 'ola-public-collection-v1' && catalog.mode === 'public', 'public catalog contract changed');
-  requireThat(Array.isArray(catalog.items) && catalog.items.length === 0, 'record publication needs its separate reviewed approval');
-  for (const field of ['bundles', 'stories']) requireThat(Array.isArray(catalog[field]) && catalog[field].length === 0, 'unreviewed public content');
+  const policy=JSON.parse(read('catalog-policy.json'));
+  validatePublicCatalog(catalog,policy);
+  requireThat(createHash('sha256').update(readFileSync('collectibles/catalog.json')).digest('hex')===policy.catalog_sha256,'reviewed catalog bytes changed');
+  for(const p of new Map(catalog.items.filter(x=>x.athlete_portrait).map(x=>[x.athlete_portrait.url,x.athlete_portrait])).values()) {
+    requireThat(createHash('sha256').update(readFileSync('collectibles/'+p.url)).digest('hex')===p.url.match(/[a-f0-9]{64}/)[0],'licensed portrait bytes changed');
+  }
   const walk = folder => readdirSync(folder, {withFileTypes:true}).flatMap(e => e.isDirectory() ? walk(join(folder,e.name)) : [join(folder,e.name)]);
   for (const file of walk('collectibles')) {
     requireThat(!/\.(?:sqlite3?|db|py|zip|csv)$/i.test(file), 'private source/export in public tree');

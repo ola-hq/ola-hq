@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync, existsSync} from 'node:fs';
-import {verifyCollectiblesArchive} from './verify-collectibles-archive.mjs';
+import {verifyCollectiblesArchive,validatePublicCatalog} from './verify-collectibles-archive.mjs';
 
 const read = p => readFileSync('collectibles/'+p,'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
@@ -45,4 +45,20 @@ test('all literal local HTML and CSS dependencies exist in the recovered public 
     const source=read(file);const refs=[...source.matchAll(/(?:src|href)="([^"#]+)"|url\(['"]?([^)'"\s]+)['"]?\)/g)].map(m=>m[1]||m[2]);
     for(const ref of refs){if(/^(?:https?:|data:|\.\.\/)/.test(ref))continue;assert.ok(existsSync('collectibles/'+ref.split('?')[0]),file+' dependency '+ref);}
   }
+});
+
+test('real public catalog supports1782records, Ramsdale Arsenal identity and explicit photo credit',async()=>{
+ const items=JSON.parse(read('catalog.json')).items;assert.equal(items.length,1782);const r=await runtime(items);assert.match(r.main.innerHTML,/1,782/);assert.doesNotMatch(r.main.innerHTML,/No public exhibits are approved/);
+ let html=await r.route('#player/Aaron%20Ramsdale?sport=Soccer');assert.match(html,/Arsenal/);assert.match(html,/Photo credit: AFC Bournemouth/);assert.match(html,/1 card record/);assert.doesNotMatch(html,/Owner Desk|Review private cost/);
+ const card=items.find(x=>x.player==='Aaron Ramsdale');html=await r.route('#card/'+card.public_id);assert.match(html,/2021-22/);assert.match(html,/Men of Mastery/);assert.match(html,/TBD/);
+ html=await r.route('#shop');assert.match(html,/https:\/\/www.ebay.com\/usr\/olacollectibles/);assert.doesNotMatch(html,/COMING SOON|NO SALES ACTIVE/);
+});
+test('catalog boundary rejects private and nested financial fields or duplicate cards',()=>{
+ const original=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json'));assert.equal(validatePublicCatalog(original,policy),true);
+ for(const mutate of [x=>x.items[0].cost_minor=123,x=>x.items[0].parallel_context.receipt='private',x=>x.items[0].attribute_states.seller='private',x=>x.items[0].commerce={asking_price:1},x=>x.items[1].public_id=x.items[0].public_id,x=>x.items[0].athlete_portrait={url:'/api/private'}]){
+  const copy=structuredClone(original);mutate(copy);assert.throws(()=>validatePublicCatalog(copy,policy));
+ }
+});
+test('unidentified records stay distinct while named player copies remain separate cards',()=>{
+ const ctx=vm.createContext({window:{}});vm.runInContext(read('public-core.js'),ctx);const all=[{public_id:'A',player:'Unknown',sport:'Soccer'},{public_id:'B',player:'Unknown',sport:'Soccer'},{public_id:'C',player:'Named Player',sport:'Soccer'},{public_id:'D',player:'Named Player',sport:'Soccer'}];const groups=ctx.window.OLAPublic.playerGroups(all,all);assert.equal(groups.length,3);assert.equal(groups.find(x=>x.player==='Named Player').all_card_count,2);
 });

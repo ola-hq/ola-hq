@@ -60,7 +60,7 @@ test('public Collectibles retains the full original Archive design and separate 
   for(const file of ['public-core.js','archive-visual.js','showroom.js','brand-wave.css'])assert.ok(page.includes(file));
   assert.ok(js.includes('collection-entry-title')&&js.includes('Open Collection Archive')&&js.includes('function lounge()'));
   for(const marker of ['.ts.net','127.0.0.1','localhost','sqlite','docs.google.com','/api/','type="password"','<iframe','consumer-preview.js'])assert.ok(!page.toLowerCase().includes(marker.toLowerCase()),marker+' must stay out of public entry');
-  assert.deepEqual(JSON.parse(read('collectibles/catalog.json')).items,[]);
+  assert.equal(JSON.parse(read('collectibles/catalog.json')).items.length,1782);
   assert.ok(read('collectibles/showroom.css').includes('prefers-reduced-motion'));
   assert.ok(!page.includes('LOCAL PREVIEW')&&!page.includes('QUALITY-RECOVERY-01'));
   const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
