@@ -1,12 +1,18 @@
-const panels=[...document.querySelectorAll('[data-quarter-panel]')];
-const choices=[...document.querySelectorAll('[data-quarter]')];
-function selectQuarter(){
- const match=location.hash.match(/^#q([1-4])$/),quarter=match?match[1]:'4';
- for(const panel of panels)panel.hidden=panel.dataset.quarterPanel!==quarter;
- for(const choice of choices){if(choice.dataset.quarter===quarter)choice.setAttribute('aria-current','true');else choice.removeAttribute('aria-current');}
- if(match)requestAnimationFrame(()=>document.querySelector('#q'+quarter)?.scrollIntoView({block:'start',behavior:'instant'}));
+const panels=[...document.querySelectorAll('[data-edition-panel]')];
+const choices=[...document.querySelectorAll('[data-edition]')];
+function selectEdition(){
+ const old=location.hash.match(/^#q([1-4])$/),match=location.hash.match(/^#(202[3-6])(?:-q([1-4]))?$/);
+ const year=old?'2026':match?match[1]:'2026',inYear=panels.filter(p=>p.dataset.editionYear===year);
+ const requested=old?`2026-q${old[1]}`:match?.[2]?`${year}-q${match[2]}`:null;
+ const selected=inYear.find(p=>p.id===requested)||inYear.at(-1);
+ for(const panel of panels)panel.hidden=panel!==selected;
+ for(const choice of choices){if(choice.dataset.edition===selected?.id)choice.setAttribute('aria-current','true');else choice.removeAttribute('aria-current');}
+ for(const node of document.querySelectorAll('[data-year-section]'))node.hidden=node.dataset.yearSection!==year;
+ for(const node of document.querySelectorAll('[data-feature-year]'))node.hidden=node.dataset.featureYear!==year;
+ for(const node of document.querySelectorAll('[data-journal-year]')){if(node.dataset.journalYear===year)node.setAttribute('aria-current','true');else node.removeAttribute('aria-current');}
+ if(old||match)requestAnimationFrame(()=>{const target=requested&&selected?selected:document.querySelector(`[data-year-section="${year}"]`);target?.scrollIntoView({block:'start',behavior:'instant'});});
 }
-if(panels.length){selectQuarter();addEventListener('hashchange',selectQuarter);}
+if(panels.length){selectEdition();addEventListener('hashchange',selectEdition);}
 for(const gallery of document.querySelectorAll('.recap-gallery')){
  const track=gallery.querySelector('.recap-track'),slides=[...track.children],status=gallery.querySelector('[data-slide-count]'),buttons=[...gallery.querySelectorAll('[data-slide-step]')];
  const index=()=>Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));
