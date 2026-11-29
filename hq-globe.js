@@ -60,7 +60,8 @@
    // This loop starts only from deliberate manipulation, never from autoplay.
    // Preserve the requested bearing/flick even when the OS reduces decorative
    // motion. Press/hold, Escape, leaving view or hiding the page still stop it.
-   function release(x,y){stop();if(visible&&!document.hidden){ball.release(x,y);if(ball.moving){anchor.classList.add('is-spinning');frame=requestAnimationFrame(spin);return}}draw()}
+   function boost(){try{return window.OLACosmos?.boost?.()??1}catch{return 1}}
+   function release(x,y){stop();if(visible&&!document.hidden){ball.release(x,y,boost());if(ball.moving){anchor.classList.add('is-spinning');frame=requestAnimationFrame(spin);return}}draw()}
    function prepare(){if(preparedTarget)return;preparedTarget=OLAGlobeMotion.choose(surpriseTargets());if(preparedTarget){const r=anchor.getBoundingClientRect();window.OLAPortals?.primeOrigin?.(preparedTarget,{x:r.x+r.width/2,y:r.y+r.height/2})}}
    function surprise(){
     if(surpriseBusy)return;prepare();const target=preparedTarget;preparedTarget=null;if(!target){anchor.click();return}
