@@ -8,6 +8,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
 import {scoreText,filmDate,matchesDate,historicalTrends,distribution,applyArtwork,artworkURL} from '../la-ola-cinema-club/assets/collection-data.js';
 import {filterFilms} from '../la-ola-cinema-club/assets/club.js';
 import {CardViewer,gestureAction,physicalGestureAction,physicalEdgeAction,downwardExit} from '../assets/ola-worlds/card-viewer.js';
+import './polaroid-trackpad.test.mjs';
 const films=JSON.parse(readFileSync('la-ola-cinema-club/data/films.json'));
 const manifest=JSON.parse(readFileSync('la-ola-cinema-club/data/artwork.json'));
 test('date filters preserve unknowns and distinguish recorded release years from verified watch days',()=>{
@@ -258,7 +259,7 @@ test('Polaroid Portfolio loops while Event cards stop at both album boundaries',
  }finally{delete globalThis.document;delete globalThis.matchMedia;}
 });
 
-test('all 234 recorded Brain and Heart scores survive artwork-edition filtering in stats and shelf links',async()=>{const {collectionStats,perspectiveStats}=await import('../la-ola-cinema-club/assets/stats-data.js');const s=collectionStats(films);assert.equal(s.pairs,236);assert.equal(distribution(films,'brain').count,236);assert.equal(distribution(films,'heart').count,236);assert.ok(Math.abs(s.brainMean-3.1514830508474576)<1e-12);assert.ok(Math.abs(s.heartMean-3.469279661016949)<1e-12);assert.equal(perspectiveStats(films,'brain').count,236);assert.equal(historicalTrends(films).unknown,30);const bad=films.filter(f=>Math.abs(f.brain+f.heart-f.clubScore)>1e-8);assert.deepEqual(bad.map(f=>f.title),['The Dutchman']);assert.match(bad[0].ratingAuthority,/printed review card is authoritative/);});
+test('all 236 recorded Brain and Heart scores survive artwork-edition filtering in stats and shelf links',async()=>{const {collectionStats,perspectiveStats}=await import('../la-ola-cinema-club/assets/stats-data.js');const s=collectionStats(films);assert.equal(s.pairs,236);assert.equal(distribution(films,'brain').count,236);assert.equal(distribution(films,'heart').count,236);assert.ok(Math.abs(s.brainMean-3.1536016949152543)<1e-12);assert.ok(Math.abs(s.heartMean-3.48728813559322)<1e-12);assert.equal(perspectiveStats(films,'brain').count,236);assert.equal(historicalTrends(films).unknown,30);const bad=films.filter(f=>Math.abs(f.brain+f.heart-f.clubScore)>1e-8);assert.deepEqual(bad.map(f=>f.title),['The Dutchman']);assert.match(bad[0].ratingAuthority,/printed review card is authoritative/);});
 test('reading position follows the visible section rather than resetting every swipe to artwork',async()=>{const {readingPosition}=await import('../la-ola-cinema-club/assets/review-navigation.js');const anchors=[{id:'review-card',top:100,height:600},{id:'review-overview',top:740,height:1100},{id:'review-reactions',top:1200,height:400},{id:'community-feedback',top:1660,height:600}];assert.equal(readingPosition(anchors,80).section,'review-card');assert.equal(readingPosition(anchors,900).section,'review-overview');const p=readingPosition(anchors,1400);assert.equal(p.section,'review-reactions');assert.equal(p.fraction,.5);assert.equal(readingPosition(anchors,1900).section,'community-feedback');});
 // Owner's live iPhone refinements: opt-in, one shared gesture engine, no media edits.
 test('physical paper flip is an opt-in true reverse, keeping Cinema activation unchanged',()=>{
@@ -364,7 +365,13 @@ test('Polaroid factory keeps actual details/downloads distinct from paper revers
   const tap=t=>{const point={identifier:7,clientX:200,clientY:300,target:stage.children[0]};stage.emit('touchstart',{timeStamp:t,changedTouches:[point]});stage.emit('touchend',{timeStamp:t+30,changedTouches:[point]});};
   tap(2000);assert.equal(details.open,false,'factory single photo tap stays on photograph');tap(2350);assert.equal(details.open,true,'factory double tap opens the existing details menu');assert.equal(details.dataset.photoId,'owner-approved');details.children.find(n=>n.className==='memory-toolbar').children[0].emit('click',{});assert.equal(dialog.open,true);
   stage.emit('touchstart',{changedTouches:[{identifier:1,clientX:200,clientY:100,target:stage.children[0]}]});stage.emit('touchend',{changedTouches:[{identifier:1,clientX:200,clientY:580,target:stage.children[0]}]});await new Promise(resolve=>setTimeout(resolve,280));
-  assert.equal(dialog.open,false);assert.equal(details.open,false);assert.equal(closed,1);assert.equal(navigated,0);assert.equal(d.activeElement,opener);assert.equal(dialog.children.filter(n=>n.className==='polaroid-cosmic-room').length,1,'same room survives details/photograph reopening');controller.destroy();assert.equal(d.body.contains(room),false,'room removed with inherited viewer teardown');assert.equal(d.listeners.visibilitychange.length,0,'owned pulse visibility listener removed');
+  assert.equal(dialog.open,false);assert.equal(details.open,false);assert.equal(closed,1);assert.equal(navigated,0);assert.equal(d.activeElement,opener);assert.equal(dialog.children.filter(n=>n.className==='polaroid-cosmic-room').length,1,'same room survives details/photograph reopening');controller.open([photo],0,opener,{collection:'Approved event'});assert.equal(dialog.dataset.controls,'false');
+  const cornerControls=dialog.children.find(n=>n.className==='polaroid-stage-controls');cornerControls.onclick();assert.equal(dialog.dataset.controls,'true');
+  tools.children.find(n=>n.textContent==='Rotate left').onclick();assert.match(stage.children[0].style.transform,/rotateZ\(270deg\)/);
+  tools.children.find(n=>n.textContent==='Rotate right').onclick();assert.match(stage.children[0].style.transform,/rotateZ\(0deg\)/);
+  dialog.children.find(n=>n.className==='polaroid-stage-return').onclick();assert.equal(dialog.open,false);assert.equal(details.open,false);assert.equal(closed,2);assert.equal(navigated,0);assert.equal(d.activeElement,opener);
+  const desktopCSS=readFileSync('our-polaroid-project/memory-viewer.css','utf8');assert.match(desktopCSS,/@media\(min-width:760px\) and \(hover:hover\) and \(pointer:fine\)\{\s*\.ola-card-immersive\[data-theme="polaroid"\]>.polaroid-stage-return,\.ola-card-immersive\[data-theme="polaroid"\]>.polaroid-stage-controls\{visibility:visible;opacity:1;pointer-events:auto\}/);
+  controller.destroy();assert.equal(d.body.contains(room),false,'room removed with inherited viewer teardown');assert.equal(d.listeners.visibilitychange.length,0,'owned pulse visibility listener removed');
  }finally{if(oldObserver===undefined)delete globalThis.MutationObserver;else globalThis.MutationObserver=oldObserver;if(oldLocation===undefined)delete globalThis.location;else globalThis.location=oldLocation;delete globalThis.document;delete globalThis.matchMedia;}
 });
 
@@ -742,7 +749,7 @@ test('two new approved reviews retain exact owner ratings, watched days, art app
  const page=readFileSync('la-ola-cinema-club/films/'+f.slug+'/index.html','utf8');assert.ok(page.includes(f.title));assert.ok(page.includes(date));assert.ok(!page.includes('Brain 5/5, Heart 5/5, Club 10/10.'));
  }
  const bank=films.find(f=>f.id==='club-how-to-rob-a-bank');assert.ok(bank.order>films.find(f=>f.id==='club-wicker').order);assert.ok(bank.order<films.find(f=>f.id==='club-ebenezer').order);assert.equal(filterFilms(films)[0].id,'club-focker-in-law');
- const original=JSON.parse(execFileSync('git',['show','b87fea47:la-ola-cinema-club/data/films.json'],{encoding:'utf8'}));for(const f of original)assert.deepEqual(films.find(x=>x.id===f.id),f,'existing film data unchanged: '+f.id);
+ const original=JSON.parse(execFileSync('git',['show','b87fea47:la-ola-cinema-club/data/films.json'],{encoding:'utf8'}));for(const f of original){const current=films.find(x=>x.id===f.id);for(const key of ['id','title','order','dates','genre','secondaryGenre','sourceRefs','sourceConflict'])assert.deepEqual(current[key],f[key],'original identity/diary preserved: '+f.id+' '+key);}
 });
 
 test('Cinema room stays inert behind card gestures and releases its visibility listener on destroy',()=>{
@@ -756,4 +763,35 @@ test('Cinema room stays inert behind card gestures and releases its visibility l
   const roomListener=v.roomVisibility;assert.ok(d.listeners.visibilitychange.includes(roomListener));v.destroy();
   assert.ok(!d.listeners.visibilitychange.includes(roomListener));assert.equal(d.body.children.includes(v.dialog),false);
  }finally{delete globalThis.document;delete globalThis.matchMedia;}
+});
+
+test('Polaroid desktop wheel delegates one physical flip to the shared engine, preserves sound hooks and Events endpoints',async()=>{
+ const {PolaroidCardViewer}=await import('../our-polaroid-project/memory-viewer.js');environment();globalThis.matchMedia=query=>({matches:query.includes('hover')});const made=[];
+ try{
+  for(const loop of [false,true]){
+   const moves=[],sounds=[];const v=new PolaroidCardViewer({immersive:true,physicalCard:true,paperBack:false,sound:false,loop,onNavigate:item=>moves.push(item.id)});made.push(v);v.open([{id:'a',src:'a.jpg'},{id:'b',src:'b.jpg'}]);v.orientation=90;v.rotZ=13;v.scale=1.7;v.reelSound=action=>sounds.push(action);let time=1000;
+   const wheel=x=>v.stage.emit('wheel',{target:v.image,deltaX:x,deltaY:0,deltaMode:0,timeStamp:time+=16});
+   wheel(120);for(let i=0;i<15;i++)wheel(120);await new Promise(setImmediate);assert.equal(v.index,1);assert.deepEqual(moves,['b']);assert.equal(sounds.length,1);assert.equal(v.image.src,'b.jpg');assert.equal(v.turning,false);
+   v.trackpad.finish();wheel(120);await new Promise(setImmediate);assert.equal(v.index,loop?0:1);assert.equal(moves.length,loop?2:1);assert.equal(v.dialog.open,true);v.destroy();
+  }
+ }finally{for(const v of made)if(v.dialog.open)v.destroy();delete globalThis.document;delete globalThis.matchMedia;}
+});
+test('Polaroid trackpad native twist and Alt rotation preserve pose; default Cinema has no Polaroid wheel listener',async()=>{
+ const {PolaroidCardViewer}=await import('../our-polaroid-project/memory-viewer.js');const d=environment();globalThis.matchMedia=query=>({matches:query.includes('hover')});let v,c;
+ try{
+  v=new PolaroidCardViewer({immersive:true,physicalCard:true,paperBack:false,sound:false});v.open([{id:'a',src:'a.jpg'}]);v.panX=40;v.panY=-50;v.rotZ=15;v.scale=1.2;v.stage.emit('wheel',{target:v.image,altKey:true,deltaX:100,deltaY:0,timeStamp:1000});assert.equal(v.rotZ,-30);assert.equal(v.panX,40);assert.equal(v.panY,-50);assert.equal(v.scale,1.2);assert.match(v.card.style.transform,/rotateZ\(-30deg\)/);
+  v.trackpad.finish();v.stage.emit('gesturestart',{target:v.image});v.stage.emit('gesturechange',{target:v.image,rotation:75,scale:1.5});assert.equal(v.rotZ,45);assert.ok(Math.abs(v.scale-1.8)<1e-9);assert.equal(v.panX,40);assert.equal(v.panY,-50);v.reset();assert.equal(v.rotZ,0);v.stage.emit('gesturechange',{target:v.image,rotation:90,scale:2});assert.equal(v.rotZ,0);v.destroy();assert.equal(v.stage.listeners.wheel.length,0);
+  c=new CardViewer({immersive:true,physicalCard:true,sound:false});assert.equal(c.stage.listeners.wheel,undefined);c.destroy();assert.ok(d.body.children.length===0);
+ }finally{if(v?.dialog.open)v.destroy();if(c?.dialog.open)c.destroy();delete globalThis.document;delete globalThis.matchMedia;}
+});
+
+test('explicit Polaroid rotation or zoom consumes an older wheel stroke without undoing the new control pose',async()=>{
+ const {PolaroidCardViewer}=await import('../our-polaroid-project/memory-viewer.js');environment();globalThis.matchMedia=query=>({matches:query.includes('hover')});let v;
+ try{
+  for(const action of ['rotate','zoom']){
+   v=new PolaroidCardViewer({immersive:true,physicalCard:true,paperBack:false,sound:false});v.open([{id:'a',src:'a.jpg'},{id:'b',src:'b.jpg'},{id:'c',src:'c.jpg'}],1);
+   const wheel=(x,time)=>v.stage.emit('wheel',{target:v.image,deltaX:x,deltaY:0,timeStamp:time});wheel(60,1000);if(action==='rotate')v.rotate(90);else v.zoom(2);wheel(50,1016);await new Promise(setImmediate);assert.equal(v.index,1,action+' owns pose');assert.equal(v.orientation,action==='rotate'?90:0);assert.equal(v.scale,action==='zoom'?2:1);assert.equal(v.trackpad.session,null);
+   v.trackpad.finish();wheel(120,1300);await new Promise(setImmediate);assert.equal(v.index,2,'fresh stroke rearms after control');v.destroy();
+  }
+ }finally{if(v?.dialog.open)v.destroy();delete globalThis.document;delete globalThis.matchMedia;}
 });

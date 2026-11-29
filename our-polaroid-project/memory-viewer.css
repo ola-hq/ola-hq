@@ -1,4 +1,6 @@
 /* Polaroid-only presentation; shared physical-card behavior is explicitly opt-in. */
+.polaroid-trackpad-help{display:none}
+@media(hover:hover) and (pointer:fine){.ola-card-immersive[data-theme="polaroid"] .polaroid-trackpad-help{display:block;flex-basis:100%;max-width:52rem;margin:4px auto;font-size:14px;line-height:1.5;color:#d1cbc1;text-align:center}}
 .ola-card-immersive[data-theme="polaroid"]{background:#101112;color:#f3eee5;font-family:"Avenir Next",Arial,sans-serif}
 .ola-card-immersive[data-theme="polaroid"] .ola-physical-card{width:max-content;height:auto;max-width:90vw;max-height:82dvh;aspect-ratio:auto}
 .ola-card-immersive[data-theme="polaroid"] .ola-card-front{width:max-content;height:auto;max-width:90vw;max-height:82dvh}
@@ -35,6 +37,10 @@
 @media(prefers-reduced-motion:reduce){.ola-card-immersive[data-theme="polaroid"] .ola-physical-card{transition:none;filter:none}.ola-card-immersive[data-theme="polaroid"] .ola-card-front::after{display:none}}
 
 .ola-card-immersive[data-theme="polaroid"][data-controls=true]>.polaroid-stage-return,.ola-card-immersive[data-theme="polaroid"][data-controls=true]>.polaroid-stage-controls{visibility:visible;opacity:1;pointer-events:auto}
+/* Desktop has room for persistent corner exits and a discoverable rotation menu. */
+@media(min-width:760px) and (hover:hover) and (pointer:fine){
+ .ola-card-immersive[data-theme="polaroid"]>.polaroid-stage-return,.ola-card-immersive[data-theme="polaroid"]>.polaroid-stage-controls{visibility:visible;opacity:1;pointer-events:auto}
+}
 .ola-card-immersive[data-theme="polaroid"] button:focus-visible{outline:3px solid #dac18d;outline-offset:3px}
 
 /* Polaroid-owned stage furniture, never printed onto a scan or placed in Safari chrome. */
