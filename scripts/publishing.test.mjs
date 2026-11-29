@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, copyFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, copyFileSync, cpSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const root=resolve('.');
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const run=(cwd)=>spawnSync('bash',['scripts/commit-data.sh','data/fpl/league-18767.json','data: test snapshot'],{cwd,encoding:'utf8'});
-const files=['index.html','more-waves.html','tools.html','tools.js','world-entrances.css','app/index.html','scripts/verify-hq-release.mjs','scripts/validate-fpl.mjs','scripts/sync-letterboxd.py','.github/workflows/pages.yml','data/fpl/league-18767.json','scripts/commit-data.sh'];
+const files=['index.html','more-waves.html','tools.html','tools.js','world-entrances.css','app/index.html','scripts/verify-hq-release.mjs','scripts/verify-collectibles-archive.mjs','scripts/validate-fpl.mjs','scripts/sync-letterboxd.py','.github/workflows/pages.yml','data/fpl/league-18767.json','scripts/commit-data.sh'];
 const deployScript=readFileSync('.github/workflows/publish-site.yml','utf8').match(/          script: \|\n([\s\S]*?)\n      - name: Deploy/)[1].split('\n').map(line=>line.slice(12)).join('\n');
 const deploymentPreflight=new (Object.getPrototypeOf(async function(){}).constructor)('github','context','process',deployScript);
 const preflight=(buildType,mainSHA)=>deploymentPreflight({rest:{repos:{getPages:async()=>({data:{build_type:buildType}}),getBranch:async()=>({data:{commit:{sha:mainSHA}}})}}},{repo:{owner:'ola-hq',repo:'ola-hq'}},{env:{SOURCE_SHA:'verified-source'}});
@@ -20,6 +20,7 @@ function prepare() {
   const remote=join(dir,'remote.git'), seed=join(dir,'seed'),worker=join(dir,'worker'),other=join(dir,'other');
   mkdirSync(seed); git(seed,'init','-b','main');
   for(const file of files) { const path=join(seed,file); mkdirSync(dirname(path),{recursive:true}); copyFileSync(join(root,file),path); }
+  cpSync(join(root,'collectibles'),join(seed,'collectibles'),{recursive:true});
   git(seed,'add','.'); git(seed,'-c','user.name=Test','-c','user.email=test@example.invalid','commit','-m','baseline');
   git(dir,'init','--bare','--initial-branch=main',remote); git(seed,'remote','add','origin',remote); git(seed,'push','origin','main');
   git(dir,'clone',remote,worker); git(dir,'clone',remote,other);

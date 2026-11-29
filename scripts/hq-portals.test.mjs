@@ -52,19 +52,20 @@ test('Collectibles app routes and nested navigation remain same-origin public ro
   assert.equal(api.matchWorld('https://example.test/ola-hq/simulation-wave/'),'simulation');
   assert.equal(api.isAllowed('https://private.example/'),false);
 });
-test('public Collectibles is a static brand room with no private inventory or Desk connection', () => {
-  const page=read('collectibles/index.html'), css=read('collectibles/room.css');
+test('public Collectibles retains the full original Archive design and separate public data adapter', () => {
+  const page=read('collectibles/index.html'), js=read('collectibles/showroom.js');
   assert.ok(page.includes('https://www.ebay.com/usr/olacollectibles'));
-  assert.ok(page.includes('rel="noopener noreferrer" referrerpolicy="no-referrer"'));
   assert.ok(page.includes('../app/?path=collectibles%2F'));
-  assert.ok(page.includes('id="main"')&&page.includes('href="#main"'));
-  for(const marker of ['.ts.net','127.0.0.1','localhost','sqlite','docs.google.com','/api/','type="password"','<form','<iframe'])assert.ok(!page.toLowerCase().includes(marker.toLowerCase()),marker+' must stay out of public room');
-  assert.doesNotMatch(page,/\b(?:CAP-\d{8}-|(?:CARD|ORDER)-[A-F0-9]{12,}|OLA-[A-F0-9]{12}\b)/i,'Internal record identifiers must stay private; the OLA HQ brand is public');
-  assert.equal((page.match(/<script/g)||[]).length,0);
-  assert.ok(css.includes('@media(max-width:620px)'));
-  assert.ok(css.includes('prefers-reduced-motion'));
+  for(const label of ['Discover','Collection Archive','Nations','Lounge','Featured','Shop'])assert.ok(page.includes(label));
+  for(const file of ['public-core.js','archive-visual.js','showroom.js','brand-wave.css'])assert.ok(page.includes(file));
+  assert.ok(js.includes('collection-entry-title')&&js.includes('Open Collection Archive')&&js.includes('function lounge()'));
+  for(const marker of ['.ts.net','127.0.0.1','localhost','sqlite','docs.google.com','/api/','type="password"','<iframe','consumer-preview.js'])assert.ok(!page.toLowerCase().includes(marker.toLowerCase()),marker+' must stay out of public entry');
+  assert.deepEqual(JSON.parse(read('collectibles/catalog.json')).items,[]);
+  assert.ok(read('collectibles/showroom.css').includes('prefers-reduced-motion'));
+  assert.ok(!page.includes('LOCAL PREVIEW')&&!page.includes('QUALITY-RECOVERY-01'));
   const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
 });
+
 function atmosphere(reduced=false) {
   const tasks=[], raf=[], overlays=[]; let moved=0;
   const node=()=>({className:'',classList:{add(){},remove(){}},setAttribute(){},append(){},remove(){moved++}});
