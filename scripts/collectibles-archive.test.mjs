@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
 import {readFileSync, existsSync} from 'node:fs';
 import {verifyCollectiblesArchive,validatePublicCatalog} from './verify-collectibles-archive.mjs';
 
@@ -13,7 +14,7 @@ async function runtime(items = [], hash = '#discover') {
     addEventListener(type, fn){(events[type] ??= []).push(fn);}};
   const location = {hash}, windowEvents = {};
   const context = vm.createContext({document, location, URL, URLSearchParams, Intl, console, matchMedia:()=>({matches:false}),
-    fetch:async url => { requests.push(String(url)); assert.equal(String(url),'https://example.test/ola-hq/collectibles/catalog.json');return {ok:true,json:async()=>({schema:'ola-public-collection-v1',mode:'public',items})}; },
+    fetch:async url => { requests.push(String(url)); assert.equal(new URL(url).origin,'https://example.test');assert.equal(new URL(url).pathname,'/ola-hq/collectibles/catalog.json');assert.match(new URL(url).searchParams.get('v'),/^[a-f0-9]{12}$/);return {ok:true,json:async()=>({schema:'ola-public-collection-v1',mode:'public',items})}; },
     window:{scrollY:0,requestAnimationFrame:fn=>fn(),scrollTo(){},addEventListener:(type,fn)=>windowEvents[type]=fn}});
   for (const file of ['public-core.js','archive-visual.js']) vm.runInContext(read(file),context);
   context.OLAPublic=context.window.OLAPublic; context.OLAArchiveVisual=context.window.OLAArchiveVisual;
@@ -28,7 +29,7 @@ test('real controller renders the full Collection Archive home with original wav
 });
 test('empty approved catalog never falls back to private inventory on any public route',async()=>{
   const r=await runtime();for(const route of ['#explore?view=players','#nations','#featured','#player/Unpublished','#card/UNPUBLISHED']){const html=await r.route(route);assert.doesNotMatch(html,/THE ARCHIVE<br>IS RESTING|Owner Desk|Review private cost|1782|1,782/);assert.match(html,/CURATED|TAKING SHAPE/);}
-  assert.deepEqual(r.requests,['https://example.test/ola-hq/collectibles/catalog.json']);
+  assert.equal(r.requests.length,1);assert.equal(new URL(r.requests[0]).pathname,'/ola-hq/collectibles/catalog.json');
 });
 test('original lounge, sports wall and radio concept remain separate working routes',async()=>{
   const r=await runtime();assert.match(await r.route('#lounge'),/The Vault/);assert.match(r.main.innerHTML,/Sports Wall/);assert.match(r.main.innerHTML,/Club OLA Radio/);assert.match(await r.route('#sports'),/arsenal-wave.html/);assert.match(await r.route('#radio'),/no audio service connected/);
@@ -61,4 +62,10 @@ test('catalog boundary rejects private and nested financial fields or duplicate 
 });
 test('unidentified records stay distinct while named player copies remain separate cards',()=>{
  const ctx=vm.createContext({window:{}});vm.runInContext(read('public-core.js'),ctx);const all=[{public_id:'A',player:'Unknown',sport:'Soccer'},{public_id:'B',player:'Unknown',sport:'Soccer'},{public_id:'C',player:'Named Player',sport:'Soccer'},{public_id:'D',player:'Named Player',sport:'Soccer'}];const groups=ctx.window.OLAPublic.playerGroups(all,all);assert.equal(groups.length,3);assert.equal(groups.find(x=>x.player==='Named Player').all_card_count,2);
+});
+
+test('changed public runtimes and catalog have exact current byte pins for earlier visitors',()=>{
+ const html=read('index.html');for(const name of ['showroom.js','public-core.js','archive-visual.js'])assert.ok(html.includes(name+'?v='+createHash('sha256').update(read(name)).digest('hex').slice(0,12)));
+ assert.ok(read('showroom.js').includes('catalog.json?v='+createHash('sha256').update(read('catalog.json')).digest('hex').slice(0,12)));
+ assert.ok(read('showroom.js').includes("cache:'no-cache'"));
 });
