@@ -1,0 +1,198 @@
+{
+  "year": 2026,
+  "asOf": "2026-11-27",
+  "sourceFilmSHA256": "a72c0bb8b4b95596c4c896ac70b6e78b53fe2678107b15490797e4625f5d12eb",
+  "quarters": [
+    {
+      "quarter": 1,
+      "period": "January 1\u2013March 31, 2026",
+      "title": "The first wave",
+      "status": "closed",
+      "count": 27,
+      "stats": {
+        "brain": 3.388888888888889,
+        "heart": 3.5925925925925926,
+        "clubScore": 7.018518518518518,
+        "brainHigher": 5,
+        "heartHigher": 11,
+        "equal": 11,
+        "clubAtLeast8": 7,
+        "clubUnder5": 0
+      },
+      "filmIDs": [
+        "cinema2025-298",
+        "cinema2025-299",
+        "cinema2025-300",
+        "cinema2025-301",
+        "cinema2025-302",
+        "cinema2026-14",
+        "cinema2026-15",
+        "cinema2026-16",
+        "cinema2026-17",
+        "cinema2026-18",
+        "cinema2026-20",
+        "cinema2026-24",
+        "cinema2026-25",
+        "cinema2026-26",
+        "cinema2026-27",
+        "cinema2026-28",
+        "cinema2026-31",
+        "cinema2026-34",
+        "cinema2026-36",
+        "cinema2026-38",
+        "cinema2026-39",
+        "cinema2026-40",
+        "cinema2026-41",
+        "cinema2026-43",
+        "cinema2026-44",
+        "cinema2026-45",
+        "cinema2026-46"
+      ],
+      "highlights": [
+        "cinema2025-302",
+        "cinema2026-14",
+        "cinema2026-27"
+      ],
+      "differentTakes": [
+        "cinema2025-301",
+        "cinema2026-31"
+      ]
+    },
+    {
+      "quarter": 2,
+      "period": "April 1\u2013June 30, 2026",
+      "title": "A full-score night",
+      "status": "closed",
+      "count": 17,
+      "stats": {
+        "brain": 3.2205882352941178,
+        "heart": 3.3676470588235294,
+        "clubScore": 6.588235294117647,
+        "brainHigher": 2,
+        "heartHigher": 4,
+        "equal": 11,
+        "clubAtLeast8": 5,
+        "clubUnder5": 2
+      },
+      "filmIDs": [
+        "cinema2026-48",
+        "cinema2026-49",
+        "cinema2026-52",
+        "cinema2026-53",
+        "cinema2026-55",
+        "cinema2026-56",
+        "cinema2026-58",
+        "club-michael",
+        "club-busboys",
+        "club-mother-mary",
+        "club-erupcja",
+        "club-the-sheep-detectives",
+        "club-obsession",
+        "club-i-love-boosters",
+        "club-passenger",
+        "club-jackass-best-and-last",
+        "club-couture"
+      ],
+      "highlights": [
+        "club-michael",
+        "club-obsession",
+        "club-jackass-best-and-last"
+      ],
+      "differentTakes": [
+        "club-jackass-best-and-last",
+        "cinema2026-58"
+      ]
+    },
+    {
+      "quarter": 3,
+      "period": "July 1\u2013September 30, 2026",
+      "title": "Different nights",
+      "status": "closed",
+      "count": 17,
+      "stats": {
+        "brain": 3.426470588235294,
+        "heart": 3.411764705882353,
+        "clubScore": 6.838235294117647,
+        "brainHigher": 4,
+        "heartHigher": 12,
+        "equal": 1,
+        "clubAtLeast8": 5,
+        "clubUnder5": 1
+      },
+      "filmIDs": [
+        "club-minions-monsters",
+        "club-maddies-secret",
+        "club-disclosure-day",
+        "club-the-invite",
+        "club-her-private-hell",
+        "club-spider-man-brand-new-day",
+        "club-nimrods",
+        "club-the-end-of-oak-street",
+        "club-the-wrong-girls",
+        "club-idiots",
+        "club-coyote-vs-acme",
+        "club-by-any-means",
+        "club-finding-emily",
+        "club-onslaught",
+        "club-runner",
+        "club-practical-magic-2",
+        "club-hope"
+      ],
+      "highlights": [
+        "club-idiots",
+        "club-the-invite",
+        "club-spider-man-brand-new-day"
+      ],
+      "differentTakes": [
+        "club-minions-monsters",
+        "club-practical-magic-2"
+      ]
+    },
+    {
+      "quarter": 4,
+      "period": "October 1\u2013November 27, 2026",
+      "title": "The closing chapter",
+      "status": "so-far",
+      "count": 18,
+      "stats": {
+        "brain": 3.5416666666666665,
+        "heart": 3.8472222222222223,
+        "clubScore": 7.388888888888889,
+        "brainHigher": 2,
+        "heartHigher": 7,
+        "equal": 9,
+        "clubAtLeast8": 7,
+        "clubUnder5": 1
+      },
+      "filmIDs": [
+        "cinema2026-30",
+        "club-verity",
+        "club-primetime",
+        "club-resident-evil",
+        "club-heart-of-the-beast",
+        "club-street-fighter",
+        "club-you-can-see-everything",
+        "club-forgotten-island",
+        "club-the-only-living-pickpocket-in-new-york",
+        "club-godzilla-minus-zero",
+        "club-wild-horse-nine",
+        "club-wicker",
+        "club-how-to-rob-a-bank",
+        "club-ebenezer",
+        "club-victorian-psycho",
+        "club-club-kid",
+        "club-the-hunger-games-sunrise-on-the-reaping",
+        "club-focker-in-law"
+      ],
+      "highlights": [
+        "club-you-can-see-everything",
+        "club-club-kid",
+        "club-the-hunger-games-sunrise-on-the-reaping"
+      ],
+      "differentTakes": [
+        "club-godzilla-minus-zero",
+        "club-how-to-rob-a-bank"
+      ]
+    }
+  ]
+}
