@@ -2,6 +2,8 @@
 // This protects known public promises, not the design of individual worlds.
 // When the owner approves a content model change, update this check in that reviewed PR.
 import { readFileSync } from 'node:fs';
+import { verifyCollectiblesArchive } from './verify-collectibles-archive.mjs';
+verifyCollectiblesArchive();
 
 const home = readFileSync('index.html', 'utf8');
 const tools = readFileSync('tools.html', 'utf8');
