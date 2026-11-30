@@ -4,34 +4,34 @@ test('mileage follows actual quaternion travel across both axes, including coast
 test('same orientation and opposite quaternion signs earn neither miles nor time',()=>{const l=C.create();for(let i=0;i<100;i++)l.add([0,0,0,1],[0,0,0,-1],80);assert.deepEqual(l.snapshot(),{radians:0,seconds:0})});
 test('long frame gaps cannot inflate active time; malformed poses and storage are safe',()=>{const l=C.create({radians:Infinity,seconds:-1});l.add([0,0,0,1],[0,1,0,0],100000);assert.equal(l.snapshot().seconds,.08);assert.equal(C.distance([NaN,0,0,1],[0,0,0,1]),0);assert.equal(C.distance([0,0,0,0],[0,0,0,1]),0);assert.deepEqual(C.clean({radians:'12',seconds:Infinity}),{radians:0,seconds:0})});
 test('six rewards have deterministic distance/time thresholds and survive reload',()=>{const l=C.create({radians:15*C.TAU,seconds:120});assert.equal(C.unlocked(l.snapshot()).length,5);assert.equal(C.unlocked(C.create(JSON.parse(JSON.stringify(l.snapshot()))).snapshot()).length,5);assert.equal(C.unlocked({radians:C.TAU,seconds:0})[0].id,'first-orbit');assert.equal(C.unlocked({radians:0,seconds:30})[0].id,'stargazer')});
-test('both shells share one optional observer and keep sound absent',()=>{for(const p of ['index.html','app/index.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('hq-cosmos.js?v=20261129-current1'));assert.ok(s.indexOf('hq-cosmos.js')<s.indexOf('hq-globe.js?'));assert.ok(!s.includes('hq-sound.js'))}const s=fs.readFileSync('hq-globe.js','utf8');assert.ok(s.includes('window.OLACosmos?.travel'));assert.ok(s.includes('if(visible&&!document.hidden){ball.release(x,y,boost())'));assert.ok(s.includes('v7.glb?v=20261126-reference1'))});
+test('both shells share one optional observer and keep sound absent',()=>{for(const p of ['index.html','app/index.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('hq-cosmos.js?v=20261129-current2'));assert.ok(s.indexOf('hq-cosmos.js')<s.indexOf('hq-globe.js?'));assert.ok(!s.includes('hq-sound.js'))}const s=fs.readFileSync('hq-globe.js','utf8');assert.ok(s.includes('window.OLACosmos?.travel'));assert.ok(s.includes('if(visible&&!document.hidden){ball.release(x,y,boost())'));assert.ok(s.includes('v7.glb?v=20261126-reference1'))});
 
 for(const reduced of [false,true])test('actual globe runtime reports held and release rotation without changing momentum; reduced='+reduced,async()=>{const r=await require('./hq-globe-runtime-fixture.cjs').audit(reduced);assert.ok(r.rotatesWhileHeld);assert.ok(r.postReleaseContinues);assert.ok(r.travel.length>=3);const l=C.create();for(const e of r.travel)l.add(e.a,e.b,e.ms);assert.ok(l.snapshot().radians>0);assert.ok(l.snapshot().seconds>0)});
 
 test('a broken optional mileage observer cannot stop the accepted globe bearing',async()=>{const r=await require('./hq-globe-runtime-fixture.cjs').audit(true,{telemetryThrows:true});assert.ok(r.rotatesWhileHeld);assert.ok(r.postReleaseContinues)});
 
-test('trillion-mile reward is reachable within the stored range and never resets distance',()=>{const s={radians:660*C.TAU,seconds:120};assert.ok(C.unlocked(s).some(r=>r.id==='big-bang'));assert.ok(C.clean(s).radians===660*C.TAU);assert.equal(C.unlocked({radians:650*C.TAU,seconds:0}).some(r=>r.id==='big-bang'),false)});
+test('billion-mile reward is reachable without resetting the saved rotations',()=>{const s={radians:19736*C.TAU,seconds:120};assert.ok(C.unlocked(s).some(r=>r.id==='big-bang'));assert.equal(C.clean(s).radians,s.radians);assert.equal(C.unlocked({radians:19735*C.TAU,seconds:0}).some(r=>r.id==='big-bang'),false)});
 
 test('supernova starts safely even when the first RAF timestamp precedes its trigger',()=>{assert.equal(C.novaPhase(99,100),0);assert.equal(C.novaPhase(2500,100),.5);assert.equal(C.novaPhase(9999,100),1)});
 
-test('distance rate doubles at 26-orbit crossings without changing actual orbit counts',()=>{
+test('distance rate doubles at 2,260-orbit crossings without changing actual orbit counts',()=>{
  const p=n=>C.progress({radians:n*C.TAU});
- for(const [turns,miles,rate]of [[0,0,1],[1,1000,1],[25,25000,1],[26,26000,2],[27,28000,2],[52,78000,4],[104,390000,16]]){
+ for(const [turns,miles,rate]of [[0,0,1],[1,1000,1],[26,26000,1],[2260,2260000,2],[2261,2262000,2],[4520,6780000,4],[9040,33900000,16]]){
   assert.ok(Math.abs(p(turns).miles-miles)<1e-6);assert.equal(p(turns).multiplier,rate);assert.ok(Math.abs(p(turns).orbits-turns)<1e-10);
  }
- assert.ok(Math.abs(p(26.5).miles-27000)<1e-6);
+ assert.ok(Math.abs(p(2260.5).miles-2261000)<1e-6);
 });
 test('saved journeys keep every rotation and earn the same accelerated distance after reload',()=>{
  const raw={radians:60*C.TAU,seconds:123},l=C.create(raw);
- assert.deepEqual(l.snapshot(),raw);assert.ok(C.progress(raw).miles>60000);
+ assert.deepEqual(l.snapshot(),raw);assert.ok(Math.abs(C.progress(raw).miles-60000)<1e-6);
  assert.deepEqual(C.progress(l.snapshot()),C.progress(JSON.parse(JSON.stringify(raw))));
  // Splitting simultaneous device-local storage increments does not duplicate a tier bonus.
  const a=25.5*C.TAU,b=2.25*C.TAU,c=4.75*C.TAU;
  assert.equal(C.progress({radians:(a+b)+c}).miles,C.progress({radians:a+(b+c)}).miles);
 });
-test('a trillion requires real rotation, reached between orbit 653 and 654 rather than idle time',()=>{
- assert.ok(C.progress({radians:653*C.TAU}).miles<1e12);
- assert.ok(C.progress({radians:654*C.TAU}).miles>=1e12);
+test('a billion requires real rotation, reached between orbit 19735 and 19736 rather than idle time',()=>{
+ assert.ok(C.progress({radians:19735*C.TAU}).miles<1e9);
+ assert.ok(C.progress({radians:19736*C.TAU}).miles>=1e9);
  assert.equal(C.progress({radians:0,seconds:1e9}).miles,0);
  for(const r of [Infinity,NaN,-1,'100'])assert.equal(C.progress({radians:r}).miles,0);
  assert.equal(C.progress({radians:1e10}).miles,1e15);
@@ -45,7 +45,7 @@ test('flick gain rises with completed rotations only and tops out at two',()=>{
 });
 test('all three entrypoints load one scoring source before consumers',()=>{
  for(const p of ['index.html','app/index.html','orbit/index.html']){
-  const html=fs.readFileSync(p,'utf8'),helper=html.indexOf('hq-orbit-progress.js?v=20261129-current1');
+  const html=fs.readFileSync(p,'utf8'),helper=html.indexOf('hq-orbit-progress.js?v=20261129-current2');
   assert.ok(helper>=0);assert.ok(helper<html.indexOf(p.startsWith('orbit/')?'hq-orbit-board.js':'hq-cosmos.js'));
  }
  const board=fs.readFileSync('hq-orbit-board.js','utf8');
