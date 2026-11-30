@@ -3,8 +3,13 @@ const C=require('../hq-cosmos.js'),M=require('../hq-globe-motion.js');
 test('mileage follows actual quaternion travel across both axes, including coasting',()=>{const l=C.create(),b=M.create();let prev=b.orientation;b.rotate(80,25);l.add(prev,b.orientation,30);b.release(9,6);for(let i=0;i<150;i++){prev=b.orientation;b.step(16);l.add(prev,b.orientation,16)}assert.ok(l.snapshot().radians>8);assert.ok(l.snapshot().seconds>2)});
 test('same orientation and opposite quaternion signs earn neither miles nor time',()=>{const l=C.create();for(let i=0;i<100;i++)l.add([0,0,0,1],[0,0,0,-1],80);assert.deepEqual(l.snapshot(),{radians:0,seconds:0})});
 test('long frame gaps cannot inflate active time; malformed poses and storage are safe',()=>{const l=C.create({radians:Infinity,seconds:-1});l.add([0,0,0,1],[0,1,0,0],100000);assert.equal(l.snapshot().seconds,.08);assert.equal(C.distance([NaN,0,0,1],[0,0,0,1]),0);assert.equal(C.distance([0,0,0,0],[0,0,0,1]),0);assert.deepEqual(C.clean({radians:'12',seconds:Infinity}),{radians:0,seconds:0})});
-test('six rewards have deterministic distance/time thresholds and survive reload',()=>{const l=C.create({radians:15*C.TAU,seconds:120});assert.equal(C.unlocked(l.snapshot()).length,5);assert.equal(C.unlocked(C.create(JSON.parse(JSON.stringify(l.snapshot()))).snapshot()).length,5);assert.equal(C.unlocked({radians:C.TAU,seconds:0})[0].id,'first-orbit');assert.equal(C.unlocked({radians:0,seconds:30})[0].id,'stargazer')});
-test('both shells share one optional observer and keep sound absent',()=>{for(const p of ['index.html','app/index.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('hq-cosmos.js?v=20261129-current2'));assert.ok(s.indexOf('hq-cosmos.js')<s.indexOf('hq-globe.js?'));assert.ok(!s.includes('hq-sound.js'))}const s=fs.readFileSync('hq-globe.js','utf8');assert.ok(s.includes('window.OLACosmos?.travel'));assert.ok(s.includes('if(visible&&!document.hidden){ball.release(x,y,boost())'));assert.ok(s.includes('v7.glb?v=20261126-reference1'))});
+test('four constellations arrive at one-minute motion intervals, then one billion earns the finale',()=>{
+ const ids=['first-orbit','stargazer','wave-rider','deep-space'];
+ for(let i=0;i<=4;i++){const raw={radians:1e5*C.TAU,seconds:i*60};assert.equal(C.skyLevel(raw),i);assert.deepEqual(C.unlocked({radians:0,seconds:i*60}).map(r=>r.id),ids.slice(0,i));if(i)assert.equal(C.skyLevel({seconds:i*60-.001}),i-1)}
+ assert.equal(C.skyLevel({radians:1e10,seconds:0}),0);assert.equal(C.unlocked({radians:0,seconds:59.999}).length,0);
+ const raw={radians:15*C.TAU,seconds:239.75};assert.deepEqual(C.create(JSON.parse(JSON.stringify(raw))).snapshot(),raw);assert.equal(C.skyLevel(raw),3);
+});
+test('both shells share one optional observer and keep sound absent',()=>{for(const p of ['index.html','app/index.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('hq-cosmos.js?v=20261129-orbit3'));assert.ok(s.indexOf('hq-cosmos.js')<s.indexOf('hq-globe.js?'));assert.ok(!s.includes('hq-sound.js'))}const s=fs.readFileSync('hq-globe.js','utf8');assert.ok(s.includes('window.OLACosmos?.travel'));assert.ok(s.includes('if(visible&&!document.hidden){ball.release(x,y,boost())'));assert.ok(s.includes('v7.glb?v=20261126-reference1'))});
 
 for(const reduced of [false,true])test('actual globe runtime reports held and release rotation without changing momentum; reduced='+reduced,async()=>{const r=await require('./hq-globe-runtime-fixture.cjs').audit(reduced);assert.ok(r.rotatesWhileHeld);assert.ok(r.postReleaseContinues);assert.ok(r.travel.length>=3);const l=C.create();for(const e of r.travel)l.add(e.a,e.b,e.ms);assert.ok(l.snapshot().radians>0);assert.ok(l.snapshot().seconds>0)});
 
@@ -12,7 +17,7 @@ test('a broken optional mileage observer cannot stop the accepted globe bearing'
 
 test('billion-mile reward is reachable without resetting the saved rotations',()=>{const s={radians:19736*C.TAU,seconds:120};assert.ok(C.unlocked(s).some(r=>r.id==='big-bang'));assert.equal(C.clean(s).radians,s.radians);assert.equal(C.unlocked({radians:19735*C.TAU,seconds:0}).some(r=>r.id==='big-bang'),false)});
 
-test('supernova starts safely even when the first RAF timestamp precedes its trigger',()=>{assert.equal(C.novaPhase(99,100),0);assert.equal(C.novaPhase(2500,100),.5);assert.equal(C.novaPhase(9999,100),1)});
+test('supernova starts safely even when the first RAF timestamp precedes its trigger',()=>{assert.equal(C.novaPhase(99,100),0);assert.equal(C.novaPhase(6100,100),.5);assert.equal(C.novaPhase(99999,100),1)});
 
 test('distance rate doubles at 2,260-orbit crossings without changing actual orbit counts',()=>{
  const p=n=>C.progress({radians:n*C.TAU});
