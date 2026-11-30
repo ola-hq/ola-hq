@@ -1102,5 +1102,39 @@
       "identityMatch": "Existing canonical title explicitly retains Heel alias; distinct from Good Boy(2025)."
     }
   ],
-  "policy": "Only dates changed. Raw AMC attendance, all Brain/Heart/Club ratings, review prose and original artwork preserved. Rewatches do not create duplicate film records."
+  "policy": "Only dates changed. Raw AMC attendance, all Brain/Heart/Club ratings, review prose and original artwork preserved. Rewatches do not create duplicate film records.",
+  "ownerResolutions": [
+    {
+      "id": "cinema2025-258",
+      "title": "Unity",
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025",
+          "precision": "year",
+          "verified": true,
+          "kind": "owner-confirmed-year-from-review-sequence",
+          "source": "Owner instruction, November29,2026: use the viewing year of the reviews immediately before and after Unity. Original2025pages257Roofman(watched2025-10-09),258Unity,259Tron:Ares(watched2025-10-15). Year only; no exact day/month inferred.",
+          "verificationMethod": "owner_authorized_adjacent_review_year",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "instruction": "Use the same viewing year as the movie before and after Unity.",
+      "adjacentReviews": [
+        {
+          "id": "cinema2025-257",
+          "title": "Roofman",
+          "watched": "2025-10-09",
+          "sourcePage": 257
+        },
+        {
+          "id": "cinema2025-259",
+          "title": "Tron: Ares",
+          "watched": "2025-10-15",
+          "sourcePage": 259
+        }
+      ],
+      "hadDates": true
+    }
+  ]
 }

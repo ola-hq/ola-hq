@@ -456,7 +456,7 @@ test('year/month scopes use watched dates independently of edition/release year'
 });
 test('review-backed AMC reconciliation populates viewing years without changing the November sample',()=>{
  const source=JSON.parse(readFileSync('la-ola-cinema-club/data/films.json'));const year=watchedRecords(source,{year:'2026'}),nov=watchedRecords(source,{year:'2026',month:'11'});
- assert.equal(source.length,236);assert.equal(year.length,96);assert.equal(source.length-watchedRecords(source).length,1);assert.equal(nov.length,10);assert.equal(collectionStats(source).pairs,236);assert.ok(Math.abs(collectionStats(nov).average-7.65)<1e-10);
+ assert.equal(source.length,236);assert.equal(year.length,96);assert.equal(source.length-watchedRecords(source).length,0);assert.equal(nov.length,10);assert.equal(collectionStats(source).pairs,236);assert.ok(Math.abs(collectionStats(nov).average-7.65)<1e-10);
 });
 
 
@@ -699,8 +699,8 @@ test('physical flip has safe missing-animation and decode fallbacks; navigation 
 test('review-backed dates retain ambiguous days and partial-viewing exclusions',()=>{
  const source=JSON.parse(readFileSync('la-ola-cinema-club/data/films.json'));
  const f=title=>source.find(x=>x.title===title);
- assert.equal(watchedRecords(source).length,235);
- assert.deepEqual(['2024','2025','2026'].map(year=>watchedRecords(source,{year}).length),[9,130,96]);
+ assert.equal(watchedRecords(source).length,236);
+ assert.deepEqual(['2024','2025','2026'].map(year=>watchedRecords(source,{year}).length),[9,131,96]);
  assert.equal(filmDate(f('Opus')).value,'2025-03-23');
  assert.equal(filmDate(f('F1')).value,'2025-06-26');
  assert.equal(filmDate(f('The Devil Wears Prada 2')).value,'2026-05-04');

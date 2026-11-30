@@ -8285,7 +8285,17 @@
     "slug": "unity-cinema2025-258",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025",
+        "precision": "year",
+        "verified": true,
+        "kind": "owner-confirmed-year-from-review-sequence",
+        "source": "Owner instruction, November29,2026: use the viewing year of the reviews immediately before and after Unity. Original2025pages257Roofman(watched2025-10-09),258Unity,259Tron:Ares(watched2025-10-15). Year only; no exact day/month inferred.",
+        "verificationMethod": "owner_authorized_adjacent_review_year",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Bold, flawed, but a glimpse into tomorrow.",
     "heartReaction": "I was glued to my seat, dreaming awake.",

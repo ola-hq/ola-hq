@@ -1,7 +1,7 @@
 {
   "asOf": "2026-11-27",
   "updatedOn": "2026-11-29",
-  "sourceFilmSHA256": "cef7301dac89f010324e99447ed264b137b5f8441da21dc7aef9556224b0c7cf",
+  "sourceFilmSHA256": "f93348c7578d7d8b5632e6402273bf5067a810e75a13749c648a6545d6947758",
   "gradeCurve": [
     {
       "minimumOn5": 4.4,
@@ -1051,9 +1051,13 @@
       "note": "Nine dated reviews from December, rebuilt in the current journal style. Earlier 2024 coverage remains incomplete."
     },
     "2025": {
-      "verifiedYearReviews": 130,
+      "verifiedYearReviews": 131,
       "unknownCoverage": false,
-      "note": "130 dated reviews across four rebuilt quarterly editions. These counts describe recovered reviews, not every theater attendance."
+      "note": "131 Club reviews assigned to2025:130 with a known quarter, plus Unity with owner-confirmed year only. Quarterly editions retain130 reviews until Unity has a supported month. These are Club review counts, not all personal viewings.",
+      "yearOnlyReviews": 1,
+      "yearOnlyFilmIDs": [
+        "cinema2025-258"
+      ]
     },
     "2026": {
       "verifiedYearReviews": 96,
