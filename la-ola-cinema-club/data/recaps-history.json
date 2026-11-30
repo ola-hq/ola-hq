@@ -1040,15 +1040,10 @@
     }
   ],
   "coverage": {
-    "2023": {
-      "verifiedYearReviews": null,
-      "unknownCoverage": true,
-      "note": "The recovered diary and ratings sheet begin in December 2024. Earlier viewing records remain missing; no total is assigned to 2023."
-    },
     "2024": {
       "verifiedYearReviews": 9,
-      "unknownCoverage": true,
-      "note": "Nine dated reviews from December, rebuilt in the current journal style. Earlier 2024 coverage remains incomplete."
+      "unknownCoverage": false,
+      "note": "The first recorded Club year, confirmed by the owner: nine cards matched to Letterboxd viewing dates in December2024."
     },
     "2025": {
       "verifiedYearReviews": 131,
@@ -1064,5 +1059,6 @@
       "unknownCoverage": false,
       "note": "96 dated reviews across four quarterly editions. Q4 remains SO FAR through November 27."
     }
-  }
+  },
+  "projectStartYear": 2024
 }

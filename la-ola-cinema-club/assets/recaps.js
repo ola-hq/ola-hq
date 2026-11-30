@@ -1,7 +1,7 @@
 const panels=[...document.querySelectorAll('[data-edition-panel]')];
 const choices=[...document.querySelectorAll('[data-edition]')];
 function selectEdition(){
- const old=location.hash.match(/^#q([1-4])$/),match=location.hash.match(/^#(202[3-6])(?:-q([1-4]))?$/);
+ const old=location.hash.match(/^#q([1-4])$/),match=location.hash.match(/^#(202[4-6])(?:-q([1-4]))?$/);
  const year=old?'2026':match?match[1]:'2026',inYear=panels.filter(p=>p.dataset.editionYear===year);
  const requested=old?`2026-q${old[1]}`:match?.[2]?`${year}-q${match[2]}`:null;
  const selected=inYear.find(p=>p.id===requested)||inYear.at(-1);
