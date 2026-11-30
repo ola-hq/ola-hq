@@ -82,3 +82,28 @@
 .hq-passage-shell.is-ready>.hq-passage-exit,.hq-passage-shell.is-ready>.hq-passage-status{display:none}
 @keyframes hq-passage-arrival{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hq-passage-shell{animation:none}.hq-passage-shell iframe{transition:none}}
+
+/* Two vessels: the large resident is scenery; only the finite courier pass is a door. */
+.hq-transit-vessel{position:absolute;z-index:2;width:clamp(145px,19vw,220px);pointer-events:none;user-select:none;filter:drop-shadow(0 0 14px #81e6d54d)}
+.hq-transit-vessel img{display:block;width:100%;height:auto;pointer-events:none}
+.hq-orbit-courier{position:absolute;z-index:5;display:block;width:92px;height:52px;min-width:44px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 0 8px #83ffdd88);will-change:transform;touch-action:manipulation}
+.hq-orbit-courier img{width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.hq-orbit-courier[hidden]{display:none!important}
+.hq-orbit-courier:focus-visible{outline:2px solid #f6dc9d;outline-offset:3px;border-radius:50%}
+.hq-orbit-courier:hover{filter:drop-shadow(0 0 13px #c4ffed)}
+@media(max-width:600px){.hq-orbit-courier{width:76px;height:48px}.hq-transit-vessel{width:170px}}
+
+/* One continuous stellar event: collapse, ignition, shockwaves, nebula, homeward. */
+.hq-stellar-open{overflow:hidden}
+.hq-stellar-event{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#030b19;color:#fff1d4}
+.hq-stellar-event::backdrop{background:#030b19}
+.hq-stellar-event>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stellar-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;z-index:1}
+.stellar-kicker{position:absolute;top:max(8svh,35px);font:400 12px/1.7 system-ui,sans-serif;letter-spacing:.25em;color:#d5e8dd;text-shadow:0 2px 20px #000;margin:0}
+.stellar-copy h2{font:400 clamp(48px,8.5vw,128px)/.98 Georgia,serif;letter-spacing:-.04em;margin:0;color:#fff0c9;text-shadow:0 0 45px #dabb8344,0 3px 35px #030b19;opacity:0;transform:translateY(25px) scale(.96);filter:blur(10px);transition:opacity 1.4s,transform 2.8s cubic-bezier(.15,.7,.15,1),filter 1.6s}
+.stellar-home{font:400 clamp(17px,2.2vw,26px)/1.4 Georgia,serif;margin:28px 0 0;opacity:0;color:#c1f3e6;letter-spacing:.015em;text-shadow:0 2px 20px #000;transition:opacity 1.6s}
+.hq-stellar-event[data-phase=bloom] h2,.hq-stellar-event[data-phase=homeward] h2,.hq-stellar-event[data-phase=still] h2{opacity:1;transform:none;filter:none}
+.hq-stellar-event[data-phase=homeward] .stellar-home,.hq-stellar-event[data-phase=still] .stellar-home{opacity:1}
+.stellar-exit{position:absolute;z-index:2;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;white-space:nowrap;font:400 14px/1.4 system-ui,sans-serif;letter-spacing:.04em;color:#d5eee6;background:#08182799;border:1px solid #a5d8c94d;border-radius:30px;padding:12px 23px;cursor:pointer;backdrop-filter:blur(12px)}
+.stellar-exit:focus-visible{outline:2px solid #f1d9a8;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.stellar-copy h2,.stellar-home{transition:none;filter:none;transform:none}.stellar-exit{backdrop-filter:none}.hq-orbit-courier{will-change:auto}}

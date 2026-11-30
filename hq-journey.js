@@ -13,8 +13,8 @@
  ];
  const moments={
   'first-orbit':{title:'A world in motion.',note:'Every journey begins with a little curiosity.',kicker:'OLA SKY / THE THRESHOLD',tone:'sea'},
-  stargazer:{title:'You found your current.',note:'For a moment, the universe moves with you.',kicker:'TWO CURRENTS / ONE HOME',tone:'rose'},
-  'wave-rider':{title:'The first crossing.',note:'Somewhere between here and what comes next.',kicker:'OLA TRANSIT / A ROUTE BEGINS',tone:'gold'},
+  stargazer:{title:'You found your current.',note:'For a moment, the universe moves with you.',kicker:'OLA SKY / THE FIRST WAVE',tone:'rose'},
+  'wave-rider':{title:'The first crossing.',note:'Somewhere between here and what comes next.',kicker:'TWO CURRENTS / ONE HOME',tone:'gold'},
   'ola-voyager':{title:'A place among worlds.',note:'The first vessel remembers your passage.',kicker:'OLA TRANSIT / VESSEL 001',tone:'violet'},
   'deep-space':{title:'A little further from ordinary.',note:'There is always another way home.',kicker:'HOMEWARD / OUR WAVES, ONE HOME',tone:'sea'},
   'big-bang':{title:'And then, everything.',note:'A billion miles. Still finding our way home.',kicker:'OLA UNIVERSE / BEYOND THE ODOMETER',tone:'violet'},
@@ -29,7 +29,7 @@
    const glow=d.createElement('div');glow.className='journey-light';glow.setAttribute('aria-hidden','true');const dust=d.createElement('div');dust.className='journey-dust';dust.setAttribute('aria-hidden','true');
    for(let i=0;i<36;i++){const p=d.createElement('i');const a=i*2.399963,r=15+(i%9)*4;p.style.setProperty('--dust-x',(Math.cos(a)*r).toFixed(2)+'vw');p.style.setProperty('--dust-y',(Math.sin(a)*r*.55).toFixed(2)+'vh');p.style.setProperty('--dust-delay',(i%7*.09)+'s');dust.append(p)}
    const copy=d.createElement('div');copy.className='journey-copy';const eyebrow=d.createElement('p');eyebrow.className='journey-kicker';eyebrow.textContent=info.kicker;const title=d.createElement('p');title.className='journey-title';title.setAttribute('aria-hidden','true');info.title.split(' ').forEach((word,i)=>{const span=d.createElement('span');span.textContent=word+' ';span.style.setProperty('--word',i);title.append(span)});const note=d.createElement('p');note.className='journey-note';note.textContent=info.note;copy.append(eyebrow,title,note);
-   const sigil=d.createElement('div');sigil.className='journey-sigil';sigil.dataset.symbol=String(({'first-orbit':0,'wave-rider':1,stargazer:2,'deep-space':3})[item]??1);sigil.setAttribute('aria-hidden','true');copy.setAttribute('aria-hidden','true');el.append(glow,dust,sigil,copy);host.append(el);live.textContent=info.title+' '+info.note;active=el;timeout=timer(()=>{el.remove();active=null;timeout=0;live.textContent='';const next=queue.shift();if(next)present(next)},reduced()?5000:7600);
+   const sigil=d.createElement('div');sigil.className='journey-sigil';sigil.dataset.symbol=String(({'first-orbit':0,stargazer:1,'wave-rider':2,'deep-space':3})[item]??1);sigil.setAttribute('aria-hidden','true');copy.setAttribute('aria-hidden','true');el.append(glow,dust,sigil,copy);host.append(el);live.textContent=info.title+' '+info.note;active=el;timeout=timer(()=>{el.remove();active=null;timeout=0;live.textContent='';const next=queue.shift();if(next)present(next)},reduced()?5000:7600);
   }
   return {show(item){if(active){if(queue.length<6)queue.push(item)}else present(item)},dismiss,get active(){return !!active}};
  }
