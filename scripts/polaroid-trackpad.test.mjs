@@ -50,3 +50,7 @@ test('reset, close, blur, hidden and destroy clear input without restoring an ol
  for(const kind of ['reset','close','blur','hidden']){advance(221);wheel(40);if(kind==='reset')viewer.reset();else if(kind==='close')send('close',{},viewer.dialog);else if(kind==='blur')window.dispatchEvent(new Event('blur'));else{document.hidden=true;document.dispatchEvent(new Event('visibilitychange'));document.hidden=false;}wheel(100);assert.deepEqual(viewer.moves,[],kind);assert.equal(trackpad.session,null,kind);}
  advance(221);send('gesturestart');trackpad.destroy();const z=viewer.rotZ;send('gesturechange',{rotation:90,scale:2});assert.equal(wheel(200).defaultPrevented,false);assert.equal(viewer.rotZ,z);assert.equal(timers.size,0);assert.equal(trackpad.gesture,null);
 }));
+
+// Exercise the Polaroid event-film/editorial adapter in the existing hosted Polaroid test lane.
+import './polaroid-event-films.test.mjs';
+import './polaroid-moments.test.mjs';
