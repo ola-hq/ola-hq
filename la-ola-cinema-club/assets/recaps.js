@@ -22,3 +22,17 @@ for(const gallery of document.querySelectorAll('.recap-gallery')){
  track.addEventListener('scroll',update,{passive:true});track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}});
  new ResizeObserver(update).observe(track);update();
 }
+
+// Compare the same approved ratings across editions without changing the shelf order.
+for(const year of document.querySelectorAll('[data-year-section]')){
+ const buttons=[...year.querySelectorAll('[data-journal-score]')],average=year.querySelector('[data-year-average]');
+ for(const button of buttons)button.addEventListener('click',()=>{
+  const perspective=button.dataset.journalScore,scale=perspective==='club'?10:5,label=perspective[0].toUpperCase()+perspective.slice(1);
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  for(const node of year.querySelectorAll('[data-edition-score]')){
+   node.querySelector('b').textContent=node.dataset[perspective+'Score'];
+   node.querySelector('small').textContent=`/${scale} average`;
+  }
+  if(average){average.querySelector('strong').textContent=average.dataset[perspective+'Score'];average.querySelector('span').textContent=`/${scale} ${label} average`;}
+ });
+}
