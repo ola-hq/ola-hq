@@ -1136,5 +1136,10 @@
       ],
       "hadDates": true
     }
-  ]
+  ],
+  "collectionScope": {
+    "rule": "Only films with existing review cards belong in the website review-year and recap counts. Match their Letterboxd Watched Date to determine viewing year; do not use film release year or add diary-only entries.",
+    "confirmedByOwner": "2026-11-29",
+    "approvedException": "Unity2025year-only from neighboring cards, explicitly authorized by owner."
+  }
 }
