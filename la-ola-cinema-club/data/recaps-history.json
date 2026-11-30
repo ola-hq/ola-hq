@@ -1,0 +1,1064 @@
+{
+  "asOf": "2026-11-27",
+  "updatedOn": "2026-11-29",
+  "sourceFilmSHA256": "f93348c7578d7d8b5632e6402273bf5067a810e75a13749c648a6545d6947758",
+  "gradeCurve": [
+    {
+      "minimumOn5": 4.4,
+      "grade": "A+"
+    },
+    {
+      "minimumOn5": 4,
+      "grade": "A"
+    },
+    {
+      "minimumOn5": 3.7,
+      "grade": "A−"
+    },
+    {
+      "minimumOn5": 3.4,
+      "grade": "B+"
+    },
+    {
+      "minimumOn5": 3.1,
+      "grade": "B"
+    },
+    {
+      "minimumOn5": 2.8,
+      "grade": "B−"
+    },
+    {
+      "minimumOn5": 2.5,
+      "grade": "C+"
+    },
+    {
+      "minimumOn5": 2.2,
+      "grade": "C"
+    },
+    {
+      "minimumOn5": 1.9,
+      "grade": "C−"
+    },
+    {
+      "minimumOn5": 1.6,
+      "grade": "D+"
+    },
+    {
+      "minimumOn5": 1.3,
+      "grade": "D"
+    },
+    {
+      "minimumOn5": 1,
+      "grade": "D−"
+    },
+    {
+      "minimumOn5": 0,
+      "grade": "F"
+    }
+  ],
+  "bandPolicy": {
+    "duds": "0–4 inclusive",
+    "mids": "above4, below9",
+    "gems": "9–10 inclusive"
+  },
+  "editions": [
+    {
+      "id": "2024-q4",
+      "year": 2024,
+      "quarter": 4,
+      "label": "Q4 2024",
+      "title": "The opening nights",
+      "period": "December 2024",
+      "count": 9,
+      "filmIDs": [
+        "cinema2025-51",
+        "cinema2025-53",
+        "cinema2025-52",
+        "cinema2025-54",
+        "cinema2025-55",
+        "cinema2025-56",
+        "cinema2025-57",
+        "cinema2025-58",
+        "cinema2025-59"
+      ],
+      "stats": {
+        "brain": 2.3333333333333335,
+        "heart": 3.2222222222222223,
+        "clubScore": 5.555555555555555
+      },
+      "agreement": {
+        "same": 3,
+        "brainHigher": 1,
+        "heartHigher": 5
+      },
+      "bands": {
+        "duds": 4,
+        "mids": 3,
+        "gems": 2
+      },
+      "grade": "B−",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "cinema2025-56",
+        "cinema2025-57",
+        "cinema2025-58"
+      ],
+      "bottom": [
+        "cinema2025-52",
+        "cinema2025-53",
+        "cinema2025-54"
+      ],
+      "differentTakes": [
+        "cinema2025-51",
+        "cinema2025-53"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "heart": [
+          0,
+          0,
+          2,
+          4,
+          2,
+          1
+        ]
+      },
+      "body": "Wicked and Anora lead this dated chapter at 9/10 and 9/10. Across 9 reviewed films, 2 reached the Gems band and 4 landed in Duds.\n\nY2K shows one of the clearest differences: Brain 1/5, Heart 4/5. Read the original reactions below for the reasons behind those numbers.",
+      "gallery": [
+        "assets/recaps/journal76/2024-q4/01.jpg",
+        "assets/recaps/journal76/2024-q4/02.jpg",
+        "assets/recaps/journal76/2024-q4/03.jpg",
+        "assets/recaps/journal76/2024-q4/04.jpg",
+        "assets/recaps/journal76/2024-q4/05.jpg",
+        "assets/recaps/journal76/2024-q4/06.jpg",
+        "assets/recaps/journal76/2024-q4/07.jpg",
+        "assets/recaps/journal76/2024-q4/08.jpg"
+      ],
+      "sceneSHA256": "82a38934443c9062060b7898d30fff082b4286279c320bc47f4341931f189126"
+    },
+    {
+      "id": "2025-q1",
+      "year": 2025,
+      "quarter": 1,
+      "label": "Q1 2025",
+      "title": "Finding our rhythm",
+      "period": "January—March 2025",
+      "count": 25,
+      "filmIDs": [
+        "cinema2025-68",
+        "cinema2025-69",
+        "cinema2025-70",
+        "cinema2025-71",
+        "cinema2025-72",
+        "cinema2025-73",
+        "cinema2025-74",
+        "cinema2025-75",
+        "cinema2025-76",
+        "cinema2025-77",
+        "cinema2025-86",
+        "cinema2025-87",
+        "cinema2025-88",
+        "cinema2025-89",
+        "cinema2025-90",
+        "cinema2025-91",
+        "cinema2025-92",
+        "cinema2025-110",
+        "cinema2025-111",
+        "cinema2025-112",
+        "cinema2025-113",
+        "cinema2025-114",
+        "cinema2025-115",
+        "cinema2025-117",
+        "cinema2025-116"
+      ],
+      "stats": {
+        "brain": 2.92,
+        "heart": 3.56,
+        "clubScore": 6.48
+      },
+      "agreement": {
+        "same": 9,
+        "brainHigher": 3,
+        "heartHigher": 13
+      },
+      "bands": {
+        "duds": 6,
+        "mids": 15,
+        "gems": 4
+      },
+      "grade": "B",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "cinema2025-71",
+        "cinema2025-68",
+        "cinema2025-69"
+      ],
+      "bottom": [
+        "cinema2025-116",
+        "cinema2025-70",
+        "cinema2025-77"
+      ],
+      "differentTakes": [
+        "cinema2025-114",
+        "cinema2025-76"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          1,
+          10,
+          6,
+          6,
+          2
+        ],
+        "heart": [
+          0,
+          1,
+          4,
+          5,
+          10,
+          5
+        ]
+      },
+      "body": "One of Them Days and Better Man lead this dated chapter at 10/10 and 9/10. Across 25 reviewed films, 4 reached the Gems band and 6 landed in Duds.\n\nBlack Bag shows one of the clearest differences: Brain 2/5, Heart 5/5. Read the original reactions below for the reasons behind those numbers.",
+      "gallery": [
+        "assets/recaps/journal76/2025-q1/01.jpg",
+        "assets/recaps/journal76/2025-q1/02.jpg",
+        "assets/recaps/journal76/2025-q1/03.jpg",
+        "assets/recaps/journal76/2025-q1/04.jpg",
+        "assets/recaps/journal76/2025-q1/05.jpg",
+        "assets/recaps/journal76/2025-q1/06.jpg",
+        "assets/recaps/journal76/2025-q1/07.jpg",
+        "assets/recaps/journal76/2025-q1/08.jpg"
+      ],
+      "sceneSHA256": "86d42e0a68b6fb540821ecd305134162834a9493732dfcdbd265391941506d78"
+    },
+    {
+      "id": "2025-q2",
+      "year": 2025,
+      "quarter": 2,
+      "label": "Q2 2025",
+      "title": "A little more soul",
+      "period": "April—June 2025",
+      "count": 31,
+      "filmIDs": [
+        "cinema2025-126",
+        "cinema2025-127",
+        "cinema2025-128",
+        "cinema2025-129",
+        "cinema2025-130",
+        "cinema2025-131",
+        "cinema2025-132",
+        "cinema2025-133",
+        "cinema2025-134",
+        "cinema2025-135",
+        "cinema2025-145",
+        "cinema2025-146",
+        "cinema2025-147",
+        "cinema2025-165",
+        "cinema2025-144",
+        "cinema2025-166",
+        "cinema2025-167",
+        "cinema2025-168",
+        "cinema2025-169",
+        "cinema2025-170",
+        "cinema2025-171",
+        "cinema2025-172",
+        "cinema2025-173",
+        "cinema2025-174",
+        "cinema2025-175",
+        "cinema2025-176",
+        "cinema2025-177",
+        "cinema2025-178",
+        "cinema2025-179",
+        "cinema2025-180",
+        "cinema2025-181"
+      ],
+      "stats": {
+        "brain": 2.870967741935484,
+        "heart": 3.225806451612903,
+        "clubScore": 6.096774193548387
+      },
+      "agreement": {
+        "same": 16,
+        "brainHigher": 3,
+        "heartHigher": 12
+      },
+      "bands": {
+        "duds": 8,
+        "mids": 21,
+        "gems": 2
+      },
+      "grade": "B−",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "cinema2025-135",
+        "cinema2025-179",
+        "cinema2025-126"
+      ],
+      "bottom": [
+        "cinema2025-169",
+        "cinema2025-147",
+        "cinema2025-127"
+      ],
+      "differentTakes": [
+        "cinema2025-130",
+        "cinema2025-166"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          1,
+          10,
+          12,
+          8,
+          0
+        ],
+        "heart": [
+          0,
+          2,
+          8,
+          6,
+          11,
+          4
+        ]
+      },
+      "body": "Sinners and F1 lead this dated chapter at 9/10 and 9/10. Across 31 reviewed films, 2 reached the Gems band and 8 landed in Duds.\n\nThe Amateur shows one of the clearest differences: Brain 2/5, Heart 4/5. Read the original reactions below for the reasons behind those numbers.",
+      "gallery": [
+        "assets/recaps/journal76/2025-q2/01.jpg",
+        "assets/recaps/journal76/2025-q2/02.jpg",
+        "assets/recaps/journal76/2025-q2/03.jpg",
+        "assets/recaps/journal76/2025-q2/04.jpg",
+        "assets/recaps/journal76/2025-q2/05.jpg",
+        "assets/recaps/journal76/2025-q2/06.jpg",
+        "assets/recaps/journal76/2025-q2/07.jpg",
+        "assets/recaps/journal76/2025-q2/08.jpg"
+      ],
+      "sceneSHA256": "eec88fc8dda075388f30726f9653d5c49abda58b03b7dc34ae4069793e00dad0"
+    },
+    {
+      "id": "2025-q3",
+      "year": 2025,
+      "quarter": 3,
+      "label": "Q3 2025",
+      "title": "The human connection",
+      "period": "July—September 2025",
+      "count": 30,
+      "filmIDs": [
+        "cinema2025-190",
+        "cinema2025-191",
+        "cinema2025-192",
+        "cinema2025-193",
+        "cinema2025-202",
+        "cinema2025-203",
+        "cinema2025-204",
+        "cinema2025-205",
+        "cinema2025-206",
+        "cinema2025-207",
+        "cinema2025-208",
+        "cinema2025-209",
+        "cinema2025-210",
+        "cinema2025-211",
+        "cinema2025-212",
+        "cinema2025-213",
+        "cinema2025-214",
+        "cinema2025-232",
+        "cinema2025-233",
+        "cinema2025-234",
+        "cinema2025-235",
+        "cinema2025-236",
+        "cinema2025-237",
+        "cinema2025-238",
+        "cinema2025-239",
+        "cinema2025-240",
+        "cinema2025-241",
+        "cinema2025-242",
+        "cinema2025-243",
+        "cinema2025-244"
+      ],
+      "stats": {
+        "brain": 3.2333333333333334,
+        "heart": 3.533333333333333,
+        "clubScore": 6.766666666666667
+      },
+      "agreement": {
+        "same": 13,
+        "brainHigher": 5,
+        "heartHigher": 12
+      },
+      "bands": {
+        "duds": 5,
+        "mids": 20,
+        "gems": 5
+      },
+      "grade": "B+",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "cinema2025-203",
+        "cinema2025-205",
+        "cinema2025-206"
+      ],
+      "bottom": [
+        "cinema2025-234",
+        "cinema2025-204",
+        "cinema2025-237"
+      ],
+      "differentTakes": [
+        "cinema2025-190",
+        "cinema2025-208"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          0,
+          7,
+          9,
+          14,
+          0
+        ],
+        "heart": [
+          0,
+          1,
+          6,
+          6,
+          10,
+          7
+        ]
+      },
+      "body": "Oh, Hi! and She Rides Shotgun lead this dated chapter at 9/10 and 9/10. Across 30 reviewed films, 5 reached the Gems band and 5 landed in Duds.\n\nThe Phoenician Scheme shows one of the clearest differences: Brain 4/5, Heart 2/5. Read the original reactions below for the reasons behind those numbers.",
+      "gallery": [
+        "assets/recaps/journal76/2025-q3/01.jpg",
+        "assets/recaps/journal76/2025-q3/02.jpg",
+        "assets/recaps/journal76/2025-q3/03.jpg",
+        "assets/recaps/journal76/2025-q3/04.jpg",
+        "assets/recaps/journal76/2025-q3/05.jpg",
+        "assets/recaps/journal76/2025-q3/06.jpg",
+        "assets/recaps/journal76/2025-q3/07.jpg",
+        "assets/recaps/journal76/2025-q3/08.jpg"
+      ],
+      "sceneSHA256": "e0486ad9e19ab90e6caa9e4efd03543a178a8a90c1fd70bda1f3809104b8e2c1"
+    },
+    {
+      "id": "2025-q4",
+      "year": 2025,
+      "quarter": 4,
+      "label": "Q4 2025",
+      "title": "Stories that stayed",
+      "period": "October—December 2025",
+      "count": 44,
+      "filmIDs": [
+        "cinema2025-253",
+        "cinema2025-254",
+        "cinema2025-255",
+        "cinema2025-256",
+        "cinema2025-257",
+        "cinema2025-259",
+        "cinema2025-260",
+        "cinema2025-261",
+        "cinema2025-262",
+        "cinema2025-263",
+        "cinema2025-264",
+        "cinema2025-265",
+        "cinema2025-266",
+        "cinema2025-267",
+        "cinema2025-268",
+        "cinema2025-269",
+        "cinema2025-270",
+        "cinema2025-271",
+        "cinema2025-272",
+        "cinema2025-273",
+        "cinema2025-274",
+        "cinema2025-275",
+        "cinema2025-276",
+        "cinema2025-277",
+        "cinema2025-278",
+        "cinema2025-280",
+        "cinema2025-281",
+        "cinema2025-282",
+        "cinema2025-285",
+        "cinema2025-279",
+        "cinema2025-283",
+        "cinema2025-284",
+        "cinema2025-286",
+        "cinema2025-287",
+        "cinema2025-288",
+        "cinema2025-289",
+        "cinema2025-290",
+        "cinema2025-291",
+        "cinema2025-292",
+        "cinema2025-293",
+        "cinema2025-294",
+        "cinema2025-295",
+        "cinema2025-296",
+        "cinema2025-297"
+      ],
+      "stats": {
+        "brain": 3.147727272727273,
+        "heart": 3.5795454545454546,
+        "clubScore": 6.7272727272727275
+      },
+      "agreement": {
+        "same": 13,
+        "brainHigher": 5,
+        "heartHigher": 26
+      },
+      "bands": {
+        "duds": 2,
+        "mids": 39,
+        "gems": 3
+      },
+      "grade": "B+",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "cinema2025-284",
+        "cinema2025-285",
+        "cinema2025-294"
+      ],
+      "bottom": [
+        "cinema2025-291",
+        "cinema2025-287",
+        "cinema2025-263"
+      ],
+      "differentTakes": [
+        "cinema2025-255",
+        "cinema2025-269"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          0,
+          13,
+          20,
+          11,
+          0
+        ],
+        "heart": [
+          0,
+          1,
+          4,
+          20,
+          16,
+          3
+        ]
+      },
+      "body": "Elf and 100 Nights of Hero lead this dated chapter at 9.5/10 and 9/10. Across 44 reviewed films, 3 reached the Gems band and 2 landed in Duds.\n\nGood Boy shows one of the clearest differences: Brain 2/5, Heart 4/5. Read the original reactions below for the reasons behind those numbers.",
+      "gallery": [
+        "assets/recaps/journal76/2025-q4/01.jpg",
+        "assets/recaps/journal76/2025-q4/02.jpg",
+        "assets/recaps/journal76/2025-q4/03.jpg",
+        "assets/recaps/journal76/2025-q4/04.jpg",
+        "assets/recaps/journal76/2025-q4/05.jpg",
+        "assets/recaps/journal76/2025-q4/06.jpg",
+        "assets/recaps/journal76/2025-q4/07.jpg",
+        "assets/recaps/journal76/2025-q4/08.jpg"
+      ],
+      "sceneSHA256": "8f625eedef2b9868c7bb6f17c2b42b5ef1c80d4ad9dc5dfeca78c09e8bbbee34"
+    },
+    {
+      "id": "2026-q1",
+      "year": 2026,
+      "quarter": 1,
+      "label": "Q1 2026",
+      "title": "The first wave",
+      "period": "January—March 2026",
+      "count": 38,
+      "filmIDs": [
+        "cinema2025-298",
+        "cinema2025-299",
+        "cinema2025-300",
+        "cinema2025-301",
+        "cinema2025-302",
+        "cinema2025-303",
+        "cinema2026-14",
+        "cinema2026-15",
+        "cinema2026-16",
+        "cinema2026-17",
+        "cinema2026-18",
+        "cinema2026-19",
+        "cinema2026-20",
+        "cinema2026-21",
+        "cinema2026-22",
+        "cinema2026-23",
+        "cinema2026-24",
+        "cinema2026-25",
+        "cinema2026-26",
+        "cinema2026-27",
+        "cinema2026-28",
+        "cinema2026-29",
+        "cinema2026-31",
+        "cinema2026-33",
+        "cinema2026-34",
+        "cinema2026-35",
+        "cinema2026-36",
+        "cinema2026-37",
+        "cinema2026-38",
+        "cinema2026-39",
+        "cinema2026-40",
+        "cinema2026-41",
+        "cinema2026-42",
+        "cinema2026-43",
+        "cinema2026-44",
+        "cinema2026-45",
+        "cinema2026-46",
+        "cinema2026-47"
+      ],
+      "stats": {
+        "brain": 3.3026315789473686,
+        "heart": 3.539473684210526,
+        "clubScore": 6.868421052631579
+      },
+      "agreement": {
+        "same": 17,
+        "brainHigher": 5,
+        "heartHigher": 16
+      },
+      "bands": {
+        "duds": 1,
+        "mids": 34,
+        "gems": 3
+      },
+      "grade": "B+",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "cinema2025-302",
+        "cinema2026-14",
+        "cinema2026-27"
+      ],
+      "bottom": [
+        "cinema2026-29",
+        "cinema2026-22",
+        "cinema2025-303"
+      ],
+      "differentTakes": [
+        "cinema2025-301",
+        "cinema2026-31"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          0,
+          4,
+          26,
+          7,
+          1
+        ],
+        "heart": [
+          0,
+          0,
+          3,
+          20,
+          13,
+          2
+        ]
+      },
+      "body": "The same film can give us very different nights. Primate is the clearest example here: Brain 2/5, Heart 4.5/5. Its published reactions recognize effective horror from two very different positions. The Moment reverses the direction, with the Brain at 5 and the Heart at 3.5.\n\nThen there are the shared wins. Send Help brought both scores to 4.5. I Was a Stranger and The Bone Temple each reached 9/10 on the Club scale. This opening chapter works best as a conversation between particular movies, rather than a fixed story about who is always harder to please.",
+      "gallery": [
+        "assets/recaps/journal76/2026-q1/01.jpg",
+        "assets/recaps/journal76/2026-q1/02.jpg",
+        "assets/recaps/journal76/2026-q1/03.jpg",
+        "assets/recaps/journal76/2026-q1/04.jpg",
+        "assets/recaps/journal76/2026-q1/05.jpg",
+        "assets/recaps/journal76/2026-q1/06.jpg",
+        "assets/recaps/journal76/2026-q1/07.jpg",
+        "assets/recaps/journal76/2026-q1/08.jpg"
+      ],
+      "sceneSHA256": "c1f3f7146b05e079983ce2b6434a31651d98072824cb7bb9fc8498e0093c07c5"
+    },
+    {
+      "id": "2026-q2",
+      "year": 2026,
+      "quarter": 2,
+      "label": "Q2 2026",
+      "title": "A full-score night",
+      "period": "April—June 2026",
+      "count": 23,
+      "filmIDs": [
+        "cinema2026-49",
+        "cinema2026-50",
+        "cinema2026-51",
+        "cinema2026-52",
+        "cinema2026-53",
+        "cinema2026-54",
+        "cinema2026-55",
+        "cinema2026-56",
+        "cinema2026-57",
+        "cinema2026-48",
+        "cinema2026-58",
+        "club-michael",
+        "club-busboys",
+        "club-mother-mary",
+        "club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d",
+        "club-the-devil-wears-prada-2",
+        "club-erupcja",
+        "club-the-sheep-detectives",
+        "club-obsession",
+        "club-i-love-boosters",
+        "club-passenger",
+        "club-jackass-best-and-last",
+        "club-couture"
+      ],
+      "stats": {
+        "brain": 3.1847826086956523,
+        "heart": 3.25,
+        "clubScore": 6.434782608695652
+      },
+      "agreement": {
+        "same": 16,
+        "brainHigher": 3,
+        "heartHigher": 4
+      },
+      "bands": {
+        "duds": 4,
+        "mids": 17,
+        "gems": 2
+      },
+      "grade": "B",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "club-michael",
+        "club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d",
+        "club-obsession"
+      ],
+      "bottom": [
+        "cinema2026-51",
+        "cinema2026-52",
+        "cinema2026-57"
+      ],
+      "differentTakes": [
+        "club-jackass-best-and-last",
+        "cinema2026-54"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          0,
+          6,
+          12,
+          3,
+          2
+        ],
+        "heart": [
+          0,
+          0,
+          7,
+          9,
+          5,
+          2
+        ]
+      },
+      "body": "Michael and Billie Eilish give this dated group two shared 5/5 music nights. Obsession found another kind of connection through performances that kept its discomfort compelling.\n\nJackass: Best and Last leaves the most interesting gap in this edition. The Brain noted the repeat footage; the Heart connected with the nostalgic curtain call. Those reactions explain more than an average can: sometimes we are weighing the new movie and the history we bring into the room at the same time.",
+      "gallery": [
+        "assets/recaps/journal76/2026-q2/01.jpg",
+        "assets/recaps/journal76/2026-q2/02.jpg",
+        "assets/recaps/journal76/2026-q2/03.jpg",
+        "assets/recaps/journal76/2026-q2/04.jpg",
+        "assets/recaps/journal76/2026-q2/05.jpg",
+        "assets/recaps/journal76/2026-q2/06.jpg",
+        "assets/recaps/journal76/2026-q2/07.jpg",
+        "assets/recaps/journal76/2026-q2/08.jpg"
+      ],
+      "sceneSHA256": "80da6cc4d3f07515dc87a706a0c3028c0ecb93f81d6d1a05440d370663c18c6c"
+    },
+    {
+      "id": "2026-q3",
+      "year": 2026,
+      "quarter": 3,
+      "label": "Q3 2026",
+      "title": "Different nights",
+      "period": "July—September 2026",
+      "count": 17,
+      "filmIDs": [
+        "club-minions-monsters",
+        "club-maddies-secret",
+        "club-disclosure-day",
+        "club-the-invite",
+        "club-her-private-hell",
+        "club-spider-man-brand-new-day",
+        "club-nimrods",
+        "club-the-end-of-oak-street",
+        "club-the-wrong-girls",
+        "club-idiots",
+        "club-coyote-vs-acme",
+        "club-by-any-means",
+        "club-finding-emily",
+        "club-onslaught",
+        "club-runner",
+        "club-practical-magic-2",
+        "club-hope"
+      ],
+      "stats": {
+        "brain": 3.426470588235294,
+        "heart": 3.411764705882353,
+        "clubScore": 6.838235294117647
+      },
+      "agreement": {
+        "same": 1,
+        "brainHigher": 4,
+        "heartHigher": 12
+      },
+      "bands": {
+        "duds": 1,
+        "mids": 15,
+        "gems": 1
+      },
+      "grade": "B+",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "club-idiots",
+        "club-the-invite",
+        "club-spider-man-brand-new-day"
+      ],
+      "bottom": [
+        "club-her-private-hell",
+        "club-practical-magic-2",
+        "club-minions-monsters"
+      ],
+      "differentTakes": [
+        "club-minions-monsters",
+        "club-practical-magic-2"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          1,
+          0,
+          10,
+          6,
+          0
+        ],
+        "heart": [
+          0,
+          2,
+          2,
+          6,
+          7,
+          0
+        ]
+      },
+      "body": "The Brain and Heart averages finish almost level here, but the individual films tell a much less settled story. Minions & Monsters and Practical Magic 2 each split the scores by two points, with the Brain higher both times. Our Practical Magic 2 review makes that distinction especially clear: appreciating the family conflict did not turn into emotional connection.\n\nIdiots brought the two perspectives back together at 4.5 and 4.75. The Invite was another shared high, while Spider-Man: Brand New Day, Nimrods and The Wrong Girls all reached 8.25 on the Club scale. Nearly matching averages can hide a lot of different conversations.",
+      "gallery": [
+        "assets/recaps/journal76/2026-q3/01.jpg",
+        "assets/recaps/journal76/2026-q3/02.jpg",
+        "assets/recaps/journal76/2026-q3/03.jpg",
+        "assets/recaps/journal76/2026-q3/04.jpg",
+        "assets/recaps/journal76/2026-q3/05.jpg",
+        "assets/recaps/journal76/2026-q3/06.jpg",
+        "assets/recaps/journal76/2026-q3/07.jpg",
+        "assets/recaps/journal76/2026-q3/08.jpg"
+      ],
+      "sceneSHA256": "44a2f4a1c5d7b526455aed6118662dc4a9af5fa5089a03448b5009d889242bd5"
+    },
+    {
+      "id": "2026-q4",
+      "year": 2026,
+      "quarter": 4,
+      "label": "Q4 2026 · SO FAR",
+      "title": "The closing chapter",
+      "period": "October—November 27 2026",
+      "count": 18,
+      "filmIDs": [
+        "club-verity",
+        "club-primetime",
+        "club-resident-evil",
+        "club-heart-of-the-beast",
+        "club-street-fighter",
+        "club-you-can-see-everything",
+        "club-forgotten-island",
+        "club-the-only-living-pickpocket-in-new-york",
+        "club-godzilla-minus-zero",
+        "club-wild-horse-nine",
+        "club-wicker",
+        "cinema2026-30",
+        "club-how-to-rob-a-bank",
+        "club-ebenezer",
+        "club-victorian-psycho",
+        "club-club-kid",
+        "club-the-hunger-games-sunrise-on-the-reaping",
+        "club-focker-in-law"
+      ],
+      "stats": {
+        "brain": 3.5416666666666665,
+        "heart": 3.8472222222222223,
+        "clubScore": 7.388888888888889
+      },
+      "agreement": {
+        "same": 9,
+        "brainHigher": 2,
+        "heartHigher": 7
+      },
+      "bands": {
+        "duds": 1,
+        "mids": 14,
+        "gems": 3
+      },
+      "grade": "A−",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "club-you-can-see-everything",
+        "club-club-kid",
+        "club-the-hunger-games-sunrise-on-the-reaping"
+      ],
+      "bottom": [
+        "club-heart-of-the-beast",
+        "club-godzilla-minus-zero",
+        "club-street-fighter"
+      ],
+      "differentTakes": [
+        "club-heart-of-the-beast",
+        "club-godzilla-minus-zero"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          1,
+          1,
+          9,
+          4,
+          3
+        ],
+        "heart": [
+          0,
+          0,
+          0,
+          9,
+          7,
+          2
+        ]
+      },
+      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. This chapter is still open. These are the films with verified viewing dates through November 27, and the final quarter will get its closing take after December.",
+      "gallery": [
+        "assets/recaps/journal76/2026-q4/01.jpg",
+        "assets/recaps/journal76/2026-q4/02.jpg",
+        "assets/recaps/journal76/2026-q4/03.jpg",
+        "assets/recaps/journal76/2026-q4/04.jpg",
+        "assets/recaps/journal76/2026-q4/05.jpg",
+        "assets/recaps/journal76/2026-q4/06.jpg",
+        "assets/recaps/journal76/2026-q4/07.jpg",
+        "assets/recaps/journal76/2026-q4/08.jpg"
+      ],
+      "sceneSHA256": "7f771051835acf3c7239d1c6632546a80a33ea3adafc1513f6d237fe323036c9"
+    }
+  ],
+  "originalCaptions": [
+    {
+      "year": 2025,
+      "title": "🎬 September 2025",
+      "caption": "🎬 September 2025\n“Mostly mids, a few stings, one true light.”\n\nSeptember moved like a careful shuffle. The slate leaned modest, with sturdy mid-range entries carrying most of the load. Long Walk rose above, cleanly earning the month’s brightest glow, while titles like Splitsville, Code 3, and The Baltimorons kept the pulse steady without stealing the frame. On the other end, Conjuring: Last Rites and a cluster of small-scale misfires added drag that you could feel across the averages.\n\nIt was a numbers month more than a memories month. You could sense the pattern as it formed in real time: many threes, a pocket of twos, and just one film breaking into true “go see that now” territory. The watch felt worth it as a whole, but the spark was rationed.\n\n🧠 The Brain: 2.9/5 – ideas present, results inconsistent.\n❤️ The Heart: 3.2/5 – a little warmer, lifted by a few honest wins.\n🌊 Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #September2025 #FilmCulture",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPogfWMkRda/",
+      "sha256": "433aa676dc3907d9cd505aeaefe1963f480b48241d8c2bd5f9f2b43cefd5f9ab"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 Summer Wave (2025)",
+      "caption": "🎬 Summer Wave (2025)\n“A season that never soared, but still shimmered.”\n\nSummer 2025 was a study in balance — a cinematic season where emotion reigned just enough to keep reason from ruling alone. The tentpoles came swinging (F1, 28 Years Later, Fantastic Four: First Steps), but it was the emotional sleepers that left the mark. From heartfelt comebacks like Oh Hi and She Rides Shotgun to genre twisters like Freakier Friday and Caught Stealing, the real stories weren’t about spectacle — they were about sincerity.\n\nAt a time when audiences are craving authenticity within formula, The Summer Wave found its rhythm not through perfection, but through pulse. It was a reminder that even an average stretch at the movies can feel alive when the right films find the right moment.\n\nThis wasn’t a season of extremes, but of quiet endurance. The Brain approached it like a critic in calibration mode — analytical, measured, unwilling to be swept away without cause. But the Heart had other plans, surfacing emotion where intellect saw only pattern. Each month felt like a tide rolling in with mid-tier consistency, then breaking into moments of brilliance when empathy took the wheel.\n\nThe lows were undeniable (Mission: Impossible – Final felt more like a postscript than a climax), but the highs cut through with warmth and wit. Caught Stealing was kinetic charm, Oh Hi was sincerity caught on film, She Rides Shotgun and Freakier Friday captured what blockbuster summers should feel like — connection through chaos.\n\nIn the end, The Summer Wave didn’t redefine cinema, but it reminded us why we still go. To feel something, to argue about it later, to ride that shared current between the mind and the heart.\n\n🧠 The Brain: 3.2/5 – “Predictable, but pleasingly consistent under the sun.”\n❤️ The Heart: 3.4/5 – “Warmth wins, even when the waves are small.”\n🌊 Blockbuster Wave Score: 6.6/10\n\n#BlockbusterWave #TheSummerWave #MovieSeason #FilmCommunity #CinemaClub",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnpv85gAQv/",
+      "sha256": "e1ddb95c210763b6f0a1bb7f0965694f69ecb2497c5a805db5813d4101ff21c6"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 August 2025",
+      "caption": "🎬 August 2025\n“Late-summer comfort, sturdy fours, surprise feels, minimal fallout.”\n\nAugust read like a soft rally. The slate leaned on reliable craft, lots of clean 4s that kept the month steady, while the Heart found real sparks in a handful of crowd-pleasers. Oh Hi, She Rides Shotgun, Freakier Friday, and Caught Stealing all punched above their weight emotionally, the kind of feel-good wins that lift the room. The dependable block of Fantastic Four: First Steps, Weapons, The Knife, and The Roses gave the month a solid backbone.\n\nThere was one real dip, The Naked Gun, which landed flat for both sides, and a couple neutral entries like Americana and Honey Don’t that kept things grounded rather than exciting. Net effect, August felt like a heart-led rebound, not a fireworks show, more a steady glow that carried momentum into fall.\n\n🧠 The Brain: 3.5/5 – lots of competent 4s, consistent technical baseline.\n❤️ The Heart: 3.9/5 – five big emotional wins, very little drag.\n🌊 Blockbuster Wave Score: 3.7/5\n\n#BlockbusterWave #August2025 #FilmCulture",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnl4HnAN1V/",
+      "sha256": "0d6be0923eec7139418e8120e4a2d96757ddf0a9b95f7bff6651f74b42cd3eca"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 July 2025",
+      "caption": "🎬 July 2025\n“Steady craft, muted energy, and one shining cape.”\n\nJuly was oddly restrained for a summer month. There was Superman, the obvious centerpiece, a familiar but effective tentpole that anchored the lineup with the sense of scale and polish expected of the character. Around it, though, the films felt quieter, less urgent: The Phoenician Scheme and Together were steady but unremarkable, while I Know What You Did Last Summer replayed old beats without elevating them.\n\nIt wasn’t a bad month — just a muted one. The average stayed above 3.0, but there were no true gems and no disasters, just a lineup that left you nodding rather than leaping out of your seat. July felt more like maintenance than momentum.\n\n🧠 The Brain: 3.25/5 – competent, steady, nothing groundbreaking.\n❤️ The Heart: 3.0/5 – found value in familiarity, but rarely thrilled.\n🌊 Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #July2025 #Cinema",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnct7JDudn/",
+      "sha256": "462ec78cd69fead3b6fdcc63673b6ab02a40a1ca130a88df969d89c85e4bbdd4"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 June 2025",
+      "caption": "🎬 June 2025\n“Big names, big sequels, but a flat emotional line.”\n\nJune looked stacked on paper — the kind of summer month lined with familiar IP, sequels, and genre heavy-hitters. Mission Impossible: Final and 28 Years Later delivered exactly what was promised: clean spectacle and fan-service thrills. How to Train Your Dragon and The Life of Chuck also stood tall, proof that the right blend of craft and charm can still work.\n\nBut for every peak, there was a valley. Films like Friendship, Dangerous Animals, The Materialist, and F1 dragged down the middle, hitting as flat, undercooked, or uninspired. The month’s weight leaned toward “serviceable” rather than “surprising,” and even the wins felt expected. June ultimately carried the shape of a summer slate without the spark — all the machinery was there, but the energy plateaued.\n\n🧠 The Brain: 2.9/5 – saw polish in the peaks but too much sameness.\n❤️ The Heart: 3.0/5 – enjoyed the franchises, but never felt transported.\n🌊 Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #June2025 #SummerAtTheMovies",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnFM-bEkeR/",
+      "sha256": "0586211cef352094b65f7e9862306262ea5fddbe5ab160dd0987af7b62ce50b9"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 Spring Wave (2025)",
+      "caption": "🎬 Spring Wave (2025)\n“A season stranded between duds and sparks.\nEmotion kept afloat what logic sank.”\n\nSpring Recap arrives as an anthology stitched from 22 reels — part experiment, part endurance test. It matters because it reflects the state of moviegoing right now: a glut of safe, mid-tier releases weighed down by missed ambition, with only occasional flashes of brilliance to remind us why we still show up. In an era where art often feels engineered, the season itself becomes commentary on how audiences balance fatigue with hope.\n\nThe “plot” of this film is messy, sometimes frustrating, and occasionally rewarding. The first act sinks under the weight of seven outright duds, clunky enough to make you question why you’re still in your seat. The middle is dominated by mediocrity — 64% of the runtime stuck between 2.5–4.0 stars, watchable but rarely memorable. It’s a slog, and the Brain never lets you forget it, handing out no 5s and clustering harshly at the 2★ mark.\n\nBut the Heart refuses to let the whole thing collapse. When Sinners arrives, it feels like a thunderclap — the lone 5-star emotional surge that redeems the viewing experience. Mickey 17 and Drop give the story texture, anchoring the mid-section with enough intrigue to keep you invested. Even the weaker threads flicker with occasional vibe, proof that cinema, even when limping, still carries emotional resonance.\n\nBy the credits, Spring Recap doesn’t masquerade as a triumph. It’s a weary anthology, flawed yet strangely honest: a season of near-disappointment salvaged by the persistence of feeling. Not a masterpiece — but a document of why we keep watching.\n\n🧠 The Brain: 2.7/5 – “A mid-heavy trudge with no peaks of brilliance.”\n❤️ The Heart: 3.2/5 – “Still found warmth where logic saw nothing.”\n🌊 Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #SpringRecap",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnZwlaDsYn/",
+      "sha256": "2fee96e38da236abfc2edf6263390d54f874174e9d5ebc8f7623332a5092a6f1"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 May 2025",
+      "caption": "🎬 May 2025\n“Franchise thrills, animated comfort, and one sharp drop-off.”\n\nMay was a study in contrasts — a month caught between reliable crowd-pleasers and one glaring misstep. The return of Final Destination proved the franchise still has juice, delivering the blend of terror and spectacle fans came for. Disney’s live-action Lilo and Stitch hit all the familiar notes, safe but warmly nostalgic.\n\nElsewhere, Fight or Flight landed squarely in the middle, competent but forgettable. But Bring Her Back stuck out as the month’s black mark — a weak outing that pulled the averages down and reminded us how quickly momentum can sputter. May worked best when it leaned on established formulas, and worst when it tried to stumble into new territory.\n\n🧠 The Brain: 3.3/5 – recognized competence in the franchises, bored by mediocrity.\n❤️ The Heart: 3.0/5 – found warmth in nostalgia but couldn’t forgive the misfire.\n🌊 Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #May2025 #Cinema #FilmCulture",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPmvdC2AR-B/",
+      "sha256": "d6bc275ce4db98c32a722c266860e4e386122d20bb94518c6fb3b5a2e3568c09"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 April 2025",
+      "caption": "🎬 April 2025\n“A scattershot month of hits, misses, and unlikely charmers.”\n\nApril leaned into contradictions. On one end, Locked and Drop proved slick and competent — the kind of solid mid-budget thrillers that keep the engine running. On the other, disposable sequels (Accountant 2), misfires (Until Dawn), and oddball experiments (Legend of Ochi) dragged down the scorecard.\n\nBut what defined the month were the outliers: Sinners, a high-scoring gem that pushed emotional resonance to the forefront, and The Amateur, which split audiences down the middle — the Brain eye-rolling while the Heart leaned in. The result was a month of tension: consistently pulled between dependable craftsmanship and flatlined duds, with sparks of brilliance in the cracks.\n\n🧠 The Brain: 2.7/5 – weighted down by low-end misfires, only a few true standouts.\n❤️ The Heart: 3.3/5 – elevated the mids with forgiveness, but couldn’t lift the lows.\n🌊 Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #April2025 #Cinema #FilmCulture",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPl6i0kkaMN/",
+      "sha256": "59246834a41efb1facbb1e0042260f07df9f69fe9e9fd8e2043605a9aef050b9"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 March 2025",
+      "caption": "🎬 March 2025\n“Big swings, sharp stumbles, and a few rare sparks.”\n\nMarch was restless cinema — a month of dramatic contrasts. On one side, prestige projects like Mickey 17 and Novacaine delivered cleanly, proving there’s still room for vision-driven films that balance artistry and accessibility. On the other, films like Opus and Snow White stumbled hard, feeling more like experiments gone wrong than meaningful entries.\n\nThe true wildcard was Black Bag, where the Brain saw flaws but the Heart was swept up, a reminder that sometimes audience connection outweighs technical precision. And with Magazine Dream punching at the edges of indie drama, March felt like a tug-of-war between potential greatness and clumsy execution.\n\n🧠 The Brain: 2.5/5 – sharp inconsistencies, more failures than triumphs.\n❤️ The Heart: 3.25/5 – emotions found resonance even when craft collapsed.\n🌊 Blockbuster Wave Score: 2.9/5\n\n#BlockbusterWave #March2025 #FilmCulture",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPky2BOAEKx/",
+      "sha256": "7c0422541283c79c3d03afa9a406dfd623eebe95fac44217548e6fcf1d4a5386"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 Winter Wave (2024–25)",
+      "caption": "🎬 Winter Wave (2024–25)\n“The season split down the middle — gems and duds.”\n\nWinter felt like a reel caught between brilliance and burnout — a season of emotion and exhaustion, where the highs hit harder because of the lows. It wasn’t one film, but twenty-six stitched together into a story about resilience: how the Brain kept its standards high, and the Heart kept believing.\n\nThe Brain stayed sharp and skeptical, cutting through hype and hollow spectacle, landing nearly half its ratings at 2★. The Heart, ever the believer, lifted nine films higher, finding meaning where the logic fell short. Together, they built an honest portrait of what it means to love cinema — not just the masterpieces, but the mess.\n\nSix duds. Six gems. A sea of almosts in between. Better Man hit deeper than expected, Wicked soared, and One of Them Days brought that rare emotional catharsis. Others (Cleaner, Red One, Gladiator II) reminded us how far good intentions can fall. But through it all, the stories still reached us — raw, imperfect, human.\n\nBy February’s end, the Brain had learned restraint, the Heart learned patience, and the season earned a B average — proof that meaning still breaks through choppy waves.\n\n🧠 The Brain: 2.8/5 – Skeptical but steady, waiting for real impact.\n❤️ The Heart: 3.5/5 – Still rooting for meaning in the noise.\n🌊 Blockbuster Wave: 3.2/5\n\n#BlockbusterWave #WinterRecap",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPkxHo8gOfJ/",
+      "sha256": "99d7b14bac8e78d38907becef27364a84117b929ff3812b86bc9c6e51dbebf26"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 February 2025",
+      "caption": "🎬 February 2025\n“A quieter month of middles, heart pulling harder than mind.”\n\nFebruary coasted in quietly, content to let the noise of January settle. It wasn’t a month of spectacle — it was one of small gestures, the kind of films that live or die on tone, patience, and the right heartbeat. The showstopper was obvious: Paddington in Peru, a gentle sequel that remembered something most blockbusters forget — sincerity. Its warmth didn’t just carry the month; it gave it shape.\n\nElsewhere, stories like Heart Eyes and Las Tres Sisters tried to stir emotion in subtler ways. They weren’t revelations, but they were honest, grounded in feeling rather than flash. The Monkey and Last Breath added texture to the lineup — small-scale, competent, a bit quiet. Even Cleaner, though underwhelming, fit the rhythm: February wasn’t trying to prove itself; it was trying to breathe.\n\nIt’s easy to overlook months like this, where nothing catches fire. But sometimes the value sits in the space between extremes — in the comfort of the mid. The Brain saw a pattern of restraint, of craft without fireworks. The Heart saw a handful of films trying — really trying — to connect. And that tug-of-war became the story of the month.\n\nFebruary was a bridge — from the chaos of January to the bigger swings on the horizon. It didn’t dazzle, but it grounded. It reminded you that not every chapter has to shout. Some just have to hum.\n\n🧠 The Brain: *2.7/5* – middling craft, a few solid showings but little wow factor.\n❤️ The Heart: *3.6/5* – leaned into the warmth, forgiving the absence of fireworks.\n🌊 Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #February2025 #FilmCulture",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPkw1wNgJMo/",
+      "sha256": "61118ccecf90f0f1746a2b3280ae514f310b0b0d25c39a2f46dd414e10f916dd"
+    },
+    {
+      "year": 2025,
+      "title": "🎬 January 2025",
+      "caption": "🎬 January 2025\n“An opening act of audacity, uneven yet unforgettable.”\n\nJanuary didn’t arrive quietly — it came swinging, glitter in one hand and chaos in the other. The month carried the pulse of a creative world still catching its breath, daring itself to feel something again. Better Man and The Last Showgirl kicked things off with theatrical bravado, both cut from the same cloth of performance and reinvention. They weren’t perfect, but they meant something — movies about showmanship that practiced what they preached.\n\nThen came the sharper edges: Talk to Me and The Substance pushed into darker corners of body and psyche, blurring the line between spectacle and discomfort. One of Them Days hit like lightning — the month’s clearest heartbeat, a cultural jolt that reminded everyone why the theater still matters. For a moment, it felt like cinema was back in conversation with itself again — messy, alive, and a little dangerous.\n\nBut that same ambition cut both ways. The lows were obvious: Den of Thieves 2 and Flight Risk felt like echoes of older, louder films, chasing formulas instead of sparks. Companion and A Complete Unknown carried ideas without the follow-through to make them land. It was a month of highs and hangovers, equal parts discovery and déjà vu.\n\nStill, January carried a spirit that couldn’t be ignored — not the kind of greatness that announces itself, but the kind that reminds you why you watch at all. It was imperfect, ambitious, human. And maybe that’s the best way to start a year.\n\n🧠 The Brain: 3.4/5 – ambition high, execution slips at the edges.\n❤️ The Heart: 3.7/5 – emotional highs strong enough to forgive missteps.\n🌊 Blockbuster Wave Score: 3.6/5\n\n#BlockbusterWave #January2025 #Cinema #FilmCulture",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPkv4-mANPV/",
+      "sha256": "010acdf00b170079499c419f03b1dc6be83934e013883f0a1b5cf7e2fd823609"
+    },
+    {
+      "year": 2024,
+      "title": "🎬 December 2024",
+      "caption": "🎬 December 2024\n“A season of spectacle, duds, and sparks of wonder.”\n\nDecember’s lineup felt like a strange holiday mixtape. On one side, you had the loud and messy studio gambles (Red One, Gladiator II, The Fire Inside), trying to anchor audiences with familiar IP but mostly leaving behind sparks that fizzled. On the other, the month carried prestige swings and risky passion projects: Wicked’s technicolor spectacle, Anora’s chaotic romance, and a few under-the-radar gems. It was the kind of month that tested how much blockbuster culture can still carry the weight of tradition while daring us with strange new flavors.\n\nThe experience was uneven but alive. For every crowd-pleaser there was a letdown, for every experimental swing there was a hollow thud. Yet watching them all together gave December its own identity — the push-and-pull of a film culture split between nostalgia and reinvention. The warmth of musicals and holiday colors clashed against darker thrillers and disposable actioners, leaving a fractured but fascinating impression. It wasn’t about one perfect film but about the whole mess of them, the way they mirrored the close of a long year: hopeful, chaotic, imperfect, but undeniably cinematic.\n\n🧠 The Brain: 2.3/5 – uneven craft, flashes of brilliance buried in noise.\n❤️ The Heart: 3.2/5 – moments of wonder carried through a bumpy ride.\n🌊 Blockbuster Wave Score: 2.8/5\n\n#BlockbusterWave #December2024 #FilmCulture #CinematicYearEnd",
+      "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPkfqN4koM7/",
+      "sha256": "d076ba161fa95447c95b72a8a62437a2c2985d757f3fc1da8cd20bce8fa660a9"
+    }
+  ],
+  "coverage": {
+    "2024": {
+      "verifiedYearReviews": 9,
+      "unknownCoverage": false,
+      "note": "The first recorded Club year, confirmed by the owner: nine cards matched to Letterboxd viewing dates in December2024."
+    },
+    "2025": {
+      "verifiedYearReviews": 131,
+      "unknownCoverage": false,
+      "note": "131 Club reviews assigned to2025:130 with a known quarter, plus Unity with owner-confirmed year only. Quarterly editions retain130 reviews until Unity has a supported month. These are Club review counts, not all personal viewings.",
+      "yearOnlyReviews": 1,
+      "yearOnlyFilmIDs": [
+        "cinema2025-258"
+      ]
+    },
+    "2026": {
+      "verifiedYearReviews": 96,
+      "unknownCoverage": false,
+      "note": "96 dated reviews across four quarterly editions. Q4 remains SO FAR through November 27."
+    }
+  },
+  "projectStartYear": 2024
+}

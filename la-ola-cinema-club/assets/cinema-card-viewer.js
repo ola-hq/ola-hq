@@ -1,17 +1,17 @@
 import {CardViewer} from '../../assets/ola-worlds/card-viewer.js?v=20261126-cinema49';
 import {CardFlickSound} from '../../assets/ola-worlds/card-sound.js?v=20261125-worlds33';
 import {CinemaRoomScene} from './cinema-room-scene.js?v=20261127-room62';
-import {CinemaTrackpad} from './cinema-trackpad.js?v=20261127-trackpad64';
+import {CinemaTrackpad} from './cinema-trackpad.js?v=20261129-77';
 
 // Cinema opts into the published physical viewer, retaining its own sound backend and review routes.
 export class CinemaCardViewer extends CardViewer {
  constructor(options={}) {
   super({...options,theme:'cinema',immersive:true,physicalCard:true,paperBack:false,backgroundNavigation:true,doubleTapDetails:true,intensity:18});
   if(!document.querySelector('link[data-cinema-stage]')){
-   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./cinema-card-viewer.css?v=20261127-trackpad64',import.meta.url);css.dataset.cinemaStage='';document.head.append(css);
+   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./cinema-card-viewer.css?v=20261129-77',import.meta.url);css.dataset.cinemaStage='';document.head.append(css);
   }
   this.closeButton.textContent='Review details';
-  this.stage.setAttribute('aria-label','Move and tilt the card. Pinch and twist with two fingers. Flick sideways to flip to another review. Slide into the top quarter to toss and return centered, or the bottom quarter to leave. Double-tap the card for review details. Tap empty space for controls. Arrow keys browse, R rotates, Up tosses, and Escape returns to the collection. On a desktop trackpad, slide two fingers to move the card and pinch to zoom. Reset view centers it again.');
+  this.stage.setAttribute('aria-label','Move and tilt the card. Pinch and twist with two fingers. Flick sideways to flip to another review. Slide into the top quarter to toss and return centered, or the bottom quarter to leave. Double-tap the card for review details. Tap empty space for controls. Arrow keys browse, R rotates, Up tosses, and Escape returns to the collection. On a desktop trackpad, swipe two fingers horizontally to browse, slide slowly to position, pinch to zoom, and hold Option while sliding to rotate. Reset view centers it again.');
   const back=this.button('Back to collection',()=>this.exit());back.className='cinema-stage-return';
   this.controlsToggle=this.button('Card controls',()=>this.setControls(this.dialog.dataset.controls!=='true'));this.controlsToggle.className='cinema-stage-controls';this.controlsToggle.setAttribute('aria-expanded','false');
   const mark=document.createElement('div');mark.className='cinema-stage-mark';mark.setAttribute('aria-hidden','true');
@@ -32,6 +32,7 @@ export class CinemaCardViewer extends CardViewer {
   this.roomVisibility();document.addEventListener('visibilitychange',this.roomVisibility);
   this.trackpad=new CinemaTrackpad(this);
  }
+ show(){super.show();this.dialog.dataset.perfect=String(this.items[this.index]?.film?.clubScore===10);}
  // Motion comes from the shared engine. No Polaroid sound module or recording is imported.
  loft(options={}) {this.trackpad?.cancel();return super.loft({playMotion:true,...options});}
  toss(delta,options={}) {this.trackpad?.cancel();return super.toss(delta,{paperFlip:true,playMotion:true,...options});}

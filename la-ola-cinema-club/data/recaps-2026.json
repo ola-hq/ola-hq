@@ -1,0 +1,395 @@
+{
+  "year": 2026,
+  "asOf": "2026-11-27",
+  "sourceFilmSHA256": "f93348c7578d7d8b5632e6402273bf5067a810e75a13749c648a6545d6947758",
+  "quarters": [
+    {
+      "id": "2026-q1",
+      "year": 2026,
+      "quarter": 1,
+      "label": "Q1 2026",
+      "title": "The first wave",
+      "period": "January—March 2026",
+      "count": 38,
+      "filmIDs": [
+        "cinema2025-298",
+        "cinema2025-299",
+        "cinema2025-300",
+        "cinema2025-301",
+        "cinema2025-302",
+        "cinema2025-303",
+        "cinema2026-14",
+        "cinema2026-15",
+        "cinema2026-16",
+        "cinema2026-17",
+        "cinema2026-18",
+        "cinema2026-19",
+        "cinema2026-20",
+        "cinema2026-21",
+        "cinema2026-22",
+        "cinema2026-23",
+        "cinema2026-24",
+        "cinema2026-25",
+        "cinema2026-26",
+        "cinema2026-27",
+        "cinema2026-28",
+        "cinema2026-29",
+        "cinema2026-31",
+        "cinema2026-33",
+        "cinema2026-34",
+        "cinema2026-35",
+        "cinema2026-36",
+        "cinema2026-37",
+        "cinema2026-38",
+        "cinema2026-39",
+        "cinema2026-40",
+        "cinema2026-41",
+        "cinema2026-42",
+        "cinema2026-43",
+        "cinema2026-44",
+        "cinema2026-45",
+        "cinema2026-46",
+        "cinema2026-47"
+      ],
+      "stats": {
+        "brain": 3.3026315789473686,
+        "heart": 3.539473684210526,
+        "clubScore": 6.868421052631579
+      },
+      "agreement": {
+        "same": 17,
+        "brainHigher": 5,
+        "heartHigher": 16
+      },
+      "bands": {
+        "duds": 1,
+        "mids": 34,
+        "gems": 3
+      },
+      "grade": "B+",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "cinema2025-302",
+        "cinema2026-14",
+        "cinema2026-27"
+      ],
+      "bottom": [
+        "cinema2026-29",
+        "cinema2026-22",
+        "cinema2025-303"
+      ],
+      "differentTakes": [
+        "cinema2025-301",
+        "cinema2026-31"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          0,
+          4,
+          26,
+          7,
+          1
+        ],
+        "heart": [
+          0,
+          0,
+          3,
+          20,
+          13,
+          2
+        ]
+      },
+      "body": "The same film can give us very different nights. Primate is the clearest example here: Brain 2/5, Heart 4.5/5. Its published reactions recognize effective horror from two very different positions. The Moment reverses the direction, with the Brain at 5 and the Heart at 3.5.\n\nThen there are the shared wins. Send Help brought both scores to 4.5. I Was a Stranger and The Bone Temple each reached 9/10 on the Club scale. This opening chapter works best as a conversation between particular movies, rather than a fixed story about who is always harder to please.",
+      "gallery": [
+        "assets/recaps/journal76/2026-q1/01.jpg",
+        "assets/recaps/journal76/2026-q1/02.jpg",
+        "assets/recaps/journal76/2026-q1/03.jpg",
+        "assets/recaps/journal76/2026-q1/04.jpg",
+        "assets/recaps/journal76/2026-q1/05.jpg",
+        "assets/recaps/journal76/2026-q1/06.jpg",
+        "assets/recaps/journal76/2026-q1/07.jpg",
+        "assets/recaps/journal76/2026-q1/08.jpg"
+      ],
+      "sceneSHA256": "c1f3f7146b05e079983ce2b6434a31651d98072824cb7bb9fc8498e0093c07c5",
+      "status": "closed"
+    },
+    {
+      "id": "2026-q2",
+      "year": 2026,
+      "quarter": 2,
+      "label": "Q2 2026",
+      "title": "A full-score night",
+      "period": "April—June 2026",
+      "count": 23,
+      "filmIDs": [
+        "cinema2026-49",
+        "cinema2026-50",
+        "cinema2026-51",
+        "cinema2026-52",
+        "cinema2026-53",
+        "cinema2026-54",
+        "cinema2026-55",
+        "cinema2026-56",
+        "cinema2026-57",
+        "cinema2026-48",
+        "cinema2026-58",
+        "club-michael",
+        "club-busboys",
+        "club-mother-mary",
+        "club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d",
+        "club-the-devil-wears-prada-2",
+        "club-erupcja",
+        "club-the-sheep-detectives",
+        "club-obsession",
+        "club-i-love-boosters",
+        "club-passenger",
+        "club-jackass-best-and-last",
+        "club-couture"
+      ],
+      "stats": {
+        "brain": 3.1847826086956523,
+        "heart": 3.25,
+        "clubScore": 6.434782608695652
+      },
+      "agreement": {
+        "same": 16,
+        "brainHigher": 3,
+        "heartHigher": 4
+      },
+      "bands": {
+        "duds": 4,
+        "mids": 17,
+        "gems": 2
+      },
+      "grade": "B",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "club-michael",
+        "club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d",
+        "club-obsession"
+      ],
+      "bottom": [
+        "cinema2026-51",
+        "cinema2026-52",
+        "cinema2026-57"
+      ],
+      "differentTakes": [
+        "club-jackass-best-and-last",
+        "cinema2026-54"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          0,
+          6,
+          12,
+          3,
+          2
+        ],
+        "heart": [
+          0,
+          0,
+          7,
+          9,
+          5,
+          2
+        ]
+      },
+      "body": "Michael and Billie Eilish give this dated group two shared 5/5 music nights. Obsession found another kind of connection through performances that kept its discomfort compelling.\n\nJackass: Best and Last leaves the most interesting gap in this edition. The Brain noted the repeat footage; the Heart connected with the nostalgic curtain call. Those reactions explain more than an average can: sometimes we are weighing the new movie and the history we bring into the room at the same time.",
+      "gallery": [
+        "assets/recaps/journal76/2026-q2/01.jpg",
+        "assets/recaps/journal76/2026-q2/02.jpg",
+        "assets/recaps/journal76/2026-q2/03.jpg",
+        "assets/recaps/journal76/2026-q2/04.jpg",
+        "assets/recaps/journal76/2026-q2/05.jpg",
+        "assets/recaps/journal76/2026-q2/06.jpg",
+        "assets/recaps/journal76/2026-q2/07.jpg",
+        "assets/recaps/journal76/2026-q2/08.jpg"
+      ],
+      "sceneSHA256": "80da6cc4d3f07515dc87a706a0c3028c0ecb93f81d6d1a05440d370663c18c6c",
+      "status": "closed"
+    },
+    {
+      "id": "2026-q3",
+      "year": 2026,
+      "quarter": 3,
+      "label": "Q3 2026",
+      "title": "Different nights",
+      "period": "July—September 2026",
+      "count": 17,
+      "filmIDs": [
+        "club-minions-monsters",
+        "club-maddies-secret",
+        "club-disclosure-day",
+        "club-the-invite",
+        "club-her-private-hell",
+        "club-spider-man-brand-new-day",
+        "club-nimrods",
+        "club-the-end-of-oak-street",
+        "club-the-wrong-girls",
+        "club-idiots",
+        "club-coyote-vs-acme",
+        "club-by-any-means",
+        "club-finding-emily",
+        "club-onslaught",
+        "club-runner",
+        "club-practical-magic-2",
+        "club-hope"
+      ],
+      "stats": {
+        "brain": 3.426470588235294,
+        "heart": 3.411764705882353,
+        "clubScore": 6.838235294117647
+      },
+      "agreement": {
+        "same": 1,
+        "brainHigher": 4,
+        "heartHigher": 12
+      },
+      "bands": {
+        "duds": 1,
+        "mids": 15,
+        "gems": 1
+      },
+      "grade": "B+",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "club-idiots",
+        "club-the-invite",
+        "club-spider-man-brand-new-day"
+      ],
+      "bottom": [
+        "club-her-private-hell",
+        "club-practical-magic-2",
+        "club-minions-monsters"
+      ],
+      "differentTakes": [
+        "club-minions-monsters",
+        "club-practical-magic-2"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          1,
+          0,
+          10,
+          6,
+          0
+        ],
+        "heart": [
+          0,
+          2,
+          2,
+          6,
+          7,
+          0
+        ]
+      },
+      "body": "The Brain and Heart averages finish almost level here, but the individual films tell a much less settled story. Minions & Monsters and Practical Magic 2 each split the scores by two points, with the Brain higher both times. Our Practical Magic 2 review makes that distinction especially clear: appreciating the family conflict did not turn into emotional connection.\n\nIdiots brought the two perspectives back together at 4.5 and 4.75. The Invite was another shared high, while Spider-Man: Brand New Day, Nimrods and The Wrong Girls all reached 8.25 on the Club scale. Nearly matching averages can hide a lot of different conversations.",
+      "gallery": [
+        "assets/recaps/journal76/2026-q3/01.jpg",
+        "assets/recaps/journal76/2026-q3/02.jpg",
+        "assets/recaps/journal76/2026-q3/03.jpg",
+        "assets/recaps/journal76/2026-q3/04.jpg",
+        "assets/recaps/journal76/2026-q3/05.jpg",
+        "assets/recaps/journal76/2026-q3/06.jpg",
+        "assets/recaps/journal76/2026-q3/07.jpg",
+        "assets/recaps/journal76/2026-q3/08.jpg"
+      ],
+      "sceneSHA256": "44a2f4a1c5d7b526455aed6118662dc4a9af5fa5089a03448b5009d889242bd5",
+      "status": "closed"
+    },
+    {
+      "id": "2026-q4",
+      "year": 2026,
+      "quarter": 4,
+      "label": "Q4 2026 · SO FAR",
+      "title": "The closing chapter",
+      "period": "October—November 27 2026",
+      "count": 18,
+      "filmIDs": [
+        "club-verity",
+        "club-primetime",
+        "club-resident-evil",
+        "club-heart-of-the-beast",
+        "club-street-fighter",
+        "club-you-can-see-everything",
+        "club-forgotten-island",
+        "club-the-only-living-pickpocket-in-new-york",
+        "club-godzilla-minus-zero",
+        "club-wild-horse-nine",
+        "club-wicker",
+        "cinema2026-30",
+        "club-how-to-rob-a-bank",
+        "club-ebenezer",
+        "club-victorian-psycho",
+        "club-club-kid",
+        "club-the-hunger-games-sunrise-on-the-reaping",
+        "club-focker-in-law"
+      ],
+      "stats": {
+        "brain": 3.5416666666666665,
+        "heart": 3.8472222222222223,
+        "clubScore": 7.388888888888889
+      },
+      "agreement": {
+        "same": 9,
+        "brainHigher": 2,
+        "heartHigher": 7
+      },
+      "bands": {
+        "duds": 1,
+        "mids": 14,
+        "gems": 3
+      },
+      "grade": "A−",
+      "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
+      "highlights": [
+        "club-you-can-see-everything",
+        "club-club-kid",
+        "club-the-hunger-games-sunrise-on-the-reaping"
+      ],
+      "bottom": [
+        "club-heart-of-the-beast",
+        "club-godzilla-minus-zero",
+        "club-street-fighter"
+      ],
+      "differentTakes": [
+        "club-heart-of-the-beast",
+        "club-godzilla-minus-zero"
+      ],
+      "ratingBins": {
+        "brain": [
+          0,
+          1,
+          1,
+          9,
+          4,
+          3
+        ],
+        "heart": [
+          0,
+          0,
+          0,
+          9,
+          7,
+          2
+        ]
+      },
+      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. This chapter is still open. These are the films with verified viewing dates through November 27, and the final quarter will get its closing take after December.",
+      "gallery": [
+        "assets/recaps/journal76/2026-q4/01.jpg",
+        "assets/recaps/journal76/2026-q4/02.jpg",
+        "assets/recaps/journal76/2026-q4/03.jpg",
+        "assets/recaps/journal76/2026-q4/04.jpg",
+        "assets/recaps/journal76/2026-q4/05.jpg",
+        "assets/recaps/journal76/2026-q4/06.jpg",
+        "assets/recaps/journal76/2026-q4/07.jpg",
+        "assets/recaps/journal76/2026-q4/08.jpg"
+      ],
+      "sceneSHA256": "7f771051835acf3c7239d1c6632546a80a33ea3adafc1513f6d237fe323036c9",
+      "status": "so-far"
+    }
+  ]
+}
