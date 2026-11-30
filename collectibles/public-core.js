@@ -15,6 +15,12 @@
  function facets(items,now=Date.now()){let result={};for(const k of keys.filter(k=>!['q','group','sort','page','view','matches','limit','min','max'].includes(k))){const set=new Set(items.map(x=>String(value(x,k,now))).filter(x=>x!=='unknown'&&x!==''));result[k]=[...set].sort((a,b)=>a.localeCompare(b));}return result;}
  function parse(hash){const [route,params='']=String(hash||'').replace(/^#/,'').split('?');const q=Object.fromEntries([...new URLSearchParams(params)].filter(([k,v])=>keys.includes(k)&&v.length<=300));return {route:route||'discover',query:q};}
  const link=(route,q={})=>'#'+route+(Object.keys(q).length?'?'+new URLSearchParams(Object.fromEntries(Object.entries(q).filter(([k,v])=>keys.includes(k)&&v!==''))):'');
- function playerGroups(all,matched){const key=x=>norm(x.sport)+'|'+norm(x.player),groups=new Map();for(const x of matched){const k=key(x);if(!groups.has(k)){const cards=all.filter(y=>key(y)===k);groups.set(k,{player:x.player,sport:x.sport,matched_card_count:0,all_card_count:cards.length,teams:[...new Set(cards.map(y=>y.team).filter(Boolean))],countries:[],products:[...new Set(cards.map(y=>y.product))],sample:x});}groups.get(k).matched_card_count++;}return [...groups.values()].sort((a,b)=>a.player.localeCompare(b.player));}
+ function playerGroups(all,matched){
+  const key=x=>{const name=norm(x.player);return norm(x.sport)+'|'+(['','unknown','unverified','tbd'].includes(name)?x.public_id:name);};
+  const universe=new Map(),groups=new Map();for(const x of all){const k=key(x);if(!universe.has(k))universe.set(k,[]);universe.get(k).push(x);}
+  for(const x of matched){const k=key(x);if(!groups.has(k)){const cards=universe.get(k)||[x];groups.set(k,{player:x.player,sport:x.sport,matched_card_count:0,all_card_count:cards.length,teams:[...new Set(cards.map(y=>y.team).filter(Boolean))],countries:[],products:[...new Set(cards.map(y=>y.product))],sample:x,portrait_context:x.athlete_portrait||null});}groups.get(k).matched_card_count++;}
+  return [...groups.values()].sort((a,b)=>a.player.localeCompare(b.player));
+ }
+
  const api={playerGroups,keys,filter,facets,value,current,parse,link,norm};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.OLAPublic=api;
 })(typeof window!=='undefined'?window:this);
