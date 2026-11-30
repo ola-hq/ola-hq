@@ -5,10 +5,11 @@
  const Sky=typeof module!=='undefined'?require('./hq-sky-events.js'):root.OLASkyEvents;
  const TAU=Math.PI*2,KEY='ola-hq-orbit-v1';
  const rewards=[
-  {id:'first-orbit',seconds:60,title:'A world in motion',note:'One minute in motion. The Threshold finds its place.'},
-  {id:'stargazer',seconds:120,title:'You found your current',note:'Two minutes in motion. The First Wave comes home.'},
-  {id:'wave-rider',seconds:180,title:'The first crossing',note:'Three minutes in motion. Two Currents find their balance.'},
-  {id:'deep-space',seconds:240,title:'A little further from ordinary',note:'Four minutes in motion. The four corners are complete.'},
+  {id:'first-orbit',seconds:26,constellation:0,title:'The Threshold',note:'Twenty-six seconds in motion. The Threshold finds its place.'},
+  {id:'stargazer',seconds:86,constellation:1,title:'The First Wave',note:'One minute and twenty-six seconds in motion. The First Wave comes home.'},
+  {id:'wave-rider',seconds:146,constellation:2,title:'Two Currents',note:'Two minutes and twenty-six seconds in motion. Two Currents find their balance.'},
+  {id:'deep-space',seconds:206,constellation:3,title:'Homeward',note:'Three minutes and twenty-six seconds in motion. The four corners are complete.'},
+  {id:'convergence',seconds:616,title:'The Home Current',note:'Ten minutes and sixteen seconds. Every wave finds its way home.'},
   {id:'big-bang',miles:1e9,title:'And then, everything',note:'A billion miles. Every world begins again.'}
  ];
  function clean(raw){const n=(v,max)=>Number.isFinite(v)?Math.max(0,Math.min(max,v)):0;return {radians:n(raw?.radians,1e10),seconds:n(raw?.seconds,1e9)}}
@@ -16,24 +17,25 @@
  function unlocked(state){const s=clean(state);return rewards.filter(r=>r.miles?progress(s).miles>=r.miles:r.turns?s.radians/TAU+1e-8>=r.turns:s.seconds>=r.seconds)}
  function create(raw){let state=clean(raw);return {add(a,b,ms){const angle=distance(a,b);if(angle<1e-6)return 0;state.radians+=angle;state.seconds+=Math.max(0,Math.min(80,Number(ms)||0))/1000;return angle},snapshot:()=>({...state}),replace(raw){state=clean(raw)}}}
  const novaPhase=(now,began)=>Math.max(0,Math.min(1,(now-began)/Sky.NOVA_DURATION));
- const skyLevel=raw=>Math.min(4,Math.floor(clean(raw).seconds/60));
- const api={create,clean,distance,unlocked,rewards,KEY,TAU,novaPhase,progress,skyLevel};if(typeof module!=='undefined')module.exports=api;
+ const skyLevel=raw=>{const seconds=clean(raw).seconds;return rewards.filter(r=>Number.isInteger(r.constellation)&&seconds>=r.seconds).length};
+ const clock=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+ const api={create,clean,distance,unlocked,rewards,KEY,TAU,novaPhase,progress,skyLevel,clock};if(typeof module!=='undefined')module.exports=api;
  if(!root.document)return;
  const doc=root.document,anchor=doc.querySelector('.portal-globe-door,#hero-world-jump'),stage=anchor?.closest('.globe-stage');if(!stage)return;
  let memory=clean(null);
  const motion=root.matchMedia('(prefers-reduced-motion: reduce)'),ledger=create(read()),seen=new Set(unlocked(ledger.snapshot()).map(r=>r.id));
  const moments=root.OLAJourney?.create(stage,{reduced:()=>motion.matches});
- let pending={radians:0,seconds:0},saved=ledger.snapshot(),saveTimer=0,paintTimer=0,noticeTimer=0,raf=0,lastFrame=0,visible=true,energy=0,lastTravel=0,nextMeteor=0,meteor=null,fieldTurn=0,passageOpen=false,lastSkyFrame=0,skyTime=0,novaOpen=false;
+ let pending={radians:0,seconds:0},saved=ledger.snapshot(),saveTimer=0,paintTimer=0,noticeTimer=0,raf=0,lastFrame=0,visible=true,energy=0,lastTravel=0,nextMeteor=0,meteor=null,fieldTurn=0,passageOpen=false,lastSkyFrame=0,skyTime=0,novaOpen=false,eventQueue=[];
  const courier=Sky.createCourier();
  function read(){try{const raw=root.localStorage.getItem(KEY);if(raw!==null)memory=clean(JSON.parse(raw))}catch{}return {...memory}}
  function flush(){clearTimeout(saveTimer);saveTimer=0;if(!pending.radians&&!pending.seconds)return;const latest=read();const merged={radians:Math.min(1e10,latest.radians+pending.radians),seconds:Math.min(1e9,latest.seconds+pending.seconds)};try{root.localStorage.setItem(KEY,JSON.stringify(merged))}catch{}memory=merged;pending={radians:0,seconds:0};saved=merged;ledger.replace(merged)}
  const canvas=doc.createElement('canvas');canvas.className='hq-cosmos-sky';canvas.setAttribute('aria-hidden','true');stage.prepend(canvas);const ctx=canvas.getContext('2d');
- const panel=doc.createElement('details');panel.className='hq-orbit-log';panel.setAttribute('data-analytics-ignore','');panel.innerHTML='<summary><span class="hq-orbit-dot" aria-hidden="true">✦</span> Your passage <span class="hq-orbit-mileage">0 space mi</span></summary><div class="hq-orbit-body"><p class="hq-orbit-heading">A little further from ordinary.</p><div class="hq-orbit-stats"><span><strong data-orbit="turns">0</strong>orbits</span><span><strong data-orbit="time">0:00</strong>in motion</span></div><p class="hq-orbit-next"></p><ul class="hq-orbit-badges"></ul><p class="hq-orbit-footnote">Space miles are a measure of curiosity. Start at 1,000 per orbit; the rate doubles every 2,260 orbits, up to 67,108,864×. Completed orbits also build a gentle flick boost. Your turns and their coast count in any direction; waiting earns nothing. Constellations arrive at 1:00, 2:00, 3:00 and 4:00 of actual motion. Coasting counts; idle time does not. Earlier motion stays with you. Saved in this browser on this device.</p></div>';
+ const panel=doc.createElement('details');panel.className='hq-orbit-log';panel.setAttribute('data-analytics-ignore','');panel.innerHTML='<summary><span class="hq-orbit-dot" aria-hidden="true">✦</span> Your passage <span class="hq-orbit-mileage">0 space mi</span></summary><div class="hq-orbit-body"><p class="hq-orbit-heading">A little further from ordinary.</p><div class="hq-orbit-stats"><span><strong data-orbit="turns">0</strong>orbits</span><span><strong data-orbit="time">0:00</strong>in motion</span></div><p class="hq-orbit-next"></p><ul class="hq-orbit-badges"></ul><p class="hq-orbit-footnote">Space miles are a measure of curiosity. Start at 1,000 per orbit; the rate doubles every 2,260 orbits, up to 67,108,864×. Completed orbits also build a gentle flick boost. Your turns and their coast count in any direction; waiting earns nothing. Constellations arrive at 0:26, 1:26, 2:26 and 3:26 of actual motion. The Home Current opens at 10:16; the billion-mile supernova is a separate distance milestone. Coasting counts; idle time does not. Earlier motion stays with you. Saved in this browser on this device.</p></div>';
  stage.append(panel);const mileage=panel.querySelector('.hq-orbit-mileage'),turns=panel.querySelector('[data-orbit="turns"]'),time=panel.querySelector('[data-orbit="time"]'),next=panel.querySelector('.hq-orbit-next'),badges=panel.querySelector('.hq-orbit-badges');
  const notice=doc.createElement('div');notice.className='hq-orbit-notice';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');notice.setAttribute('aria-atomic','true');stage.append(notice);
  const vessel=doc.createElement('div');vessel.className='hq-transit-vessel';vessel.setAttribute('aria-hidden','true');
  const vesselArt=doc.createElement('img');vesselArt.src=new URL('assets/living-sky-20261127/ola-passage-vessel.webp',assetBase).href;vesselArt.alt='';vesselArt.width=2172;vesselArt.height=724;vessel.append(vesselArt);
- const ship=doc.createElement('button');ship.type='button';ship.className='hq-orbit-courier';ship.setAttribute('aria-label','Catch the orbiting courier');ship.setAttribute('data-analytics-ignore','');ship.hidden=true;
+ const ship=doc.createElement('button');ship.type='button';ship.className='hq-orbit-courier';ship.setAttribute('aria-label','Catch the orbiting courier');ship.setAttribute('data-analytics-ignore','');ship.hidden=true;ship.dataset.courierVariant='0';
  const courierArt=doc.createElement('img');courierArt.src=new URL('assets/living-sky-20261127/ola-orbit-courier.svg',assetBase).href;courierArt.alt='';courierArt.width=190;courierArt.height=90;ship.append(courierArt);
  const aurora=doc.createElement('div');aurora.className='hq-cosmos-aurora';aurora.setAttribute('aria-hidden','true');stage.prepend(aurora);
  const board=doc.createElement('div');board.className='hq-leaderboard';panel.querySelector('.hq-orbit-body').append(board);const boardScript=doc.createElement('script');boardScript.src=new URL('hq-orbit-board.js?v=20261129-current1',assetBase).href;doc.head.append(boardScript);
@@ -50,12 +52,14 @@
  function revealLog(){panel.classList.add('is-active');if(!revealTimer)revealTimer=setTimeout(concealLog,1000)}
  function concealLog(){revealTimer=0;if(root.performance.now()-lastTravel<5000)revealTimer=setTimeout(concealLog,1000);else panel.classList.remove('is-active')}
  function paint(){paintTimer=0;const s=ledger.snapshot(),earned=unlocked(s),ids=new Set(earned.map(r=>r.id));mileage.textContent=Math.floor(progress(s).miles).toLocaleString()+' space mi';turns.textContent=(s.radians/TAU).toFixed(1);panel.dataset.orbitMultiplier=String(progress(s).multiplier);panel.dataset.flickBoost=progress(s).boost.toFixed(3);const sec=Math.floor(s.seconds);time.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
-  const target=rewards.find(r=>!ids.has(r.id));next.textContent=target?(target.miles?(target.miles-Math.floor(progress(s).miles)).toLocaleString()+' space miles':target.turns?Math.max(0,target.turns-s.radians/TAU).toFixed(1)+' orbits':Math.max(0,Math.ceil(target.seconds-s.seconds))+' seconds in motion')+' until '+target.title+'.':'Every passage leaves a little light. All four constellations and the billion-mile event discovered.';
-  const momentSignature=rewards.map(r=>ids.has(r.id)?'1':'0').join('');if(momentSignature!==renderedMoments){renderedMoments=momentSignature;badges.replaceChildren();for(const r of rewards){const li=doc.createElement('li');li.classList.toggle('is-earned',ids.has(r.id));if(ids.has(r.id)&&r.id!=='big-bang'){const b=doc.createElement('button');b.type='button';b.textContent=r.title;b.setAttribute('aria-label','Revisit '+r.title);b.addEventListener('click',()=>{panel.open=false;moments?.show(r.id)});li.append(b)}else li.textContent=r.title;badges.append(li)}}
-  const fresh=earned.filter(r=>!seen.has(r.id));for(const r of fresh)seen.add(r.id);for(const r of fresh)if(r.id!=='big-bang'){if(moments)moments.show(r.id);else announce(r.title,r.note)}if(fresh.some(r=>r.id==='big-bang'))supernova();replay.hidden=!ids.has('big-bang');
+  const target=rewards.find(r=>!ids.has(r.id));next.textContent=target?(target.miles?(target.miles-Math.floor(progress(s).miles)).toLocaleString()+' space miles':target.turns?Math.max(0,target.turns-s.radians/TAU).toFixed(1)+' orbits':clock(Math.max(0,Math.ceil(target.seconds-s.seconds)))+' in motion')+' until '+target.title+'.':'Every passage leaves a little light. All six discoveries are yours.';
+  const momentSignature=rewards.map(r=>ids.has(r.id)?'1':'0').join('');if(momentSignature!==renderedMoments){renderedMoments=momentSignature;badges.replaceChildren();for(const r of rewards){const li=doc.createElement('li');li.classList.toggle('is-earned',ids.has(r.id));if(ids.has(r.id)&&r.id!=='big-bang'){const b=doc.createElement('button');b.type='button';b.textContent=r.title+(r.seconds?' · '+clock(r.seconds):'');b.setAttribute('aria-label','Revisit '+r.title);b.addEventListener('click',()=>{panel.open=false;if(r.id==='convergence')homeCurrent();else moments?.show(r.id)});li.append(b)}else li.textContent=r.title+(r.seconds?' · '+clock(r.seconds):'');badges.append(li)}}
+  const fresh=earned.filter(r=>!seen.has(r.id));for(const r of fresh)seen.add(r.id);
+  for(const r of fresh){if(r.id==='big-bang'||r.id==='convergence'){if(!eventQueue.includes(r.id))eventQueue.push(r.id)}else if(moments)moments.show(r.id);else announce(r.title,r.note)}
+  replay.hidden=!ids.has('big-bang');
   stage.dataset.orbitLevel=ids.has('deep-space')?'deep':ids.has('stargazer')?'stars':ids.has('first-orbit')?'first':'new';stage.classList.toggle('has-golden-orbit',ids.has('wave-rider'));
   stage.dataset.skyCount=String(skyLevel(s));
-  if(motion.matches)draw(root.performance.now());
+  if(motion.matches)draw(root.performance.now());playNextEvent();
  }
  // Deliberate rotation only: reset, idle time, hidden time and merely opening the log earn nothing.
  function travel(a,b,ms){if(doc.hidden||!visible||passageOpen||novaOpen||stage.closest('[hidden]'))return;const before=ledger.snapshot(),angle=ledger.add(a,b,ms);if(!angle)return;const s=ledger.snapshot();pending.radians+=s.radians-before.radians;pending.seconds+=s.seconds-before.seconds;lastTravel=root.performance.now();revealLog();energy=Math.min(1,energy+angle*1.8);fieldTurn+=angle;if(!saveTimer)saveTimer=setTimeout(flush,3000);if(!paintTimer)paintTimer=setTimeout(paint,200);start()}
@@ -71,13 +75,17 @@
   const dt=lastSkyFrame?Math.max(0,Math.min(250,now-lastSkyFrame)):0;lastSkyFrame=now;skyTime+=dt;
   const v=Sky.vesselPose(w,h,skyTime,motion.matches);vessel.style.left=v.x+'px';vessel.style.top=v.y+'px';vessel.style.transform='translate(-50%,-50%) rotate('+v.angle+'deg)';
   const f=courier.step(dt,!passageOpen&&!novaOpen&&!doc.hidden&&visible);ship.hidden=!f.visible;stage.dataset.courierWindow=f.visible?'open':'waiting';
-  if(f.visible){const p=Sky.courierPose(w,h,motion.matches?.25:f.progress);ship.style.left=p.x+'px';ship.style.top=p.y+'px';ship.style.transform='translate(-50%,-50%) rotate('+(motion.matches?0:p.angle)+'deg) scale('+p.scale+')'}
+  if(f.visible){const variant=String(f.variant);if(ship.dataset.courierVariant!==variant){ship.dataset.courierVariant=variant;courierArt.src=new URL(f.variant?'assets/living-sky-20261127/ola-orbit-courier-violet.svg':'assets/living-sky-20261127/ola-orbit-courier.svg',assetBase).href}const p=Sky.courierPose(w,h,motion.matches?.25:f.progress,f.variant);ship.style.left=p.x+'px';ship.style.top=p.y+'px';ship.style.transform='translate(-50%,-50%) rotate('+(motion.matches?0:p.angle)+'deg) scale('+p.scale+')'}
   else if(doc.activeElement===ship)anchor.focus({preventScroll:true});
   if(!recent)energy*=.94;
  }
- const nova=Sky.createNova(root,{reduced:()=>motion.matches,onClose(){novaOpen=false;announce('Still finding our way home.','A billion miles. Every world carries a little of your light.');paint();start()}});
- function supernova(){if(nova.active||passageOpen)return;moments?.dismiss();panel.open=false;novaOpen=true;pause();nova.open()}
- root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nova.active)moments?.dismiss()});
+ function finishEvent(kind){novaOpen=false;announce(kind==='convergence'?'Every wave. One home.':'Still finding our way home.',kind==='convergence'?'Some dates keep bringing us home.':'A billion miles. Every world carries a little of your light.');paint();start()}
+ const nova=Sky.createNova(root,{reduced:()=>motion.matches,onClose:()=>finishEvent('nova')});
+ const convergence=Sky.createNova(root,{kind:'convergence',reduced:()=>motion.matches,onClose:()=>finishEvent('convergence')});
+ function playNextEvent(){if(novaOpen||passageOpen||doc.hidden||!visible||stage.closest('[hidden]')||!eventQueue.length)return;const id=eventQueue.shift();moments?.dismiss();panel.open=false;novaOpen=true;pause();(id==='convergence'?convergence:nova).open()}
+ function supernova(){if(novaOpen)return;if(!eventQueue.includes('big-bang'))eventQueue.push('big-bang');playNextEvent()}
+ function homeCurrent(){if(novaOpen)return;if(!eventQueue.includes('convergence'))eventQueue.push('convergence');playNextEvent()}
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nova.active&&!convergence.active)moments?.dismiss()});
  function tick(now){raf=0;if(!visible||doc.hidden||passageOpen||novaOpen||stage.closest('[hidden]'))return;if(now-lastFrame>=(motion.matches?200:40)){lastFrame=now;draw(now)}raf=root.requestAnimationFrame(tick)}
  function start(){if(!raf&&visible&&!doc.hidden&&!passageOpen&&!novaOpen&&!stage.closest('[hidden]'))raf=root.requestAnimationFrame(tick)}
  function pause(){moments?.dismiss();root.cancelAnimationFrame(raf);raf=0;energy=0;meteor=null;lastSkyFrame=0;flush()}

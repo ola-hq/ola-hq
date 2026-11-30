@@ -1,3 +1,17 @@
+# Sky timing and alternating visitors — latest revision
+
+This section supersedes the previous minute timing below.
+
+- The four constellations unlock at **0:26, 1:26, 2:26 and 3:26** of cumulative actual globe motion, including coasting. The log shows the exact times and a minutes:seconds countdown. Existing saved motion carries forward.
+- **10:16** adds **The Home Current**, an independent sixteen-second homecoming: the four familiar symbols spiral into balance, luminous bridges meet at a golden wave of rings, and a small procession circles their shared light. It is replayable only after earning it. Reduced motion shows a finite still scene. It does not depend on reaching a billion miles.
+- Successive finite couriers alternate between the existing teal/gold ship and a new silver/violet visitor, flying opposite directions. One arrives after twelve visible sky seconds, makes two laps in sixteen seconds, then leaves; another follows after 30–50 visible sky seconds. Only the current visitor can open the cabin. Catching consumes that pass. The larger resident remains scenery.
+- The billion-mile supernova retains its stronger twelve-second ignition. Special events queue when another modal is open. Closing restores focus; actual rotation and saved history are preserved.
+- **Pacing calculation:** the existing 1,000-mile starting rate, doubling every 2,260 orbits, reaches a billion at 19,735.078125 orbits. Simulated medium-to-strong repeated flicks take roughly **80–170 minutes** of active play. The observed saved journey (659 orbits over 230 active seconds) projects to about **115 minutes**. This depends on flick strength/cadence and prior progress, not a guaranteed duration. 10:16 will ordinarily arrive before the billion. The mileage curve is unchanged; the billion remains a long-term discovery.
+
+Validation includes exact boundaries, idle exclusion, saved history, the independent 10:16 trigger, finite modal duration/focus/cleanup, alternating visitor direction and catch windows, responsive drawing geometry, and shared website/app references. Both exact special scenes are available on the isolated sky review page without changing progress.
+
+---
+
 # Landing sky revision — minute milestones and a catch-only courier
 
 The earlier implementation notes below describe the first recovery release. This revision supersedes its fast achievements and permanently accessible vessel.

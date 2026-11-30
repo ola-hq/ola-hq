@@ -107,3 +107,7 @@
 .stellar-exit{position:absolute;z-index:2;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;white-space:nowrap;font:400 14px/1.4 system-ui,sans-serif;letter-spacing:.04em;color:#d5eee6;background:#08182799;border:1px solid #a5d8c94d;border-radius:30px;padding:12px 23px;cursor:pointer;backdrop-filter:blur(12px)}
 .stellar-exit:focus-visible{outline:2px solid #f1d9a8;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.stellar-copy h2,.stellar-home{transition:none;filter:none;transform:none}.stellar-exit{backdrop-filter:none}.hq-orbit-courier{will-change:auto}}
+
+.hq-stellar-event[data-kind=convergence] .stellar-copy{justify-content:flex-start;padding-top:63svh}
+.hq-stellar-event[data-kind=convergence] h2{font-size:clamp(36px,6vw,78px)}
+.hq-stellar-event[data-kind=convergence] .stellar-home{margin-top:16px;font-size:clamp(15px,2vw,22px)}
