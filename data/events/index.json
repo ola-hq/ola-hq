@@ -4461,6 +4461,12 @@
             "href": "our-polaroid-project/events/",
             "label": "← All events"
           }
+        ],
+        "collections": [
+          {
+            "href": "our-polaroid-project/films/#edsea-2023",
+            "label": "Watch the film · 1:53"
+          }
         ]
       },
       "manifest": "data/events/event-0606c8d3bb97.json"
@@ -8220,6 +8226,12 @@
           {
             "href": "our-polaroid-project/events/",
             "label": "← All events"
+          }
+        ],
+        "collections": [
+          {
+            "href": "our-polaroid-project/films/#europe-2024",
+            "label": "Watch the film · 1:57"
           }
         ]
       },
