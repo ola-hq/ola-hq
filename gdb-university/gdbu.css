@@ -315,3 +315,6 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .gdb-club-checkin-inner{grid-template-columns:1fr;gap:14px}
 .gdb-club-checkin-actions{padding:15px}
 }
+
+/* Long department names and course titles must fit small phones. */
+@media(max-width:600px){.headinner .brand{flex:1 1 200px;min-width:0;max-width:100%}.brand>span{min-width:0}.brand small{white-space:normal;overflow-wrap:anywhere}.labgrid{grid-template-columns:minmax(0,1fr)}.labpanel{min-width:0}.labpanel h2,.labpanel h3{overflow-wrap:anywhere}}

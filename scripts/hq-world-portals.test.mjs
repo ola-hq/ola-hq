@@ -16,9 +16,9 @@ function runtime({key='cinema',portalKeys=null,saved=null,reduced=false,target='
  return {api:window.OLAPortals,card:entries[0].card,callbacks,art:entries[0].art,entries,events,document,nodes,tasks,overlays,animations,frames,get lens(){return nodes.find(n=>n.className==='ola-peek-lens')},get stage(){return nodes.find(n=>n.className==='ola-peek-stage')},get pages(){return nodes.filter(n=>n.className==='ola-peek-page')},get removed(){return removed}};
 }
 
-test('approved full default animates Cinema handoff even when the device prefers reduced motion',()=>{
+test('device Reduced Motion overrides the full default with a short static handoff',()=>{
  const r=runtime({reduced:true});let entered=0;r.api.enter(r.card,()=>entered++);
- assert.equal(r.animations[0].options.duration,750);assert.equal(entered,0);r.tasks[0]();assert.equal(entered,1);
+ assert.equal(r.animations[0].options.duration,180);assert.equal(r.frames.length,0);assert.equal(entered,0);r.tasks[0]();assert.equal(entered,1);
 });
 test('other worlds retain the approved cinematic duration; saved Gentle stays gentle',()=>{
  const full=runtime({key:'wave26'});full.api.enter(full.card,()=>{});assert.equal(full.animations[0].options.duration,2000);
@@ -117,4 +117,17 @@ test('all local public portals use their own actual website; previews cannot rec
 });
 test('Gentle gap motion updates without a perpetual animation loop; Escape clears the live frame',()=>{
  const r=runtime({saved:'gentle',portalKeys:['cinema','polaroid']});r.events.pointermove({pointerType:'mouse',clientX:300,clientY:300});assert.equal(r.frames.length,0);const p=r.pages[0];p.listeners.load();r.events.pointermove({pointerType:'mouse',clientX:300,clientY:460});assert.equal(r.stage.hidden,false);r.events.keydown({key:'Escape'});assert.equal(r.stage.hidden,true);assert.equal(r.overlays.length,0);
+});
+
+test('the current Collectibles artwork still attaches the circular portal and cinematic entry',()=>{
+ const r=runtime({key:'collectibles-storefront-20261129'});
+ assert.equal(r.callbacks.length,1);
+ r.callbacks[0].start({clientX:300,clientY:250,pointerType:'touch'});
+ assert.ok(r.pages[0].src.includes('/collectibles/?olaPortalPreview=1'));
+ r.api.enter(r.card,()=>{});assert.equal(r.animations[0].options.duration,2000);
+});
+test('keyboard focus opens the same portal after focus scrolling and blur closes it',()=>{
+ const r=runtime();r.card.matches=()=>true;r.card.scrollIntoView=()=>{};r.document.activeElement=r.card;
+ r.card.listeners.focus();assert.equal(r.pages.length,0);r.tasks[0]();assert.equal(r.pages.length,1);assert.equal(r.stage.hidden,false);
+ r.card.listeners.blur();assert.equal(r.stage.hidden,true);
 });

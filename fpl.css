@@ -139,3 +139,7 @@
   background:#ffffff05;
 }
 .club-nav .club-switch:hover{background:#d3ab5812;color:#fff}
+
+/* Retain the editorial type while allowing long titles on small phones. */
+@media(max-width:400px){.section-head h2{overflow-wrap:anywhere}.coming h2{font-size:clamp(34px,10vw,44px)}.reader-heading h1{font-size:clamp(34px,10vw,42px);overflow-wrap:anywhere}.publication-toolbar{flex-wrap:wrap;gap:10px}.publication-toolbar>*{min-width:0;max-width:100%}}
+@media(max-width:400px){.lafc-reader .publication-toolbar label{display:block;width:100%;min-width:0}.lafc-reader #page-select{display:block;width:100%;min-width:0;max-width:100%}.lafc-reader .publication-toolbar button{min-height:44px}}

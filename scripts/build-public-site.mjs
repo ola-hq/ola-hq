@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'nod
 import { createHash } from 'node:crypto';
 import { join, relative, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
+import { finishPublicProjection } from './public-projection.mjs';
 import { syncAnnouncements } from './festival-updates.mjs';
 import { validateEventsPublicExclusions } from './events-public-exclusions.mjs';
 
@@ -20,6 +21,7 @@ try {
   execFileSync('tar', ['--no-same-owner','-xf',archive,'-C',output,'--exclude=.github','--exclude=scripts']);
 } finally { rmSync(archive, {force:true}); }
 validateEventsPublicExclusions(output);
+finishPublicProjection(output);
 // Add one shared collector to every published HTML entrypoint, including archival galleries.
 // Source content stays unchanged; release hashes below cover the final published bytes.
 function addAnalytics(folder) {
@@ -40,7 +42,7 @@ addAnalytics(output);
 const footballPolicy=JSON.parse(readFileSync(join(output,'data/football-refresh-policy.json'),'utf8'));
 if(footballPolicy.mode!=='manual')throw new Error('Expected manual football refresh policy');
 const protectedPaths = ['data/football-refresh-policy.json','arsenal-wave.html','arsenal.js','arsenal-scores.js','fpl-wave.html','fpl-league-hq.html','fpl-home.js','fpl-hub.js','football-live.mjs','football-refresh.css','shared/football-models.mjs','analytics.js','analytics/index.html','analytics/report.js','la-ola-de-amor/scan/sw.js','index.html','world-entrances.css','tools.html','tools.js','app/index.html','la-ola-de-amor/index.html','la-ola-de-amor/app.js','la-ola-de-amor/data/visitor-data.js','la-ola-de-amor/scan/guide/index.html','la-ola-de-amor/scan/guide/guide.css','la-ola-de-amor/scan/guide/guide.js','la-ola-de-amor/scan/guide/festival-updates.js','data/fpl/league-18767.json','data/letterboxd-recent.json','data/arsenal-2026.json','data/arsenal-scores.json'];
-protectedPaths.push('collectibles/index.html','collectibles/room.css','assets/portals-20261124/collectibles.jpg','assets/portals-20261124/collectibles-storefront-20261129.jpg','hq-passage.js','hq-cosmos.js','hq-sky-events.js','assets/living-sky-20261127/ola-orbit-courier-violet.svg','assets/living-sky-20261127/ola-orbit-courier.svg','hq-cosmos.css','hq-orbit-progress.js','hq-journey.js','hq-globe.js','labs/lore-preview/lore-core.js','labs/lore-preview/passage.html','labs/lore-preview/passage-scene.js','labs/lore-preview/lore-preview.css','labs/lore-preview/assets/cabin-passage.jpg','labs/lore-preview/assets/secret-rooms-passage.jpg','more-waves.html','app/app.js','hq-world-portals.js');
+protectedPaths.push('hq-site.css','orientation.html','archive.html','publish.html','what-wave.html','wave-26-preview-v4.html','wave-26-preview-v5.html','wave-26-preview-v6.html','collectibles/index.html','collectibles/room.css','assets/portals-20261124/collectibles.jpg','assets/portals-20261124/collectibles-storefront-20261129.jpg','hq-passage.js','hq-cosmos.js','hq-sky-events.js','assets/living-sky-20261127/ola-orbit-courier-violet.svg','assets/living-sky-20261127/ola-orbit-courier.svg','hq-cosmos.css','hq-orbit-progress.js','hq-journey.js','hq-globe.js','labs/lore-preview/lore-core.js','labs/lore-preview/passage.html','labs/lore-preview/passage-scene.js','labs/lore-preview/lore-preview.css','labs/lore-preview/assets/cabin-passage.jpg','labs/lore-preview/assets/secret-rooms-passage.jpg','more-waves.html','app/app.js','hq-world-portals.js');
 for (const name of ['catalog.json','catalog-policy.json','showroom.js','public-core.js','archive-visual.js','showroom.css','archive-visual.css','connected-archive.css','brand-wave.css','assets/brand/current/wave-cover.webp','assets/brand/current/wave-emblem.webp']) protectedPaths.push('collectibles/'+name);
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
