@@ -42,14 +42,19 @@ export function bindFilmPlayback(doc, win) {
   const pause = except => doc.querySelectorAll('video').forEach(video => { if (video !== except) video.pause(); });
   const onPlay = event => { if (event.target?.tagName === 'VIDEO') pause(event.target); };
   const onHide = () => pause();
+  // Window capture runs before the curated album's document capture handler stops propagation.
+  const onPhotoEntry = event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.target?.closest?.('ola-gallery[brand="polaroid"] [data-photo], a[data-photo][data-group]')) pause();
+  };
   const onHash = () => { if (win.location?.hash && win.location.hash !== '#photographs') pause(); };
   const onVisibility = () => { if (doc.hidden) pause(); };
   doc.addEventListener('play', onPlay, true);
   doc.addEventListener('visibilitychange', onVisibility);
-  win.addEventListener('pagehide', onHide); win.addEventListener('hashchange', onHash);
+  win.addEventListener('pagehide', onHide); win.addEventListener('hashchange', onHash); win.addEventListener('click', onPhotoEntry, true);
   return () => {
     pause(); doc.removeEventListener('play', onPlay, true);
-    doc.removeEventListener('visibilitychange', onVisibility); win.removeEventListener('pagehide', onHide); win.removeEventListener('hashchange', onHash);
+    doc.removeEventListener('visibilitychange', onVisibility); win.removeEventListener('pagehide', onHide); win.removeEventListener('hashchange', onHash); win.removeEventListener('click', onPhotoEntry, true);
   };
 }
 

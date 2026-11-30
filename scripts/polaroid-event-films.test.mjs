@@ -1,4 +1,5 @@
 import test from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 const source=readFileSync('our-polaroid-project/events/event-films.js','utf8');
@@ -43,4 +44,24 @@ test('every leaf event entrance loads the Polaroid-only film enhancement without
  const catalog=JSON.parse(readFileSync('data/events/index.json'));
  for(const event of catalog.events){const page=readFileSync(`our-polaroid-project/events/${event.id}/index.html`,'utf8');assert.equal((page.match(/event-films\.js\?v=event58/g)||[]).length,1,event.id);assert.equal((page.match(/event-films\.css\?v=event58/g)||[]).length,1,event.id);}
  assert.match(source,/oldCover\.replaceWith\(top\)/);assert.match(source,/cover\.removeAttribute\('aria-hidden'\)/);assert.match(source,/if \(!film\) return/);
+});
+
+test('curated immersive and fallback photo entry pause films before document capture can stop propagation, without hash navigation',async()=>{
+ const win=target(),doc=target(),a={pauseCount:0,pause(){this.pauseCount++}},b={...a,pauseCount:0};
+ const image={src:'https://example.test/frame.jpg'},link={dataset:{photo:'L26-093',group:'lib-2026'},isConnected:true,querySelector:()=>image};
+ let opened=0,stopped=false;
+ doc.querySelectorAll=selector=>selector==='video'?[a,b]:[link];doc.querySelector=()=>({textContent:'LIB 2026'});win.location={hash:''};
+ const cleanup=bindFilmPlayback(doc,win);
+ const original=readFileSync('our-polaroid-project/events/curated-memory.js','utf8');
+ const program=original.replace(/^import[^\n]+\n/,'const createPolaroidMemoryViewer=async()=>({open(){recordOpen()},destroy(){}});\n');
+ vm.runInNewContext(program,{document:doc,addEventListener(){},recordOpen:()=>opened++},{filename:'actual-curated-memory.js'});
+ // Mirror real event propagation: window capture precedes document capture. The real curated handler changes no hash.
+ const event={target:{closest:()=>link},button:0,preventDefault(){this.defaultPrevented=true},stopImmediatePropagation(){stopped=true}};
+ win.emit('click',event);assert.equal(a.pauseCount,1);assert.equal(b.pauseCount,1);doc.emit('click',event);
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(stopped,true);assert.equal(opened,1);assert.equal(win.location.hash,'');
+ // The same ancestor match pauses a fallback click without requiring the immersive viewer or any hash handler.
+ win.emit('click',{target:{closest:()=>link},button:0});assert.equal(a.pauseCount,2);assert.equal(b.pauseCount,2);
+ win.emit('click',{target:{closest:()=>null},button:0});assert.equal(a.pauseCount,2);
+ win.emit('click',{target:{closest:()=>link},button:0,ctrlKey:true});assert.equal(a.pauseCount,2);
+ cleanup();assert.equal(win.listeners.has('click'),false);
 });
