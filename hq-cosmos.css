@@ -66,3 +66,19 @@
 
 /* Homeward is the fourth earned sky symbol; keep its milestone artwork separate from the atlas. */
 .journey-sigil[data-symbol="3"]{background-image:url("assets/living-sky-20261127/ola-homeward.webp");background-size:100% 100%;background-position:center}
+
+/* Catchable, brief passages. A reduced-motion visitor gets a still vessel. */
+.hq-cosmos-ship[data-passage-vessel]{width:120px!important;height:auto!important;min-height:44px;aspect-ratio:3/1;padding:2px 0;transform:none!important;transition:opacity .2s;display:block;left:0;top:18%;z-index:4}
+.hq-cosmos-ship[data-passage-vessel] img{width:100%;height:auto;aspect-ratio:3/1;object-fit:contain}
+.hq-cosmos-ship[data-passage-vessel][hidden]{display:none!important}
+.hq-cosmos-ship[data-passage-vessel].is-owned:not(.is-flying){left:0!important;top:18%!important;transform:none!important;width:120px!important}
+.hq-passage-open,.hq-passage-open body{overflow:hidden}
+.hq-passage-shell{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#061322;color:#eadfca;overflow:hidden;animation:hq-passage-arrival .6s ease both}
+.hq-passage-shell::backdrop{background:#061322}
+.hq-passage-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
+.hq-passage-shell.is-ready iframe{opacity:1}
+.hq-passage-exit{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:2;width:44px;height:44px;border:0;background:none;color:#f5ead8;font:300 30px/1 system-ui;cursor:pointer}
+.hq-passage-status{position:absolute;inset:45% 7% auto;text-align:center;font:400 21px/1.5 Georgia,serif}
+.hq-passage-shell.is-ready>.hq-passage-exit,.hq-passage-shell.is-ready>.hq-passage-status{display:none}
+@keyframes hq-passage-arrival{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hq-passage-shell{animation:none}.hq-passage-shell iframe{transition:none}}

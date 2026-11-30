@@ -17,7 +17,7 @@
   'wave-rider':{title:'The first crossing.',note:'Somewhere between here and what comes next.',kicker:'OLA TRANSIT / A ROUTE BEGINS',tone:'gold'},
   'ola-voyager':{title:'A place among worlds.',note:'The first vessel remembers your passage.',kicker:'OLA TRANSIT / VESSEL 001',tone:'violet'},
   'deep-space':{title:'A little further from ordinary.',note:'There is always another way home.',kicker:'HOMEWARD / OUR WAVES, ONE HOME',tone:'sea'},
-  'big-bang':{title:'And then, everything.',note:'A trillion miles. Still finding our way home.',kicker:'OLA UNIVERSE / BEYOND THE ODOMETER',tone:'violet'},
+  'big-bang':{title:'And then, everything.',note:'A billion miles. Still finding our way home.',kicker:'OLA UNIVERSE / BEYOND THE ODOMETER',tone:'violet'},
   transit:{title:'One day, between worlds.',note:'For now, a glimpse. This is where the journeys began.',kicker:'OLA TRANSIT / FIRST VESSEL',tone:'gold'}
  };
  const phase=(now,began,duration=7600)=>Math.max(0,Math.min(1,(now-began)/duration));
