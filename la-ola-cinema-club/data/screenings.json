@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "notice": "Original AI-assisted shorts from the Blockbuster Wave archive. Earlier names, stamps and on-screen scores are preserved; the written review shows the saved Club ratings.",
+  "items": [
+    {
+      "id": "a-feeling-for-film",
+      "title": "A feeling for film",
+      "kind": "Brand film",
+      "durationLabel": "0:35",
+      "description": "A projector, a room full of people, and the first flavor stamps. The original Blockbuster Wave reveal, preserved as made.",
+      "companion": "guide/#stamps",
+      "companionLabel": "Explore the stamp archive",
+      "src": "assets/screenings/a-feeling-for-film.mp4",
+      "poster": "assets/screenings/a-feeling-for-film.jpg",
+      "era": "Blockbuster Wave archive",
+      "aiAssisted": true
+    },
+    {
+      "id": "a-world-in-color",
+      "title": "A world in color",
+      "kind": "Brand film",
+      "durationLabel": "0:36",
+      "description": "The original genre-palette film: worlds, moods, and the colors that gave our early cards their identity.",
+      "companion": "guide/",
+      "companionLabel": "Explore the Club Guide",
+      "src": "assets/screenings/a-world-in-color.mp4",
+      "poster": "assets/screenings/a-world-in-color.jpg",
+      "era": "Blockbuster Wave archive",
+      "aiAssisted": true
+    },
+    {
+      "id": "wicked",
+      "title": "Wicked",
+      "kind": "Review short",
+      "durationLabel": "0:44",
+      "filmID": "cinema2025-56",
+      "description": "A little wonder from the opening nights. Our original AI-assisted Wicked short, alongside the full written review.",
+      "src": "assets/screenings/wicked.mp4",
+      "poster": "assets/screenings/wicked.jpg",
+      "era": "Blockbuster Wave archive",
+      "aiAssisted": true,
+      "companion": "films/wicked-cinema2025-56/?details=1",
+      "companionLabel": "Read our Wicked review",
+      "edition": "2024-12"
+    },
+    {
+      "id": "weapons",
+      "title": "Weapons",
+      "kind": "Review short",
+      "durationLabel": "0:50",
+      "filmID": "cinema2025-207",
+      "description": "An uneasy trip through the video store. Our original AI-assisted Weapons short, followed by the Brain and Heart reactions.",
+      "src": "assets/screenings/weapons.mp4",
+      "poster": "assets/screenings/weapons.jpg",
+      "era": "Blockbuster Wave archive",
+      "aiAssisted": true,
+      "companion": "films/weapons-cinema2025-207/?details=1",
+      "companionLabel": "Read our Weapons review",
+      "edition": "2025-08"
+    },
+    {
+      "id": "caught-stealing",
+      "title": "Caught Stealing",
+      "kind": "Review short",
+      "durationLabel": "1:03",
+      "filmID": "cinema2025-212",
+      "description": "A night that keeps moving. Our original AI-assisted Caught Stealing short, with the full Club review a step away.",
+      "src": "assets/screenings/caught-stealing.mp4",
+      "poster": "assets/screenings/caught-stealing.jpg",
+      "era": "Blockbuster Wave archive",
+      "aiAssisted": true,
+      "companion": "films/caught-stealing-cinema2025-212/?details=1",
+      "companionLabel": "Read our Caught Stealing review",
+      "edition": "2025-08"
+    }
+  ]
+}
