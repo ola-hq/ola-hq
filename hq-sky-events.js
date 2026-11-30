@@ -1,17 +1,17 @@
 /* Finite sky encounters and the billion-mile event. No saved progress or network writes. */
 (function(root){'use strict';
- const TAU=Math.PI*2,NOVA_DURATION=12000,clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+ const TAU=Math.PI*2,NOVA_DURATION=12000,CONVERGENCE_DURATION=16000,clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
  const smooth=n=>{n=clamp(n);return n*n*(3-2*n)},ease=n=>1-Math.pow(1-clamp(n),3),noise=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
  function createCourier(random=Math.random){
-  let time=0,began=null,next=12000;
+  let time=0,began=null,next=12000,encounter=-1;
   const wait=()=>30000+clamp(Number(random())||0)*20000;
-  const state=()=>({visible:began!==null,progress:began===null?0:clamp((time-began)/16000),nextIn:Math.max(0,next-time)});
-  return {state,step(ms,active=true){if(!active)return state();time+=Math.max(0,Math.min(250,Number(ms)||0));if(began!==null&&time-began>=16000){began=null;next=time+wait()}else if(began===null&&time>=next)began=time;return state()},
+  const state=()=>({visible:began!==null,progress:began===null?0:clamp((time-began)/16000),nextIn:Math.max(0,next-time),encounter:Math.max(0,encounter),variant:Math.max(0,encounter)%2});
+  return {state,step(ms,active=true){if(!active)return state();time+=Math.max(0,Math.min(250,Number(ms)||0));if(began!==null&&time-began>=16000){began=null;next=time+wait()}else if(began===null&&time>=next){began=time;encounter++}return state()},
    catch(){if(began===null)return false;began=null;next=time+wait();return true}};
  }
- function courierPose(width,height,progress){
-  const a=-Math.PI+clamp(progress)*TAU*2,rx=Math.max(20,width*.5-48),ry=Math.max(20,height*.5-65);
-  return {x:width/2+Math.cos(a)*rx,y:height/2+Math.sin(a)*ry,angle:Math.atan2(ry*Math.cos(a),-rx*Math.sin(a))*180/Math.PI,scale:.87+Math.sin(a)*.13};
+ function courierPose(width,height,progress,variant=0){
+  const direction=variant%2?-1:1,a=-Math.PI+direction*clamp(progress)*TAU*2,rx=Math.max(20,width*.5-48),ry=Math.max(20,height*.5-65);
+  return {x:width/2+Math.cos(a)*rx,y:height/2+Math.sin(a)*ry,angle:Math.atan2(direction*ry*Math.cos(a),-direction*rx*Math.sin(a))*180/Math.PI,scale:.87+Math.sin(a)*.13};
  }
  function vesselPose(width,height,time,reduced=false){
   const t=Math.max(0,Number(time)||0)/1000,entry=ease(t/6),loop=smooth(((t-18)%42)/8),wandering=t>18&&((t-18)%42)<8;
@@ -76,24 +76,40 @@
   for(let band=0;band<8;band++){const r=Math.min(w,h)*(.16+band*.045);ctx.globalAlpha=cloud*(.2-band*.018)*state.fade;ctx.strokeStyle=palette[band%5];ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(cx,cy+h*.1,r*1.5,r*.32,-.13+(reduced?0:Math.sin(t*.00015)*.08),0,TAU);ctx.stroke()}
   ctx.restore();return state;
  }
- function createNova(win,{reduced=()=>false,onClose=()=>{}}={}){
+ function convergenceState(elapsed,reduced=false){const t=clamp(Number(elapsed)||0,0,CONVERGENCE_DURATION);return {phase:reduced?'still':t<3500?'gather':t<7000?'ignition':t<12000?'bloom':'homeward',arrival:reduced?1:smooth(t/5000),light:reduced?1:smooth((t-2500)/4500),fade:reduced?1:1-smooth((t-14800)/1200)}}
+ function drawConvergence(ctx,{width:w,height:h,elapsed=0,reduced=false,atlas=null,homeward=null}){
+  if(!ctx||w<=0||h<=0)return;const state=convergenceState(elapsed,reduced),t=reduced?9000:elapsed,cx=w/2,cy=h*.39,r=Math.min(w*.32,h*.23),size=Math.min(160,w*.23,h*.2);
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='#030b19';ctx.fillRect(0,0,w,h);ctx.save();ctx.globalCompositeOperation='screen';
+  for(let i=0;i<180;i++){const x=noise(i)*w,y=noise(i+400)*h;ctx.globalAlpha=(.2+noise(i+600)*.5)*state.fade;ctx.fillStyle=palette[i%5];ctx.beginPath();ctx.arc(x,y,.5+noise(i+800),0,TAU);ctx.fill()}
+  const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(1,r*2));glow.addColorStop(0,'#fff0bfbb');glow.addColorStop(.2,'#a8ffdf66');glow.addColorStop(.6,'#9d8fff25');glow.addColorStop(1,'#9d8fff00');ctx.fillStyle=glow;ctx.globalAlpha=state.light*state.fade;ctx.fillRect(0,0,w,h);
+  for(let i=0;i<4;i++){const angle=i*TAU/4-Math.PI*.75+(1-state.arrival)*1.2,dist=r*(1+(1-state.arrival)*1.4),x=cx+Math.cos(angle)*dist,y=cy+Math.sin(angle)*dist,art=i===3?homeward:atlas;
+   ctx.globalAlpha=state.arrival*state.fade;ctx.strokeStyle=palette[i];ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(cx+(x-cx)*.2,cy+(y-cy)*.7,cx,cy);ctx.stroke();
+   if(art?.complete&&art.naturalWidth){const cell=i===3?art.naturalWidth:art.naturalWidth/3;ctx.drawImage(art,i===3?0:i*cell,0,cell,art.naturalHeight,x-size/2,y-size/2,size,size)}
+  }
+  for(let band=0;band<12;band++){const radius=r*(.22+band*.065),a=reduced?0:t*.00009;ctx.globalAlpha=state.light*(.7-band*.04)*state.fade;ctx.strokeStyle=palette[band%5];ctx.lineWidth=band%3===0?2:1;ctx.beginPath();ctx.ellipse(cx,cy,radius,radius*.38,Math.sin(a+band*.17)*.6,0,TAU);ctx.stroke()}
+  // Visitors become a quiet procession through the shared home current.
+  for(let i=0;i<8;i++){const a=i*TAU/8+(reduced?0:t*.00022),x=cx+Math.cos(a)*r*1.23,y=cy+Math.sin(a)*r*.9;ctx.globalAlpha=state.light*state.fade;ctx.fillStyle=palette[i%5];ctx.save();ctx.translate(x,y);ctx.rotate(a+Math.PI/2);ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(5,6);ctx.lineTo(0,3);ctx.lineTo(-5,6);ctx.closePath();ctx.fill();ctx.restore()}
+  ctx.restore();return state;
+ }
+ function createNova(win,{kind='nova',reduced=()=>false,onClose=()=>{}}={}){
   let scene=null,raf=0,timer=0,began=0,previous=null,atlas=null,homeward=null;
-  const doc=win.document;
+  const doc=win.document,home=kind==='convergence',duration=home?CONVERGENCE_DURATION:NOVA_DURATION,draw=home?drawConvergence:drawNova,stateAt=home?convergenceState:novaState;
   const notify=open=>{if(win.dispatchEvent&&typeof win.CustomEvent==='function')win.dispatchEvent(new win.CustomEvent('ola-stellar-state',{detail:{open}}))};
   function close(){if(!scene)return;win.cancelAnimationFrame(raf);win.clearTimeout(timer);scene.remove();scene=null;doc.body.classList.remove('hq-stellar-open');notify(false);if(previous?.isConnected)previous.focus({preventScroll:true});onClose()}
   function open(){
-   if(scene)return;previous=doc.activeElement;const still=reduced();scene=doc.createElement('dialog');scene.className='hq-stellar-event';scene.setAttribute('aria-labelledby','hq-stellar-title');scene.setAttribute('data-analytics-ignore','');
+   if(scene)return;previous=doc.activeElement;const still=reduced();scene=doc.createElement('dialog');scene.className='hq-stellar-event';scene.dataset.kind=kind;scene.setAttribute('aria-labelledby','hq-stellar-title');scene.setAttribute('data-analytics-ignore','');
    scene.innerHTML='<canvas aria-hidden="true"></canvas><div class="stellar-copy"><p class="stellar-kicker">OLA UNIVERSE / ONE BILLION MILES</p><h2 id="hq-stellar-title">And then,<br>everything.</h2><p class="stellar-home">Still finding our way home.</p></div><button type="button" class="stellar-exit">Return to orbit</button>';
+   if(home)scene.innerHTML='<canvas aria-hidden="true"></canvas><div class="stellar-copy"><p class="stellar-kicker">THE HOME CURRENT / 10:16</p><h2 id="hq-stellar-title">Every wave.<br>One home.</h2><p class="stellar-home">Some dates keep bringing us home.</p></div><button type="button" class="stellar-exit">Return to orbit</button>';
    scene.querySelector('button').addEventListener('click',close);scene.addEventListener('cancel',e=>{e.preventDefault();close()});doc.body.append(scene);scene.showModal();doc.body.classList.add('hq-stellar-open');notify(true);
    const canvas=scene.querySelector('canvas'),ctx=canvas.getContext('2d');
    function resize(){if(!scene)return;const d=Math.min(win.devicePixelRatio||1,1.5);canvas.width=win.innerWidth*d;canvas.height=win.innerHeight*d;ctx?.setTransform(d,0,0,d,0,0)}
    resize();began=win.performance.now();
-   if(typeof win.Image==='function'){const base=new URL('.',doc.querySelector('script[src*="hq-sky-events.js"]').src);atlas=new win.Image();atlas.src=new URL('assets/living-sky-20261127/ola-constellations.webp',base).href;homeward=new win.Image();homeward.src=new URL('assets/living-sky-20261127/ola-homeward.webp',base).href}
-   let last=0;function frame(now){if(!scene)return;if(doc.hidden){close();return}const elapsed=Math.max(0,now-began);if(now-last>=33){last=now;const state=novaState(elapsed,still);scene.dataset.phase=state.phase;drawNova(ctx,{width:win.innerWidth,height:win.innerHeight,elapsed,reduced:still,atlas,homeward})}if(elapsed<NOVA_DURATION&&!still)raf=win.requestAnimationFrame(frame);else if(!still)close()}
-   scene.dataset.phase=still?'still':'gather';drawNova(ctx,{width:win.innerWidth,height:win.innerHeight,reduced:still,atlas,homeward});if(!still)raf=win.requestAnimationFrame(frame);timer=win.setTimeout(close,still?8000:NOVA_DURATION+500);
+   if(typeof win.Image==='function'){const base=new URL('.',doc.querySelector('script[src*="hq-sky-events.js"]').src);atlas=new win.Image();atlas.onload=()=>{if(scene&&still)draw(ctx,{width:win.innerWidth,height:win.innerHeight,reduced:true,atlas,homeward})};atlas.src=new URL('assets/living-sky-20261127/ola-constellations.webp',base).href;homeward=new win.Image();homeward.onload=()=>{if(scene&&still)draw(ctx,{width:win.innerWidth,height:win.innerHeight,reduced:true,atlas,homeward})};homeward.src=new URL('assets/living-sky-20261127/ola-homeward.webp',base).href}
+   let last=0;function frame(now){if(!scene)return;if(doc.hidden){close();return}const elapsed=Math.max(0,now-began);if(now-last>=33){last=now;const state=stateAt(elapsed,still);scene.dataset.phase=state.phase;draw(ctx,{width:win.innerWidth,height:win.innerHeight,elapsed,reduced:still,atlas,homeward})}if(elapsed<duration&&!still)raf=win.requestAnimationFrame(frame);else if(!still)close()}
+   scene.dataset.phase=still?'still':'gather';draw(ctx,{width:win.innerWidth,height:win.innerHeight,reduced:still,atlas,homeward});if(!still)raf=win.requestAnimationFrame(frame);timer=win.setTimeout(close,still?8000:duration+500);
   }
-  win.addEventListener('pagehide',close);doc.addEventListener('visibilitychange',()=>{if(doc.hidden)close()});win.addEventListener('resize',()=>{if(scene){const canvas=scene.querySelector('canvas'),d=Math.min(win.devicePixelRatio||1,1.5),ctx=canvas.getContext('2d');canvas.width=win.innerWidth*d;canvas.height=win.innerHeight*d;ctx?.setTransform(d,0,0,d,0,0);drawNova(ctx,{width:win.innerWidth,height:win.innerHeight,elapsed:win.performance.now()-began,reduced:reduced(),atlas,homeward})}});
+  win.addEventListener('pagehide',close);doc.addEventListener('visibilitychange',()=>{if(doc.hidden)close()});win.addEventListener('resize',()=>{if(scene){const canvas=scene.querySelector('canvas'),d=Math.min(win.devicePixelRatio||1,1.5),ctx=canvas.getContext('2d');canvas.width=win.innerWidth*d;canvas.height=win.innerHeight*d;ctx?.setTransform(d,0,0,d,0,0);draw(ctx,{width:win.innerWidth,height:win.innerHeight,elapsed:win.performance.now()-began,reduced:reduced(),atlas,homeward})}});
   return {open,close,get active(){return !!scene}};
  }
- const api={createCourier,courierPose,vesselPose,novaState,drawNova,createNova,NOVA_DURATION};root.OLASkyEvents=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
+ const api={createCourier,courierPose,vesselPose,novaState,drawNova,convergenceState,drawConvergence,createNova,NOVA_DURATION,CONVERGENCE_DURATION};root.OLASkyEvents=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

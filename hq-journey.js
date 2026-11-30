@@ -17,6 +17,7 @@
   'wave-rider':{title:'The first crossing.',note:'Somewhere between here and what comes next.',kicker:'TWO CURRENTS / ONE HOME',tone:'gold'},
   'ola-voyager':{title:'A place among worlds.',note:'The first vessel remembers your passage.',kicker:'OLA TRANSIT / VESSEL 001',tone:'violet'},
   'deep-space':{title:'A little further from ordinary.',note:'There is always another way home.',kicker:'HOMEWARD / OUR WAVES, ONE HOME',tone:'sea'},
+  convergence:{title:'Every wave. One home.',note:'Some dates keep bringing us home.',kicker:'THE HOME CURRENT / 10:16',tone:'gold'},
   'big-bang':{title:'And then, everything.',note:'A billion miles. Still finding our way home.',kicker:'OLA UNIVERSE / BEYOND THE ODOMETER',tone:'violet'},
   transit:{title:'One day, between worlds.',note:'For now, a glimpse. This is where the journeys began.',kicker:'OLA TRANSIT / FIRST VESSEL',tone:'gold'}
  };
