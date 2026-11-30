@@ -544,7 +544,18 @@
     "slug": "anora-cinema2025-57",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2024-12-19",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/8dg59v",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Modern fairytale with layers, though not fully clear on the “why.”",
     "heartReaction": "It made us feel — sad, confused, and gutted in the best way.",
@@ -700,7 +711,18 @@
     "slug": "nosferatu-cinema2025-59",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2024-12-26",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/8dfQNP",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Respect the history, but this retelling is not everyone’s vibe.",
     "heartReaction": "We were bored, confused, and out the door.",
@@ -2680,13 +2702,14 @@
     "currentClubCard": false,
     "dates": {
       "watched": {
-        "value": "2025-03",
-        "precision": "month",
+        "value": "2025-03-23",
+        "precision": "day",
         "verified": true,
-        "kind": "review-corroborated-amc",
-        "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
-        "verificationMethod": "existing_review_and_matched_amc_month",
-        "capturedAt": "2026-11-26"
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/9dyru5",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "reviewKind": "full-club-review",
@@ -3756,7 +3779,18 @@
     "slug": "fight-or-flight-cinema2025-145",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-05-18",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/9JGclr",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Familiar premise, but carried by solid execution.",
     "heartReaction": "Fun, chaotic action, perfect airplane watch.",
@@ -3995,7 +4029,18 @@
     "slug": "wolf-man-cinema2025-165",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-06-01",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/9SERBx",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Competent thriller, nothing innovative, nothing wasted.",
     "heartReaction": "Fun ride, but won’t stick in memory.",
@@ -4232,7 +4277,18 @@
     "slug": "i-dont-understand-you-cinema2025-168",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-06-06",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/9Vqlkt",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Witty miscommunication chaos, sharp pacing, clever execution.",
     "heartReaction": "Funny, surprising, and just flat-out entertaining.",
@@ -4959,7 +5015,18 @@
     "slug": "28-years-later-cinema2025-177",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-06-20",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/a3Oaez",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Strong story, but messy execution and odd logic.",
     "heartReaction": "Intense, emotional survival tale that redeems the franchise.",
@@ -5114,13 +5181,14 @@
     "currentClubCard": false,
     "dates": {
       "watched": {
-        "value": "2025",
-        "precision": "year",
+        "value": "2025-06-26",
+        "precision": "day",
         "verified": true,
-        "kind": "review-corroborated-amc",
-        "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
-        "verificationMethod": "existing_review_and_matched_amc_year",
-        "capturedAt": "2026-11-26"
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/a8pja7",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "reviewKind": "full-club-review",
@@ -5358,7 +5426,18 @@
     "slug": "the-phoenician-scheme-cinema2025-190",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-07-03",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/acPl0L",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Cool, weird, star-studded, unpredictable, keeps you guessing.",
     "heartReaction": "Too artsy, suffocating outside a theater, hard to connect.",
@@ -6415,13 +6494,14 @@
     "currentClubCard": false,
     "dates": {
       "watched": {
-        "value": "2025-08",
-        "precision": "month",
+        "value": "2025-08-23",
+        "precision": "day",
         "verified": true,
-        "kind": "review-corroborated-amc",
-        "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
-        "verificationMethod": "existing_review_and_matched_amc_month",
-        "capturedAt": "2026-11-26"
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/aQlhax",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "reviewKind": "full-club-review",
@@ -8476,13 +8556,14 @@
     "currentClubCard": false,
     "dates": {
       "watched": {
-        "value": "2025-10",
-        "precision": "month",
+        "value": "2025-10-18",
+        "precision": "day",
         "verified": true,
-        "kind": "review-corroborated-amc",
-        "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
-        "verificationMethod": "existing_review_and_matched_amc_month",
-        "capturedAt": "2026-11-26"
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/bpTvFn",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "reviewKind": "full-club-review",
@@ -8612,7 +8693,18 @@
     "slug": "shelby-oaks-cinema2025-264",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-10-23",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/bt8Mq7",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Good concept, uneven pacing, strong final turn.",
     "heartReaction": "Engaging, surprising, and satisfying when it reveals itself.",
@@ -9850,7 +9942,18 @@
     "slug": "fackham-hall-cinema2025-282",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-12-01",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/bUrL41",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Dumb fun, uneven, but casually enjoyable.",
     "heartReaction": "Stupid highs, stupid lows, still watchable.",
@@ -10459,7 +10562,18 @@
     "slug": "the-spongebob-movie-search-for-squarepants-cinema2025-291",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-12-18",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/c7csaV",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Fine, but uninspired and forgettable.",
     "heartReaction": "Boring, uncomfortable, and not worth revisiting.",
@@ -10587,7 +10701,18 @@
     "slug": "not-without-hope-cinema2025-293",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2025-12-19",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/c8cejt",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "A sobering reminder of nature’s absolute power.",
     "heartReaction": "Uncomfortable, human, and emotionally grounding.",
@@ -11303,7 +11428,18 @@
     "slug": "greenland-2-migration-cinema2025-303",
     "cardEdition": "Blockbuster Wave archive",
     "currentClubCard": false,
-    "dates": {},
+    "dates": {
+      "watched": {
+        "value": "2026-01-09",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/cyuxAD",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
+      }
+    },
     "reviewKind": "full-club-review",
     "brainReaction": "Repetitive, predictable, emotionally thin.",
     "heartReaction": "Solid spectacle with one meaningful character payoff.",
@@ -11785,6 +11921,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-01-18",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/cIDSvx",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "reviewHistory": [
@@ -11938,6 +12084,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-01-22",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/cMh3QL",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "reviewHistory": [
@@ -12010,6 +12166,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-01-22",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/cMhlj1",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "Story focus: grief, memory, and falconry",
@@ -12074,6 +12240,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-01-26",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/cR5SeT",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "reviewHistory": [
@@ -12518,6 +12694,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-01-30",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/cVutut",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "reviewHistory": [
@@ -12734,6 +12920,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-02-10",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/d56q9f",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A familiar journey with warmth along the way",
@@ -12871,6 +13067,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-02-12",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/d6YJ2J",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A decent watch that didn’t always hold me",
@@ -13008,6 +13214,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-02-14",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/d8pHfT",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "Creepy, layered, and it all comes together",
@@ -13364,6 +13580,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-02-24",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/disFbV",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A familiar outbreak with a more personal question underneath",
@@ -13720,6 +13946,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-03-23",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/dEINXt",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A sharp premise with plenty of moral discomfort",
@@ -13930,6 +14166,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-04-05",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/dR2yqd",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A clever survival setup built around solving problems together",
@@ -13994,6 +14240,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-04-05",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/dR2DRD",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A second-chance story that doesn’t quite come together",
@@ -14204,6 +14460,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-04-08",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/dTRNIV",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A strange setup with an interesting power dynamic",
@@ -14414,6 +14680,16 @@
         "precision": "year",
         "source": "Existing card metadata; release year only",
         "verified": false
+      },
+      "watched": {
+        "value": "2026-04-13",
+        "precision": "day",
+        "verified": true,
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/dYf1gj",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "An intriguing setup with a mystery that didn’t connect",
@@ -14752,13 +15028,14 @@
         "verified": false
       },
       "watched": {
-        "value": "2026",
-        "precision": "year",
+        "value": "2026-04-29",
+        "precision": "day",
         "verified": true,
-        "kind": "review-corroborated-amc",
-        "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
-        "verificationMethod": "existing_review_and_matched_amc_year",
-        "capturedAt": "2026-11-26"
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/eaF6z1",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A concert built for the scale of the big screen",
@@ -14820,13 +15097,14 @@
         "verified": false
       },
       "watched": {
-        "value": "2026",
-        "precision": "year",
+        "value": "2026-05-04",
+        "precision": "day",
         "verified": true,
-        "kind": "review-corroborated-amc",
-        "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
-        "verificationMethod": "existing_review_and_matched_amc_year",
-        "capturedAt": "2026-11-26"
+        "kind": "review-corroborated-letterboxd",
+        "source": "https://boxd.it/ef2lJd",
+        "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+        "sourceAccount": "ourpolaroidproj",
+        "capturedAt": "2026-11-29"
       }
     },
     "cardBrainReaction": "A familiar world with a timely new pressure",
