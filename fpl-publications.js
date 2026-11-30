@@ -6,7 +6,7 @@ window.FPL_PUBLICATIONS = {
     "role": "Primary publication",
     "note": "The finished draft magazine: twelve clubs, three models, one board. Preseason projections and creative editorial opinion, preserved in their original sequence. This is a draft-time publication, not live standings.",
     "pdf_path": "https://drive.google.com/file/d/1SyJSZigsKwobm6n6Z3NFRHyN_vpRyJ9N/view",
-    "return_anchor": "guide",
+    "return_anchor": "season-2026",
     "pages": [
       {
         "image": "assets/deeper/fpl26-cover-2026.jpg",

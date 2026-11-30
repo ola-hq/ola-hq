@@ -15,7 +15,7 @@ const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1';
 const STANDINGS_URL = 'https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings';
 const PL_FIXTURES = 'https://fantasy.premierleague.com/api/fixtures/';
 const PL_TEAMS = 'https://fantasy.premierleague.com/api/bootstrap-static/';
-const FIXTURES_LINK = 'https://www.premierleague.com/en/clubs/3/arsenal/fixtures';
+const FIXTURES_LINK = 'https://www.premierleague.com/en/clubs/3/arsenal/matches';
 const VALID_DIRECT = /^https:\/\/(?:www\.)?(?:espn\.com|premierleague\.com|arsenal\.com)\//i;
 
 export {parseMatch,buildSnapshot,parsePremierLeagueFixtures,parseLeague} from '../shared/football-models.mjs';

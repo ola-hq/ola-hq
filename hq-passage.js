@@ -15,7 +15,7 @@
   const exit=document.createElement('button');exit.type='button';exit.className='hq-passage-exit';exit.textContent='×';exit.setAttribute('aria-label','Return to sky');exit.addEventListener('click',close);
   const status=document.createElement('p');status.className='hq-passage-status';status.setAttribute('role','status');status.textContent='A passage between worlds…';
   frame=document.createElement('iframe');frame.title='The OLA vessel and its hidden rooms';frame.referrerPolicy='no-referrer';
-  const url=new URL('labs/lore-preview/passage.html',base);url.searchParams.set('v','20261129-passage2');frame.src=url.href;
+  const url=new URL('labs/lore-preview/passage.html',base);url.searchParams.set('v','20261130-audit1');frame.src=url.href;
   frame.addEventListener('error',()=>{status.textContent='The passage could not open. Return to the sky and try again.'});
   scene.append(status,frame,exit);scene.addEventListener('cancel',e=>{e.preventDefault();close()});
   document.body.append(scene);document.documentElement.classList.add('hq-passage-open');notify(true);scene.showModal();

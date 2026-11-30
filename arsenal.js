@@ -69,7 +69,7 @@ import {refreshMatchday,getJSON} from './football-live.mjs?v=manual-football-1';
       const matchLink = byId('ars-match-centre');
       const direct = safeUrl(next.match_center_url);
       if (matchLink) {
-        matchLink.href = direct || 'https://www.premierleague.com/en/clubs/3/arsenal/fixtures';
+        matchLink.href = direct || 'https://www.premierleague.com/en/clubs/3/arsenal/matches';
         matchLink.textContent = direct ? 'Open match centre ↗' : 'See Arsenal fixtures ↗';
       }
     } catch {
@@ -85,7 +85,7 @@ import {refreshMatchday,getJSON} from './football-live.mjs?v=manual-football-1';
       text('ars-away-name', 'Next opponent');
       text('ars-data-status', 'Unable to read the saved snapshot · official fixtures linked below');
       const link = byId('ars-match-centre');
-      if (link) { link.href = 'https://www.premierleague.com/en/clubs/3/arsenal/fixtures'; link.textContent = 'See official fixtures ↗'; }
+      if (link) { link.href = 'https://www.premierleague.com/en/clubs/3/arsenal/matches'; link.textContent = 'See official fixtures ↗'; }
     }
   }
 
