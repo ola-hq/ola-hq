@@ -45,7 +45,7 @@ async function openCabin(){
  closeScene();if(!cabin.open)openDialog(cabin);layoutCabin({chair:.36,bar:.08,window:.75}[lastSecret]);
  const revision=sceneRevision;sceneStatus(artReady?'':'Preparing the cabin…');
  const ready=await prepareArt();if(revision!==sceneRevision||!cabin.open)return;
- sceneStatus(ready?'':'The cabin artwork could not load. Return to the sky and try again.');if(ready)subtitle('Every world leaves a little of itself behind.');
+ sceneStatus(ready?'':'The cabin artwork could not load. Return to the sky and try again.');if(ready)subtitle('Every world leaves a little of itself behind.','Swipe or drag to explore. Select an object to look closer.');
 }
 
 function openStar(){if(cabin.open){subtitle('26','Some numbers keep bringing us home.');$('#map-star').classList.add('is-noticed');setTimeout(()=>$('#map-star').classList.remove('is-noticed'),2200)}else toast('26 — Some numbers keep bringing us home.','#d6eee5')}

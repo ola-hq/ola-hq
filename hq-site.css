@@ -1,0 +1,27 @@
+/* The public HQ reading rooms share the sky, ocean and warm-paper palette. */
+.hq-reading-page{--ink:#f4ecda;--muted:#c0ced8;--gold:#e2c58e;--line:#d9c39430;--teal:#e2c58e;--white:#fffaf0;--paper:#0b1728;color-scheme:dark;background:#0b1728;color:var(--ink);isolation:isolate;min-height:100svh}
+.hq-reading-page::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#07132333,#091628e8 82%),radial-gradient(ellipse at 86% 12%,#61708b33,transparent 58%),url('assets/entrances/hq-great-wave-night-20261125.webp') center bottom/cover;opacity:.72}
+.hq-reading-page header,.hq-reading-page footer{background:#0a1629d9;border-color:var(--line)}
+.hq-reading-page header{flex-wrap:wrap;gap:16px 28px}
+.hq-reading-page nav{gap:6px 22px;align-items:center}
+.hq-reading-page nav a,.hq-reading-page footer a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.hq-reading-page .globe-lockup strong,.hq-reading-page .globe-lockup .wordmark-text>span{color:var(--ink)}
+.hq-reading-page .eyebrow{color:var(--gold);font-size:12px}
+.hq-reading-page main{padding-block:clamp(40px,7vw,84px);min-width:0}
+.hq-reading-page main>h1{max-width:16ch;text-wrap:balance}
+.hq-reading-page .long-copy{max-width:820px;padding:clamp(22px,4vw,44px);margin-top:40px;border:1px solid var(--line);border-radius:20px;background:#0b192be8}
+.hq-reading-page .long-copy h2:first-child{margin-top:0}
+.hq-reading-page .long-copy p{max-width:66ch}
+.hq-reading-page .shelf{background:#0d1c2ee8;border-color:var(--line);padding:28px;box-shadow:0 18px 44px #0002}
+.hq-reading-page .button{background:var(--gold);color:#101e30;min-height:44px}
+.hq-reading-page .button.secondary{background:transparent;color:var(--gold);border-color:#e2c58e80}
+.hq-reading-page .tool{--ink:#172c3d;--muted:#58666b;--paper:#f5f0e6;--line:#d5d5c8;--teal:#172c3d;color:var(--ink);color-scheme:light;background:var(--white)}
+.hq-reading-page .tool .eyebrow{color:#66522c}
+.hq-reading-page .tool .button{background:#172c3d;color:#fffaf0}
+.hq-reading-page .tool .button.secondary{background:transparent;color:#172c3d;border-color:#9a7c45}
+.hq-reading-page a:focus-visible,.hq-reading-page button:focus-visible,.hq-reading-page summary:focus-visible{outline:3px solid #e2c58e;outline-offset:4px;box-shadow:0 0 0 2px #0b1728}
+.hq-reading-page footer{align-items:center;color:var(--muted);font-size:14px}
+@media(max-width:760px){.hq-reading-page header{padding-block:18px}.hq-reading-page main{padding-inline:20px}.hq-reading-page .long-copy{padding:24px 20px}.hq-reading-page nav a{font-size:14px}.hq-reading-page .globe-lockup>img{width:48px;height:48px}.hq-reading-page .globe-lockup strong{font-size:28px}.hq-reading-page .lead{font-size:18px}.hq-reading-page footer{gap:8px 24px}}
+@media(prefers-reduced-motion:reduce){.hq-reading-page{scroll-behavior:auto}}
+
+.hq-reading-page .tools-tile-description,.hq-reading-page .tools-tile-action{font-size:14px;line-height:1.5}

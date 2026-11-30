@@ -5,8 +5,8 @@ if(new URL(location.href).searchParams.get('olaPortalPreview')==='1')return;
 const base=new URL('.',document.currentScript.src),assets=new URL('assets/portal-interiors-20261125/',base),motion=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
 const keys=['la-ola','cinema','polaroid','wave26','fpl','simulation','gdb','arsenal','academy','offbrand','willpwr','wu-wei','homebase','capybara','collectibles'];
 let mode='full';try{const saved=localStorage.getItem('ola-portal-motion');if(['full','gentle','system'].includes(saved))mode=saved}catch{}
-const reducedEffects=()=>mode==='gentle'||(mode==='system'&&motion.matches);
-let hoverFrame=0,activePeekArt=null,pressControllers=[],overlay=null,fxFrame=0,busy=false,run=0,fallbackTimer=0;
+const reducedEffects=()=>motion.matches||mode==='gentle';
+let focusTimer=0,hoverFrame=0,activePeekArt=null,pressControllers=[],overlay=null,fxFrame=0,busy=false,run=0,fallbackTimer=0;
 const origins=new WeakMap(),scenes=new WeakMap(),loaded=new Map();
 const publicPages={'la-ola':'la-ola-de-amor/',cinema:'la-ola-cinema-club/',polaroid:'our-polaroid-project/',wave26:'wave-26.html',fpl:'fpl-wave.html',simulation:'simulation-wave/',collectibles:'collectibles/',gdb:'gdb-university/',arsenal:'arsenal-wave.html',offbrand:'offbrand-wave.html',willpwr:'willpwr-wave.html','wu-wei':'wu-wei-wave.html',capybara:'capybara-wave.html',deeper:'more-waves.html'};
 const peekEntries=[];let peekStage=null,parkPeek=null,movePeek=null,livePage=null;
@@ -28,7 +28,7 @@ ctx.globalAlpha=.65*strength;ctx.lineWidth=.8;ctx.strokeStyle='#ffdf9b';for(let 
 
 function stopHover(){document.querySelectorAll('.ola-portal-art.is-peeking').forEach(a=>a.classList.remove('is-peeking'));activePeekArt=null;movePeek=null;cancelAnimationFrame(hoverFrame);dropPage();parkPeek?.();parkPeek=null;if(peekStage)peekStage.hidden=true;document.querySelectorAll('.ola-peek-lens').forEach(e=>e.style.opacity=0);document.querySelectorAll('.ola-peek-canvas').forEach(c=>c.getContext('2d').clearRect(0,0,c.width,c.height))}
 const cards=document.querySelectorAll('.world-entrances a.room,.academy-card-door,.world-card,.deeper-waves-invitation[data-hq-portal]');
-cards.forEach(b=>{const img=b.querySelector('img');if(!img)return;const deeper=b.getAttribute?.('data-hq-portal')==='deeper';const name=img.getAttribute('src').split(/[?#]/)[0].split('/').pop().replace(/\.jpg$/,'');const i=keys.indexOf(name==='arsenal-academy-clubhouse'?'academy':name);if(i<0&&!deeper)return;const scene=deeper?{file:'deeper-destination.webp',mobileFile:'deeper-destination-mobile.webp',aspect:1333/926,cols:1,rows:1,col:0,row:0,position:'0% 0%'}:sceneFor(i);scenes.set(b,scene);b.classList.add('ola-portal-card');b.closest?.('.room')?.classList.add('ola-portal-card');
+cards.forEach(b=>{const img=b.querySelector('img');if(!img)return;const deeper=b.getAttribute?.('data-hq-portal')==='deeper';const name=img.getAttribute('src').split(/[?#]/)[0].split('/').pop().replace(/\.jpg$/,'');const i=keys.indexOf(name==='arsenal-academy-clubhouse'?'academy':name.startsWith('collectibles-storefront-')?'collectibles':name);if(i<0&&!deeper)return;const scene=deeper?{file:'deeper-destination.webp',mobileFile:'deeper-destination-mobile.webp',aspect:1333/926,cols:1,rows:1,col:0,row:0,position:'0% 0%'}:sceneFor(i);scenes.set(b,scene);b.classList.add('ola-portal-card');b.closest?.('.room')?.classList.add('ola-portal-card');
 let art=deeper?img.closest('.deeper-portal-visual'):img.closest('.visual');if(!art){art=document.createElement('span');art.className='ola-portal-art';img.before(art);art.append(img)}art.classList.add('ola-portal-art');img.draggable=false;
 const lens=document.createElement('span');lens.className='ola-peek-lens';lens.setAttribute('aria-hidden','true');const c=document.createElement('canvas');c.className='ola-peek-canvas';c.setAttribute('aria-hidden','true');art.append(lens,c);let point={x:0,y:0};
 let touchPeek=false,peekHalf=95,paintPeek=null,cursor={x:0,y:0};
@@ -41,10 +41,12 @@ art.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fine.matches
 pressControllers.push(window.OLAPressPeek.attach(art,b,{start:e=>beginPeek(e,true),move:followPress,stop:stopHover}));
 
 b.addEventListener('keydown',()=>origins.delete(b));
+b.addEventListener('focus',()=>{if(!b.matches?.(':focus-visible'))return;b.scrollIntoView({block:'center',behavior:'instant'});clearTimeout(focusTimer);focusTimer=setTimeout(()=>{if(document.activeElement!==b)return;const r=art.getBoundingClientRect();beginPeek({clientX:r.x+r.width/2,clientY:r.y+r.height/2},false)},120)});
+b.addEventListener('blur',()=>{clearTimeout(focusTimer);stopHover()});
 b.addEventListener('pointerdown',e=>{origins.set(b,{x:e.clientX,y:e.clientY});preload(scene);preload(arrivalScene(scene))},{passive:true});
 });
 function cancelPeeks(){pressControllers.forEach(p=>p.cancel());stopHover()}
-function reset(){run++;clearTimeout(fallbackTimer);overlay?.getAnimations?.({subtree:true}).forEach(a=>a.cancel());overlay?.remove();overlay=null;busy=false;cancelAnimationFrame(fxFrame);cancelPeeks()}
+function reset(){clearTimeout(focusTimer);run++;clearTimeout(fallbackTimer);overlay?.getAnimations?.({subtree:true}).forEach(a=>a.cancel());overlay?.remove();overlay=null;busy=false;cancelAnimationFrame(fxFrame);cancelPeeks()}
 function enter(card,navigate){if(busy)return;const mapped=scenes.get(card),scene=mapped&&arrivalScene(mapped);if(!scene||card.target==='_blank'){navigate();return}busy=true;window.OLASound?.portal();const token=++run;const image=card.querySelector('img'),r=image.getBoundingClientRect(),last=origins.get(card),x=Math.max(0,Math.min(innerWidth,last?.x??r.x+r.width/2)),y=Math.max(0,Math.min(innerHeight,last?.y??r.y+r.height/2));cancelPeeks();
 const isCinema=image.getAttribute('src').includes('/cinema.jpg'),duration=reducedEffects()?180:isCinema?750:2000,extent=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+30;
 let done=false;function finish(){if(done||token!==run)return;done=true;try{navigate()}finally{reset()}}
