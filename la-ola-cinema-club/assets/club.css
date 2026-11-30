@@ -168,3 +168,9 @@ body[data-film-id] .ocean-motion-control{position:static;inset:auto;min-height:4
 
 /* Keep the four primary destinations inside a 320px phone without shrinking tap height. */
 @media(max-width:360px){.site-nav{gap:2px;justify-content:space-between}.site-nav>a,.nav-group>summary{padding-inline:7px;min-height:44px}.recaps-world .site-nav a{padding-inline:7px}}
+
+/* Cinema87: clearer ocean glass and a restrained desktop light around perfect scores. */
+.film-grid>.film-card{background:linear-gradient(135deg,#152a4373,#0b162966);backdrop-filter:blur(3px);box-shadow:0 8px 24px #0002}
+@keyframes club-perfect-glow-desktop{0%,100%{box-shadow:0 0 5px #e9bf6d40,0 0 13px #e9bf6d14}50%{box-shadow:0 0 10px #ffdc9866,0 0 26px #e9bf6d26}}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){.perfect-score.film-art-frame:after{border-color:#edcf8eb3;box-shadow:0 0 5px #e9bf6d40,0 0 13px #e9bf6d14}.perfect-score.is-in-view.film-art-frame:after{animation-name:club-perfect-glow-desktop}.ola-card-immersive[data-theme=cinema][open][data-perfect=true] .ola-physical-card:after{inset:-2px;border-width:1px;border-color:#edcf8eb3;box-shadow:0 0 7px #e9bf6d4d,0 0 22px #e9bf6d1f;animation-name:club-perfect-glow-desktop}}
+@media(prefers-reduced-motion:reduce){.perfect-score.is-in-view.film-art-frame:after,.ola-card-immersive[data-theme=cinema][open][data-perfect=true] .ola-physical-card:after{animation:none}}
