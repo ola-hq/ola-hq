@@ -1,32 +1,29 @@
-name: Check isolated OLA lore study
+name: Check OLA passage and archived lore study
 on:
   pull_request:
     paths:
       - 'labs/lore-preview/**'
+      - 'hq-passage.js'
+      - 'hq-sky-events.js'
+      - 'scripts/hq-passage.test.cjs'
+      - 'scripts/hq-sky-events.test.cjs'
       - '.github/workflows/lore-preview.yml'
 permissions:
   contents: read
 jobs:
-  preview:
+  passage:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      LORE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      LORE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      # The cabin is integrated with HQ now. Its runtime tests need the actual
+      # landing modules; the retired isolated-study file whitelist is no longer
+      # the scope contract for a full-site production change.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
-          sparse-checkout: labs/lore-preview
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check timing, hidden-room semantics, verified returns and isolated scope
-        run: node --test labs/lore-preview/lore-core.test.cjs
-      - name: Upload the standalone sample
-        uses: actions/upload-artifact@v4
-        with:
-          name: OLA-HQ-hidden-currents-preview
-          path: preview-dist/
-          retention-days: 30
+      - name: Verify production passage, courier and archived study behavior
+        run: node --test scripts/hq-passage.test.cjs scripts/hq-sky-events.test.cjs labs/lore-preview/lore-core.test.cjs
