@@ -1,7 +1,7 @@
 /* Finite sky encounters and the billion-mile event. No saved progress or network writes. */
 (function(root){'use strict';
  const TAU=Math.PI*2,NOVA_DURATION=12000,clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
- const smooth=n=>{n=clamp(n);return n*n*(3-2*n)},ease=n=>1-Math.pow(1-clamp(n),3);
+ const smooth=n=>{n=clamp(n);return n*n*(3-2*n)},ease=n=>1-Math.pow(1-clamp(n),3),noise=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
  function createCourier(random=Math.random){
   let time=0,began=null,next=12000;
   const wait=()=>30000+clamp(Number(random())||0)*20000;
@@ -19,7 +19,7 @@
  }
  function novaState(elapsed,reduced=false){
   const t=clamp(Number(elapsed)||0,0,NOVA_DURATION),p=t/NOVA_DURATION;
-  return {progress:p,phase:reduced?'still':t<2200?'gather':t<3700?'ignition':t<8500?'bloom':'homeward',collapse:smooth(t/2400),blast:ease((t-2400)/4300),nebula:smooth((t-3900)/3200),returning:smooth((t-8200)/3200),fade:1-smooth((t-11200)/800)};
+  return {progress:p,phase:reduced?'still':t<2200?'gather':t<6000?'ignition':t<9500?'bloom':'homeward',collapse:smooth(t/2400),blast:ease((t-2400)/4300),nebula:smooth((t-3900)/3200),returning:smooth((t-8800)/2600),fade:1-smooth((t-11200)/800)};
  }
  const palette=['#85fff1','#b6a0ff','#ffbcdf','#f8d99a','#b5dfff'];
  function drawNova(ctx,{width:w,height:h,elapsed=0,reduced=false,atlas=null,homeward=null}){
@@ -30,12 +30,12 @@
   // Large, soft nebula fields grow behind the stellar ejecta.
   for(let i=0;i<9;i++){
    const a=i*2.399963+(reduced?0:t*.000025),r=reach*(.15+i%3*.12),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.6;
-   const g=ctx.createRadialGradient(x,y,0,x,y,reach*(.26+i%2*.1));g.addColorStop(0,palette[i%5]+'55');g.addColorStop(.4,palette[i%5]+'20');g.addColorStop(1,palette[i%5]+'00');
-   ctx.globalAlpha=cloud*state.fade;ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+   const radius=reach*(.26+i%2*.1),g=ctx.createRadialGradient(x,y,0,x,y,radius);g.addColorStop(0,palette[i%5]+'99');g.addColorStop(.4,palette[i%5]+'40');g.addColorStop(1,palette[i%5]+'00');
+   ctx.globalAlpha=cloud*state.fade;ctx.fillStyle=g;ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
   }
   // Stars first fall inward, then become a deep, expanding tunnel.
   for(let i=0;i<300;i++){
-   const seed=(i*.61803398875)%1,a=i*2.399963+(reduced?0:t*.000016),r=reach*(.08+seed);
+   const seed=noise(i),a=noise(i+1000)*TAU+(reduced?0:t*.000016),r=reach*(.08+seed);
    let radius=r;if(!reduced){radius=t<2400?r*(1-state.collapse)+8:((r+Math.max(0,t-2800)*(.015+seed*.05))%(reach*1.2))}
    const x=cx+Math.cos(a)*radius,y=cy+Math.sin(a)*radius*.8,tail=!reduced&&t>2800?Math.min(70,Math.max(0,t-2800)*.006)*(1-state.returning*.7):0;
    ctx.globalAlpha=(.22+seed*.65)*state.fade;ctx.strokeStyle=palette[i%5];ctx.fillStyle=i%5?'#cce8f5':'#fff1cf';ctx.lineWidth=.6+seed;
@@ -50,19 +50,26 @@
     if(art?.complete&&art.naturalWidth){const cell=i===3?art.naturalWidth:art.naturalWidth/3;ctx.drawImage(art,i===3?0:i*cell,0,cell,art.naturalHeight,cx+Math.cos(angle)*r-size/2,cy+Math.sin(angle)*r-size/2,size,size)}
    }
    // Continuous ignition bloom: one rise and release, without repeated flashing.
-   const ignite=Math.sin(clamp((t-1800)/2200)*Math.PI),core=t<2700?18+state.collapse*48:40+state.blast*reach;
-   if(ignite>0){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(1,core));g.addColorStop(0,'#fff9e9');g.addColorStop(.07,'#fff0cddd');g.addColorStop(.3,'#9df8ed77');g.addColorStop(1,'#c2a1ff00');ctx.globalAlpha=ignite;ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
+   const ignite=Math.sin(clamp((t-1800)/4500)*Math.PI),core=reach*(.12+state.blast*.95);
+   if(ignite>0){
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(1,core));g.addColorStop(0,'#fffdf4');g.addColorStop(.045,'#fff7df');g.addColorStop(.15,'#ffe4b7dd');g.addColorStop(.4,'#83fff08a');g.addColorStop(.72,'#b69aff38');g.addColorStop(1,'#c2a1ff00');ctx.globalAlpha=ignite;ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    const flare=ctx.createLinearGradient(0,cy,w,cy);flare.addColorStop(0,'#8affef00');flare.addColorStop(.35,'#9dfff56a');flare.addColorStop(.5,'#fffdf5');flare.addColorStop(.65,'#b49aff6a');flare.addColorStop(1,'#b49aff00');ctx.fillStyle=flare;ctx.globalAlpha=ignite*.8;ctx.fillRect(0,cy-2,w,4);ctx.globalAlpha=ignite*.18;ctx.fillRect(0,cy-12,w,24);
+    for(let i=0;i<56;i++){const a=noise(i+2000)*TAU,r=reach*(.14+state.blast*.85)*(.35+noise(i+3000)*.8);ctx.strokeStyle=palette[i%5];ctx.globalAlpha=ignite*(.08+noise(i+4000)*.25);ctx.lineWidth=.8+noise(i+5000)*2;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*25,cy+Math.sin(a)*25);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.75);ctx.stroke()}
+    // Separate expanding plumes give the blast volume rather than a flat particle ring.
+    for(let i=0;i<14;i++){const a=noise(i+6000)*TAU,r=reach*state.blast*(.15+noise(i+7000)*.5),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.72,radius=reach*(.08+noise(i+8000)*.12);const plume=ctx.createRadialGradient(x,y,0,x,y,radius);plume.addColorStop(0,palette[i%5]+'c0');plume.addColorStop(.35,palette[i%5]+'70');plume.addColorStop(1,palette[i%5]+'00');ctx.globalAlpha=ignite*.5;ctx.fillStyle=plume;ctx.fillRect(x-radius,y-radius,radius*2,radius*2)}
+   }
    // A hot accretion disc gathers before the detonation.
    for(let i=0;i<7;i++){const radius=26+i*15+(1-state.collapse)*Math.min(w,h)*.2;ctx.globalAlpha=(1-state.blast)*.5*state.fade;ctx.strokeStyle=palette[i%5];ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(cx,cy,radius,radius*.26,-.25,0,TAU);ctx.stroke()}
    if(t>2400){
     const burst=clamp((t-2400)/5800);
-    for(let i=0;i<640;i++){
-     const seed=(i*.754877666)%1,a=i*2.399963,r=Math.pow(burst,.66)*reach*(.2+seed*1.5),warp=Math.sin(a*3+burst*2)*reach*.035*burst;
+    for(let i=0;i<900;i++){
+     const seed=noise(i+9000),a=noise(i+10000)*TAU,r=Math.pow(burst,.66)*reach*(.2+seed*1.5),warp=Math.sin(a*3+burst*2)*reach*.035*burst;
      const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.7+warp;
-     ctx.globalAlpha=Math.sin(Math.PI*burst)*(.24+seed*.65)*state.fade;ctx.strokeStyle=palette[i%5];ctx.lineWidth=.5+(i%3)*.5;
-     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(a)*(8+seed*42)*burst,y-Math.sin(a)*(8+seed*42)*burst*.7);ctx.stroke();
+     ctx.globalAlpha=Math.sin(Math.PI*burst)*(.45+seed*.55)*state.fade;ctx.strokeStyle=palette[i%5];ctx.lineWidth=.7+(i%3)*.8;
+     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(a)*(20+seed*95)*burst,y-Math.sin(a)*(20+seed*95)*burst*.7);ctx.stroke();
+     if(i%7===0){ctx.fillStyle=palette[i%5];ctx.beginPath();ctx.arc(x,y,1+seed*2.5,0,TAU);ctx.fill()}
     }
-    for(let ring=0;ring<5;ring++){const p=clamp((t-2600-ring*180)/5200),r=ease(p)*reach*1.4;ctx.globalAlpha=Math.sin(Math.PI*p)*(.5-ring*.065);ctx.strokeStyle=palette[ring];ctx.lineWidth=1+(1-p)*4;ctx.beginPath();ctx.ellipse(cx,cy,Math.max(.1,r),Math.max(.1,r*(.32+ring*.06)),-.18,0,TAU);ctx.stroke()}
+    for(let ring=0;ring<5;ring++){const p=clamp((t-2600-ring*180)/5200),r=ease(p)*reach*1.4;ctx.globalAlpha=Math.sin(Math.PI*p)*(.8-ring*.09);ctx.strokeStyle=palette[ring];ctx.lineWidth=1+(1-p)*9;ctx.beginPath();ctx.ellipse(cx,cy,Math.max(.1,r),Math.max(.1,r*(.32+ring*.06)),-.18,0,TAU);ctx.stroke()}
    }
   }
   // A slow wave horizon remains after the shockwave clears.
