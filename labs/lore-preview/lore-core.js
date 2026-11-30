@@ -12,11 +12,12 @@ const worlds={
 };
 function unit(random){const n=Number(random());return Number.isFinite(n)?Math.max(0,Math.min(.999999999,n)):0}
 function delay(random=Math.random){return 10000+Math.floor(unit(random)*30001)}
-function createFlyby(random=Math.random){
- let time=0,next=delay(random),began=null,held=false;
- function state(){return {visible:began!==null,progress:began===null?0:Math.min(1,(time-began)/2000),held,nextIn:Math.max(0,next-time)}}
+function createFlyby(random=Math.random,{duration=2000,initialDelay}={}){
+ const length=Number.isFinite(duration)?Math.max(2000,Math.min(14000,duration)):2000;
+ let time=0,next=Number.isFinite(initialDelay)?Math.max(0,initialDelay):delay(random),began=null,held=false;
+ function state(){return {visible:began!==null,progress:began===null?0:Math.min(1,(time-began)/length),held,nextIn:Math.max(0,next-time)}}
  return {
-  step(ms,active=true){if(!active||held)return state();time+=Math.max(0,Math.min(1000,Number(ms)||0));if(began!==null&&time-began>=2000)began=null;if(time>=next){began=time;next=time+delay(random)}return state()},
+  step(ms,active=true){if(!active||held)return state();time+=Math.max(0,Math.min(1000,Number(ms)||0));if(began!==null&&time-began>=length)began=null;if(time>=next){began=time;next=time+Math.max(length+4000,delay(random))}return state()},
   hold(on){held=!!on;return state()},
   summon(){began=time;next=time+delay(random);return state()},
   state

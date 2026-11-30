@@ -10,7 +10,7 @@ test('all 15 worlds have matching artwork in website and app without losing comm
   assert.equal((deeper.match(/<h2(?: id="academy-card-title")?>/g)||[]).length,9);
   assert.equal((app.match(/class="world-card portal-card"/g)||[]).length,15);
   for(const key of ['la-ola','cinema','polaroid','wave26','fpl','collectibles','simulation','gdb','arsenal','offbrand','willpwr','wu-wei','homebase','capybara']) {
-    const path='assets/portals-20261124/'+key+'.jpg';
+    const path='assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
     assert.ok((home+deeper).includes(path),key+' website art'); assert.ok(app.includes('../'+path),key+' app art');
     assert.ok(existsSync(new URL('../'+path,import.meta.url)),key+' local asset');
   }
