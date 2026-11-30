@@ -10,10 +10,11 @@ const still=document.createElement('img');still.className='ocean-still';still.al
 const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload='none';video.className='living-ocean';video.setAttribute('aria-hidden','true');video.dataset.analyticsIgnore='';video.tabIndex=-1;
 canvas.append(still,video);
 let source='',variant='',seam=false;
-const button=document.createElement('button');button.type='button';button.className='ocean-motion-control';button.dataset.world='cinema-ocean-motion';button.textContent='Play ocean motion';
+const button=document.createElement('button');button.type='button';button.className='ocean-motion-control';button.dataset.world='cinema-ocean-motion';setMotionLabel('Play ocean motion');
+function setMotionLabel(label){button.setAttribute('aria-label',label);button.title=label;let image=button.querySelector('img');if(!image){image=document.createElement('img');image.src=new URL('assets/la-ola-wave-banner-v3.webp',base).href;image.alt='';button.append(image);}let caption=button.querySelector('span');if(!caption){caption=document.createElement('span');caption.className='motion-control-label';button.append(caption);}caption.textContent=label;}
 if(world){document.body.classList.add('living-cinema');document.body.dataset.oceanArtwork=originalWallpaper?'original':'living';document.body.prepend(canvas);(document.body.dataset.filmId?document.querySelector('.site-footer')||document.body:document.body).append(button);}
-function stop(){video.pause();canvas.classList.remove('ocean-playing');button.disabled=Boolean(constrained());button.textContent=constrained()?'Motion off':'Play ocean motion';button.setAttribute('aria-pressed','false');}
-async function play(){if(!livingBackground||constrained()||paused||document.hidden){stop();return;}if(video.getAttribute('src')!==source)video.src=source;try{await video.play();if(paused||constrained()||document.hidden){stop();return;}canvas.classList.add('ocean-playing');button.disabled=false;button.textContent='Pause ocean motion';button.setAttribute('aria-pressed','true');}catch{stop();}}
+function stop(){video.pause();canvas.classList.remove('ocean-playing');button.disabled=Boolean(constrained());setMotionLabel(constrained()?'Ocean motion off — reduced motion or data saving':'Play ocean motion');button.setAttribute('aria-pressed','false');}
+async function play(){if(!livingBackground||constrained()||paused||document.hidden){stop();return;}if(video.getAttribute('src')!==source)video.src=source;try{await video.play();if(paused||constrained()||document.hidden){stop();return;}canvas.classList.add('ocean-playing');button.disabled=false;setMotionLabel('Pause ocean motion');button.setAttribute('aria-pressed','true');}catch{stop();}}
 function layout(){
  const header=document.querySelector('.site-header');const headerBottom=header?header.offsetTop+header.offsetHeight:160;
  // Anchor the intact scene below review navigation. The non-sticky main origin
@@ -58,4 +59,4 @@ function entrance({manual=false}={}){
 }
 const replay=document.createElement('button');replay.type='button';replay.className='entrance-replay';replay.textContent='Replay cinema entrance';replay.onclick=()=>entrance({manual:true});(document.querySelector('.site-footer')||document.body).append(replay);
 if(!seen&&!constrained()&&!paused)entrance();
-if(livingBackground){if(!constrained()&&!paused)play();else stop();}else if(world){button.textContent=constrained()?'Motion off':'Play ocean motion';button.disabled=Boolean(constrained());}
+if(livingBackground){if(!constrained()&&!paused)play();else stop();}else if(world){setMotionLabel(constrained()?'Ocean motion off — reduced motion or data saving':'Play ocean motion');button.disabled=Boolean(constrained());}

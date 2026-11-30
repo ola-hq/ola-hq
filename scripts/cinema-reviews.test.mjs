@@ -18,7 +18,7 @@ test('all236film records have their recovered authentic full reviews',()=>{
 });
 test('every published review page contains all narrative paragraphs and both full reactions',()=>{
  for(const row of coverage.reviews){const f=films.find(f=>f.id===row.filmId),page=readFileSync('la-ola-cinema-club/films/'+f.slug+'/index.html','utf8');assert.equal(page.split('data-full-review="'+f.id+'"').length,2,f.title+' exactly one full narrative');for(const paragraph of f.review.split('\n\n'))assert.ok(page.includes('<p>'+escape(paragraph)+'</p>'),f.title);for(const field of ['brainReaction','heartReaction'])if(f[field])assert.ok(page.includes('<p>'+escape(f[field])+'</p>'),f.title);assert.ok(!page.includes('Review coming soon'),f.title);}
- assert.match(readFileSync('la-ola-cinema-club/reviews/index.html','utf8'),/236 full Club reviews, with 236 films/);
+ assert.match(readFileSync('la-ola-cinema-club/reviews/index.html','utf8'),/236 films we’ve reviewed/);
 });
 test('all original ratings, film identities and diary positions stay intact while review fields are populated',()=>{
  const allowedReview=['review','reviewKind','reviewStatus','reviewHistory','reviewPublication','brainReaction','heartReaction','cardBrainReaction','cardHeartReaction'];
