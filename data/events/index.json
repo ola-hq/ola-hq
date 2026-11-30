@@ -10273,6 +10273,476 @@
         ]
       },
       "manifest": "data/events/dreamstate-2023.json"
+    },
+    {
+      "id": "loose-frames",
+      "title": "Loose Frames",
+      "route": "our-polaroid-project/events/loose-frames/",
+      "year": null,
+      "date": null,
+      "dateStart": null,
+      "dateEnd": null,
+      "datePrecision": "UNKNOWN",
+      "dateLabel": "Dates unconfirmed",
+      "location": "",
+      "description": "The people, the little nights, and the frames between the dates. A few photographs that deserve a place of their own.",
+      "searchTerms": [
+        "Miscellaneous",
+        "Loose Frames",
+        "Undated instant photographs"
+      ],
+      "coverId": "loose-frames-7e8e034f447b90179d68",
+      "secondaryCoverId": "loose-frames-b6f838f3293dd063cfec",
+      "photoCount": 20,
+      "publicationStatus": "approved",
+      "photos": [
+        {
+          "id": "loose-frames-7e8e034f447b90179d68",
+          "order": 1,
+          "frameNumber": 1,
+          "caption": "Loose Frames · Frame 01",
+          "originalFilename": "loose-frames-7e8e034f447b90179d68.jpg",
+          "width": 426,
+          "height": 664,
+          "thumbnail": "our-polaroid-project/events/loose-frames/photos/loose-frames-7e8e034f447b90179d68.jpg",
+          "display": "our-polaroid-project/events/loose-frames/photos/loose-frames-7e8e034f447b90179d68.jpg",
+          "download": "our-polaroid-project/events/loose-frames/photos/loose-frames-7e8e034f447b90179d68.jpg",
+          "downloadLabel": "Download JPEG (672 px)",
+          "inlineLabel": "Open JPEG to save",
+          "publicationStatus": "approved"
+        }
+      ],
+      "packages": [
+        {
+          "url": "our-polaroid-project/events/loose-frames/downloads/loose-frames.zip",
+          "filename": "loose-frames.zip",
+          "label": "Album JPEGs · 672 px display copies",
+          "bytes": 1020071,
+          "publicationStatus": "approved"
+        }
+      ],
+      "archive": false,
+      "gallery": {
+        "eyebrow": "OUR POLAROID WAVE · BETWEEN THE DATES",
+        "heading": "Loose Frames",
+        "emphasis": "No calendar needed.",
+        "coverLabel": "Loose Frames",
+        "collectionLabel": "photographs",
+        "gridLabel": "Loose Frames photographs",
+        "downloadHint": "On iPhone, open a JPEG and touch and hold to save it to Photos.",
+        "downloadsHeading": "Keep the photographs.",
+        "downloadsDescription": "The album ZIP contains the same photographs shown here.",
+        "related": [
+          {
+            "href": "our-polaroid-project/events/",
+            "label": "All events"
+          }
+        ]
+      },
+      "manifest": "data/events/loose-frames.json"
+    },
+    {
+      "id": "aliyah-martin-wedding",
+      "title": "Aliyah & Martin · The Wedding",
+      "route": "our-polaroid-project/events/aliyah-martin-wedding/",
+      "year": 2025,
+      "date": null,
+      "dateStart": null,
+      "dateEnd": null,
+      "datePrecision": "YEAR",
+      "dateLabel": "2025 · print dated 07.11.25",
+      "location": "",
+      "description": "The portraits before it all, the first dance, and the people who made the celebration. A wedding kept in little frames.",
+      "searchTerms": [
+        "Aliyah",
+        "Martin",
+        "Sanchez",
+        "Wedding"
+      ],
+      "coverId": "aliyah-martin-wedding-e5d88fa330f9003f2a7b",
+      "secondaryCoverId": "aliyah-martin-wedding-119ec562c34ccaa5f1c1",
+      "photoCount": 30,
+      "publicationStatus": "approved",
+      "photos": [
+        {
+          "id": "aliyah-martin-wedding-e5d88fa330f9003f2a7b",
+          "order": 5,
+          "frameNumber": 5,
+          "caption": "Wedding portraits · Frame 05",
+          "originalFilename": "aliyah-martin-wedding-e5d88fa330f9003f2a7b.jpg",
+          "width": 414,
+          "height": 672,
+          "thumbnail": "our-polaroid-project/events/aliyah-martin-wedding/photos/aliyah-martin-wedding-e5d88fa330f9003f2a7b.jpg",
+          "display": "our-polaroid-project/events/aliyah-martin-wedding/photos/aliyah-martin-wedding-e5d88fa330f9003f2a7b.jpg",
+          "download": "our-polaroid-project/events/aliyah-martin-wedding/photos/aliyah-martin-wedding-e5d88fa330f9003f2a7b.jpg",
+          "downloadLabel": "Download JPEG (672 px)",
+          "inlineLabel": "Open JPEG to save",
+          "publicationStatus": "approved"
+        }
+      ],
+      "packages": [
+        {
+          "url": "our-polaroid-project/events/aliyah-martin-wedding/downloads/aliyah-martin-wedding.zip",
+          "filename": "aliyah-martin-wedding.zip",
+          "label": "Album JPEGs · 672 px display copies",
+          "bytes": 1528934,
+          "publicationStatus": "approved"
+        }
+      ],
+      "archive": false,
+      "gallery": {
+        "eyebrow": "OUR POLAROID WAVE · EVENTS",
+        "heading": "Aliyah & Martin · The Wedding",
+        "emphasis": "The moments around the moment.",
+        "coverLabel": "Aliyah & Martin · The Wedding",
+        "collectionLabel": "photographs",
+        "gridLabel": "Aliyah & Martin · The Wedding photographs",
+        "downloadHint": "On iPhone, open a JPEG and touch and hold to save it to Photos.",
+        "downloadsHeading": "Keep the photographs.",
+        "downloadsDescription": "The album ZIP contains the same photographs shown here.",
+        "related": [
+          {
+            "href": "our-polaroid-project/events/",
+            "label": "All events"
+          }
+        ]
+      },
+      "manifest": "data/events/aliyah-martin-wedding.json"
+    },
+    {
+      "id": "day-trip-2022",
+      "title": "Day Trip · 2022",
+      "route": "our-polaroid-project/events/day-trip-2022/",
+      "year": 2022,
+      "date": null,
+      "dateStart": null,
+      "dateEnd": null,
+      "datePrecision": "YEAR",
+      "dateLabel": "June 26, 2022 · album label",
+      "location": "Day Trip",
+      "description": "Daylight, the crowd, and the night that followed.",
+      "searchTerms": [
+        "Day Trip · 2022",
+        "Day Trip",
+        "2022"
+      ],
+      "coverId": "day-trip-2022-4b56313edb645d5e322c",
+      "secondaryCoverId": "day-trip-2022-479f053352756e8ebac4",
+      "photoCount": 24,
+      "publicationStatus": "approved",
+      "photos": [
+        {
+          "id": "day-trip-2022-4b56313edb645d5e322c",
+          "order": 1,
+          "frameNumber": 1,
+          "caption": "Day Trip · 2022 · In the daylight · Frame 01",
+          "originalFilename": "day-trip-2022-4b56313edb645d5e322c.jpg",
+          "width": 413,
+          "height": 672,
+          "thumbnail": "our-polaroid-project/events/day-trip-2022/photos/day-trip-2022-4b56313edb645d5e322c.jpg",
+          "display": "our-polaroid-project/events/day-trip-2022/photos/day-trip-2022-4b56313edb645d5e322c.jpg",
+          "download": "our-polaroid-project/events/day-trip-2022/photos/day-trip-2022-4b56313edb645d5e322c.jpg",
+          "downloadLabel": "Download JPEG (672 px)",
+          "inlineLabel": "Open JPEG to save",
+          "publicationStatus": "approved"
+        }
+      ],
+      "packages": [
+        {
+          "url": "our-polaroid-project/events/day-trip-2022/downloads/day-trip-2022.zip",
+          "filename": "day-trip-2022.zip",
+          "label": "Album JPEGs · 672 px display copies",
+          "bytes": 1661998,
+          "publicationStatus": "approved"
+        }
+      ],
+      "archive": false,
+      "gallery": {
+        "eyebrow": "OUR POLAROID WAVE · EVENTS",
+        "heading": "Day Trip · 2022",
+        "emphasis": "One day. A little longer.",
+        "coverLabel": "Day Trip · 2022",
+        "collectionLabel": "photographs",
+        "gridLabel": "Day Trip · 2022 photographs",
+        "downloadHint": "On iPhone, open a JPEG and touch and hold to save it to Photos.",
+        "downloadsHeading": "Keep the photographs.",
+        "downloadsDescription": "The album ZIP contains the same photographs shown here.",
+        "related": [
+          {
+            "href": "our-polaroid-project/events/",
+            "label": "All events"
+          }
+        ]
+      },
+      "manifest": "data/events/day-trip-2022.json"
+    },
+    {
+      "id": "night-bass-city-2024",
+      "title": "Night Bass City · 2024",
+      "route": "our-polaroid-project/events/night-bass-city-2024/",
+      "year": 2024,
+      "date": null,
+      "dateStart": null,
+      "dateEnd": null,
+      "datePrecision": "YEAR",
+      "dateLabel": "June 15, 2024 · album label",
+      "location": "Night Bass City",
+      "description": "From the daylight to the dance floor, one print at a time.",
+      "searchTerms": [
+        "Night Bass City · 2024",
+        "Night Bass City",
+        "2024"
+      ],
+      "coverId": "night-bass-city-2024-c8b5529d96f159c7f299",
+      "secondaryCoverId": "night-bass-city-2024-c8b5529d96f159c7f299",
+      "photoCount": 24,
+      "publicationStatus": "approved",
+      "photos": [
+        {
+          "id": "night-bass-city-2024-c8b5529d96f159c7f299",
+          "order": 9,
+          "frameNumber": 9,
+          "caption": "Night Bass City · 2024 · The people and the night · Frame 09",
+          "originalFilename": "night-bass-city-2024-c8b5529d96f159c7f299.jpg",
+          "width": 411,
+          "height": 672,
+          "thumbnail": "our-polaroid-project/events/night-bass-city-2024/photos/night-bass-city-2024-c8b5529d96f159c7f299.jpg",
+          "display": "our-polaroid-project/events/night-bass-city-2024/photos/night-bass-city-2024-c8b5529d96f159c7f299.jpg",
+          "download": "our-polaroid-project/events/night-bass-city-2024/photos/night-bass-city-2024-c8b5529d96f159c7f299.jpg",
+          "downloadLabel": "Download JPEG (672 px)",
+          "inlineLabel": "Open JPEG to save",
+          "publicationStatus": "approved"
+        }
+      ],
+      "packages": [
+        {
+          "url": "our-polaroid-project/events/night-bass-city-2024/downloads/night-bass-city-2024.zip",
+          "filename": "night-bass-city-2024.zip",
+          "label": "Album JPEGs · 672 px display copies",
+          "bytes": 1225944,
+          "publicationStatus": "approved"
+        }
+      ],
+      "archive": false,
+      "gallery": {
+        "eyebrow": "OUR POLAROID WAVE · EVENTS",
+        "heading": "Night Bass City · 2024",
+        "emphasis": "Let the night find its rhythm.",
+        "coverLabel": "Night Bass City · 2024",
+        "collectionLabel": "photographs",
+        "gridLabel": "Night Bass City · 2024 photographs",
+        "downloadHint": "On iPhone, open a JPEG and touch and hold to save it to Photos.",
+        "downloadsHeading": "Keep the photographs.",
+        "downloadsDescription": "The album ZIP contains the same photographs shown here.",
+        "related": [
+          {
+            "href": "our-polaroid-project/events/",
+            "label": "All events"
+          }
+        ]
+      },
+      "manifest": "data/events/night-bass-city-2024.json"
+    },
+    {
+      "id": "fred-again-2024",
+      "title": "Fred again.. · 2024",
+      "route": "our-polaroid-project/events/fred-again-2024/",
+      "year": 2024,
+      "date": null,
+      "dateStart": null,
+      "dateEnd": null,
+      "datePrecision": "YEAR",
+      "dateLabel": "June 14, 2024 · album label",
+      "location": "Fred again..",
+      "description": "Faces in the crowd. A room inside the music.",
+      "searchTerms": [
+        "Fred again.. · 2024",
+        "Fred again..",
+        "2024"
+      ],
+      "coverId": "fred-again-2024-0f76fc9ad882aa0ce5fe",
+      "secondaryCoverId": "fred-again-2024-d41e011a2960250db902",
+      "photoCount": 12,
+      "publicationStatus": "approved",
+      "photos": [
+        {
+          "id": "fred-again-2024-0f76fc9ad882aa0ce5fe",
+          "order": 1,
+          "frameNumber": 1,
+          "caption": "Fred again.. · 2024 · Faces in the crowd · Frame 01",
+          "originalFilename": "fred-again-2024-0f76fc9ad882aa0ce5fe.jpg",
+          "width": 417,
+          "height": 672,
+          "thumbnail": "our-polaroid-project/events/fred-again-2024/photos/fred-again-2024-0f76fc9ad882aa0ce5fe.jpg",
+          "display": "our-polaroid-project/events/fred-again-2024/photos/fred-again-2024-0f76fc9ad882aa0ce5fe.jpg",
+          "download": "our-polaroid-project/events/fred-again-2024/photos/fred-again-2024-0f76fc9ad882aa0ce5fe.jpg",
+          "downloadLabel": "Download JPEG (672 px)",
+          "inlineLabel": "Open JPEG to save",
+          "publicationStatus": "approved"
+        }
+      ],
+      "packages": [
+        {
+          "url": "our-polaroid-project/events/fred-again-2024/downloads/fred-again-2024.zip",
+          "filename": "fred-again-2024.zip",
+          "label": "Album JPEGs · 672 px display copies",
+          "bytes": 636623,
+          "publicationStatus": "approved"
+        }
+      ],
+      "archive": false,
+      "gallery": {
+        "eyebrow": "OUR POLAROID WAVE · EVENTS",
+        "heading": "Fred again.. · 2024",
+        "emphasis": "A feeling worth keeping.",
+        "coverLabel": "Fred again.. · 2024",
+        "collectionLabel": "photographs",
+        "gridLabel": "Fred again.. · 2024 photographs",
+        "downloadHint": "On iPhone, open a JPEG and touch and hold to save it to Photos.",
+        "downloadsHeading": "Keep the photographs.",
+        "downloadsDescription": "The album ZIP contains the same photographs shown here.",
+        "related": [
+          {
+            "href": "our-polaroid-project/events/",
+            "label": "All events"
+          }
+        ]
+      },
+      "manifest": "data/events/fred-again-2024.json"
+    },
+    {
+      "id": "new-york-philly-dc-2024",
+      "title": "New York, Philly & DC · 2024",
+      "route": "our-polaroid-project/events/new-york-philly-dc-2024/",
+      "year": 2024,
+      "date": null,
+      "dateStart": null,
+      "dateEnd": null,
+      "datePrecision": "YEAR",
+      "dateLabel": "March 25–April 2, 2024 · album label",
+      "location": "New York · Philadelphia · Washington, DC",
+      "description": "A few cities, familiar faces, and the details between destinations.",
+      "searchTerms": [
+        "New York, Philly & DC · 2024",
+        "New York · Philadelphia · Washington, DC",
+        "2024"
+      ],
+      "coverId": "new-york-philly-dc-2024-f368562587d92d8212c8",
+      "secondaryCoverId": "new-york-philly-dc-2024-ea14e334d38d5146e236",
+      "photoCount": 18,
+      "publicationStatus": "approved",
+      "photos": [
+        {
+          "id": "new-york-philly-dc-2024-f368562587d92d8212c8",
+          "order": 10,
+          "frameNumber": 10,
+          "caption": "New York, Philly & DC · 2024 · People along the way · Frame 10",
+          "originalFilename": "new-york-philly-dc-2024-f368562587d92d8212c8.jpg",
+          "width": 415,
+          "height": 672,
+          "thumbnail": "our-polaroid-project/events/new-york-philly-dc-2024/photos/new-york-philly-dc-2024-f368562587d92d8212c8.jpg",
+          "display": "our-polaroid-project/events/new-york-philly-dc-2024/photos/new-york-philly-dc-2024-f368562587d92d8212c8.jpg",
+          "download": "our-polaroid-project/events/new-york-philly-dc-2024/photos/new-york-philly-dc-2024-f368562587d92d8212c8.jpg",
+          "downloadLabel": "Download JPEG (672 px)",
+          "inlineLabel": "Open JPEG to save",
+          "publicationStatus": "approved"
+        }
+      ],
+      "packages": [
+        {
+          "url": "our-polaroid-project/events/new-york-philly-dc-2024/downloads/new-york-philly-dc-2024.zip",
+          "filename": "new-york-philly-dc-2024.zip",
+          "label": "Album JPEGs · 672 px display copies",
+          "bytes": 1006569,
+          "publicationStatus": "approved"
+        }
+      ],
+      "archive": false,
+      "gallery": {
+        "eyebrow": "OUR POLAROID WAVE · EVENTS",
+        "heading": "New York, Philly & DC · 2024",
+        "emphasis": "Take the long way.",
+        "coverLabel": "New York, Philly & DC · 2024",
+        "collectionLabel": "photographs",
+        "gridLabel": "New York, Philly & DC · 2024 photographs",
+        "downloadHint": "On iPhone, open a JPEG and touch and hold to save it to Photos.",
+        "downloadsHeading": "Keep the photographs.",
+        "downloadsDescription": "The album ZIP contains the same photographs shown here.",
+        "related": [
+          {
+            "href": "our-polaroid-project/events/",
+            "label": "All events"
+          }
+        ]
+      },
+      "manifest": "data/events/new-york-philly-dc-2024.json"
+    },
+    {
+      "id": "mexico-december-2023",
+      "title": "Mexico · December 2023",
+      "route": "our-polaroid-project/events/mexico-december-2023/",
+      "year": 2023,
+      "date": null,
+      "dateStart": null,
+      "dateEnd": null,
+      "datePrecision": "YEAR",
+      "dateLabel": "December 2023 · album label",
+      "location": "Mexico",
+      "description": "Green spaces, old stones, city details, and the people along the way.",
+      "searchTerms": [
+        "Mexico · December 2023",
+        "Mexico",
+        "2023"
+      ],
+      "coverId": "mexico-december-2023-788e9b2a201cf8e956b2",
+      "secondaryCoverId": "mexico-december-2023-ede9ef794da6a8c69f2a",
+      "photoCount": 20,
+      "publicationStatus": "approved",
+      "photos": [
+        {
+          "id": "mexico-december-2023-788e9b2a201cf8e956b2",
+          "order": 10,
+          "frameNumber": 10,
+          "caption": "Mexico · December 2023 · People along the way · Frame 10",
+          "originalFilename": "mexico-december-2023-788e9b2a201cf8e956b2.jpg",
+          "width": 413,
+          "height": 672,
+          "thumbnail": "our-polaroid-project/events/mexico-december-2023/photos/mexico-december-2023-788e9b2a201cf8e956b2.jpg",
+          "display": "our-polaroid-project/events/mexico-december-2023/photos/mexico-december-2023-788e9b2a201cf8e956b2.jpg",
+          "download": "our-polaroid-project/events/mexico-december-2023/photos/mexico-december-2023-788e9b2a201cf8e956b2.jpg",
+          "downloadLabel": "Download JPEG (672 px)",
+          "inlineLabel": "Open JPEG to save",
+          "publicationStatus": "approved"
+        }
+      ],
+      "packages": [
+        {
+          "url": "our-polaroid-project/events/mexico-december-2023/downloads/mexico-december-2023.zip",
+          "filename": "mexico-december-2023.zip",
+          "label": "Album JPEGs · 672 px display copies",
+          "bytes": 1225537,
+          "publicationStatus": "approved"
+        }
+      ],
+      "archive": false,
+      "gallery": {
+        "eyebrow": "OUR POLAROID WAVE · EVENTS",
+        "heading": "Mexico · December 2023",
+        "emphasis": "The places become the people.",
+        "coverLabel": "Mexico · December 2023",
+        "collectionLabel": "photographs",
+        "gridLabel": "Mexico · December 2023 photographs",
+        "downloadHint": "On iPhone, open a JPEG and touch and hold to save it to Photos.",
+        "downloadsHeading": "Keep the photographs.",
+        "downloadsDescription": "The album ZIP contains the same photographs shown here.",
+        "related": [
+          {
+            "href": "our-polaroid-project/events/",
+            "label": "All events"
+          }
+        ]
+      },
+      "manifest": "data/events/mexico-december-2023.json"
     }
   ],
   "parentEvents": [
@@ -10364,11 +10834,11 @@
   "archivePublication": {
     "publishedHistoricalGalleries": 60,
     "publishedHistoricalPhotos": 1975,
-    "leafGalleryCount": 65,
-    "photoCount": 2312,
+    "leafGalleryCount": 72,
+    "photoCount": 2460,
     "parentEventCount": 2,
     "dayGalleryCount": 12,
-    "standaloneGalleryCount": 53,
-    "eventEntranceCount": 55
+    "standaloneGalleryCount": 60,
+    "eventEntranceCount": 62
   }
 }
