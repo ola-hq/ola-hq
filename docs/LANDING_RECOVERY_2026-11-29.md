@@ -1,3 +1,17 @@
+# Landing sky revision — minute milestones and a catch-only courier
+
+The earlier implementation notes below describe the first recovery release. This revision supersedes its fast achievements and permanently accessible vessel.
+
+- Four constellations now unlock at 60, 120, 180 and 240 cumulative seconds of actual rotation/coasting. Waiting, hidden time and open-room time earn no motion credit. Existing saved radians and seconds remain the source of truth; prior time carries forward without a reset.
+- The large resident vessel enters near the top center, then makes an occasional small excursion. It is decorative, non-interactive and omitted from the accessibility tree.
+- A distinct gold-and-teal courier appears after 12 active seconds, completes two elliptical laps over 16 active seconds around the whole sky, and leaves. Another pass begins after 30–50 active seconds. Only a successful catch during the visible pass opens the existing cabin. The old log shortcut, parked access and hover/focus freeze are removed. Closing the cabin restores focus to the globe. Reduced motion preserves the same finite window with a still courier.
+- The billion-mile goal, mileage curve and physical spin remain. The supernova is now a twelve-second sequence: four constellations collapse into an accretion core, a single ignition bloom releases layered shockwaves and stellar ejecta, a nebula and star tunnel expand, and the sky reforms. Reduced motion uses a still scene; Escape, Return, page hiding and the finite duration all cleanly exit. No audio was added.
+- `hq-sky-events.js` shares the encounter timing, responsive paths and stellar renderer. The isolated review page `labs/lore-preview/sky-review.html` previews the exact finale without awarding miles, changing achievements or opening the cabin. The main site exposes the replay only after the billion-mile achievement.
+
+Validation covers minute boundaries, saved history, finite catch windows and cooldowns, both motion preferences, full responsive orbital bounds, all stellar drawing geometry, cancellation/focus/cleanup, the actual sky runtime with two distinct vessel roles, and the existing globe/cabin/portal/release regressions. Browser acceptance and deployment are recorded in the recovery report after the release.
+
+---
+
 # Landing passage recovery — November 29, 2026
 
 Clicking the landing ship now opens the existing cabin and its chair, bar and window secrets. Each room carries an object into Polaroid, Wave26 or Simulation. Closing a world returns to the vessel; Back returns to the cabin; Escape unwinds the current room and then returns to the sky. Parent/frame messages validate both origin and frame identity.
