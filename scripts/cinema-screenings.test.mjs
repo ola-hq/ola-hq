@@ -1,0 +1,10 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync,existsSync,statSync}from'node:fs';
+const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8'),catalog=JSON.parse(read('la-ola-cinema-club/data/screenings.json')),films=JSON.parse(read('la-ola-cinema-club/data/films.json'));
+test('Cinema screenings use five identified original archive films and real existing review companions',()=>{
+ assert.equal(catalog.items.length,5);assert.equal(new Set(catalog.items.map(x=>x.id)).size,5);assert.ok(catalog.notice.includes('AI-assisted'));assert.ok(catalog.notice.includes('Earlier names'));
+ for(const item of catalog.items){assert.equal(item.era,'Blockbuster Wave archive');assert.equal(item.aiAssisted,true);for(const key of['src','poster']){assert.ok(item[key].startsWith('assets/screenings/'));assert.ok(existsSync(new URL('la-ola-cinema-club/'+item[key],root)));}assert.ok(statSync(new URL('la-ola-cinema-club/'+item.src,root)).size<12_000_000);assert.ok(!item.src.includes('youtube'));if(item.filmID){const f=films.find(x=>x.id===item.filmID);assert.ok(f);assert.equal(item.title,f.title);assert.equal(item.companion,'films/'+f.slug+'/?details=1');}}
+ assert.equal(catalog.items.filter(x=>x.filmID).length,3);
+});
+test('screening room keeps playback on demand and preserves native controls and close cleanup',()=>{
+ const js=read('la-ola-cinema-club/assets/screenings.js'),html=read('la-ola-cinema-club/screenings/index.html');assert.ok(!html.includes('<video'));assert.ok(js.includes("video.preload='none'"));assert.ok(js.includes('video.controls=true'));assert.ok(js.includes('video.playsInline=true'));assert.ok(js.includes("video.removeAttribute('src')"));assert.ok(js.includes("dialog.addEventListener('close'"));assert.ok(!js.includes('iframe'));assert.ok(read('la-ola-cinema-club/index.html').includes('Enter the screening room'));assert.ok(html.includes('Original AI-assisted Blockbuster Wave shorts'));assert.ok(html.includes('la-ola-cinema-club/screenings/'));
+});
