@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { finishPublicProjection } from './public-projection.mjs';
 import { syncAnnouncements } from './festival-updates.mjs';
 import { validateEventsPublicExclusions } from './events-public-exclusions.mjs';
+import { addSharedWorldStyle } from './shared-world-style.mjs';
 
 if (execFileSync('git', ['status','--porcelain','--untracked-files=no'], {encoding:'utf8'}).trim()) throw new Error('Refusing a projection from uncommitted tracked changes');
 syncAnnouncements('.', {check:true});
@@ -22,6 +23,8 @@ try {
 } finally { rmSync(archive, {force:true}); }
 validateEventsPublicExclusions(output);
 finishPublicProjection(output);
+const cursorPages = addSharedWorldStyle(output, source);
+console.log('Shared world cursor stylesheet added to', cursorPages, 'public HTML pages');
 // Add one shared collector to every published HTML entrypoint, including archival galleries.
 // Source content stays unchanged; release hashes below cover the final published bytes.
 function addAnalytics(folder) {
@@ -48,6 +51,7 @@ protectedPaths.push('assets/wave26/great-wave-hokusai-20261130.webp','assets/wav
 protectedPaths.push('assets/wave26/night-sea.css','assets/wave26/night-sea.js','assets/wave26/night-sea-20261130.webp','assets/wave26/night-sea-mobile-20261130.webp');
 protectedPaths.push('assets/wave26/engagement.js','assets/wave26/play-meter.js','analytics-privacy.html');
 protectedPaths.push('wave-26.html','assets/wave26/catalog.js','assets/wave26/player.js','assets/wave26/audio-session.js','assets/wave26/player.css');
+protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
 const release = {schema:'ola-hq-release-v1', source_sha:source, workflow_run_id:process.env.GITHUB_RUN_ID || null, football_refresh_mode:footballPolicy.mode, built_at:new Date().toISOString(), fpl_fetched_at:fpl.meta.fetched_at, protected_sha256:hashes};
