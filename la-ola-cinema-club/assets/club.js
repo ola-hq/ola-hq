@@ -1,4 +1,4 @@
-import {initScreenings} from './screenings.js?v=20261130-85';
+import {initScreenings} from './screenings.js?v=20261130-88';
 import {matchesFilmSearch} from './film-search.js?v=20261129-77';
 import {initClubNavigation} from './club-navigation.js?v=20261129-77';
 import {initFilmFeedback} from './film-feedback.js?v=20261127-conversation67';
@@ -7,7 +7,7 @@ import {initCinemaEvents} from './cinema-events.js?v=20261125-worlds35';
 import {initContactSheet} from './contact-sheet.js?v=20261129-77';
 import {scoreText, matchesDate, applyArtwork, artworkURL} from './collection-data.js?v=20261125-worlds35';
 export {scoreText} from './collection-data.js?v=20261125-worlds35';
-import {initArtViewer} from './art-viewer.js?v=20261130-85';
+import {initArtViewer} from './art-viewer.js?v=20261130-88';
 import {collectionStats} from './stats-data.js?v=20261125-worlds35';
 const base=new URL('../',import.meta.url);
 const $=(s,r=document)=>r.querySelector(s);

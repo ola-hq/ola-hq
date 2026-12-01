@@ -1,10 +1,10 @@
 const base=new URL('../',import.meta.url);
-const filmScreenings={'cinema2025-56':'wicked','cinema2025-207':'weapons','cinema2025-212':'caught-stealing'};
+const filmScreenings={'cinema2025-56':'wicked','cinema2025-207':'weapons','cinema2025-212':'caught-stealing','cinema2025-232':'lurker','cinema2025-208':'relay'};
 export const screeningForFilm=id=>filmScreenings[id]||null;
 let catalogPromise,dialog,video,opener;
-const catalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/screenings.json',base)).then(r=>{if(!r.ok)throw Error('Screenings are unavailable');return r.json();}));
+const catalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/screenings.json?v=20261130-88',base)).then(r=>{if(!r.ok)throw Error('Screenings are unavailable');return r.json();}));
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
-function ensureStyle(){if(document.querySelector('[data-screenings-style]'))return;const css=node('link');css.rel='stylesheet';css.href=new URL('assets/screenings.css?v=20261130-85',base);css.dataset.screeningsStyle='';document.head.append(css);}
+function ensureStyle(){if(document.querySelector('[data-screenings-style]'))return;const css=node('link');css.rel='stylesheet';css.href=new URL('assets/screenings.css?v=20261130-88',base);css.dataset.screeningsStyle='';document.head.append(css);}
 function createPlayer(){
  dialog=node('dialog','screening-dialog');dialog.setAttribute('aria-labelledby','screening-title');
  const shell=node('div','screening-shell'),head=node('div','screening-player-header'),brand=node('p',null,'LA OLA · THE SCREENING ROOM'),close=node('button','screening-close','Close screening');close.type='button';close.addEventListener('click',()=>dialog.close());head.append(brand,close);
