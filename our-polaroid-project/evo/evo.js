@@ -1,4 +1,4 @@
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=20261127-desktop53';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=favorites61';
 import {filterPhotos,mediaURL} from './evo-model.js?v=curation59';
 
 const $=id=>document.getElementById(id),base=new URL('./',import.meta.url);

@@ -54,3 +54,5 @@ test('reset, close, blur, hidden and destroy clear input without restoring an ol
 // Exercise the Polaroid event-film/editorial adapter in the existing hosted Polaroid test lane.
 import './polaroid-event-films.test.mjs';
 import './polaroid-moments.test.mjs';
+
+import './polaroid-favorites.test.mjs';

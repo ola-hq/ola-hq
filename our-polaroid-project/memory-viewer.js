@@ -1,21 +1,44 @@
+import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=favorites61';
 import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physical45';
 import {PaperSound} from './paper-sound.js?v=20261125-polaroid45';
 import {PolaroidTrackpad} from './trackpad.js?v=20261127-trackpad52';
 
 // Reuse every shared gesture; only Polaroid's sound backend differs from Cinema.
 export class PolaroidCardViewer extends CardViewer {
-  constructor(options) { super(options); this.loopPhotos = options.loop !== false; this.trackpad = new PolaroidTrackpad(this); }
+  constructor(options) { super(options); this.loopPhotos = options.loop !== false; this.trackpad = new PolaroidTrackpad(this);
+    this.favoriteButton=this.button('Favorite photograph',()=>void this.favorite(!this.isFavorite()));
+    this.favoritesLink=document.createElement('a');this.favoritesLink.href=new URL('./favorites/',import.meta.url);this.favoritesLink.textContent='My favorites';
+    this.tools.append(this.favoriteButton,this.favoritesLink);
+    this.favoriteStatus=document.createElement('p');this.favoriteStatus.className='polaroid-favorite-status';this.favoriteStatus.setAttribute('role','status');this.favoriteStatus.dataset.analyticsIgnore='';this.dialog.append(this.favoriteStatus);
+    this.stopFavorites=watchFavorites(()=>this.refreshFavorite());
+  }
+  isFavorite() { try{return favorites().has(this.items[this.index]);}catch{return false;} }
+  refreshFavorite() { if(!this.favoriteButton)return;const saved=this.isFavorite();this.favoriteButton.textContent=saved?'♥ Favorited':'♡ Favorite photograph';this.favoriteButton.setAttribute('aria-pressed',String(saved));this.favoriteButton.setAttribute('aria-label',saved?'Remove from Favorites':'Add to Favorites'); }
+  async favorite(value=true) {
+    const item=this.items[this.index];if(!item||this.favoriteSaving)return false;
+    this.favoriteSaving=true;this.favoriteButton.disabled=true;
+    try{const result=await saveFavorite(item,value);if(this.items[this.index]===item&&this.dialog.open)this.favoriteStatus.textContent=result.saved?(result.already?'Already in Favorites':value?'Added to Favorites':'Removed from Favorites')+(result.saved&&!result.synced?' · Saved on this device; private log update pending.':''):'';this.refreshFavorite();return result.saved;}
+    catch{if(this.dialog.open)this.favoriteStatus.textContent='This browser could not save Favorites. Please try again.';return false;}
+    finally{this.favoriteSaving=false;this.favoriteButton.disabled=false;}
+  }
   reset() { this.trackpad?.cancel(); return super.reset(); }
   rotate(degrees) { this.trackpad?.cancel(); return super.rotate(degrees); }
   zoom(scale, options) { if (!options?.keepPan) this.trackpad?.cancel(); return super.zoom(scale, options); }
   down(event) { this.trackpad?.cancel(); return super.down(event); }
-  destroy() { this.trackpad.destroy(); return super.destroy(); }
+  destroy() { this.stopFavorites?.(); this.trackpad.destroy(); return super.destroy(); }
   // A deliberate Polaroid fling requests its one-shot motion without changing the system preference.
-  loft(options = {}) { this.trackpad?.cancel(); return super.loft({playMotion:true, ...options}); }
+  async loft(options = {}) {
+    if(this.turning||this.pointers.size||this.favoriteSaving)return;
+    this.trackpad?.cancel();
+    // The photograph is captured by favorite() before another item can be shown.
+    const saved=this.favorite(true);
+    await Promise.all([saved,super.loft({playMotion:true,...options})]);
+  }
   // Keep the reduced-motion exit still while its short sound finishes, then close normally.
   dismiss() { this.trackpad?.cancel(); return super.dismiss({feedbackDelay:260}); }
   show() {
     super.show();
+    this.refreshFavorite();if(this.favoriteStatus)this.favoriteStatus.textContent='';
     if (!this.loopPhotos) {
       this.prev.disabled = this.index === 0;
       this.next.disabled = this.index === this.items.length - 1;
@@ -147,7 +170,7 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
   viewer.flipButton.hidden = true;
   viewer.flipButton.disabled = true;
   viewer.closeButton.textContent = 'Memory details';
-  viewer.stage.setAttribute('aria-label', 'Photograph. Drag to move and tilt. Pinch and twist with two fingers. Flick sideways to browse, up to toss and return, or pull all the way down and release to leave. Double-tap the photograph for memory details or empty space for controls. Tab reveals controls. R rotates, Shift R rotates left, Up tosses, arrows browse, Escape returns to collection.');
+  viewer.stage.setAttribute('aria-label', 'Photograph. Drag to move and tilt. Pinch and twist with two fingers. Flick sideways to browse, up to favorite and return, or pull all the way down and release to leave. Double-tap the photograph for memory details or empty space for controls. Tab reveals controls. R rotates, Shift R rotates left, Up favorites, arrows browse, Escape returns to collection.');
 
   const toGrid = viewer.button('Back to collection', () => { pendingMemory = null; viewer.close(); onClose?.(); });
   toGrid.className = 'polaroid-stage-return';
@@ -162,7 +185,8 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
   stageMark.setAttribute('aria-hidden', 'true');
   stageMark.append(element('span', 'polaroid-stage-wave', '≈'), element('span', '', 'OUR POLAROID WAVE'));
   viewer.dialog.append(stageMark, toGrid, controls);
-  viewer.stage.setAttribute('aria-label', 'Move and twist the photograph. Flick sideways to browse. Slide into the top quarter to spin and return centered; slide into the bottom quarter to return to the collection. Double-tap the photograph for memory details. Tap surrounding space for controls.');
+  viewer.returnButton.textContent='Favorite and toss';viewer.returnButton.title='Save this photograph to your private favorites and play the spin-and-return animation.';
+  viewer.stage.setAttribute('aria-label', 'Move and twist the photograph. Flick sideways to browse. Slide into the top quarter to favorite, spin and return centered; slide into the bottom quarter to return to the collection. Double-tap the photograph for memory details. Tap surrounding space for controls.');
   const trackpadHelp = element('p', 'polaroid-trackpad-help', 'Trackpad: swipe sideways for another photograph. Move slowly or hold Shift to position. Pinch to zoom. Hold Option (Alt) and slide to rotate; twist directly where supported.');
   viewer.tools.append(trackpadHelp);
   viewer.stage.setAttribute('aria-description', trackpadHelp.textContent);
@@ -231,7 +255,7 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
   let css = document.querySelector('link[data-polaroid-memory]');
   if (!css) {
     css = element('link'); css.rel = 'stylesheet';
-    css.href = new URL('./memory-viewer.css?v=20261127-desktop53', import.meta.url);
+    css.href = new URL('./memory-viewer.css?v=favorites61', import.meta.url);
     css.dataset.polaroidMemory = ''; document.head.append(css);
   }
   try { await Promise.all([stylesheetReady(css), stylesheetReady(document.querySelector('link[data-ola-viewer]'))]); }
