@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "policy": "Film-specific verified title artwork only. Retain the accessible original text title when an artwork entry is absent or fails to load.",
+  "films": {
+    "cinema2025-56": {
+      "title": "Wicked",
+      "releaseYear": 2024,
+      "path": "assets/film-titles/wicked-2024.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Wicked_movie_logo.svg",
+      "treatment": "Original title graphic, displayed in the Club gold treatment for contrast"
+    }
+  }
+}
