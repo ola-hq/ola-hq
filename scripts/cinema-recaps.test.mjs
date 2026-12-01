@@ -18,3 +18,9 @@ test('shelf score perspectives and pattern counts use the complete supported vie
  }
  for(const edition of history.editions){const attrs=page.match(new RegExp(`data-edition-score="${edition.id}"[^>]+`))[0];for(const [key,field]of[['club','clubScore'],['brain','brain'],['heart','heart']])assert.ok(attrs.includes(`data-${key}-score="${edition.stats[field].toFixed(2)}"`));}
 });
+
+test('All-year comparisons weight individual watched reviews, include year-only Unity, and use the saved grade curve',async()=>{
+ const {summarizeYears}=await import('../la-ola-cinema-club/assets/journal-summary.js'),history=JSON.parse(read('la-ola-cinema-club/data/recaps-history.json')),rows=summarizeYears(films,history.gradeCurve);assert.deepEqual(rows.map(x=>x.count),[9,131,96]);assert.deepEqual(rows.map(x=>x.grade),['B−','B','B+']);assert.equal(rows[1].rated,131);assert.equal(rows[1].average,films.filter(f=>f.dates?.watched?.value.startsWith('2025')).reduce((s,f)=>s+f.clubScore,0)/131);assert.deepEqual(rows.map(x=>x.gems),[2,15,9]);
+ const synthetic=[{year:2024,clubScore:10,brain:5,heart:5,dates:{watched:{verified:true,value:'2025'}}},{year:2025,clubScore:0,brain:0,heart:0,dates:{watched:{verified:true,value:'2025-01-02'}}},{clubScore:10,dates:{watched:{verified:false,value:'2025-03'}}}];const r=summarizeYears(synthetic,history.gradeCurve);assert.equal(r[0].average,null);assert.equal(r[0].grade,'—');assert.equal(r[1].count,2);assert.equal(r[1].average,5);assert.equal(r[1].brain,2.5);
+ const {execFileSync}=await import('node:child_process');execFileSync(process.execPath,[new URL('scripts/build-cinema-year-comparison.mjs',root).pathname,'--check']);
+});
