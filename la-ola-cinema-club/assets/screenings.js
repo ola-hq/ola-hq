@@ -8,7 +8,7 @@ const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.classNa
 function ensureStyle(){if(document.querySelector('[data-screenings-style]'))return;const css=node('link');css.rel='stylesheet';css.href=new URL('assets/screenings.css?v=20261130-92',base);css.dataset.screeningsStyle='';document.head.append(css);}
 export async function openScreening(id,trigger=document.activeElement){
  ensureStyle();const request=++openRequest;try{const data=await catalog();const ordered=Object.values(data.programme).flat().map(id=>data.items.find(x=>x.id===id)).filter(Boolean),index=ordered.findIndex(x=>x.id===id);if(index<0)return;
- const player=await(playerPromise||(playerPromise=import('./cinema-screening-viewer.js?v=20261130-91').then(({CinemaScreeningViewer})=>new CinemaScreeningViewer())));if(request!==openRequest)return;
+ const player=await(playerPromise||(playerPromise=import('./cinema-screening-viewer.js?v=20261130-94').then(({CinemaScreeningViewer})=>new CinemaScreeningViewer())));if(request!==openRequest)return;
  player.openArchive(ordered.map(item=>({...item,src:new URL(item.poster,base).href,mediaSrc:new URL(item.src,base).href,companionURL:new URL(item.companion,base).href})),index,trigger);
  }catch{location.assign(new URL('screenings/',base));}
 }
