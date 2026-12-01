@@ -1,5 +1,7 @@
 # Shared OLA world cursor · December 1, 2026
 
+Artwork direction superseded by [the real-art replacement decision](SHARED_REAL_ART_CURSOR_20261201.md). The behavior contract and this original release history are retained; the simplified cream/gold SVG is retired from the active stylesheet.
+
 Approved scoped direction, relayed by the coordinating chat: a small cream/gold wave on ordinary desktop backgrounds across La Ola worlds; precise hotspot; native interactive, text, media, drag, resize and disabled cues; no trail and no touch replacement. This replaces no world artwork, player, catalog, permission, private portal or Cinema component.
 
 ## Inventory and implementation
