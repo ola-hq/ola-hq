@@ -7,7 +7,7 @@ import {matchesFilmSearch} from './film-search.js?v=20261129-77';
 import {initClubNavigation} from './club-navigation.js?v=20261129-77';
 import {initFilmFeedback} from './film-feedback.js?v=20261201-98';
 import {initReviewNavigation} from './review-navigation.js?v=20261127-conversation67';
-import {initCinemaEvents} from './cinema-events.js?v=20261125-worlds35';
+import {initCinemaEvents} from './cinema-events.js?v=20261201-101';
 import {initContactSheet} from './contact-sheet.js?v=20261129-77';
 import {scoreText, matchesDate, applyArtwork, artworkURL} from './collection-data.js?v=20261125-worlds35';
 export {scoreText} from './collection-data.js?v=20261125-worlds35';
@@ -54,7 +54,7 @@ function setupJourney(films){const root=$('[data-mood-journey]');if(!root)return
 
 function genreChip(name,color,role){const n=el('a','genre-chip');n.href=new URL('reviews/?genre='+encodeURIComponent(name),base);n.title='Explore '+name+' in either genre role';n.setAttribute('aria-label','Browse all '+name+' films');const dot=el('i','genre-dot');dot.style.setProperty('--genre',color||'#6c7c92');dot.setAttribute('aria-hidden','true');n.append(dot,el('span',null,name));return n;}
 
-function saveButton(f){const b=el('button','save-button');b.type='button';b.dataset.savedFilm=f.id;b.dataset.savedTitle=f.title;const sync=()=>{const yes=readSaved().includes(f.id);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'Saved':'Save';b.setAttribute('aria-label',(yes?'Unsave ':'Save ')+f.title)};sync();b.addEventListener('click',()=>{const next=b.getAttribute('aria-pressed')!=='true';if(setSaved(f.id,next)){sync()}else{b.textContent='Saving unavailable';b.setAttribute('aria-label','Browser storage is unavailable')}});return b}
+function saveButton(f){const b=el('button','save-button');b.type='button';b.dataset.analyticsIgnore='';b.dataset.savedFilm=f.id;b.dataset.savedTitle=f.title;const sync=()=>{const yes=readSaved().includes(f.id);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'Saved':'Save';b.setAttribute('aria-label',(yes?'Unsave ':'Save ')+f.title)};sync();b.addEventListener('click',()=>{const next=b.getAttribute('aria-pressed')!=='true';if(setSaved(f.id,next)){sync()}else{b.textContent='Saving unavailable';b.setAttribute('aria-label','Browser storage is unavailable')}});return b}
 watchSaved(()=>{const ids=new Set(readSaved());document.querySelectorAll('button[data-saved-film]').forEach(b=>{const yes=ids.has(b.dataset.savedFilm);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'Saved':'Save';b.setAttribute('aria-label',(yes?'Unsave ':'Save ')+b.dataset.savedTitle);});});
 function stampSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-');}
 function stampLink(name,cls='stamp-label'){const a=el('a',cls,name);a.href=new URL('guide/#stamp-'+stampSlug(name),base);a.setAttribute('aria-label',name+' — learn about this Club Stamp');return a;}
