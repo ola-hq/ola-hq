@@ -32,7 +32,7 @@ export async function syncFavorites(){
 export async function saveFavorite(item,value=true){
  const store=favorites();if(value&&store.has(item))return{saved:true,already:true,synced:store.pending().length===0};
  if(!await requestFavoriteConsent())return{saved:false};
- store.set(item,value);const synced=await syncFavorites();return{saved:true,synced};
+ store.set(item,value);void syncFavorites();return{saved:true,synced:store.pending().length===0};
 }
 export function watchFavorites(listener){if(typeof window==='undefined')return()=>{};window.addEventListener(FAVORITES_EVENT,listener);const storage=event=>{if(!event.key||event.key.startsWith('our-polaroid-wave:favorite'))listener();};window.addEventListener('storage',storage);return()=>{window.removeEventListener(FAVORITES_EVENT,listener);window.removeEventListener('storage',storage);};}
 if(typeof window!=='undefined')window.addEventListener('online',()=>{if(currentStore)void syncFavorites();});
