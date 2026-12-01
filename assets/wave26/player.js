@@ -1,5 +1,5 @@
-import {catalog} from './catalog.js?v=wave26-show-20261126';
-import {soundtrack as session} from './audio-session.js?v=wave26-show-20261126';
+import {catalog} from './catalog.js?v=wave26-masters-20261130';
+import {soundtrack as session} from './audio-session.js?v=wave26-masters-20261130';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
@@ -171,7 +171,7 @@ floating.querySelector('[data-floating-toggle]').onclick=()=>act('toggle');
 floating.querySelector('[data-open-listening]').onclick=()=>{navigate('library');deck.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});};
 function updateMini(s){
  if(!albumId)return;const a=catalog.albums.find(a=>a.id===albumId),ids=a.trackEntries.flatMap(t=>t.recordingId?[t.recordingId]:[]),inside=ids.includes(s.track.id),mini=$('albumDetail').querySelector('.album-mini');if(!mini)return;
- if(inside){mini.querySelector('.mini-state').textContent=(s.error?'Playback needs another tap':s.playing?'Playing':'Paused')+' · '+label(s.track);setDeviceIcon(mini.querySelector('[data-album-toggle]'),s.wantPlaying?'pause':'play');mini.querySelector('[data-album-toggle]').setAttribute('aria-label',(s.wantPlaying?'Pause ':'Play ')+a.title);$('album-seek').disabled=!s.seekable;$('album-seek').value=s.duration?s.displayTime/s.duration*100:0;mini.querySelector('[data-mini-elapsed]').textContent=clock(s.displayTime);mini.querySelector('[data-mini-duration]').textContent=clock(s.duration);}else if(ids.length){mini.querySelector('.mini-state').textContent=ids.length+' recording'+(ids.length===1?'':'s')+' ready here. Other tracks remain on the original playlists.';setDeviceIcon(mini.querySelector('[data-album-toggle]'),'play');$('album-seek').disabled=true;}
+ if(inside){mini.querySelector('.mini-state').textContent=(s.error?'Playback needs another tap':s.playing?'Playing':'Paused')+' · '+label(s.track);setDeviceIcon(mini.querySelector('[data-album-toggle]'),s.wantPlaying?'pause':'play');mini.querySelector('[data-album-toggle]').setAttribute('aria-label',(s.wantPlaying?'Pause ':'Play ')+a.title);$('album-seek').disabled=!s.seekable;$('album-seek').value=s.duration?s.displayTime/s.duration*100:0;mini.querySelector('[data-mini-elapsed]').textContent=clock(s.displayTime);mini.querySelector('[data-mini-duration]').textContent=clock(s.duration);}else if(ids.length){mini.querySelector('.mini-state').textContent=ids.length+' recording'+(ids.length===1?'':'s')+' ready here.'+(a.trackEntries.some(t=>!t.recordingId)?' Other tracks remain on the original playlists.':'');setDeviceIcon(mini.querySelector('[data-album-toggle]'),'play');$('album-seek').disabled=true;}
 }
 function update(s){
  const t=s.track;if(!t)return;
