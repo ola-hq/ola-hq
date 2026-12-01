@@ -63,3 +63,5 @@ test('touch artwork tilt remains bounded and respects the neutral center',async(
 
 
 test('owner-curated guide examples diversify Drama and label the Historical fallback honestly',()=>{const drama=genreExamples(films,'Drama');assert.ok(drama.some(x=>x.film.id==='cinema2026-16'));assert.equal(new Set(drama.map(x=>x.film.secondaryGenre)).size,3);const history=genreExamples(films,'Historical');assert.equal(history.filter(x=>x.role==='primary').length,2);assert.ok(history.some(x=>x.film.id==='cinema2026-15'&&x.role==='secondary'));const guide=readFileSync(new URL('../la-ola-cinema-club/guide/index.html',import.meta.url),'utf8');assert.ok(guide.indexOf('<strong>La Ola Cinema Club</strong>')<guide.indexOf('<strong>The Brain</strong>'));});
+
+import "./cinema-rating-comparison.test.mjs";
