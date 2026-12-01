@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "notice": "Original AI-assisted shorts from the Blockbuster Wave archive. Earlier names, stamps and on-screen scores are preserved; the written review shows the saved Club ratings.",
+  "notice": "Early AI-assisted Blockbuster Wave experiments, preserved as made. Earlier names, stamps and on-screen scores belong to that creative chapter; the written reviews show our saved Club ratings.",
   "items": [
     {
       "id": "a-feeling-for-film",
@@ -118,5 +118,20 @@
       "a-feeling-for-film",
       "a-world-in-color"
     ]
+  },
+  "archiveInventory": {
+    "sourceExports": 21,
+    "reviewShorts": 9,
+    "animatedPosters": 9,
+    "brandReveals": 3,
+    "selected": 7,
+    "heldReviewShorts": [
+      "Y2K",
+      "The Fantastic Four: First Steps",
+      "Freakier Friday",
+      "The Knife"
+    ],
+    "heldAnimatedPosters": 9,
+    "heldBrandAlternates": 1
   }
 }
