@@ -23,12 +23,12 @@ test('Albums retain complete track order and only real recording associations',(
  for(const a of catalog.albums){assert.equal(a.trackEntries.length,a.tracks.length);a.trackEntries.forEach((t,i)=>{assert.equal(t.title,a.tracks[i]);if(t.recordingId){ready++;assert(catalog.tracks.some(r=>r.id===t.recordingId))}})}
  assert.equal(ready,32);assert.equal(catalog.showAudio.filter(t=>t.recordingId).length,5);assert.equal(catalog.showAudio.find(t=>t.title==='Night Frequency').title,'Night Frequency');assert(catalog.tracks.filter(t=>t.variant).length>=5);s.dispose();
 });
-test('To AI or Not is complete with traceable WAV-derived recordings',()=>{
+test('To AI or Not is complete using existing official WAV masters',()=>{
  const {catalog,s}=harness(),album=catalog.albums.find(a=>a.id==='ai');
  assert.equal(album.trackEntries.length,12);assert(album.trackEntries.every(t=>t.recordingId));
- const recovered=catalog.tracks.filter(t=>t.sourceUrl);
+ const recovered=catalog.tracks.filter(t=>t.sourceCollection==='TO AI OR NOT — OLA — OFFICIAL ALBUM (WAV)');
  assert.equal(recovered.length,11);
- for(const t of recovered){assert.match(t.sourceUrl,/^https:\/\/suno\.com\/song\/[0-9a-f-]{36}$/);assert.equal(t.sourceFormat,'WAV');assert.match(t.sourceSHA256,/^[0-9a-f]{64}$/);assert(t.id.endsWith(t.sourceSHA256.slice(0,8)));const slot=album.trackEntries.find(e=>e.recordingId===t.id);assert(slot);assert.equal(slot.title,t.title);assert.equal(album.tracks[t.trackNumber-1],t.title);}
+ for(const t of recovered){assert.equal(t.sourceUrl,undefined);assert.equal(t.sourceFormat,'WAV');assert.match(t.sourceSHA256,/^[0-9a-f]{64}$/);assert(t.id.endsWith(t.sourceSHA256.slice(0,8)));const slot=album.trackEntries.find(e=>e.recordingId===t.id);assert(slot);assert.equal(slot.title,t.title);assert.equal(album.tracks[t.trackNumber-1],t.title);}
  s.dispose();
 });
 test('Title similarities never substitute a different song',()=>{

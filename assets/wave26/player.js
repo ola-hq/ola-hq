@@ -1,5 +1,5 @@
-import {catalog} from './catalog.js?v=wave26-suno-20261130';
-import {soundtrack as session} from './audio-session.js?v=wave26-suno-20261130';
+import {catalog} from './catalog.js?v=wave26-masters-20261130';
+import {soundtrack as session} from './audio-session.js?v=wave26-masters-20261130';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
