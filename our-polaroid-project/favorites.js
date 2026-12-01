@@ -22,10 +22,10 @@ export async function syncFavorites(){
  if(busy||!profile||location.hostname!=='ola-hq.github.io'||navigator.onLine===false)return false;
  try{if(new URL(location.href).searchParams.get('olaPortalPreview')==='1'||window.frameElement?.dataset.olaPortalPreview==='true')return false;}catch{}
  busy=true;
- try{for(const pending of store.pending()){
+ try{while(store.pending().length){const pending=store.pending()[0];
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);let response;
    try{response=await fetch(API,{signal:controller.signal,method:'POST',headers:{'content-type':'application/json',apikey:ANON,authorization:'Bearer '+ANON},body:JSON.stringify({action:'favorite',visitor:profile.visitor,name:profile.name,consentVersion:profile.consentVersion,...pending,photo:pending.photo.replace(/^\/ola-hq\//,'')}),keepalive:true});}finally{clearTimeout(timer);}
-   if(!response.ok)return false;store.acknowledge(pending.requestId);
+   if(!response.ok)return false;const receipt=await response.json();if(receipt.saved!==true||receipt.favorite!==pending.favorite)return false;store.acknowledge(pending.requestId);
   }return true;
  }catch{return false;}finally{busy=false;}
 }
