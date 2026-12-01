@@ -94,7 +94,7 @@ function navigate(view,album=null,{replace=false}={}){
  }
  const hash=album?'#album-'+album:view==='landing'?'':'#'+view;
  if(location.hash!==hash)history[replace?'replaceState':'pushState'](null,'',location.pathname+location.search+hash);
- window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+ window.scrollTo({top:0,behavior:'instant'});
  update(session.state());window.dispatchEvent(new Event('wave26:layout'));
 }
 function restore(){const hash=location.hash.slice(1);if(hash.startsWith('album-'))navigate('albums',hash.slice(6),{replace:true});else navigate(['albums','library'].includes(hash)?hash:'landing',null,{replace:true});}

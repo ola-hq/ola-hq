@@ -1,0 +1,44 @@
+/* Wave26's night ocean: artwork stays behind the record sleeves and reading surfaces. */
+body.wave26-sea-page{background:#081c31;isolation:isolate}
+.wave26-night-sea{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;user-select:none;contain:strict;background:#081c31}
+.wave26-night-sea::before{content:"";position:absolute;inset:-24px;background:url('./night-sea-20261130.webp') 70% 50%/cover no-repeat;transform:translate3d(0,var(--sea-offset,0px),0);will-change:transform}
+.wave26-night-sea::after{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 18% 16%,#f6daa0 85%,transparent),radial-gradient(1px 1px at 68% 38%,#f6daa0 85%,transparent),radial-gradient(1.5px 1.5px at 42% 74%,#f6daa0 85%,transparent),linear-gradient(90deg,#06172777,transparent 65%,#06172733);background-size:373px 431px,521px 359px,619px 557px,100% 100%;opacity:.65;animation:wave26-sea-glimmer 16s ease-in-out infinite alternate;animation-play-state:paused}
+.wave26-night-sea[data-motion=flow]::after{animation-play-state:running}
+@keyframes wave26-sea-glimmer{from{opacity:.48}to{opacity:.8}}
+.wave26-sea-page>header{background:#f5f0e6f5;border-color:#c5af7b70;box-shadow:0 4px 28px #020d1833}
+.wave26-sea-page main{position:relative}
+.wave26-sea-page .hero-frame{box-shadow:0 20px 60px #020c1855;border-color:#d9c38e}
+.wave26-sea-page .hero-caption{background:#081c31d9;padding:10px 12px;color:#e0d5bc;font-size:11px}.wave26-sea-page .hero-caption span:last-child{color:#e0c486}
+.wave26-sea-page .page-head{background:#081c31d9;padding:24px clamp(14px,2vw,28px);color:#fff3d9;border-color:#c6aa6caa;padding-bottom:24px;text-shadow:0 2px 18px #020e1c88}
+.wave26-sea-page .page-head .back{color:#fff3d9}
+.wave26-sea-page .back{font-size:12px;min-height:44px;display:inline-flex;align-items:center}
+.wave26-sea-page .topnav a{font-size:12px;min-height:44px;display:inline-flex;align-items:center}
+.wave26-sea-page :is(button,a,input,select,summary):focus-visible{outline:3px solid #be9347;outline-offset:5px}
+.wave26-sea-page .hero-image::after{content:"THE STORY BEHIND WAVE26";opacity:1;transform:none;font-size:11px;letter-spacing:.08em}
+.wave26-sea-page .hero-story-btn{position:relative}.wave26-sea-page .hero-story-btn:focus-visible{outline-offset:7px}
+.wave26-sea-page .door,.wave26-sea-page .album-card{border-color:#c7b887;box-shadow:0 16px 38px #020d184d}
+.wave26-sea-page .door-label{font-size:13px}
+.wave26-sea-page .album-detail-grid>div{background:#faf5eaf7;border:1px solid #d8c99f;padding:clamp(18px,2.2vw,32px);box-shadow:0 18px 50px #020d1840;border-radius:5px}
+.wave26-sea-page .album-detail-grid>img{border-color:#d8c99f;box-shadow:0 18px 50px #020d1855}
+.wave26-sea-page .album-kicker{font-size:12px}.wave26-sea-page .open-line{font-size:12px}
+.wave26-sea-page .library-brand{border-color:#c6aa6c;box-shadow:0 18px 50px #020d1844}
+.wave26-sea-page .library-brand picture{display:block;width:100%;height:100%}
+.wave26-sea-page .library-brand img{object-position:76% 45%}
+.wave26-sea-page .library-brand::after{background:linear-gradient(90deg,#061c2fef,#061c2f88 48%,#061c2f08 78%)}
+.wave26-sea-page .library-brand-kicker{font-size:11px}
+.wave26-sea-page .library-intro,.wave26-sea-page .lib-section{background:#faf5eafa;border:1px solid #d8c99f;padding:clamp(18px,2.5vw,34px);border-radius:5px;box-shadow:0 18px 44px #020d1833}
+.wave26-sea-page .library-intro{margin:24px 0 28px}
+.wave26-sea-page .lib-section{margin:28px 0}
+.wave26-sea-page .section-head{flex-wrap:wrap;gap:12px}.wave26-sea-page .section-head>span{font-size:11px}
+.wave26-sea-page .searchbox label{font-size:12px}
+.wave26-sea-page .engagement-explainer{background:#081c31e8;color:#ede1c5;border-left:2px solid #be9347;padding:14px 18px}
+.wave26-sea-page .story-close{width:44px;height:44px;display:grid;place-items:center}
+.wave26-sea-page>footer{color:#e0d5bc;border-color:#c6aa6c77;background:#081c31d9;font-size:11px}
+@media(hover:none){.wave26-sea-page .hero-image::after{opacity:1;transform:none}}
+@media(max-width:620px){.wave26-night-sea::before{background-image:url('./night-sea-mobile-20261130.webp');background-position:70% 50%}.wave26-sea-page .topnav{gap:12px}.wave26-sea-page .topnav a{font-size:11px}.wave26-sea-page .hero-caption{font-size:10px;gap:12px}.wave26-sea-page .hero-image::after{right:8px;bottom:8px;padding:8px;font-size:10px}.wave26-sea-page .album-detail-grid{gap:22px}.wave26-sea-page .page-head{gap:12px}.wave26-sea-page .page-head h1{font-size:clamp(42px,12.5vw,54px)}.wave26-sea-page .section-head h2{font-size:clamp(30px,9vw,42px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.wave26-night-sea::before{transform:none;will-change:auto}.wave26-night-sea::after{animation:none!important}.wave26-sea-page .door{transition:none;transform:none!important}}
+@media(prefers-contrast:more){.wave26-night-sea::after{display:none}.wave26-night-sea::before{opacity:.35}.wave26-sea-page .album-detail-grid>div,.wave26-sea-page .library-intro,.wave26-sea-page .lib-section{background:#fffaf0}}
+@media(forced-colors:active){.wave26-night-sea{display:none}.wave26-sea-page .page-head,.wave26-sea-page .page-head .back,.wave26-sea-page>footer{color:CanvasText;text-shadow:none}}
+/* Direct section links must clear the sticky navigation. */
+.wave26-sea-page .view{scroll-margin-top:96px}
+@media(max-width:620px){.wave26-sea-page .page-head{flex-wrap:wrap;align-items:flex-start}.wave26-sea-page .deck-heading{flex-wrap:wrap;gap:12px;padding:18px}.wave26-sea-page .deck-heading>div:first-child{flex:1 0 100%}}
