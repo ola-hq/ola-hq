@@ -1,5 +1,6 @@
-import {catalog} from './catalog.js?v=wave26-albums-live-20261130';
-import {soundtrack as session} from './audio-session.js?v=wave26-albums-live-20261130';
+import {initTrackEngagement} from './engagement.js?v=wave26-engagement-20261130';
+import {catalog} from './catalog.js?v=wave26-engagement-20261130';
+import {soundtrack as session} from './audio-session.js?v=wave26-engagement-20261130';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
@@ -9,6 +10,7 @@ const isShowAudio=t=>t.collection==='Show Audio';
 const songTracks=catalog.tracks.filter(t=>!isShowAudio(t));
 const $=id=>document.getElementById(id),allIds=songTracks.map(t=>t.id);
 const trackById=new Map(catalog.tracks.map(t=>[t.id,t]));
+const engagement=initTrackEngagement({session,tracks:catalog.tracks});
 const albums=catalog.albums,albumById=new Map(albums.map(a=>[a.id,a]));
 const albumQueue=a=>a.trackEntries.map(e=>e.recordingId).filter(id=>trackById.has(id));
 const presetAlbums=catalog.presets.map(id=>albumById.get(id));
@@ -26,7 +28,7 @@ deck.innerHTML=`<div class="deck-heading"><div><p class="deck-eyebrow">WAVE26 ·
  <div class="boombox-presets" id="face-presets" aria-label="Album presets">${presetAlbums.map((a,i)=>`<button type="button" data-preset="${a.id}" title="${esc(a.title)}" aria-label="Play album ${i+1}: ${esc(a.title)}">${i+1}</button>`).join('')}</div>
  <div class="boombox-keys" aria-label="Illustrated playback controls">${[['prev','Previous track'],['play','Play'],['pause','Pause'],['stop','Stop and rewind'],['next','Next track']].map(([k,n])=>`<button data-face="${k}" aria-label="${n}" title="${n}"><span class="sr-only">${n}</span></button>`).join('')}</div></div></div>
  <div class="album-presets" aria-label="Choose an album">${presetAlbums.map((a,i)=>`<button type="button" data-preset="${a.id}" aria-pressed="false"><b>${i+1}</b><span>${esc(a.title)}</span></button>`).join('')}</div>
- <div class="music-console" id="wave26-studio"><div class="track-heading"><div class="track-art-reserved"><img id="track-cover" width="72" height="72" alt=""></div><div class="track-readout"><span id="track-counter"></span><h2 id="track-title"></h2><p id="audio-state" role="status"></p></div></div>
+ <div class="music-console" id="wave26-studio"><div class="track-heading"><div class="track-art-reserved"><img id="track-cover" width="72" height="72" alt=""></div><div class="track-readout"><span id="track-counter"></span><h2 id="track-title"></h2><p id="audio-state" role="status"></p><div id="deck-track-engagement"></div></div></div>
  <label class="sr-only" for="seek">Track progress</label><input id="seek" type="range" min="0" max="100" value="0" step=".1"><div class="tape-time"><span id="elapsed">0:00</span><span id="duration">—</span></div>
  <div class="playlist-selector"><label class="sr-only" for="track-select">Choose a recording</label><select id="track-select">${catalog.tracks.map(t=>`<option value="${esc(t.id)}">${esc(label(t))}</option>`).join('')}</select></div><div id="tape-slots" class="tape-slots"></div>
  <button id="music-tray-toggle" type="button" aria-expanded="false" aria-controls="music-tray">More listening controls</button><div id="music-tray" class="deck-bottom" hidden><button id="all-recordings" type="button" class="small-key">All recordings</button><button id="visuals-toggle" type="button" class="small-key" aria-pressed="true">Visuals on</button></div>
@@ -106,16 +108,16 @@ function openAlbum(id){
  albumId=id;const playable=a.trackEntries.filter(t=>t.recordingId);
  $('albumGrid').style.display='none';$('albumDetail').classList.add('active');
  $('albumDetail').innerHTML=`<div class="album-detail-grid"><img src="${a.art}" alt="${esc(a.title)} artwork"><div><button type="button" class="back" data-all-albums>Albums</button><p class="album-kicker">OLA · ${a.trackEntries.length} ${a.availableSelection?'recordings':'tracks'}</p><h2>${esc(a.title)}</h2><p class="album-desc">${esc(a.desc)}</p>
- <div class="album-mini" data-mini-album="${id}"><div><span>THE ALBUM DECK</span><strong>${esc(a.title)}</strong><p class="mini-state">${playable.length?'Choose a recording below.':'The recordings are still being added. Listen through the original playlists below.'}</p></div><div class="mini-controls"><button type="button" data-album-prev aria-label="Previous available album track" ${playable.length?'':'disabled'}>${deviceIcon('previous')}</button><button type="button" data-album-toggle ${playable.length?'':'disabled'} aria-label="Play ${esc(a.title)}">${deviceIcon('play')}</button><button type="button" data-album-next aria-label="Next available album track" ${playable.length?'':'disabled'}>${deviceIcon('next')}</button></div><label class="sr-only" for="album-seek">Album track progress</label><input id="album-seek" type="range" min="0" max="100" step=".1" value="0" ${playable.length?'':'disabled'}><div class="mini-time"><span data-mini-elapsed>0:00</span><span data-mini-duration>—</span></div></div>
+ <div class="album-mini" data-mini-album="${id}"><div><span>THE ALBUM DECK</span><strong>${esc(a.title)}</strong><p class="mini-state">${playable.length?'Choose a recording below.':'The recordings are still being added. Listen through the original playlists below.'}</p><div class="mini-engagement"></div></div><div class="mini-controls"><button type="button" data-album-prev aria-label="Previous available album track" ${playable.length?'':'disabled'}>${deviceIcon('previous')}</button><button type="button" data-album-toggle ${playable.length?'':'disabled'} aria-label="Play ${esc(a.title)}">${deviceIcon('play')}</button><button type="button" data-album-next aria-label="Next available album track" ${playable.length?'':'disabled'}>${deviceIcon('next')}</button></div><label class="sr-only" for="album-seek">Album track progress</label><input id="album-seek" type="range" min="0" max="100" step=".1" value="0" ${playable.length?'':'disabled'}><div class="mini-time"><span data-mini-elapsed>0:00</span><span data-mini-duration>—</span></div></div>
  <div class="listen-links">${a.playlist?`<a class="listen-link" href="https://www.youtube.com/playlist?list=${encodeURIComponent(a.playlist)}" target="_blank" rel="noopener" data-external-listen>YouTube playlist</a>`:''}${a.suno?`<a class="listen-link" href="${a.suno}" target="_blank" rel="noopener" data-external-listen>Suno playlist</a>`:''}</div>
- <ol class="tracklist playable-tracklist">${playable.map((t,i)=>`<li><span class="num">${String(t.originalTrackNumber||i+1).padStart(2,'0')}</span>${noteMarkup(trackById.get(t.recordingId))}<button type="button" data-play="${t.recordingId}" data-queue-album="${id}" aria-label="Play ${esc(t.title)}">Play</button></li>`).join('')}</ol></div></div>`;
+ <ol class="tracklist playable-tracklist">${playable.map((t,i)=>`<li><span class="num">${String(t.originalTrackNumber||i+1).padStart(2,'0')}</span>${noteMarkup(trackById.get(t.recordingId))}<button type="button" data-play="${t.recordingId}" data-queue-album="${id}" aria-label="Play ${esc(t.title)}">Play</button>${engagement.markup(t.recordingId)}</li>`).join('')}</ol></div></div>`;
  $('albumDetail').querySelector('[data-all-albums]').onclick=()=>navigate('albums');
  const ids=playable.map(t=>t.recordingId),belongs=()=>ids.includes(session.state().track.id);
  const albumPlay=()=>{if(!ids.length)return;if(belongs()){session.setQueue(ids);queueLabel=a.title;setQueueMenu(ids);started=true;session.toggle();}else playTrack(ids[0],ids,a.title);};
  $('albumDetail').querySelector('[data-album-toggle]').onclick=albumPlay;
  for(const [attr,delta] of [['data-album-prev',-1],['data-album-next',1]])$('albumDetail').querySelector('['+attr+']').onclick=()=>{if(!ids.length)return;session.setQueue(ids);queueLabel=a.title;setQueueMenu(ids);if(!belongs())playTrack(ids[0],ids,a.title);else session.step(delta);};
  $('album-seek').oninput=e=>{if(belongs())session.seek(+e.target.value/100);};
- updateMini(session.state());
+ engagement.mount();updateMini(session.state());
 }
 
 const ground=albumQueue(albumById.get('ground-control')).map(id=>trackById.get(id));
@@ -139,15 +141,15 @@ function renderSongs(){
  const portalLead=portalCuts.find(t=>t.variant==='WAV source cut')||portalCuts[0];
  const listed=recordings.filter(t=>normal(t.title)!=='pictureportal'||t.id===portalLead?.id);
  const items=listed;
- songbook.innerHTML=items.map(t=>t.id?`<article class="song song-ready"><div class="song-copy">${noteMarkup(t)}${normal(t.title)==='pictureportal'&&portalCuts.length>1?`<details class="song-cuts"><summary>${portalCuts.length} source cuts</summary>${portalCuts.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-songbook aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>`).join('')}</details>`:t.variant?`<span class="song-detail">${esc(t.variant)}</span>`:t.collection!=='Music Library'?`<span class="song-detail">${esc(t.collection)}</span>`:''}</div><div class="song-action"><span class="song-time">${clock(t.duration)}</span><button type="button" data-play="${t.id}" data-songbook aria-label="Play ${esc(label(t))}" title="Play ${esc(label(t))}">${deviceIcon('play')}</button></div></article>`:`<article class="song"><div class="song-copy"><h3>${esc(t.title)}</h3></div><span class="audio-needed">Audio to add</span></article>`).join('');
+ songbook.innerHTML=items.map(t=>t.id?`<article class="song song-ready"><div class="song-copy">${noteMarkup(t)}${normal(t.title)==='pictureportal'&&portalCuts.length>1?`<details class="song-cuts"><summary>${portalCuts.length} source cuts</summary>${portalCuts.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-songbook aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>`).join('')}</details>`:t.variant?`<span class="song-detail">${esc(t.variant)}</span>`:t.collection!=='Music Library'?`<span class="song-detail">${esc(t.collection)}</span>`:''}</div><div class="song-action"><span class="song-time">${clock(t.duration)}</span><button type="button" data-play="${t.id}" data-songbook aria-label="Play ${esc(label(t))}" title="Play ${esc(label(t))}">${deviceIcon('play')}</button></div>${engagement.markup(t.id)}</article>`:`<article class="song"><div class="song-copy"><h3>${esc(t.title)}</h3></div><span class="audio-needed">Audio to add</span></article>`).join('');
  $('songEmpty').style.display=items.length?'none':'block';
  $('songResults').textContent=`${recordings.length} ready to play`;
- if(uiReady)update(session.state());
+ engagement.mount();if(uiReady)update(session.state());
 }
 search.addEventListener('input',renderSongs);collection.addEventListener('change',renderSongs);renderSongs();
 const showCuts=t=>catalog.tracks.filter(c=>isShowAudio(c)&&normal(c.title)===normal(t.title)).sort((a,b)=>Number(b.id===t.recordingId)-Number(a.id===t.recordingId));
 const showQueue=catalog.showAudio.flatMap(t=>showCuts(t).map(c=>c.id));
-$('showGrid').innerHTML=catalog.showAudio.map(t=>{const primary=trackById.get(t.recordingId),alternates=showCuts(t).filter(c=>c.id!==t.recordingId);return `<article class="show-card"><div class="show-copy"><h3>${esc(t.title)}</h3>${primary?.variant?`<p class="show-cut">${esc(primary.variant)}</p>`:''}${alternates.length?`<details class="show-cuts"><summary>${alternates.length} alternate cut</summary>${alternates.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-show-audio aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>`).join('')}</details>`:''}</div><div class="show-action">${primary?`<span class="show-time">${clock(primary.duration)}</span><button type="button" data-play="${primary.id}" data-show-audio aria-label="Play ${esc(label(primary))}">${deviceIcon('play')}</button>`:'<span class="audio-needed">Recording to add</span>'}</div></article>`;}).join('');
+$('showGrid').innerHTML=catalog.showAudio.map(t=>{const primary=trackById.get(t.recordingId),alternates=showCuts(t).filter(c=>c.id!==t.recordingId);return `<article class="show-card"><div class="show-copy"><h3>${esc(t.title)}</h3>${primary?.variant?`<p class="show-cut">${esc(primary.variant)}</p>`:''}${alternates.length?`<details class="show-cuts"><summary>${alternates.length} alternate cut</summary>${alternates.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-show-audio aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>${engagement.markup(c.id)}`).join('')}</details>`:''}</div><div class="show-action">${primary?`<span class="show-time">${clock(primary.duration)}</span><button type="button" data-play="${primary.id}" data-show-audio aria-label="Play ${esc(label(primary))}">${deviceIcon('play')}</button>`:'<span class="audio-needed">Recording to add</span>'}</div>${primary?engagement.markup(primary.id):''}</article>`;}).join('');
 const filmsById=new Map(catalog.films.map(f=>[f.id,f]));
 for(const row of catalog.showAudio){const film=filmsById.get(row.filmId);if(!film)continue;const card=[...$('showGrid').children].find(card=>card.querySelector('h3')?.textContent===row.title);card.insertAdjacentHTML('beforeend',`<div class="show-visual"><button type="button" class="watch-film" data-film="${film.id}"><img src="${film.poster}" alt="" loading="lazy"><span>Watch the finished intro</span></button></div>`);}
 const moments=catalog.films.filter(f=>f.kind==='moment').sort((a,b)=>a.order-b.order);
@@ -189,11 +191,13 @@ floating.querySelector('[data-floating-toggle]').onclick=()=>act('toggle');
 floating.querySelector('[data-open-listening]').onclick=()=>{navigate('library');deck.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});};
 function updateMini(s){
  if(!albumId)return;const a=catalog.albums.find(a=>a.id===albumId),ids=a.trackEntries.flatMap(t=>t.recordingId?[t.recordingId]:[]),inside=ids.includes(s.track.id),mini=$('albumDetail').querySelector('.album-mini');if(!mini)return;
+ const feedback=mini.querySelector('.mini-engagement');const feedbackId=inside?s.track.id:'';if(feedback.dataset.track!==feedbackId){feedback.dataset.track=feedbackId;feedback.innerHTML=inside?engagement.markup(s.track.id):'';engagement.mount();}
  if(inside){mini.querySelector('.mini-state').textContent=(s.error?'Playback needs another tap':s.playing?'Playing':'Paused')+' · '+label(s.track);setDeviceIcon(mini.querySelector('[data-album-toggle]'),s.wantPlaying?'pause':'play');mini.querySelector('[data-album-toggle]').setAttribute('aria-label',(s.wantPlaying?'Pause ':'Play ')+a.title);$('album-seek').disabled=!s.seekable;$('album-seek').value=s.duration?s.displayTime/s.duration*100:0;mini.querySelector('[data-mini-elapsed]').textContent=clock(s.displayTime);mini.querySelector('[data-mini-duration]').textContent=clock(s.duration);}else if(ids.length){mini.querySelector('.mini-state').textContent=ids.length+' recording'+(ids.length===1?'':'s')+' ready here.'+(a.trackEntries.some(t=>!t.recordingId)?' Other tracks remain on the original playlists.':'');setDeviceIcon(mini.querySelector('[data-album-toggle]'),'play');$('album-seek').disabled=true;}
 }
 function update(s){
  const t=s.track;if(!t)return;if(s.wantPlaying)filmVideo.pause();
  const message=s.error?'Tap Play to retry':s.interrupted?'Interrupted · tap Play':s.pendingSeek?'Seeking…':s.waiting?'Loading…':s.playing?'Playing':'Ready when you are';
+ const activeEngagement=$('deck-track-engagement');if(activeEngagement.dataset.track!==t.id){activeEngagement.dataset.track=t.id;activeEngagement.innerHTML=engagement.markup(t.id);engagement.mount();}
  $('track-title').textContent=label(t);$('track-counter').textContent=queueLabel==='All songs'?queueLabel+' · '+t.collection:queueLabel;$('audio-state').textContent=message;
  for(const id of ['track-cover','face-cover']){const image=$(id);if(image.getAttribute('src')!==t.cover)image.src=t.cover;image.alt=t.collection+' artwork';}
  $('face-title').textContent=label(t);$('face-state').textContent=message;$('face-time').textContent=clock(s.displayTime)+' / '+clock(s.duration);
@@ -207,6 +211,7 @@ function update(s){
  document.querySelectorAll('[data-play]').forEach(b=>{const current=b.dataset.play===t.id&&s.wantPlaying;b.classList.toggle('is-playing',current);b.setAttribute('aria-pressed',String(current));if(b.hasAttribute('data-songbook')||b.hasAttribute('data-show-audio')){const track=trackById.get(b.dataset.play),action=current?'Pause':'Play';setDeviceIcon(b,current?'pause':'play');b.setAttribute('aria-label',action+' '+label(track));b.title=action+' '+label(track);}});
  updateMini(s);
 }
+engagement.mount();
 uiReady=true;
 const unsubscribe=session.subscribe(update);
 const story=$('waveStory');$('openWaveStory').onclick=()=>story.showModal();$('closeWaveStory').onclick=()=>story.close();story.addEventListener('click',e=>{if(e.target===story)story.close();});
