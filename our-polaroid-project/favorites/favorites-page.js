@@ -13,7 +13,7 @@ function draw(){try{
   card.append(open,label,remove);fragment.append(card);
  }
  $('favorite-wall').replaceChildren(fragment);$('total').textContent=photos.length+' favorite'+(photos.length===1?'':'s');$('total').tabIndex=-1;$('empty').hidden=photos.length>0;$('more').hidden=shown>=photos.length;$('copy').disabled=!photos.length;
- const pending=favorites().pending().length;message(pending?'Saved on this device. '+pending+' private log update'+(pending===1?' is':'s are')+' waiting for a connection.':'');
+ const pending=favorites().pending().length;message(pending?'Saved on this device. '+pending+' private log update'+(pending===1?' is':'s are')+' waiting to sync.':'');
  }catch{message('This browser could not read your favorites. Existing saved data has not been replaced.');}}
 async function show(key,opener){const photos=favorites().list(),index=photos.findIndex(p=>p.key===key);if(index<0)return;const token=++sequence;
  try{viewerPromise??=createPolaroidMemoryViewer({loop:false}).catch(error=>{viewerPromise=null;throw error;});const ready=await viewerPromise;if(disposed||sequence!==token)return;viewer=ready;viewer.open(photos.map(p=>({...p,date:p.fields.date,location:p.fields.location,story:p.fields.story,download:p.src,downloadLabel:'Open photograph to save'})),index,opener,{collection:'My favorites'});}
