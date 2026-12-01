@@ -1,5 +1,5 @@
-import {catalog} from './catalog.js?v=wave26-albums-20261130';
-import {soundtrack as session} from './audio-session.js?v=wave26-albums-20261130';
+import {catalog} from './catalog.js?v=wave26-albums-live-20261130';
+import {soundtrack as session} from './audio-session.js?v=wave26-albums-live-20261130';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
@@ -153,11 +153,15 @@ for(const row of catalog.showAudio){const film=filmsById.get(row.filmId);if(!fil
 const moments=catalog.films.filter(f=>f.kind==='moment').sort((a,b)=>a.order-b.order);
 $('showGrid').insertAdjacentHTML('afterend',`<h3 class="show-moments-heading">Moments from the night</h3><div class="show-film-grid">${moments.map(f=>`<article class="film-card"><img src="${f.poster}" alt="${esc(f.title)} visual" loading="lazy"><h3>${esc(f.title)}</h3><button type="button" class="watch-film" data-film="${f.id}">${f.silent?'Watch silent loop':'Watch film'}</button></article>`).join('')}</div>`);
 const filmDialog=document.createElement('dialog');filmDialog.className='film-dialog';filmDialog.setAttribute('aria-labelledby','film-title');filmDialog.innerHTML=`<header><h2 id="film-title"></h2><button type="button" data-close-film>Close</button></header><video controls playsinline preload="none"></video><p id="film-status" role="status"></p>`;document.body.append(filmDialog);
-const filmVideo=filmDialog.querySelector('video');
-function closeFilm(){filmVideo.pause();filmVideo.removeAttribute('src');filmVideo.load();}
+const filmVideo=filmDialog.querySelector('video');let filmLoad=0,filmDescription='';
+function closeFilm(){filmLoad++;filmDialog.dataset.state='idle';filmVideo.pause();filmVideo.removeAttribute('src');filmVideo.load();}
 filmDialog.querySelector('[data-close-film]').onclick=()=>filmDialog.close();filmDialog.addEventListener('close',closeFilm);filmDialog.addEventListener('click',e=>{if(e.target===filmDialog)filmDialog.close();});
-filmVideo.addEventListener('play',()=>session.pause());filmVideo.addEventListener('error',()=>{$('film-status').textContent='This film could not load. Close it and try again.';});
-function watchFilm(id){const f=filmsById.get(id);if(!f)return;session.pause();$('film-title').textContent=f.title;filmVideo.src=f.src;filmVideo.poster=f.poster;filmVideo.loop=!!f.silent;$('film-status').textContent=f.silent?'A silent visual loop from the show.':'The original finished visualizer cut, with its own audio.';filmDialog.showModal();filmVideo.play().catch(()=>{$('film-status').textContent='Press Play in the video controls to begin.';});}
+filmVideo.addEventListener('play',()=>session.pause());
+filmVideo.addEventListener('waiting',()=>{if(filmDialog.open){filmDialog.dataset.state='loading';$('film-status').textContent='Loading video…';}});
+filmVideo.addEventListener('playing',()=>{if(filmDialog.open){filmDialog.dataset.state='playing';$('film-status').textContent=filmDescription;}});
+filmVideo.addEventListener('pause',()=>{if(filmDialog.open&&filmDialog.dataset.state!=='error')filmDialog.dataset.state='paused';});
+filmVideo.addEventListener('error',()=>{if(filmDialog.open){filmDialog.dataset.state='error';$('film-status').textContent='This film could not load. Close it and try again.';}});
+function watchFilm(id){const f=filmsById.get(id);if(!f)return;const load=++filmLoad;session.pause();$('film-title').textContent=f.title;filmVideo.src=f.src;filmVideo.poster=f.poster;filmVideo.loop=!!f.silent;filmDescription=f.silent?'A silent visual loop from the show.':'The original finished visualizer cut, with its own audio.';filmDialog.dataset.state='loading';$('film-status').textContent='Loading '+f.title+'…';filmDialog.showModal();filmVideo.play().catch(()=>{if(load===filmLoad&&filmDialog.open){filmDialog.dataset.state='paused';$('film-status').textContent='Press Play in the video controls to begin.';}});}
 
 const versions=songTracks.filter(t=>t.variant&&normal(t.title)!=='pictureportal');
 $('versionGrid').innerHTML=versions.map(t=>`<div class="version-family"><b>${esc(t.title)}</b><span>${esc(t.variant)}</span><button type="button" data-play="${t.id}" aria-label="Play ${esc(label(t))}">Play cut</button></div>`).join('')+`<p class="version-note">Different cuts are kept separate; no version is silently promoted to a final master.</p>`;
