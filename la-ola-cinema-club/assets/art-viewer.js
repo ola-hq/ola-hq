@@ -1,4 +1,4 @@
-import {screeningForFilm,openScreening} from './screenings.js?v=20261130-90';
+import {screeningForFilm,openScreening} from './screenings.js?v=20261130-91';
 import {readBrowse,rememberBrowse,orderedReviews} from './browse-context.js?v=20261125-worlds35';
 import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261129-77';
 import {scoreText} from './collection-data.js?v=20261125-worlds35';
