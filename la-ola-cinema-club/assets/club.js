@@ -1,6 +1,6 @@
-import {initReviewHeaders} from './review-header.js?v=20261201-99';
+import {initReviewHeaders} from './review-header.js?v=20261201-100';
 import {initRatingComparison} from './rating-comparison.js?v=20261201-98';
-import {initHomeDeck} from './home-deck.js?v=20261130-92';
+import {initHomeDeck} from './home-deck.js?v=20261201-100';
 import {initScreenings} from './screenings.js?v=20261201-98';
 import {matchesFilmSearch} from './film-search.js?v=20261129-77';
 import {initClubNavigation} from './club-navigation.js?v=20261129-77';
@@ -10,7 +10,7 @@ import {initCinemaEvents} from './cinema-events.js?v=20261125-worlds35';
 import {initContactSheet} from './contact-sheet.js?v=20261129-77';
 import {scoreText, matchesDate, applyArtwork, artworkURL} from './collection-data.js?v=20261125-worlds35';
 export {scoreText} from './collection-data.js?v=20261125-worlds35';
-import {initArtViewer} from './art-viewer.js?v=20261130-94';
+import {initArtViewer} from './art-viewer.js?v=20261201-100';
 import {collectionStats} from './stats-data.js?v=20261125-worlds35';
 const base=new URL('../',import.meta.url);
 const $=(s,r=document)=>r.querySelector(s);
@@ -60,7 +60,16 @@ function saveButton(f){const b=el('button','save-button');b.type='button';const 
 function stampSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-');}
 function stampLink(name,cls='stamp-label'){const a=el('a',cls,name);a.href=new URL('guide/#stamp-'+stampSlug(name),base);a.setAttribute('aria-label',name+' — learn about this Club Stamp');return a;}
 function artworkLinks(frame,f){if(!f.currentClubCard)return;if(f.stamp){const stamp=stampLink(f.stamp,'art-hotspot art-stamp');stamp.textContent='';stamp.title=f.stamp+' — meet the stamp';frame.append(stamp);}}
-function card(f){const a=el('article','film-card');if(f.clubScore===10)a.classList.add('perfect-score');const frame=el('div','film-art-frame');if(f.clubScore===10){frame.classList.add('perfect-score');frame.setAttribute('aria-label','Perfect Club score: 10 out of 10');}const art=el('a','film-art');art.href=new URL('films/'+f.slug+'/',base);art.setAttribute('aria-label','Read our '+f.title+' review');const img=el('img');img.src=new URL(f.thumbnail||f.image,base);img.alt=f.title+' — '+f.cardEdition+' review card';img.loading='lazy';img.width=400;img.height=600;art.append(img);frame.append(art);artworkLinks(frame,f);const h=el('h3');const title=el('a',null,f.title);title.href=art.href;h.append(title);const meta=el('div','film-meta');const score=el(f.clubScore===null?'span':'a','score-chip',f.clubScore===null?'Unrated':scoreText(f.clubScore));if(f.clubScore!==null){score.href=new URL('reviews/?score='+encodeURIComponent(f.clubScore),base);score.setAttribute('aria-label','Browse films scored '+scoreText(f.clubScore)+' out of 10');score.append(el('small',null,' /10'));}meta.append(score);const pairing=el('div','film-genres');pairing.append(genreChip(f.genre||'Archive',f.primaryColor,'Primary'));if(f.secondaryGenre&&f.secondaryGenre!==f.genre)pairing.append(genreChip(f.secondaryGenre,f.secondaryColor,'Secondary'));const bottom=el('div','card-bottom');bottom.append(f.stamp?stampLink(f.stamp):el('span','muted',f.cardEdition),saveButton(f));a.append(frame,h,meta,pairing,bottom);return a}
+function card(f){
+ const a=el('article','film-card');a.dataset.filmId=f.id;if(f.clubScore===10)a.classList.add('perfect-score');
+ const frame=el('div','film-art-frame');if(f.clubScore===10){frame.classList.add('perfect-score');frame.setAttribute('aria-label','Perfect Club score: 10 out of 10');}
+ const art=el('a','film-art');art.href=new URL('films/'+f.slug+'/',base);art.setAttribute('aria-label','View '+f.title+' card in the Cinema room');
+ const img=el('img');img.src=new URL(f.thumbnail||f.image,base);img.alt=f.title+' — '+f.cardEdition+' review card';img.loading='lazy';img.width=400;img.height=600;art.append(img);frame.append(art);artworkLinks(frame,f);
+ const summary=el('a','film-summary');summary.href=new URL('films/'+f.slug+'/?details=1#review-details',base);summary.setAttribute('aria-label','Read the full '+f.title+' review');
+ const h=el('h3',null,f.title),meta=el('div','film-meta'),score=el('span','score-chip',f.clubScore===null?'Unrated':scoreText(f.clubScore));if(f.clubScore!==null)score.append(el('small',null,' /10'));meta.append(score);
+ const pairing=el('div','film-genres');for(const[name,color,role]of [[f.genre||'Archive',f.primaryColor,'Primary'],[f.secondaryGenre,f.secondaryColor,'Secondary']]){if(!name||(role==='Secondary'&&name===f.genre))continue;const chip=genreChip(name,color,role),label=el('span',chip.className);label.style.cssText=chip.style.cssText;label.append(...chip.childNodes);pairing.append(label);}
+ summary.append(h,meta,pairing,f.stamp?el('span','stamp-label',f.stamp):el('span','muted',f.cardEdition));const bottom=el('div','card-bottom');bottom.append(saveButton(f));a.append(frame,summary,bottom);return a;
+}
 function empty(message){const n=el('div','empty');n.append(el('p',null,message));return n}
 async function load(path){const r=await fetch(new URL(path,base),{cache:'no-cache'});if(!r.ok)throw Error('Could not load collection');return r.json()}
 async function run(){
