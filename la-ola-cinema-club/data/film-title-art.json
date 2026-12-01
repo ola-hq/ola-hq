@@ -7,7 +7,10 @@
       "releaseYear": 2024,
       "path": "assets/film-titles/wicked-2024.svg",
       "source": "https://commons.wikimedia.org/wiki/File:Wicked_movie_logo.svg",
-      "treatment": "Original title graphic, displayed in the Club gold treatment for contrast"
+      "treatment": "Original title graphic, displayed in the Club gold treatment for contrast",
+      "credit": "Universal Studios, via Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }
