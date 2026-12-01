@@ -1,4 +1,4 @@
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=favorites61';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=toggle62';
 
 // Only records already admitted by OlaGallery's public/selection filters enter here.
 export function eventMemoryPhotos(photos, resolve, event = {}) {
