@@ -1,6 +1,19 @@
 import {API,ANON} from './community-config.js?v=20261125-worlds35';
 export function validFeedback(d){return Boolean(d&&['likes','dislikes','reviewCount'].every(k=>Number.isSafeInteger(d[k])&&d[k]>=0)&&Array.isArray(d.reviews)&&d.reviews.length<=20&&d.reviews.every(r=>typeof r.name==='string'&&typeof r.review==='string'&&r.name.length<=40&&r.review.length<=1600));}
-export async function feedbackRequest(film,action,extra={}){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json',apikey:ANON,authorization:'Bearer '+ANON},body:JSON.stringify({film,action,...extra})});const d=await r.json();if(!r.ok)throw Error(r.status===429?'Please wait a moment, then try again.':'Your response could not be saved. Please try again.');if(!validFeedback(d))throw Error('The conversation could not load. Please try again.');return d;}
+export function feedbackError(action,status){if(status===429)return 'Please wait a moment, then try again.';return action==='film_summary'?'The conversation is unavailable right now. Refresh responses to try again.':'Your response was not saved. Please try again.';}
+export async function feedbackRequest(film,action,extra={}){
+ const attempts=action==='film_summary'?2:1;
+ for(let attempt=0;attempt<attempts;attempt++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   const r=await fetch(API,{method:'POST',signal:controller.signal,headers:{'content-type':'application/json',apikey:ANON,authorization:'Bearer '+ANON},body:JSON.stringify({film,action,...extra})});
+   if(!r.ok){if(action==='film_summary'&&r.status>=500&&attempt+1<attempts)continue;throw Error(feedbackError(action,r.status));}
+   const d=await r.json();if(!validFeedback(d))throw Error(feedbackError(action));return d;
+  }catch(error){if(action==='film_summary'&&attempt+1<attempts&&(error instanceof TypeError||error.name==='AbortError'))continue;throw Error(error.message?.startsWith('Please wait')?error.message:feedbackError(action));}
+  finally{clearTimeout(timer);}
+ }
+}
+
 let sidebarObserver=null;
 export function initFilmFeedback(){document.addEventListener('club-collection',e=>{
  sidebarObserver?.disconnect();sidebarObserver=null;

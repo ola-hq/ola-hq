@@ -10,3 +10,9 @@
 .review-art-credit{font-size:13px;color:var(--muted);margin:16px 0}.review-art-credit a{display:inline-block;padding:8px 0;min-height:36px}
 
 body[data-film-id] .cinema-review-header #review-details{scroll-margin-top:90px}
+
+/* Preserve the supplied title's bevel and emerald detail above a warm luminous base. */
+.review-film-title-stage{position:relative;display:block;width:100%;max-width:440px;height:195px;isolation:isolate}
+.review-film-title-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(128deg,#947448 0%,#f4df9f 24%,#fff4d5 38%,#be9a5b 51%,#f5e6bd 65%,#b79a60 100%);mask-image:var(--film-title-art);mask-size:contain;mask-position:left center;mask-repeat:no-repeat;opacity:.93}
+.review-film-title-stage .review-film-title-art{position:relative;width:100%;height:100%;filter:none;mix-blend-mode:screen;opacity:.86;object-position:left center}
+@media(max-width:700px){.review-film-title-stage{height:140px;max-width:100%}}
