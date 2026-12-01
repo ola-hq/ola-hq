@@ -65,3 +65,4 @@ test('touch artwork tilt remains bounded and respects the neutral center',async(
 test('owner-curated guide examples diversify Drama and label the Historical fallback honestly',()=>{const drama=genreExamples(films,'Drama');assert.ok(drama.some(x=>x.film.id==='cinema2026-16'));assert.equal(new Set(drama.map(x=>x.film.secondaryGenre)).size,3);const history=genreExamples(films,'Historical');assert.equal(history.filter(x=>x.role==='primary').length,2);assert.ok(history.some(x=>x.film.id==='cinema2026-15'&&x.role==='secondary'));const guide=readFileSync(new URL('../la-ola-cinema-club/guide/index.html',import.meta.url),'utf8');const clubLabel=guide.indexOf('class="guide-club-brand"');assert.ok(clubLabel>=0&&clubLabel<guide.indexOf('<strong>The Brain</strong>'));assert.match(guide.slice(clubLabel,guide.indexOf('<strong>The Brain</strong>')),/la-ola-wordmark-official-v2.webp/);});
 
 import "./cinema-rating-comparison.test.mjs";
+import "./cinema-review-header.test.mjs";
