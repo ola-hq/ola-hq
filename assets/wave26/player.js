@@ -1,5 +1,5 @@
-import {catalog} from './catalog.js?v=wave26-published-20261130';
-import {soundtrack as session} from './audio-session.js?v=wave26-published-20261130';
+import {catalog} from './catalog.js?v=wave26-albums-live-20261130';
+import {soundtrack as session} from './audio-session.js?v=wave26-albums-live-20261130';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
@@ -9,6 +9,11 @@ const isShowAudio=t=>t.collection==='Show Audio';
 const songTracks=catalog.tracks.filter(t=>!isShowAudio(t));
 const $=id=>document.getElementById(id),allIds=songTracks.map(t=>t.id);
 const trackById=new Map(catalog.tracks.map(t=>[t.id,t]));
+const albums=catalog.albums,albumById=new Map(albums.map(a=>[a.id,a]));
+const albumQueue=a=>a.trackEntries.map(e=>e.recordingId).filter(id=>trackById.has(id));
+const presetAlbums=catalog.presets.map(id=>albumById.get(id));
+let activeQueue=[...allIds];
+const noteMarkup=t=>`<details class="song-notes"><summary>${esc(t.title)}</summary><div class="song-note-body">${t.about?`<p>${esc(t.about)}</p>`:''}${t.lyrics?`<h4>${t.lyricsExcerpt?'Lyrics excerpt':'Lyrics'}</h4><p class="song-lyrics">${esc(t.lyrics)}</p>`:''}<p class="recording-origin">${t.variant?esc(t.variant)+' · ':''}${t.sourceFormat==='WAV'?'From the saved WAV master.':'Saved recording.'}${t.lyrics?' Lyrics from the original Suno song page.':''}</p>${t.sourceUrl?`<a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener" data-external-listen>Original song on Suno</a>`:''}${t.filmId?`<button type="button" class="watch-film" data-film="${esc(t.filmId)}">Watch visualizer</button>`:''}</div></details>`;
 const normal=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
 const label=t=>t.title+(t.variant?' · '+t.variant:'');
 let albumId=null,queueLabel='All songs',started=false,uiReady=false;
@@ -18,8 +23,9 @@ deck.innerHTML=`<div class="deck-heading"><div><p class="deck-eyebrow">WAVE26 ·
  <div class="boombox-viewport"><div class="boombox-stage music-scene"><img class="boombox-art" src="assets/wave26/wave26-boombox-20261126.webp" width="1672" height="941" alt="Wave26 boombox: engraved ocean waves, navy enamel and warm brass, with a live music display">
  <div class="boombox-display" aria-hidden="true"><img id="face-cover" alt=""><div><small>WAVE26 · NOW ON THE DECK</small><strong id="face-title"></strong><span id="face-state">Ready when you are</span><canvas id="equalizer"></canvas><span id="face-time"></span></div></div>
  <div id="left-speaker" class="speaker-visualizer left-speaker" aria-hidden="true"><canvas></canvas></div><div id="right-speaker" class="speaker-visualizer right-speaker" aria-hidden="true"><canvas></canvas></div>
- <div class="boombox-presets" id="face-presets" aria-label="Quick song selections">${songTracks.slice(0,7).map((t,i)=>`<button data-play="${esc(t.id)}" title="${esc(label(t))}" aria-label="Play ${esc(label(t))}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div>
+ <div class="boombox-presets" id="face-presets" aria-label="Album presets">${presetAlbums.map((a,i)=>`<button type="button" data-preset="${a.id}" title="${esc(a.title)}" aria-label="Play album ${i+1}: ${esc(a.title)}">${i+1}</button>`).join('')}</div>
  <div class="boombox-keys" aria-label="Illustrated playback controls">${[['prev','Previous track'],['play','Play'],['pause','Pause'],['stop','Stop and rewind'],['next','Next track']].map(([k,n])=>`<button data-face="${k}" aria-label="${n}" title="${n}"><span class="sr-only">${n}</span></button>`).join('')}</div></div></div>
+ <div class="album-presets" aria-label="Choose an album">${presetAlbums.map((a,i)=>`<button type="button" data-preset="${a.id}" aria-pressed="false"><b>${i+1}</b><span>${esc(a.title)}</span></button>`).join('')}</div>
  <div class="music-console" id="wave26-studio"><div class="track-heading"><div class="track-art-reserved"><img id="track-cover" width="72" height="72" alt=""></div><div class="track-readout"><span id="track-counter"></span><h2 id="track-title"></h2><p id="audio-state" role="status"></p></div></div>
  <label class="sr-only" for="seek">Track progress</label><input id="seek" type="range" min="0" max="100" value="0" step=".1"><div class="tape-time"><span id="elapsed">0:00</span><span id="duration">—</span></div>
  <div class="playlist-selector"><label class="sr-only" for="track-select">Choose a recording</label><select id="track-select">${catalog.tracks.map(t=>`<option value="${esc(t.id)}">${esc(label(t))}</option>`).join('')}</select></div><div id="tape-slots" class="tape-slots"></div>
@@ -49,7 +55,8 @@ narrow.addEventListener('change',artTargets);artTargets();
 
 function playTrack(id,ids=allIds,context='All songs'){
  if(!trackById.has(id))return;
- started=true;queueLabel=context;
+ started=true;queueLabel=context;setQueueMenu(ids);
+ document.querySelectorAll('.film-dialog video').forEach(video=>video.pause());
  return session.playTrack(id,ids);
 }
 function act(action){
@@ -64,7 +71,7 @@ deck.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>act(b.dataset.aud
 deck.querySelectorAll('[data-face]').forEach(b=>b.onclick=()=>act(b.dataset.face));
 $('track-select').onchange=e=>playTrack(e.target.value);
 $('all-recordings').textContent='All songs';
-$('all-recordings').onclick=()=>{session.setQueue(allIds);queueLabel='All songs';update(session.state());};
+$('all-recordings').onclick=()=>{session.setQueue(allIds);queueLabel='All songs';setQueueMenu(allIds);update(session.state());};
 $('visuals-toggle').onclick=()=>session.setVisuals(!session.state().visuals);
 $('music-tray-toggle').onclick=()=>{const open=$('music-tray').hidden;$('music-tray').hidden=!open;$('music-tray-toggle').setAttribute('aria-expanded',String(open));};
 $('volume').oninput=e=>session.setVolume(+e.target.value);
@@ -100,37 +107,39 @@ function openAlbum(id){
  $('albumGrid').style.display='none';$('albumDetail').classList.add('active');
  $('albumDetail').innerHTML=`<div class="album-detail-grid"><img src="${a.art}" alt="${esc(a.title)} artwork"><div><button type="button" class="back" data-all-albums>Albums</button><p class="album-kicker">OLA · ${a.trackEntries.length} ${a.availableSelection?'recordings':'tracks'}</p><h2>${esc(a.title)}</h2><p class="album-desc">${esc(a.desc)}</p>
  <div class="album-mini" data-mini-album="${id}"><div><span>THE ALBUM DECK</span><strong>${esc(a.title)}</strong><p class="mini-state">${playable.length?'Choose a recording below.':'The recordings are still being added. Listen through the original playlists below.'}</p></div><div class="mini-controls"><button type="button" data-album-prev aria-label="Previous available album track" ${playable.length?'':'disabled'}>${deviceIcon('previous')}</button><button type="button" data-album-toggle ${playable.length?'':'disabled'} aria-label="Play ${esc(a.title)}">${deviceIcon('play')}</button><button type="button" data-album-next aria-label="Next available album track" ${playable.length?'':'disabled'}>${deviceIcon('next')}</button></div><label class="sr-only" for="album-seek">Album track progress</label><input id="album-seek" type="range" min="0" max="100" step=".1" value="0" ${playable.length?'':'disabled'}><div class="mini-time"><span data-mini-elapsed>0:00</span><span data-mini-duration>—</span></div></div>
- <div class="listen-links"><a class="listen-link" href="https://www.youtube.com/playlist?list=${encodeURIComponent(a.playlist)}" target="_blank" rel="noopener" data-external-listen>YouTube playlist</a><a class="listen-link" href="${a.suno||'https://suno.com/@ola_hq'}" target="_blank" rel="noopener" data-external-listen>Suno</a></div>
- <ol class="tracklist playable-tracklist">${playable.map((t,i)=>`<li><span class="num">${String(t.originalTrackNumber||i+1).padStart(2,'0')}</span><span>${esc(t.title)}</span><button type="button" data-play="${t.recordingId}" data-queue-album="${id}" aria-label="Play ${esc(t.title)}">Play</button></li>`).join('')}</ol></div></div>`;
+ <div class="listen-links">${a.playlist?`<a class="listen-link" href="https://www.youtube.com/playlist?list=${encodeURIComponent(a.playlist)}" target="_blank" rel="noopener" data-external-listen>YouTube playlist</a>`:''}${a.suno?`<a class="listen-link" href="${a.suno}" target="_blank" rel="noopener" data-external-listen>Suno playlist</a>`:''}</div>
+ <ol class="tracklist playable-tracklist">${playable.map((t,i)=>`<li><span class="num">${String(t.originalTrackNumber||i+1).padStart(2,'0')}</span>${noteMarkup(trackById.get(t.recordingId))}<button type="button" data-play="${t.recordingId}" data-queue-album="${id}" aria-label="Play ${esc(t.title)}">Play</button></li>`).join('')}</ol></div></div>`;
  $('albumDetail').querySelector('[data-all-albums]').onclick=()=>navigate('albums');
  const ids=playable.map(t=>t.recordingId),belongs=()=>ids.includes(session.state().track.id);
- const albumPlay=()=>{if(!ids.length)return;if(belongs()){session.setQueue(ids);queueLabel=a.title;started=true;session.toggle();}else playTrack(ids[0],ids,a.title);};
+ const albumPlay=()=>{if(!ids.length)return;if(belongs()){session.setQueue(ids);queueLabel=a.title;setQueueMenu(ids);started=true;session.toggle();}else playTrack(ids[0],ids,a.title);};
  $('albumDetail').querySelector('[data-album-toggle]').onclick=albumPlay;
- for(const [attr,delta] of [['data-album-prev',-1],['data-album-next',1]])$('albumDetail').querySelector('['+attr+']').onclick=()=>{if(!ids.length)return;session.setQueue(ids);queueLabel=a.title;if(!belongs())playTrack(ids[0],ids,a.title);else session.step(delta);};
+ for(const [attr,delta] of [['data-album-prev',-1],['data-album-next',1]])$('albumDetail').querySelector('['+attr+']').onclick=()=>{if(!ids.length)return;session.setQueue(ids);queueLabel=a.title;setQueueMenu(ids);if(!belongs())playTrack(ids[0],ids,a.title);else session.step(delta);};
  $('album-seek').oninput=e=>{if(belongs())session.seek(+e.target.value/100);};
  updateMini(session.state());
 }
 
-const ground=catalog.tracks.filter(t=>t.project==='Ground Control'||/ground control/i.test(t.title));
-$('projectShelf').innerHTML=catalog.projects.map(p=>`<article class="project"><h3>${esc(p.title)}</h3><div class="project-desc">${esc(p.desc)}</div><div class="project-actions">${p.title==='Ground Control'&&ground.length?`<button type="button" class="project-link" data-play="${ground[0].id}" data-project="ground-control">Play ${ground.length} recordings</button>`:''}${p.suno?`<a class="project-link" href="${p.suno}" target="_blank" rel="noopener" data-external-listen>Suno</a>`:''}</div></article>`).join('');
+const ground=albumQueue(albumById.get('ground-control')).map(id=>trackById.get(id));
+$('projectShelf').innerHTML=albums.map(a=>`<button type="button" class="collection-card" data-album="${a.id}"><img src="${a.art}" alt="" loading="lazy"><span><strong>${esc(a.title)}</strong><small>${esc(a.kind||'Album')}</small><span>Open album</span></span></button>`).join('');
 const songbook=$('songbook'),search=$('songSearch'),collection=$('songCollection');
 const sortSongs=(a,b)=>a.title.localeCompare(b.title,undefined,{sensitivity:'base',numeric:true})||Number(!!a.variant)-Number(!!b.variant)||(a.variant||'').localeCompare(b.variant||'');
-const groupOf=t=>t.albumId?'album-'+t.albumId:t.project==='Ground Control'?'ground-control':t.collection==='Show Audio'?'show':'singles';
-const collectionOptions=[['all','All songs'],['latest','Latest additions'],...catalog.albums.map(a=>['album-'+a.id,a.title]),['ground-control','Ground Control'],['singles','Singles & sketches']];
+const collectionOptions=[['all','All songs'],['latest','Latest additions'],['recovered','Found in saved WAVs'],...albums.map(a=>['album-'+a.id,a.title])];
 collection.innerHTML=collectionOptions.map(([id,title])=>`<option value="${id}">${esc(title)}</option>`).join('');
-function collectionSort(group){return group.startsWith('album-')?(a,b)=>(a.trackNumber||999)-(b.trackNumber||999)||sortSongs(a,b):sortSongs;}
-$('track-select').innerHTML='<option value="" disabled>Show Audio is playing below</option>'+collectionOptions.filter(([id])=>!['all','missing'].includes(id)).map(([id,title])=>{const tracks=songTracks.filter(t=>groupOf(t)===id).sort(collectionSort(id));return tracks.length?`<optgroup label="${esc(title)}">${tracks.map(t=>`<option value="${t.id}">${esc(label(t))}</option>`).join('')}</optgroup>`:'';}).join('');
-$('track-select').onchange=e=>{const t=trackById.get(e.target.value),group=groupOf(t),ids=catalog.tracks.filter(t=>groupOf(t)===group).sort(collectionSort(group)).map(t=>t.id);playTrack(t.id,ids,collectionOptions.find(([id])=>id===group)[1]);};
+function collectionIds(group){if(group==='all')return allIds;if(group==='latest')return songTracks.filter(t=>t.selectionBatch==='published-20261130').map(t=>t.id);if(group==='recovered')return songTracks.filter(t=>t.selectionBatch==='desktop-recovery-20261130').map(t=>t.id);return albumQueue(albumById.get(group.slice(6)));}
+function collectionSort(group){const order=collectionIds(group);return group.startsWith('album-')?(a,b)=>order.indexOf(a.id)-order.indexOf(b.id):sortSongs;}
+function setQueueMenu(ids){activeQueue=[...new Set(ids)];$('track-select').innerHTML=activeQueue.map(id=>`<option value="${esc(id)}">${esc(label(trackById.get(id)))}</option>`).join('');}
+setQueueMenu(allIds);
+$('track-select').onchange=e=>playTrack(e.target.value,activeQueue,queueLabel);
 let songQueue=allIds;
 function renderSongs(){
  const q=normal(search.value),group=collection.value;
- const recordings=songTracks.filter(t=>(group==='all'||group===groupOf(t)||(group==='latest'&&t.selectionBatch==='published-20261130'))&&(!q||normal(label(t)).includes(q)||normal((t.aliases||[]).join(' ')).includes(q))).sort(collectionSort(group));
+ const allowed=new Set(collectionIds(group));
+ const recordings=songTracks.filter(t=>allowed.has(t.id)&&(!q||normal(label(t)).includes(q)||normal((t.aliases||[]).join(' ')).includes(q))).sort(collectionSort(group));
  songQueue=recordings.map(t=>t.id);
  const portalCuts=recordings.filter(t=>normal(t.title)==='pictureportal');
  const portalLead=portalCuts.find(t=>t.variant==='WAV source cut')||portalCuts[0];
  const listed=recordings.filter(t=>normal(t.title)!=='pictureportal'||t.id===portalLead?.id);
  const items=listed;
- songbook.innerHTML=items.map(t=>t.id?`<article class="song song-ready"><div class="song-copy"><h3>${esc(t.title)}</h3>${normal(t.title)==='pictureportal'&&portalCuts.length>1?`<details class="song-cuts"><summary>${portalCuts.length} source cuts</summary>${portalCuts.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-songbook aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>`).join('')}</details>`:t.variant?`<span class="song-detail">${esc(t.variant)}</span>`:t.collection!=='Music Library'?`<span class="song-detail">${esc(t.collection)}</span>`:''}</div><div class="song-action"><span class="song-time">${clock(t.duration)}</span><button type="button" data-play="${t.id}" data-songbook aria-label="Play ${esc(label(t))}" title="Play ${esc(label(t))}">${deviceIcon('play')}</button></div></article>`:`<article class="song"><div class="song-copy"><h3>${esc(t.title)}</h3></div><span class="audio-needed">Audio to add</span></article>`).join('');
+ songbook.innerHTML=items.map(t=>t.id?`<article class="song song-ready"><div class="song-copy">${noteMarkup(t)}${normal(t.title)==='pictureportal'&&portalCuts.length>1?`<details class="song-cuts"><summary>${portalCuts.length} source cuts</summary>${portalCuts.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-songbook aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>`).join('')}</details>`:t.variant?`<span class="song-detail">${esc(t.variant)}</span>`:t.collection!=='Music Library'?`<span class="song-detail">${esc(t.collection)}</span>`:''}</div><div class="song-action"><span class="song-time">${clock(t.duration)}</span><button type="button" data-play="${t.id}" data-songbook aria-label="Play ${esc(label(t))}" title="Play ${esc(label(t))}">${deviceIcon('play')}</button></div></article>`:`<article class="song"><div class="song-copy"><h3>${esc(t.title)}</h3></div><span class="audio-needed">Audio to add</span></article>`).join('');
  $('songEmpty').style.display=items.length?'none':'block';
  $('songResults').textContent=`${recordings.length} ready to play`;
  if(uiReady)update(session.state());
@@ -139,10 +148,26 @@ search.addEventListener('input',renderSongs);collection.addEventListener('change
 const showCuts=t=>catalog.tracks.filter(c=>isShowAudio(c)&&normal(c.title)===normal(t.title)).sort((a,b)=>Number(b.id===t.recordingId)-Number(a.id===t.recordingId));
 const showQueue=catalog.showAudio.flatMap(t=>showCuts(t).map(c=>c.id));
 $('showGrid').innerHTML=catalog.showAudio.map(t=>{const primary=trackById.get(t.recordingId),alternates=showCuts(t).filter(c=>c.id!==t.recordingId);return `<article class="show-card"><div class="show-copy"><h3>${esc(t.title)}</h3>${primary?.variant?`<p class="show-cut">${esc(primary.variant)}</p>`:''}${alternates.length?`<details class="show-cuts"><summary>${alternates.length} alternate cut</summary>${alternates.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-show-audio aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>`).join('')}</details>`:''}</div><div class="show-action">${primary?`<span class="show-time">${clock(primary.duration)}</span><button type="button" data-play="${primary.id}" data-show-audio aria-label="Play ${esc(label(primary))}">${deviceIcon('play')}</button>`:'<span class="audio-needed">Recording to add</span>'}</div></article>`;}).join('');
+const filmsById=new Map(catalog.films.map(f=>[f.id,f]));
+for(const row of catalog.showAudio){const film=filmsById.get(row.filmId);if(!film)continue;const card=[...$('showGrid').children].find(card=>card.querySelector('h3')?.textContent===row.title);card.insertAdjacentHTML('beforeend',`<div class="show-visual"><button type="button" class="watch-film" data-film="${film.id}"><img src="${film.poster}" alt="" loading="lazy"><span>Watch the finished intro</span></button></div>`);}
+const moments=catalog.films.filter(f=>f.kind==='moment').sort((a,b)=>a.order-b.order);
+$('showGrid').insertAdjacentHTML('afterend',`<h3 class="show-moments-heading">Moments from the night</h3><div class="show-film-grid">${moments.map(f=>`<article class="film-card"><img src="${f.poster}" alt="${esc(f.title)} visual" loading="lazy"><h3>${esc(f.title)}</h3><button type="button" class="watch-film" data-film="${f.id}">${f.silent?'Watch silent loop':'Watch film'}</button></article>`).join('')}</div>`);
+const filmDialog=document.createElement('dialog');filmDialog.className='film-dialog';filmDialog.setAttribute('aria-labelledby','film-title');filmDialog.innerHTML=`<header><h2 id="film-title"></h2><button type="button" data-close-film>Close</button></header><video controls playsinline preload="none"></video><p id="film-status" role="status"></p>`;document.body.append(filmDialog);
+const filmVideo=filmDialog.querySelector('video');let filmLoad=0,filmDescription='';
+function closeFilm(){filmLoad++;filmDialog.dataset.state='idle';filmVideo.pause();filmVideo.removeAttribute('src');filmVideo.load();}
+filmDialog.querySelector('[data-close-film]').onclick=()=>filmDialog.close();filmDialog.addEventListener('close',closeFilm);filmDialog.addEventListener('click',e=>{if(e.target===filmDialog)filmDialog.close();});
+filmVideo.addEventListener('play',()=>session.pause());
+filmVideo.addEventListener('waiting',()=>{if(filmDialog.open){filmDialog.dataset.state='loading';$('film-status').textContent='Loading video…';}});
+filmVideo.addEventListener('playing',()=>{if(filmDialog.open){filmDialog.dataset.state='playing';$('film-status').textContent=filmDescription;}});
+filmVideo.addEventListener('pause',()=>{if(filmDialog.open&&filmDialog.dataset.state!=='error')filmDialog.dataset.state='paused';});
+filmVideo.addEventListener('error',()=>{if(filmDialog.open){filmDialog.dataset.state='error';$('film-status').textContent='This film could not load. Close it and try again.';}});
+function watchFilm(id){const f=filmsById.get(id);if(!f)return;const load=++filmLoad;session.pause();$('film-title').textContent=f.title;filmVideo.src=f.src;filmVideo.poster=f.poster;filmVideo.loop=!!f.silent;filmDescription=f.silent?'A silent visual loop from the show.':'The original finished visualizer cut, with its own audio.';filmDialog.dataset.state='loading';$('film-status').textContent='Loading '+f.title+'…';filmDialog.showModal();filmVideo.play().catch(()=>{if(load===filmLoad&&filmDialog.open){filmDialog.dataset.state='paused';$('film-status').textContent='Press Play in the video controls to begin.';}});}
+
 const versions=songTracks.filter(t=>t.variant&&normal(t.title)!=='pictureportal');
 $('versionGrid').innerHTML=versions.map(t=>`<div class="version-family"><b>${esc(t.title)}</b><span>${esc(t.variant)}</span><button type="button" data-play="${t.id}" aria-label="Play ${esc(label(t))}">Play cut</button></div>`).join('')+`<p class="version-note">Different cuts are kept separate; no version is silently promoted to a final master.</p>`;
 
 document.addEventListener('click',e=>{
+ const film=e.target.closest('button[data-film]');if(film)watchFilm(film.dataset.film);
  const target=e.target.closest('button[data-play]');
  if(target){
   let ids=allIds,context='All songs';
@@ -153,6 +178,7 @@ document.addEventListener('click',e=>{
   if(target.dataset.play===session.state().track.id&&session.state().wantPlaying)session.pause();
   else playTrack(target.dataset.play,ids,context);
  }
+ const preset=e.target.closest('[data-preset]');if(preset){const a=albumById.get(preset.dataset.preset),ids=albumQueue(a);collection.value='album-'+a.id;renderSongs();$('music-tray').hidden=false;$('music-tray-toggle').setAttribute('aria-expanded','true');playTrack(ids[0],ids,a.title);}
  const album=e.target.closest('[data-album]');if(album)navigate('albums',album.dataset.album);
  if(e.target.closest('[data-external-listen]'))session.pause();
 });
@@ -166,16 +192,17 @@ function updateMini(s){
  if(inside){mini.querySelector('.mini-state').textContent=(s.error?'Playback needs another tap':s.playing?'Playing':'Paused')+' · '+label(s.track);setDeviceIcon(mini.querySelector('[data-album-toggle]'),s.wantPlaying?'pause':'play');mini.querySelector('[data-album-toggle]').setAttribute('aria-label',(s.wantPlaying?'Pause ':'Play ')+a.title);$('album-seek').disabled=!s.seekable;$('album-seek').value=s.duration?s.displayTime/s.duration*100:0;mini.querySelector('[data-mini-elapsed]').textContent=clock(s.displayTime);mini.querySelector('[data-mini-duration]').textContent=clock(s.duration);}else if(ids.length){mini.querySelector('.mini-state').textContent=ids.length+' recording'+(ids.length===1?'':'s')+' ready here.'+(a.trackEntries.some(t=>!t.recordingId)?' Other tracks remain on the original playlists.':'');setDeviceIcon(mini.querySelector('[data-album-toggle]'),'play');$('album-seek').disabled=true;}
 }
 function update(s){
- const t=s.track;if(!t)return;
+ const t=s.track;if(!t)return;if(s.wantPlaying)filmVideo.pause();
  const message=s.error?'Tap Play to retry':s.interrupted?'Interrupted · tap Play':s.pendingSeek?'Seeking…':s.waiting?'Loading…':s.playing?'Playing':'Ready when you are';
- $('track-title').textContent=label(t);$('track-counter').textContent=queueLabel+' · '+t.collection;$('audio-state').textContent=message;
+ $('track-title').textContent=label(t);$('track-counter').textContent=queueLabel==='All songs'?queueLabel+' · '+t.collection:queueLabel;$('audio-state').textContent=message;
  for(const id of ['track-cover','face-cover']){const image=$(id);if(image.getAttribute('src')!==t.cover)image.src=t.cover;image.alt=t.collection+' artwork';}
  $('face-title').textContent=label(t);$('face-state').textContent=message;$('face-time').textContent=clock(s.displayTime)+' / '+clock(s.duration);
  if(!scrubbing)seek.value=s.duration?s.displayTime/s.duration*100:0;seek.disabled=!s.seekable;seek.setAttribute('aria-valuetext',clock(s.displayTime)+' of '+clock(s.duration));
  $('elapsed').textContent=clock(s.displayTime);$('duration').textContent=clock(s.duration);$('volume').value=s.volume;$('volume-value').textContent=Math.round(s.volume*100)+'%';
  const toggle=deck.querySelector('[data-audio=toggle]');setDeviceIcon(toggle,s.wantPlaying&&!s.interrupted?'pause':'play');toggle.setAttribute('aria-label',s.wantPlaying?'Pause':'Play');
  const mute=deck.querySelector('[data-audio=mute]');setDeviceIcon(mute,s.muted?'mute':'volume');mute.setAttribute('aria-label',s.muted?'Unmute':'Mute');mute.setAttribute('aria-pressed',String(s.muted));
- $('track-select').value=isShowAudio(t)?'':t.id;$('audio-error').textContent=s.error||s.warning;$('visuals-toggle').setAttribute('aria-pressed',String(s.visuals));$('visuals-toggle').textContent=s.visuals?'Visuals on':'Visuals off';
+ if(!activeQueue.includes(t.id))setQueueMenu(isShowAudio(t)?showQueue:allIds);
+ $('track-select').value=t.id;document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(albumById.get(b.dataset.preset)?.title===queueLabel)));$('audio-error').textContent=s.error||s.warning;$('visuals-toggle').setAttribute('aria-pressed',String(s.visuals));$('visuals-toggle').textContent=s.visuals?'Visuals on':'Visuals off';
  floating.hidden=!started||$('library').classList.contains('active');$('floating-title').textContent=label(t);const f=floating.querySelector('[data-floating-toggle]');setDeviceIcon(f,s.wantPlaying?'pause':'play');f.setAttribute('aria-label',s.wantPlaying?'Pause music':'Play music');
  document.querySelectorAll('[data-play]').forEach(b=>{const current=b.dataset.play===t.id&&s.wantPlaying;b.classList.toggle('is-playing',current);b.setAttribute('aria-pressed',String(current));if(b.hasAttribute('data-songbook')||b.hasAttribute('data-show-audio')){const track=trackById.get(b.dataset.play),action=current?'Pause':'Play';setDeviceIcon(b,current?'pause':'play');b.setAttribute('aria-label',action+' '+label(track));b.title=action+' '+label(track);}});
  updateMini(s);
@@ -184,6 +211,6 @@ uiReady=true;
 const unsubscribe=session.subscribe(update);
 const story=$('waveStory');$('openWaveStory').onclick=()=>story.showModal();$('closeWaveStory').onclick=()=>story.close();story.addEventListener('click',e=>{if(e.target===story)story.close();});
 restore();
-window.addEventListener('pagehide',()=>{endScrub();session.pause();});
+window.addEventListener('pagehide',()=>{endScrub();session.pause();closeFilm();});
 // The app hosts this same page; there is one audio element, never one per album.
 export {session,navigate,playTrack};
