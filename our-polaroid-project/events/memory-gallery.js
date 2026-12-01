@@ -1,13 +1,16 @@
 import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=20261127-desktop53';
 
 // Only records already admitted by OlaGallery's public/selection filters enter here.
-export function eventMemoryPhotos(photos, resolve) {
+export function eventMemoryPhotos(photos, resolve, event = {}) {
   return photos.map(photo => {
     const download = photo.downloadAvailable === false ? '' : resolve(photo.download);
     const inline = download ? new URL(download) : null; inline?.searchParams.set('inline', '1');
     return ({
     sourceId:photo.id, src:photo.displayAvailable === false ? '' : resolve(photo.display),
-    alt:photo.caption, date:photo.date, location:photo.location, story:photo.story,
+    alt:photo.caption,
+    date:photo.date || (event.dateLabel ? 'Collection date: ' + event.dateLabel : undefined),
+    location:photo.location || event.location,
+    story:photo.story || event.description,
     download, inline:inline?.href, inlineLabel:photo.inlineLabel,
     filename:photo.originalFilename, downloadAvailable:photo.downloadAvailable !== false,
     downloadLabel:photo.downloadLabel || 'Download original', downloadNote:photo.downloadNote
@@ -15,7 +18,7 @@ export function eventMemoryPhotos(photos, resolve) {
 }
 
 export async function createEventMemoryViewer(gallery, resolve) {
-  const photos = eventMemoryPhotos(gallery.photos, resolve);
+  const photos = eventMemoryPhotos(gallery.photos, resolve, gallery.event);
   const event = gallery.event;
   const context = {collection:event.title,
     description:[event.dateLabel && 'Event date: ' + event.dateLabel,

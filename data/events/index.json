@@ -10283,9 +10283,9 @@
       "dateStart": null,
       "dateEnd": null,
       "datePrecision": "UNKNOWN",
-      "dateLabel": "Dates unconfirmed",
+      "dateLabel": "Little moments, across the years",
       "location": "",
-      "description": "The people, the little nights, and the frames between the dates. A few photographs that deserve a place of their own.",
+      "description": "Travel days, theme parks, nights out and the friends between the bigger events. One collection, with a little more life inside.",
       "searchTerms": [
         "Miscellaneous",
         "Loose Frames",
@@ -10293,7 +10293,7 @@
       ],
       "coverId": "loose-frames-7e8e034f447b90179d68",
       "secondaryCoverId": "loose-frames-b6f838f3293dd063cfec",
-      "photoCount": 20,
+      "photoCount": 66,
       "publicationStatus": "approved",
       "photos": [
         {
@@ -10316,8 +10316,8 @@
         {
           "url": "our-polaroid-project/events/loose-frames/downloads/loose-frames.zip",
           "filename": "loose-frames.zip",
-          "label": "Album JPEGs · 672 px display copies",
-          "bytes": 1020071,
+          "label": "All 66 photographs · display JPEGs",
+          "bytes": 5631121,
           "publicationStatus": "approved"
         }
       ],
@@ -10835,7 +10835,7 @@
     "publishedHistoricalGalleries": 60,
     "publishedHistoricalPhotos": 1975,
     "leafGalleryCount": 72,
-    "photoCount": 2460,
+    "photoCount": 2506,
     "parentEventCount": 2,
     "dayGalleryCount": 12,
     "standaloneGalleryCount": 60,

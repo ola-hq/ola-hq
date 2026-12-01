@@ -47,7 +47,7 @@ test('curated entrances preserve full approved grids, scripts, downloads, primar
 });
 test('every shared Events route loads versioned enhancement while dedicated LIVE1 stays outside it',()=>{
  for(const e of catalog.events.filter(e=>e.manifest||e.id==='la-ola-de-amor-2026')){
-  const path=`our-polaroid-project/events/${e.id}/index.html`,html=readFileSync(path,'utf8');assert.match(html,/gallery\.js\?v=20261127-events-desktop53/);assert.match(html,/album-introductions\.css\?v=20261126-intro46/);
+  const path=`our-polaroid-project/events/${e.id}/index.html`,html=readFileSync(path,'utf8');assert.match(html,/gallery\.js\?v=metadata59/);assert.match(html,/album-introductions\.css\?v=20261126-intro46/);
  }
  const dedicated=readFileSync('la-ola-de-amor/photos/index.html','utf8');assert.doesNotMatch(dedicated,/album-introductions|intro-copy/);
 });
