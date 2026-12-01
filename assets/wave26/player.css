@@ -73,6 +73,9 @@ body:has(.wave26-dock:not([hidden])){padding-bottom:90px}.wave26-deck button:foc
 .song-cuts summary,.show-cuts summary{display:list-item;min-height:32px;padding:7px 0;font:13px/1.4 Arial,sans-serif;color:#526778;cursor:pointer}
 .cut-option{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;padding:3px 0}
 .songbook .cut-option>span,#showGrid .cut-option>span{display:block;min-width:0;font:12px/1.5 Arial,sans-serif;color:#64717a;letter-spacing:normal;text-transform:none;font-weight:400;overflow-wrap:anywhere}
+.listen-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.listen-link{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 14px;border:1px solid #b99551;border-radius:5px;background:#fff8e8;color:#12334f;font-size:14px;font-weight:700;text-decoration:none}
+.listen-link:focus-visible{outline:3px solid #b99551;outline-offset:3px}
 .project-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .project-actions a{min-height:44px;display:inline-flex;align-items:center}
 .show-cuts summary:focus-visible,.song-cuts summary:focus-visible,#showGrid button:focus-visible{outline:3px solid #cc9f45;outline-offset:3px}
