@@ -38,7 +38,10 @@ for f in films:
  if f.get('currentClubCard'):
   ratings='<dl class="ratings">'+''.join('<div class="rating'+(' total' if key=='clubScore' else '')+'"><dt>'+label+'</dt><dd>'+score(f[key])+' <small>/'+str(scale)+'</small></dd></div>' for key,label,scale in [('clubScore','The Club',10),('brain','The Brain',5),('heart','The Heart',5)])+'</dl>'
   text=re.sub(r'<dl class="ratings">.*?</dl>',lambda _:ratings,text,flags=re.S)
- if f.get('artworkNotice') and 'data-edition-notice' not in text:text=text.replace('<p class="muted">La Ola Cinema Club</p>','<p class="muted" data-edition-notice>'+f['artworkNotice']+'</p>')
+ if f.get('artworkNotice') and 'data-edition-notice' not in text:
+  notice='<p class="muted" data-edition-notice>'+f['artworkNotice']+'</p>'
+  if 'class="review-publisher"' in text:text=re.sub(r'(<p class="review-publisher">.*?</p>)',lambda m:m.group(1)+notice,text,count=1,flags=re.S)
+  else:text=text.replace('<p class="muted">La Ola Cinema Club</p>',notice)
  text=re.sub(r'(?<![\d.])(\d+)\.0(?=\s*<small>\s*/(?:5|10))',r'\1',text)
  tmp=path.with_suffix('.tmp');tmp.write_text(text);os.replace(tmp,path)
 home=site/'index.html'
