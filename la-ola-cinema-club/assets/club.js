@@ -1,4 +1,4 @@
-import {initReviewHeaders} from './review-header.js?v=20261130-97';
+import {initReviewHeaders} from './review-header.js?v=20261130-97b';
 import {initRatingComparison} from './rating-comparison.js?v=20261130-97';
 import {initHomeDeck} from './home-deck.js?v=20261130-92';
 import {initScreenings} from './screenings.js?v=20261130-94';
