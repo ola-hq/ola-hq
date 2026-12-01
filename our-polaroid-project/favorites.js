@@ -34,5 +34,5 @@ export async function saveFavorite(item,value=true){
  if(!await requestFavoriteConsent())return{saved:false};
  store.set(item,value);const synced=await syncFavorites();return{saved:true,synced};
 }
-export function watchFavorites(listener){window.addEventListener(FAVORITES_EVENT,listener);const storage=event=>{if(!event.key||event.key.startsWith('our-polaroid-wave:favorite'))listener();};window.addEventListener('storage',storage);return()=>{window.removeEventListener(FAVORITES_EVENT,listener);window.removeEventListener('storage',storage);};}
+export function watchFavorites(listener){if(typeof window==='undefined')return()=>{};window.addEventListener(FAVORITES_EVENT,listener);const storage=event=>{if(!event.key||event.key.startsWith('our-polaroid-wave:favorite'))listener();};window.addEventListener('storage',storage);return()=>{window.removeEventListener(FAVORITES_EVENT,listener);window.removeEventListener('storage',storage);};}
 if(typeof window!=='undefined')window.addEventListener('online',()=>{if(currentStore)void syncFavorites();});
