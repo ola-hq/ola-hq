@@ -1,3 +1,4 @@
+import './cinema-archive-board.test.mjs';
 import './cinema-screenings.test.mjs';
 import './cinema-reviews.test.mjs';
 import './cinema-trackpad.test.mjs';

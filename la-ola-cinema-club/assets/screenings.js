@@ -1,13 +1,14 @@
+import {initArchiveBoard} from './archive-board.js?v=20261130-89';
 const base=new URL('../',import.meta.url);
 const filmScreenings={'cinema2025-56':'wicked','cinema2025-207':'weapons','cinema2025-212':'caught-stealing','cinema2025-232':'lurker','cinema2025-208':'relay'};
 export const screeningForFilm=id=>filmScreenings[id]||null;
 let catalogPromise,dialog,video,opener;
-const catalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/screenings.json?v=20261130-88',base)).then(r=>{if(!r.ok)throw Error('Screenings are unavailable');return r.json();}));
+const catalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/screenings.json?v=20261130-89',base)).then(r=>{if(!r.ok)throw Error('Screenings are unavailable');return r.json();}));
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
-function ensureStyle(){if(document.querySelector('[data-screenings-style]'))return;const css=node('link');css.rel='stylesheet';css.href=new URL('assets/screenings.css?v=20261130-88',base);css.dataset.screeningsStyle='';document.head.append(css);}
+function ensureStyle(){if(document.querySelector('[data-screenings-style]'))return;const css=node('link');css.rel='stylesheet';css.href=new URL('assets/screenings.css?v=20261130-89',base);css.dataset.screeningsStyle='';document.head.append(css);}
 function createPlayer(){
  dialog=node('dialog','screening-dialog');dialog.setAttribute('aria-labelledby','screening-title');
- const shell=node('div','screening-shell'),head=node('div','screening-player-header'),brand=node('p',null,'LA OLA · THE SCREENING ROOM'),close=node('button','screening-close','Close screening');close.type='button';close.addEventListener('click',()=>dialog.close());head.append(brand,close);
+ const shell=node('div','screening-shell'),head=node('div','screening-player-header'),brand=node('p',null,'LA OLA · THE EXPERIMENTAL ARCHIVE'),close=node('button','screening-close','Close screening');close.type='button';close.addEventListener('click',()=>dialog.close());head.append(brand,close);
  const stage=node('div','screening-player-stage');video=node('video');video.controls=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label','Selected Club short');stage.append(video);
  const copy=node('div','screening-player-copy'),eyebrow=node('p','eyebrow'),title=node('h2');title.id='screening-title';const description=node('p'),notice=node('p','screening-notice'),link=node('a','button secondary');copy.append(eyebrow,title,description,notice,link);shell.append(head,stage,copy);dialog.append(shell);document.body.append(dialog);
  dialog.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();document.documentElement.style.overflow=dialog.dataset.oldOverflow||'';if(opener?.isConnected)opener.focus();});
@@ -22,7 +23,7 @@ export async function openScreening(id,trigger=document.activeElement){
  }catch{location.assign(new URL('screenings/',base));}
 }
 export function initScreenings(){
- ensureStyle();
+ ensureStyle();initArchiveBoard();
  const dropdown=document.querySelector('.nav-dropdown');if(dropdown&&!dropdown.querySelector('[data-screenings-nav]')){const a=node('a',null,'Screenings');a.href=new URL('screenings/',base);a.dataset.screeningsNav='';if(location.pathname===a.pathname){a.setAttribute('aria-current','page');dropdown.closest('details').dataset.current='true';}dropdown.append(a);}
  document.addEventListener('click',e=>{const target=e.target.closest('[data-screening-id]');if(!target)return;e.preventDefault();openScreening(target.dataset.screeningId,target);});
  catalog().then(data=>{
