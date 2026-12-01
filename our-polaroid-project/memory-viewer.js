@@ -13,7 +13,7 @@ export class PolaroidCardViewer extends CardViewer {
     this.stopFavorites=watchFavorites(()=>this.refreshFavorite());
   }
   isFavorite() { try{return favorites().has(this.items[this.index]);}catch{return false;} }
-  refreshFavorite() { if(!this.favoriteButton)return;const saved=this.isFavorite();this.favoriteButton.textContent=saved?'♥ Favorited':'♡ Favorite photograph';this.favoriteButton.setAttribute('aria-pressed',String(saved));this.favoriteButton.setAttribute('aria-label',saved?'Remove from Favorites':'Add to Favorites'); }
+  refreshFavorite() { if(!this.favoriteButton)return;const saved=this.isFavorite();this.favoriteButton.textContent=saved?'♥ Favorited':'♡ Favorite photograph';this.favoriteButton.setAttribute('aria-pressed',String(saved));this.favoriteButton.setAttribute('aria-label',saved?'Remove from Favorites':'Add to Favorites');if(this.returnButton){this.returnButton.textContent=saved?'Unfavorite and toss':'Favorite and toss';this.returnButton.title='Fling up to add or remove this photograph from Favorites, with a spin and return.';} }
   async favorite(value=true) {
     const item=this.items[this.index];if(!item||this.favoriteSaving)return false;
     this.favoriteSaving=true;this.favoriteButton.disabled=true;
@@ -31,7 +31,7 @@ export class PolaroidCardViewer extends CardViewer {
     if(this.turning||this.pointers.size||this.favoriteSaving)return;
     this.trackpad?.cancel();
     // The photograph is captured by favorite() before another item can be shown.
-    const saved=this.favorite(true);
+    const saved=this.favorite(!this.isFavorite());
     await Promise.all([saved,super.loft({playMotion:true,...options})]);
   }
   // Keep the reduced-motion exit still while its short sound finishes, then close normally.
@@ -170,7 +170,7 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
   viewer.flipButton.hidden = true;
   viewer.flipButton.disabled = true;
   viewer.closeButton.textContent = 'Memory details';
-  viewer.stage.setAttribute('aria-label', 'Photograph. Drag to move and tilt. Pinch and twist with two fingers. Flick sideways to browse, up to favorite and return, or pull all the way down and release to leave. Double-tap the photograph for memory details or empty space for controls. Tab reveals controls. R rotates, Shift R rotates left, Up favorites, arrows browse, Escape returns to collection.');
+  viewer.stage.setAttribute('aria-label', 'Photograph. Drag to move and tilt. Pinch and twist with two fingers. Flick sideways to browse, up to add or remove a favorite and return, or pull all the way down and release to leave. Double-tap the photograph for memory details or empty space for controls. Tab reveals controls. R rotates, Shift R rotates left, Up toggles Favorites, arrows browse, Escape returns to collection.');
 
   const toGrid = viewer.button('Back to collection', () => { pendingMemory = null; viewer.close(); onClose?.(); });
   toGrid.className = 'polaroid-stage-return';
@@ -185,8 +185,8 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
   stageMark.setAttribute('aria-hidden', 'true');
   stageMark.append(element('span', 'polaroid-stage-wave', '≈'), element('span', '', 'OUR POLAROID WAVE'));
   viewer.dialog.append(stageMark, toGrid, controls);
-  viewer.returnButton.textContent='Favorite and toss';viewer.returnButton.title='Save this photograph to your private favorites and play the spin-and-return animation.';
-  viewer.stage.setAttribute('aria-label', 'Move and twist the photograph. Flick sideways to browse. Slide into the top quarter to favorite, spin and return centered; slide into the bottom quarter to return to the collection. Double-tap the photograph for memory details. Tap surrounding space for controls.');
+  viewer.returnButton.textContent='Favorite and toss';viewer.returnButton.title='Fling up to add or remove this photograph from Favorites, with a spin and return.';
+  viewer.stage.setAttribute('aria-label', 'Move and twist the photograph. Flick sideways to browse. Slide into the top quarter to add or remove a favorite, spin and return centered; slide into the bottom quarter to return to the collection. Double-tap the photograph for memory details. Tap surrounding space for controls.');
   const trackpadHelp = element('p', 'polaroid-trackpad-help', 'Trackpad: swipe sideways for another photograph. Move slowly or hold Shift to position. Pinch to zoom. Hold Option (Alt) and slide to rotate; twist directly where supported.');
   viewer.tools.append(trackpadHelp);
   viewer.stage.setAttribute('aria-description', trackpadHelp.textContent);
