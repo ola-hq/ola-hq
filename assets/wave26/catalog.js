@@ -36,6 +36,19 @@ export const catalog = {
       "collection": "Music Library"
     },
     {
+      "id": "california-to-guadalajara-88d5c441",
+      "title": "California to Guadalajara",
+      "src": "assets/wave26/audio/california-to-guadalajara-88d5c441.mp3",
+      "duration": 373.08,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/a730b594-342c-4a3d-b39e-dfc8ea983397",
+      "sunoId": "a730b594-342c-4a3d-b39e-dfc8ea983397",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "88d5c44186b7e0685ed23c1198e01da6bdf3d52dd490b0de70a7ba15d1253fd0",
+      "selectionBatch": "published-20261130"
+    },
+    {
       "id": "cheeky-bastard-c001c300",
       "src": "assets/wave26/audio/cheeky-bastard-c001c300.mp3",
       "duration": 201.6,
@@ -96,6 +109,19 @@ export const catalog = {
       "duration": 182.073,
       "collection": "Music Library",
       "cover": "assets/worlds/wave-26-brand-live.jpg"
+    },
+    {
+      "id": "everything-becomes-lore-c15efadd",
+      "title": "Everything Becomes Lore",
+      "src": "assets/wave26/audio/everything-becomes-lore-c15efadd.mp3",
+      "duration": 203.72,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/d15104f2-eeda-4469-ac15-621bddda373a",
+      "sunoId": "d15104f2-eeda-4469-ac15-621bddda373a",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "c15efadd026f197b0870368d0d60fbd22defa8d8daf86be2004652da9ead840c",
+      "selectionBatch": "published-20261130"
     },
     {
       "id": "forty-six-at-seven-thirty-2702bc86",
@@ -261,6 +287,20 @@ export const catalog = {
       "cover": "assets/worlds/wave-26-brand-live.jpg"
     },
     {
+      "id": "la-m-quina-del-tiempo-94c3b279",
+      "title": "La Máquina del Tiempo",
+      "src": "assets/wave26/audio/la-m-quina-del-tiempo-94c3b279.mp3",
+      "duration": 386.64,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/c7d8b613-9415-441d-adee-397978b6c478",
+      "sunoId": "c7d8b613-9415-441d-adee-397978b6c478",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "94c3b279994d4808707c011d8768878040d1abf5ea08051428214da235e222f0",
+      "selectionBatch": "published-20261130",
+      "variant": "Full song"
+    },
+    {
       "id": "la-plaza-san-roberto-5eba2822",
       "title": "La Plaza San Roberto",
       "src": "assets/wave26/audio/la-plaza-san-roberto-5eba2822.mp3",
@@ -271,12 +311,51 @@ export const catalog = {
       "trackNumber": 9
     },
     {
+      "id": "la-plaza-5272443a",
+      "title": "La Plaza!",
+      "src": "assets/wave26/audio/la-plaza-5272443a.mp3",
+      "duration": 374.08,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/b1f8a73d-7f15-45fb-ae7f-f6e5d512981a",
+      "sunoId": "b1f8a73d-7f15-45fb-ae7f-f6e5d512981a",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "5272443a6691cf77b038062f82060af40fa8c3b2ab5372bbea08e66551ad3f3c",
+      "selectionBatch": "published-20261130"
+    },
+    {
+      "id": "look-at-us-now-2fd61462",
+      "title": "Look At Us Now",
+      "src": "assets/wave26/audio/look-at-us-now-2fd61462.mp3",
+      "duration": 226.4,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/c3cfbde6-1999-4b71-ac8d-bcf627f986b4",
+      "sunoId": "c3cfbde6-1999-4b71-ac8d-bcf627f986b4",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "2fd61462ae57711f3635e4084a12af719374fd1c782fcad4feebb1fd9e5b451d",
+      "selectionBatch": "published-20261130"
+    },
+    {
       "id": "maintenance-da311724",
       "title": "Maintenance",
       "src": "assets/wave26/audio/maintenance-da311724.mp3",
       "duration": 173.714,
       "collection": "Music Library",
       "cover": "assets/worlds/wave-26-brand-live.jpg"
+    },
+    {
+      "id": "matias-tienes-una-llamanda-4d31316d",
+      "title": "Matias, Tienes una llamanda",
+      "src": "assets/wave26/audio/matias-tienes-una-llamanda-4d31316d.mp3",
+      "duration": 207.08,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/7bec9999-6fa9-4575-9e90-99015abc2775",
+      "sunoId": "7bec9999-6fa9-4575-9e90-99015abc2775",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "4d31316d085234a7568f8576376739651eb05e8b9a3fd9d106fd7f77fe1c503b",
+      "selectionBatch": "published-20261130"
     },
     {
       "id": "mommy-daddy-ground-control-240ecd78",
@@ -290,6 +369,19 @@ export const catalog = {
       "aliases": [
         "MOMMY? DADDY? GROUND CONTROL"
       ]
+    },
+    {
+      "id": "m-chichis-9346b138",
+      "title": "MáChiChis",
+      "src": "assets/wave26/audio/m-chichis-9346b138.mp3",
+      "duration": 176.76,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/c9a59abd-7d7c-4cf6-ba17-a39d0fb6643d",
+      "sunoId": "c9a59abd-7d7c-4cf6-ba17-a39d0fb6643d",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "9346b1384016dbf498ff9864e77ebd4146165d629f7a8bdd77eb4220ab5f733b",
+      "selectionBatch": "published-20261130"
     },
     {
       "id": "neon-mirage-0df406f9",
@@ -321,6 +413,19 @@ export const catalog = {
       "trackNumber": 7
     },
     {
+      "id": "obviously-i-do-fab52e7c",
+      "title": "Obviously, I Do",
+      "src": "assets/wave26/audio/obviously-i-do-fab52e7c.mp3",
+      "duration": 220.8,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/d17be53b-cf85-4821-92da-4a6a0d4edf5e",
+      "sunoId": "d17be53b-cf85-4821-92da-4a6a0d4edf5e",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "fab52e7cd54be8ebc5ecaf2109af272e787378e205a43a0349d0f9140e42ddcd",
+      "selectionBatch": "published-20261130"
+    },
+    {
       "id": "off-brand-heaven-3bd3ba31",
       "src": "assets/wave26/audio/off-brand-heaven-3bd3ba31.mp3",
       "duration": 342.64,
@@ -346,6 +451,19 @@ export const catalog = {
       "variant": null,
       "cover": "assets/worlds/wave-26-brand-live.jpg",
       "collection": "Music Library"
+    },
+    {
+      "id": "one-quick-question-4b527791",
+      "title": "One Quick Question",
+      "src": "assets/wave26/audio/one-quick-question-4b527791.mp3",
+      "duration": 191.96,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/983a4a5d-fcb3-4130-b46a-3e4dc587a09f",
+      "sunoId": "983a4a5d-fcb3-4130-b46a-3e4dc587a09f",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "4b52779142ad5c4c95003b8e86c5ec774dd4d421e5e0f0a76caf544fc5765c89",
+      "selectionBatch": "published-20261130"
     },
     {
       "id": "open-your-trap-1915d048",
@@ -449,6 +567,19 @@ export const catalog = {
       "variant": null,
       "cover": "assets/worlds/wave-26-brand-live.jpg",
       "collection": "Music Library"
+    },
+    {
+      "id": "right-where-you-belong-b2d79067",
+      "title": "Right Where You Belong",
+      "src": "assets/wave26/audio/right-where-you-belong-b2d79067.mp3",
+      "duration": 259.88,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/605dd696-79d6-41cf-b6d0-cd965786e246",
+      "sunoId": "605dd696-79d6-41cf-b6d0-cd965786e246",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "b2d79067ae6deef421de623637b5d49bf1f1bb6395d8f2233b65dd8b09950787",
+      "selectionBatch": "published-20261130"
     },
     {
       "id": "same-babe-different-country-16b406ae",
@@ -587,6 +718,19 @@ export const catalog = {
       "variant": null,
       "cover": "assets/worlds/wave-26-brand-live.jpg",
       "collection": "Music Library"
+    },
+    {
+      "id": "the-people-you-keep-1e649ab7",
+      "title": "The People You Keep",
+      "src": "assets/wave26/audio/the-people-you-keep-1e649ab7.mp3",
+      "duration": 262.0,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/7eff234e-0809-4e65-80fa-fff3470dcfc0",
+      "sunoId": "7eff234e-0809-4e65-80fa-fff3470dcfc0",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "1e649ab7326658bd92f22f46c64577e4f413cf80fca4181e1c5584b9e844c7bf",
+      "selectionBatch": "published-20261130"
     },
     {
       "id": "the-shape-of-fire-097b18bb",
@@ -802,6 +946,19 @@ export const catalog = {
       "collection": "Music Library"
     },
     {
+      "id": "where-the-noise-runs-out-c34f6e4f",
+      "title": "Where the Noise Runs Out",
+      "src": "assets/wave26/audio/where-the-noise-runs-out-c34f6e4f.mp3",
+      "duration": 362.92,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/c1d60095-029c-40f1-98b7-fe063a51035a",
+      "sunoId": "c1d60095-029c-40f1-98b7-fe063a51035a",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "c34f6e4f078a50dfb8fd60177c77bda66b5b12a1dbe96dd9965e7aaa82bcecd6",
+      "selectionBatch": "published-20261130"
+    },
+    {
       "id": "whoever-you-walked-in-as-eb590b38",
       "title": "Whoever You Walked In As",
       "src": "assets/wave26/audio/whoever-you-walked-in-as-eb590b38.mp3",
@@ -837,6 +994,19 @@ export const catalog = {
       "duration": 181.238,
       "collection": "Music Library",
       "cover": "assets/worlds/wave-26-brand-live.jpg"
+    },
+    {
+      "id": "you-always-turn-up-7bb4784f",
+      "title": "You Always Turn Up",
+      "src": "assets/wave26/audio/you-always-turn-up-7bb4784f.mp3",
+      "duration": 251.96,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/14218bcd-1261-45a0-8b65-7d517c39f018",
+      "sunoId": "14218bcd-1261-45a0-8b65-7d517c39f018",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "7bb4784f37278f4a3316a5c23ff7e2b7e65093d32474c03f9fbb4802374ae1a4",
+      "selectionBatch": "published-20261130"
     },
     {
       "id": "you-couldn-t-even-beat-spurs-9e9c8b60",
@@ -876,6 +1046,19 @@ export const catalog = {
       "trackNumber": 2
     },
     {
+      "id": "your-side-of-the-room-357e4bd6",
+      "title": "Your Side of the Room",
+      "src": "assets/wave26/audio/your-side-of-the-room-357e4bd6.mp3",
+      "duration": 364.4,
+      "collection": "Music Library",
+      "cover": "assets/worlds/wave-26-brand-live.jpg",
+      "sourceUrl": "https://suno.com/song/030f7ad3-5f8a-4ad1-ada1-358bbc30c546",
+      "sunoId": "030f7ad3-5f8a-4ad1-ada1-358bbc30c546",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "357e4bd64360a6f4062a7833fd041aeb8006b5d68aaa0e1f114222a4a620f5fc",
+      "selectionBatch": "published-20261130"
+    },
+    {
       "id": "you-re-always-that-guy-e7a33ced",
       "src": "assets/wave26/audio/you-re-always-that-guy-e7a33ced.mp3",
       "duration": 140.72,
@@ -893,74 +1076,46 @@ export const catalog = {
       "playlist": "PLNs-SF2-DMBE",
       "desc": "The soundtrack to the world Brianna and Jonathan built around their Guadalajara wedding. It moves through love, travel, family, friends, Plaza San Roberto, and the strange little details that turned one night into La Ola de Amor.",
       "tracks": [
-        "Welcome to La Ola de Amor",
-        "Come As You Are",
         "Jalisco Time",
-        "Gates Open",
         "Golden Hour",
-        "LA OLA",
         "Wrong Way, Right Place",
-        "O-L-A",
         "La Plaza San Roberto",
-        "Leavin'",
-        "Love You, Goodnight",
         "THANK YOU (We Really Mean It)",
         "13 Years"
       ],
       "trackEntries": [
         {
-          "title": "Welcome to La Ola de Amor",
-          "recordingId": null
-        },
-        {
-          "title": "Come As You Are",
-          "recordingId": null
-        },
-        {
           "title": "Jalisco Time",
-          "recordingId": "jalisco-time-73fa009b"
-        },
-        {
-          "title": "Gates Open",
-          "recordingId": null
+          "recordingId": "jalisco-time-73fa009b",
+          "originalTrackNumber": 3
         },
         {
           "title": "Golden Hour",
-          "recordingId": "golden-hour-138cf2dc"
-        },
-        {
-          "title": "LA OLA",
-          "recordingId": null
+          "recordingId": "golden-hour-138cf2dc",
+          "originalTrackNumber": 5
         },
         {
           "title": "Wrong Way, Right Place",
-          "recordingId": "wrong-way-right-place-08be54cd"
-        },
-        {
-          "title": "O-L-A",
-          "recordingId": null
+          "recordingId": "wrong-way-right-place-08be54cd",
+          "originalTrackNumber": 7
         },
         {
           "title": "La Plaza San Roberto",
-          "recordingId": "la-plaza-san-roberto-5eba2822"
-        },
-        {
-          "title": "Leavin'",
-          "recordingId": null
-        },
-        {
-          "title": "Love You, Goodnight",
-          "recordingId": null
+          "recordingId": "la-plaza-san-roberto-5eba2822",
+          "originalTrackNumber": 9
         },
         {
           "title": "THANK YOU (We Really Mean It)",
-          "recordingId": "thank-you-we-really-mean-it-5b1e1701"
+          "recordingId": "thank-you-we-really-mean-it-5b1e1701",
+          "originalTrackNumber": 12
         },
         {
           "title": "13 Years",
-          "recordingId": "13-years-6dee29b5"
+          "recordingId": "13-years-6dee29b5",
+          "originalTrackNumber": 13
         }
-      ]
+      ],
+      "availableSelection": true
     },
     {
       "id": "oui",
@@ -982,35 +1137,43 @@ export const catalog = {
       "trackEntries": [
         {
           "title": "Oui Sí Yes",
-          "recordingId": "oui-si-yes-a9d35216"
+          "recordingId": "oui-si-yes-a9d35216",
+          "originalTrackNumber": 1
         },
         {
           "title": "Encore Une Fois",
-          "recordingId": "encore-une-fois-558b313a"
+          "recordingId": "encore-une-fois-558b313a",
+          "originalTrackNumber": 2
         },
         {
           "title": "Say It Again",
-          "recordingId": "say-it-again-f03585eb"
+          "recordingId": "say-it-again-f03585eb",
+          "originalTrackNumber": 3
         },
         {
           "title": "Ya Sé",
-          "recordingId": "ya-se-d2563530"
+          "recordingId": "ya-se-d2563530",
+          "originalTrackNumber": 4
         },
         {
           "title": "Perdón / Pardon / Sorry",
-          "recordingId": "perdon-pardon-sorry-f0f82622"
+          "recordingId": "perdon-pardon-sorry-f0f82622",
+          "originalTrackNumber": 5
         },
         {
           "title": "Same Babe, Different Country",
-          "recordingId": "same-babe-different-country-16b406ae"
+          "recordingId": "same-babe-different-country-16b406ae",
+          "originalTrackNumber": 6
         },
         {
           "title": "No Subtitles",
-          "recordingId": "no-subtitles-f378dcb6"
+          "recordingId": "no-subtitles-f378dcb6",
+          "originalTrackNumber": 7
         },
         {
           "title": "I Accept",
-          "recordingId": "i-accept-443d97e9"
+          "recordingId": "i-accept-443d97e9",
+          "originalTrackNumber": 8
         }
       ],
       "sourceEdition": "OUI SI YES — official eight-track album"
@@ -1039,51 +1202,63 @@ export const catalog = {
       "trackEntries": [
         {
           "title": "They Used to Be Thoughts",
-          "recordingId": "they-used-to-be-thoughts-94d1d3c6"
+          "recordingId": "they-used-to-be-thoughts-94d1d3c6",
+          "originalTrackNumber": 1
         },
         {
           "title": "We Made a Better Calculator",
-          "recordingId": "we-made-a-better-calculator-52ee6091"
+          "recordingId": "we-made-a-better-calculator-52ee6091",
+          "originalTrackNumber": 2
         },
         {
           "title": "Do It By Hand",
-          "recordingId": "do-it-by-hand-302d96cc"
+          "recordingId": "do-it-by-hand-302d96cc",
+          "originalTrackNumber": 3
         },
         {
           "title": "I Got Another Idea",
-          "recordingId": "i-got-another-idea-4eccba0f"
+          "recordingId": "i-got-another-idea-4eccba0f",
+          "originalTrackNumber": 4
         },
         {
           "title": "Put It In A Song",
-          "recordingId": "put-it-in-a-song-e36ba0eb"
+          "recordingId": "put-it-in-a-song-e36ba0eb",
+          "originalTrackNumber": 5
         },
         {
           "title": "Keep the Things We Haven't",
-          "recordingId": "keep-the-things-we-haven-t-26362422"
+          "recordingId": "keep-the-things-we-haven-t-26362422",
+          "originalTrackNumber": 6
         },
         {
           "title": "What's Mine",
-          "recordingId": "what-s-mine-8ca86dfe"
+          "recordingId": "what-s-mine-8ca86dfe",
+          "originalTrackNumber": 7
         },
         {
           "title": "Just Listen",
-          "recordingId": "just-listen-2edf541f"
+          "recordingId": "just-listen-2edf541f",
+          "originalTrackNumber": 8
         },
         {
           "title": "Give Me Your Version",
-          "recordingId": "give-me-your-version-19ca6821"
+          "recordingId": "give-me-your-version-19ca6821",
+          "originalTrackNumber": 9
         },
         {
           "title": "The Shape of Fire",
-          "recordingId": "the-shape-of-fire-097b18bb"
+          "recordingId": "the-shape-of-fire-097b18bb",
+          "originalTrackNumber": 10
         },
         {
           "title": "The Third Voice",
-          "recordingId": "the-third-voice-33bc2921"
+          "recordingId": "the-third-voice-33bc2921",
+          "originalTrackNumber": 11
         },
         {
           "title": "Until It Sounds Like Us",
-          "recordingId": "until-it-sounds-like-us-4bfeb91b"
+          "recordingId": "until-it-sounds-like-us-4bfeb91b",
+          "originalTrackNumber": 12
         }
       ]
     },
@@ -1105,27 +1280,33 @@ export const catalog = {
       "trackEntries": [
         {
           "title": "We Keep Getting Married",
-          "recordingId": "we-keep-getting-married-65e4b2e4"
+          "recordingId": "we-keep-getting-married-65e4b2e4",
+          "originalTrackNumber": 1
         },
         {
           "title": "You've Always Been That Girl",
-          "recordingId": "you-ve-always-been-that-girl-a124c0ba"
+          "recordingId": "you-ve-always-been-that-girl-a124c0ba",
+          "originalTrackNumber": 2
         },
         {
           "title": "She’s Just Bri",
-          "recordingId": "shes-just-bri-eab89e6b"
+          "recordingId": "shes-just-bri-eab89e6b",
+          "originalTrackNumber": 3
         },
         {
           "title": "We’re Pretty Good at This",
-          "recordingId": "were-pretty-good-at-this-dbb5b63f"
+          "recordingId": "were-pretty-good-at-this-dbb5b63f",
+          "originalTrackNumber": 4
         },
         {
           "title": "This Moment Might",
-          "recordingId": "this-moment-might-fe3f416f"
+          "recordingId": "this-moment-might-fe3f416f",
+          "originalTrackNumber": 5
         },
         {
           "title": "We Were Here",
-          "recordingId": "we-were-here-86bf0afa"
+          "recordingId": "we-were-here-86bf0afa",
+          "originalTrackNumber": 6
         }
       ]
     }
@@ -1159,82 +1340,99 @@ export const catalog = {
     }
   ],
   "songbook": [
-    "Picture Portal",
-    "Perreo Paraíso",
-    "Paris Disappears",
-    "Twelve Fake Therapists",
-    "Half Way Gone",
-    "Same Dumb Luck",
-    "Last Call",
-    "The Night Talks Back",
-    "Jump The Fucking Fence",
-    "Wrong Way, Right Place!",
-    "Same Beat Same Ground",
-    "No Fear",
-    "Half Past Four",
-    "Whoever You Walked In As",
-    "California, Vamos!",
-    "Thirteen Year Habit",
-    "Now GTFO",
-    "Love You, Goodnight",
-    "Oh-La",
-    "Jalisco",
-    "That's Response (Red Light On)",
-    "Jalisco Time Español",
-    "Anywhere With You",
-    "Pass Me the Lime",
-    "She Came Anyway",
-    "One More Lime",
-    "Vámonos Mon Amour",
-    "Tomorrow Owes You One",
-    "No Love in Reserve",
-    "Heaven's Got Bass",
-    "The Palm and the Rain",
-    "House Sit",
-    "STFU!",
-    "Tuesday Golden",
-    "I'm Fine (I'm Fine)",
-    "Ten Years of Truth",
-    "Six Step Program",
-    "Rich In Every Language",
-    "That's Response (Deep)",
-    "FPL Force",
-    "Our Love is True",
-    "Real Quick",
-    "Lore",
-    "Last Showing",
-    "Detour",
-    "Same Strange Family",
-    "Nobody Gets Turned Away",
-    "Same Place Next Year",
-    "Define Fun",
-    "Three Red Lights",
-    "Cold Chips and Warm Pop",
-    "One Shoe Gone",
-    "No Cape No Flash",
-    "Water in the Bag",
-    "Red Light On",
-    "Clear the Way",
-    "Red Lights High",
-    "Headliner Down",
-    "Delete the App",
-    "Yellow M&Ms",
-    "Can I Get a Copy",
-    "Maintenance",
+    "13 Years",
+    "Absolutely",
+    "Bri Throw",
+    "California to Guadalajara",
+    "Cheeky Bastard",
+    "Come Find Us (C)",
+    "Copy That",
+    "Do It By Hand",
+    "Encore Une Fois",
     "Every Flag Becomes a Doorway",
-    "Open Your Trap",
+    "Everything Becomes Lore",
     "Forty-Six at Seven-Thirty",
+    "Give Me Your Version",
+    "Golden Hour",
+    "Good News From The Future",
+    "Half Past Four",
+    "I Accept",
+    "I Don’t Wanna Write a Song",
+    "I Got Another Idea",
+    "I Know A Place",
+    "I'm Not Fine!!!!",
+    "Jalisco Time",
+    "Jump The Fucking Fence",
+    "Just Listen",
+    "Keep the Things We Haven't",
+    "La Máquina del Tiempo",
+    "La Plaza San Roberto",
+    "La Plaza!",
+    "Look At Us Now",
+    "Maintenance",
+    "Matias, Tienes una llamanda",
+    "Mommy? Daddy? Ground Control.",
+    "MáChiChis",
+    "No Subtitles",
+    "Obviously, I Do",
+    "Off-Brand Heaven",
+    "One Drink Behind",
+    "One More Place Before Home",
+    "One Quick Question",
+    "Open Your Trap",
+    "Oui Sí Yes",
+    "Paris Disappears",
+    "Perdón / Pardon / Sorry",
+    "Picture Portal",
+    "Put a Banner on It",
+    "Put It In A Song",
+    "Rave Hacker",
+    "Right Where You Belong",
+    "Same Babe, Different Country",
+    "Same Beat Same Ground",
+    "Same Dumb Luck",
+    "Say It Again",
+    "She’s Just Bri",
+    "Six-Step Program",
+    "Still Loading....",
+    "Sun God, Q Burned",
+    "THANK YOU (We Really Mean It)",
+    "The Music That Raised Us",
+    "The Night Talks Back",
+    "The Ones",
+    "The People You Keep",
+    "The Shape of Fire",
+    "The Spreadsheet Says Yes",
+    "The Third Voice",
+    "They Used to Be Thoughts",
+    "Thirteen Year Habit",
+    "This Is What I Mean",
+    "This Moment Might",
+    "Too Much Lore",
+    "Twelve Fake Therapists",
+    "Until It Sounds Like Us",
+    "Waiting for an Adult",
     "We Don't Know Shit",
-    "No Force Just Flow",
-    "Go Back to the First",
-    "The View From Thirty-Three",
-    "The View From Ten Years",
-    "Impossible and Real",
-    "Money Likes My Number",
-    "Just Us Tonight",
-    "Love You Mean It",
-    "Daylight Tumbles In",
-    "Confetti in My Coat"
+    "We Keep Getting Married",
+    "We Made a Better Calculator",
+    "We Said We Were Leaving",
+    "We Were Here",
+    "Welcome to Our World",
+    "We’re Pretty Good at This",
+    "What's Mine",
+    "When the House Is Ours",
+    "Where the Noise Runs Out",
+    "Whoever You Walked In As",
+    "Wrong Way, Right Place",
+    "Ya Sé",
+    "Yellow M&Ms",
+    "You Always Turn Up",
+    "You Couldn't Even Beat Spurs",
+    "You Didn't Even Press Play",
+    "You Were Right to Write It",
+    "You've Always Been That Girl",
+    "Your Side of the Room",
+    "You’re Always That Guy"
   ],
   "showAudio": [
     {
@@ -1258,36 +1456,7 @@ export const catalog = {
       "recordingId": "sunset-selectors-1f589110"
     }
   ],
-  "rawVersions": [
-    "La Ola de Amor (1)",
-    "La Ola de Amor",
-    "Golden Hour",
-    "Golden Hour — alternate",
-    "Started With Two",
-    "Started With Two 2",
-    "Leavin'",
-    "Leavin (1)",
-    "Leavin",
-    "Cheeky Bastard",
-    "Cheeky Bastard — alternate",
-    "La Plaza",
-    "La Plaza!",
-    "La Plaza 1",
-    "La Plaza — alternate",
-    "Welcome to La Ola De Amor 1",
-    "Welcome to La Ola De Amor",
-    "Jalisco Time! 1",
-    "Jalisco Time!",
-    "Jalisco Time",
-    "Jalisco Time! (Español)",
-    "THANK YOU (We Really Mean It)",
-    "THANK YOU, THANK YOU (We Really Mean It)",
-    "La Ola De Amor (Anthem)",
-    "La Ola De Amor (Welcome to the Wave)",
-    "La Ola De Amor (Gates Open)",
-    "La Ola De Amor (LA OLA DE AMOR)",
-    "La Ola De Amor (LA OLA)"
-  ]
+  "rawVersions": []
 };
 export const approvedTracks = catalog.tracks;
 export const bonusTrack = null;
