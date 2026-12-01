@@ -67,6 +67,19 @@ export const catalog = {
       ]
     },
     {
+      "id": "do-it-by-hand-fa759f5d",
+      "title": "Do It By Hand",
+      "src": "assets/wave26/audio/do-it-by-hand-fa759f5d.mp3",
+      "duration": 220.0,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 3,
+      "sourceUrl": "https://suno.com/song/cfaf89ed-4260-4ed6-9431-97754aebb6e9",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "fa759f5d5f66daf316fe903a01ad9530e25ae75deb3e46066e3b14f97370e65f"
+    },
+    {
       "id": "encore-une-fois-558b313a",
       "title": "Encore Une Fois",
       "src": "assets/wave26/audio/encore-une-fois-558b313a.mp3",
@@ -91,6 +104,19 @@ export const catalog = {
       "duration": 174.681,
       "collection": "Music Library",
       "cover": "assets/worlds/wave-26-brand-live.jpg"
+    },
+    {
+      "id": "give-me-your-version-07bc7461",
+      "title": "Give Me Your Version",
+      "src": "assets/wave26/audio/give-me-your-version-07bc7461.mp3",
+      "duration": 242.96,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 9,
+      "sourceUrl": "https://suno.com/song/50ffa776-0111-44a7-8624-8c47c4410939",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "07bc7461a1ec380e39b464f279f56669982688f16434730318adf23a06f8e62f"
     },
     {
       "id": "golden-hour-138cf2dc",
@@ -137,6 +163,19 @@ export const catalog = {
       "variant": null,
       "cover": "assets/worlds/wave-26-brand-live.jpg",
       "collection": "Music Library"
+    },
+    {
+      "id": "i-got-another-idea-4d1facef",
+      "title": "I Got Another Idea",
+      "src": "assets/wave26/audio/i-got-another-idea-4d1facef.mp3",
+      "duration": 231.2,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 4,
+      "sourceUrl": "https://suno.com/song/4c82134c-c107-4120-a18b-dee65933f52f",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "4d1facef1aa65931c6df9d4197d31c473da6a4dc80f002b6aa8b0a867f976721"
     },
     {
       "id": "i-know-a-place-39f4ba13",
@@ -186,6 +225,32 @@ export const catalog = {
       "duration": 180.219,
       "collection": "Music Library",
       "cover": "assets/worlds/wave-26-brand-live.jpg"
+    },
+    {
+      "id": "just-listen-d98de81d",
+      "title": "Just Listen",
+      "src": "assets/wave26/audio/just-listen-d98de81d.mp3",
+      "duration": 184.32,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 8,
+      "sourceUrl": "https://suno.com/song/ba8ed826-2b68-4393-8af7-46ab23d62d6a",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "d98de81d5553affa1f5544cc54c1d6edf1f45a78e1503cc0d6c454c1554d6fcf"
+    },
+    {
+      "id": "keep-the-things-we-haven-t-c022acda",
+      "title": "Keep the Things We Haven't",
+      "src": "assets/wave26/audio/keep-the-things-we-haven-t-c022acda.mp3",
+      "duration": 256.72,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 6,
+      "sourceUrl": "https://suno.com/song/243ef95d-f763-4486-a8dd-6bd91e80efaa",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "c022acdaf28c38a4b4d020e061b87b3ac69d6f3b798a13535abb85df0e8766d5"
     },
     {
       "id": "la-maquina-del-tiempo-3c8c7954",
@@ -364,6 +429,19 @@ export const catalog = {
       "collection": "Music Library"
     },
     {
+      "id": "put-it-in-a-song-307595b7",
+      "title": "Put It In A Song",
+      "src": "assets/wave26/audio/put-it-in-a-song-307595b7.mp3",
+      "duration": 296.4,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 5,
+      "sourceUrl": "https://suno.com/song/ef9428d2-7edf-4352-bd37-0829931e50a9",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "307595b764675429f0cc714e016a3ec38c88510412db876406a0f591a5b804a5"
+    },
+    {
       "id": "rave-hacker-3d6a6b34",
       "src": "assets/wave26/audio/rave-hacker-3d6a6b34.mp3",
       "duration": 221.6,
@@ -511,6 +589,19 @@ export const catalog = {
       "collection": "Music Library"
     },
     {
+      "id": "the-shape-of-fire-2e9b5574",
+      "title": "The Shape of Fire",
+      "src": "assets/wave26/audio/the-shape-of-fire-2e9b5574.mp3",
+      "duration": 290.72,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 10,
+      "sourceUrl": "https://suno.com/song/a9179825-33ef-4675-80fb-e920c85ea689",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "2e9b5574bff1d370d963dee05abfed21ba5f5ffe49c4052ca6414673ce4824d7"
+    },
+    {
       "id": "the-spreadsheet-says-yes-f3155dfa",
       "src": "assets/wave26/audio/the-spreadsheet-says-yes-f3155dfa.mp3",
       "duration": 266.92,
@@ -518,6 +609,32 @@ export const catalog = {
       "variant": null,
       "cover": "assets/worlds/wave-26-brand-live.jpg",
       "collection": "Music Library"
+    },
+    {
+      "id": "the-third-voice-5c30dd84",
+      "title": "The Third Voice",
+      "src": "assets/wave26/audio/the-third-voice-5c30dd84.mp3",
+      "duration": 268.4,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 11,
+      "sourceUrl": "https://suno.com/song/eacddbb6-9146-4178-bbc2-d47dd4123aa0",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "5c30dd8481b8ca9aa65cfa91d7838d465dfdd0cd25046ea780116cb9ec60043a"
+    },
+    {
+      "id": "they-used-to-be-thoughts-86073f41",
+      "title": "They Used to Be Thoughts",
+      "src": "assets/wave26/audio/they-used-to-be-thoughts-86073f41.mp3",
+      "duration": 340.0,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 1,
+      "sourceUrl": "https://suno.com/song/c764c487-43c5-4494-9d53-c4fd156690ea",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "86073f41319af3d5fe4ba85f678422d3fd4db481e96101f553f5469bd991d8d2"
     },
     {
       "id": "thirteen-year-habit-422066d1",
@@ -564,6 +681,19 @@ export const catalog = {
       "cover": "assets/worlds/wave-26-brand-live.jpg"
     },
     {
+      "id": "until-it-sounds-like-us-2bfb61dd",
+      "title": "Until It Sounds Like Us",
+      "src": "assets/wave26/audio/until-it-sounds-like-us-2bfb61dd.mp3",
+      "duration": 306.12,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 12,
+      "sourceUrl": "https://suno.com/song/b4960d6d-7c29-438e-b872-66e26f3bd088",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "2bfb61ddf54c78bad7b3738dd167b159429c90f5ed5a4844f2665fdb82019cbb"
+    },
+    {
       "id": "waiting-for-an-adult-341007ce",
       "src": "assets/wave26/audio/waiting-for-an-adult-341007ce.mp3",
       "duration": 327.2,
@@ -589,6 +719,19 @@ export const catalog = {
       "cover": "assets/worlds/love-lore.png",
       "albumId": "lore",
       "trackNumber": 1
+    },
+    {
+      "id": "we-made-a-better-calculator-f19cc349",
+      "title": "We Made a Better Calculator",
+      "src": "assets/wave26/audio/we-made-a-better-calculator-f19cc349.mp3",
+      "duration": 210.88,
+      "collection": "To AI or Not",
+      "cover": "assets/worlds/to-ai-or-not.png",
+      "albumId": "ai",
+      "trackNumber": 2,
+      "sourceUrl": "https://suno.com/song/72cd4598-fcd6-47de-a48f-c2e11bc110fa",
+      "sourceFormat": "WAV",
+      "sourceSHA256": "f19cc3498664fd39215035b976598d6894886c608e6504bcc7ee4bf54c1dcb0a"
     },
     {
       "id": "we-said-we-were-leaving-629e1c07",
@@ -896,27 +1039,27 @@ export const catalog = {
       "trackEntries": [
         {
           "title": "They Used to Be Thoughts",
-          "recordingId": null
+          "recordingId": "they-used-to-be-thoughts-86073f41"
         },
         {
           "title": "We Made a Better Calculator",
-          "recordingId": null
+          "recordingId": "we-made-a-better-calculator-f19cc349"
         },
         {
           "title": "Do It By Hand",
-          "recordingId": null
+          "recordingId": "do-it-by-hand-fa759f5d"
         },
         {
           "title": "I Got Another Idea",
-          "recordingId": null
+          "recordingId": "i-got-another-idea-4d1facef"
         },
         {
           "title": "Put It In A Song",
-          "recordingId": null
+          "recordingId": "put-it-in-a-song-307595b7"
         },
         {
           "title": "Keep the Things We Haven't",
-          "recordingId": null
+          "recordingId": "keep-the-things-we-haven-t-c022acda"
         },
         {
           "title": "What's Mine",
@@ -924,23 +1067,23 @@ export const catalog = {
         },
         {
           "title": "Just Listen",
-          "recordingId": null
+          "recordingId": "just-listen-d98de81d"
         },
         {
           "title": "Give Me Your Version",
-          "recordingId": null
+          "recordingId": "give-me-your-version-07bc7461"
         },
         {
           "title": "The Shape of Fire",
-          "recordingId": null
+          "recordingId": "the-shape-of-fire-2e9b5574"
         },
         {
           "title": "The Third Voice",
-          "recordingId": null
+          "recordingId": "the-third-voice-5c30dd84"
         },
         {
           "title": "Until It Sounds Like Us",
-          "recordingId": null
+          "recordingId": "until-it-sounds-like-us-2bfb61dd"
         }
       ]
     },

@@ -14,14 +14,22 @@ function harness(){
  return{s,audio,catalog,ready,created:()=>created,handlers};
 }
 test('Every supplied recording has a unique real media file',()=>{
- const {catalog,s}=harness();assert.equal(catalog.tracks.length,79);assert.equal(new Set(catalog.tracks.map(t=>t.id)).size,79);assert.equal(new Set(catalog.tracks.map(t=>t.src)).size,79);
+ const {catalog,s}=harness();assert.equal(catalog.tracks.length,90);assert.equal(new Set(catalog.tracks.map(t=>t.id)).size,90);assert.equal(new Set(catalog.tracks.map(t=>t.src)).size,90);
  for(const t of catalog.tracks){assert(t.duration>0);assert(t.src.startsWith('assets/wave26/audio/'));const p=path.join(root,t.src),data=fs.readFileSync(p);assert(data.length>100000);assert(data.length<32*1024*1024);assert(data.subarray(0,3).toString()==='ID3'||(data[0]===255&&(data[1]&224)===224));}
  s.dispose();
 });
 test('Albums retain complete track order and only real recording associations',()=>{
  const {catalog,s}=harness();assert.deepEqual(Array.from(catalog.albums,a=>a.tracks.length),[13,8,12,6]);let ready=0;
  for(const a of catalog.albums){assert.equal(a.trackEntries.length,a.tracks.length);a.trackEntries.forEach((t,i)=>{assert.equal(t.title,a.tracks[i]);if(t.recordingId){ready++;assert(catalog.tracks.some(r=>r.id===t.recordingId))}})}
- assert.equal(ready,21);assert.equal(catalog.showAudio.filter(t=>t.recordingId).length,5);assert.equal(catalog.showAudio.find(t=>t.title==='Night Frequency').title,'Night Frequency');assert(catalog.tracks.filter(t=>t.variant).length>=5);s.dispose();
+ assert.equal(ready,32);assert.equal(catalog.showAudio.filter(t=>t.recordingId).length,5);assert.equal(catalog.showAudio.find(t=>t.title==='Night Frequency').title,'Night Frequency');assert(catalog.tracks.filter(t=>t.variant).length>=5);s.dispose();
+});
+test('To AI or Not is complete with traceable WAV-derived recordings',()=>{
+ const {catalog,s}=harness(),album=catalog.albums.find(a=>a.id==='ai');
+ assert.equal(album.trackEntries.length,12);assert(album.trackEntries.every(t=>t.recordingId));
+ const recovered=catalog.tracks.filter(t=>t.sourceUrl);
+ assert.equal(recovered.length,11);
+ for(const t of recovered){assert.match(t.sourceUrl,/^https:\/\/suno\.com\/song\/[0-9a-f-]{36}$/);assert.equal(t.sourceFormat,'WAV');assert.match(t.sourceSHA256,/^[0-9a-f]{64}$/);assert(t.id.endsWith(t.sourceSHA256.slice(0,8)));const slot=album.trackEntries.find(e=>e.recordingId===t.id);assert(slot);assert.equal(slot.title,t.title);assert.equal(album.tracks[t.trackNumber-1],t.title);}
+ s.dispose();
 });
 test('Title similarities never substitute a different song',()=>{
  const {catalog,s}=harness();const oui=catalog.albums.find(a=>a.id==='oui'),love=catalog.albums.find(a=>a.id==='laola');assert(!oui.tracks.includes('Same Bed, Different Country'));assert(oui.trackEntries.find(t=>t.title==='Same Babe, Different Country').recordingId);assert.equal(oui.tracks[3],'Ya Sé');assert.equal(oui.tracks[6],'No Subtitles');assert.equal(love.trackEntries.find(t=>t.title==='Welcome to La Ola de Amor').recordingId,null);s.dispose();
