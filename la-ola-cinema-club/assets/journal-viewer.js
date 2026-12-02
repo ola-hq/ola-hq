@@ -1,4 +1,4 @@
-import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-102';
+import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-102b';
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 export class JournalViewer extends CinemaCardViewer{
  constructor(editions,onEdition,onPage){super({sound:false,label:'Cinema Journal reading room'});this.editions=editions;this.onEdition=onEdition;this.onPage=onPage;this.dialog.classList.add('journal-room');this.closeButton.textContent='Close journal';this.closeButton.onclick=()=>this.close();this.stage.setAttribute('aria-label','Swipe sideways to turn pages. Pinch to zoom, twist to rotate, or double-tap to zoom. Two-finger horizontal trackpad swipes turn pages. At the last page, choose another quarter below. Escape closes the journal.');

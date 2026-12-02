@@ -1,15 +1,15 @@
-import {cinemaVerticalAction,newWiggle,trackWiggle,deliberateWiggle,randomOtherIndex} from './cinema-gestures.js?v=20261201-102';
+import {cinemaVerticalAction,newWiggle,trackWiggle,deliberateWiggle,randomOtherIndex} from './cinema-gestures.js?v=20261201-102b';
 import {isSaved,setSaved,watchSaved} from './favorites-store.js?v=20261201-101';
 import {CardViewer} from '../../assets/ola-worlds/card-viewer.js?v=20261126-cinema49';
 import {CardFlickSound} from '../../assets/ola-worlds/card-sound.js?v=20261125-worlds33';
-import {CinemaRoomScene} from './cinema-room-scene.js?v=20261201-102';
-import {CinemaTrackpad} from './cinema-trackpad.js?v=20261201-102';
+import {CinemaRoomScene} from './cinema-room-scene.js?v=20261201-102b';
+import {CinemaTrackpad} from './cinema-trackpad.js?v=20261201-102b';
 
 // Cinema opts into the published physical viewer, retaining its own sound backend and review routes.
 export class CinemaCardViewer extends CardViewer {
  constructor(options={}) {
   super({...options,theme:'cinema',immersive:true,physicalCard:true,paperBack:false,backgroundNavigation:true,doubleTapDetails:true,intensity:18});
-  let css=document.querySelector('link[data-cinema-stage]');if(!css){css=document.createElement('link');css.rel='stylesheet';css.dataset.cinemaStage='';document.head.append(css);}const stylesheet=new URL('./cinema-card-viewer.css?v=20261201-102',import.meta.url).href;if(css.href!==stylesheet)css.href=stylesheet;
+  let css=document.querySelector('link[data-cinema-stage]');if(!css){css=document.createElement('link');css.rel='stylesheet';css.dataset.cinemaStage='';document.head.append(css);}const stylesheet=new URL('./cinema-card-viewer.css?v=20261201-102b',import.meta.url).href;if(css.href!==stylesheet)css.href=stylesheet;
   this.closeButton.textContent='Review details';
   this.stage.setAttribute('aria-label','Move and tilt the card. Pinch and twist with two fingers. Flick sideways to flip to another review. Fling upward to add or remove this review from Saved by you, then return centered, or pull downward past the middle to leave. Wiggle the card deliberately for a random review. Double-tap the card for review details. Tap empty space for controls. Arrow keys browse, R rotates, Up toggles Saved by you and tosses, and Escape returns to the collection. On a desktop trackpad, swipe two fingers horizontally to browse, vertically up to save or down to exit; hold Shift to position, pinch to zoom, and hold Option while sliding to rotate. Reset view centers it again.');
   const back=this.button('Back to collection',()=>this.exit());back.className='cinema-stage-return';
