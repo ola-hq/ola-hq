@@ -2,7 +2,7 @@
   "schema": "ola-public-catalog-policy-v1",
   "publication_scope": "Owner requested the collection public and financial details private on2026-11-29.",
   "record_count": 1782,
-  "catalog_sha256": "c0d260582ae43e97492977fcd551a2b1fddc3224fdfe2c9ea3cd4791f58e1a03",
+  "catalog_sha256": "1828f925d4f3f0736a28d5fab1c96150fa7bc6905df807aec738e5c64cd0d170",
   "item_fields": [
     "athlete_portrait",
     "attribute_states",
@@ -856,11 +856,6 @@
         "sha256": "cccdc439973bcb1a71647d7ce9f0ae57c7031797a80af72b07e9f4e12900b2d4"
       },
       {
-        "public_id": "COL-6362737BE29DADB6",
-        "url": "assets/cards/92c0428d5670e2dc7517a9095b7599972b4aac5031ba1602e8e971f42208ea10.jpg",
-        "sha256": "92c0428d5670e2dc7517a9095b7599972b4aac5031ba1602e8e971f42208ea10"
-      },
-      {
         "public_id": "COL-244D84CBDF88355E",
         "url": "assets/cards/729d0bfbf534420bbb2da82318055c6a945f7bbe886b73e9802c9a7b21d723b3.jpg",
         "sha256": "729d0bfbf534420bbb2da82318055c6a945f7bbe886b73e9802c9a7b21d723b3"
@@ -1074,6 +1069,11 @@
         "public_id": "COL-865350D4417C76AE",
         "url": "assets/cards/a5a5919468430cc7f76590eee76b6eec349cc527db832c976c18b25768cf58f9.jpg",
         "sha256": "a5a5919468430cc7f76590eee76b6eec349cc527db832c976c18b25768cf58f9"
+      },
+      {
+        "public_id": "COL-27C5C2F152EC1330",
+        "url": "assets/cards/637ca15cc88c8a1a32220601e213dae6374893e7ca16aa0fc421577202cd3351.jpg",
+        "sha256": "637ca15cc88c8a1a32220601e213dae6374893e7ca16aa0fc421577202cd3351"
       }
     ],
     "previous_published_image_records": 100,
