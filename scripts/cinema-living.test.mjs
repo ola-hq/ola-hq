@@ -731,15 +731,16 @@ test('Cinema sideways flip starts at the retained pose and returns the next revi
   const v=new CinemaCardViewer({sound:false});v.open([{id:'a',src:'a.webp'},{id:'b',src:'b.webp'}]);
   v.panX=120;v.panY=60;v.rotZ=25;v.orientation=90;v.scale=1.3;v.paint();const departure=v.card.style.transform,frames=[];
   v.card.animate=(f,o)=>{frames.push({f,o});return{finished:Promise.resolve(),cancel(){}}};
-  await v.toss(1);assert.equal(v.index,1);assert.equal(frames.length,2);assert.equal(frames[0].f[0].transform,departure);assert.equal(frames[0].o.duration,420);assert.equal(frames[1].o.duration,520);
+  await v.toss(1);assert.equal(v.index,1);assert.equal(frames.length,2);assert.equal(frames[0].f[0].transform,departure);assert.equal(frames[0].o.duration,390);assert.equal(frames[1].o.duration,560);
   assert.equal(v.panX,0);assert.equal(v.panY,0);assert.equal(v.orientation,0);assert.equal(v.turning,false);v.destroy();
  }finally{delete globalThis.document;delete globalThis.matchMedia;}
 });
+test('Cinema animation errors keep the current card usable rather than locking the room',async()=>{environment();try{const v=new CinemaCardViewer({sound:false});v.open([{id:'a',src:'a.webp'},{id:'b',src:'b.webp'}]);v.card.animate=()=>{throw new Error('animation unavailable')};await v.loft();assert.equal(v.turning,false);assert.equal(v.favoriteBusy,false);assert.match(v.motionError,/animation unavailable/);await v.toss(1);assert.equal(v.turning,false);assert.equal(v.browsing,false);assert.equal(v.index,0);v.destroy();}finally{delete globalThis.document;delete globalThis.matchMedia;}});
 test('Cinema retains its sound backend with separate browse return and exit trigger slots',()=>{
  environment();try{
   const v=new CinemaCardViewer({sound:false});const actions=[];v.sound=true;v.projector={burst:action=>actions.push(action),stop(){},destroy(){}};
   v.reelSound();v.reelSound('return');v.reelSound('exit');assert.deepEqual(actions,['browse','return','exit']);v.destroy();
-  const source=readFileSync('la-ola-cinema-club/assets/cinema-card-viewer.js','utf8');assert.match(source,/CardFlickSound/);assert.ok(!source.includes('paper-sound.js'));assert.ok(!source.includes('PaperSound'));
+  const source=readFileSync('la-ola-cinema-club/assets/cinema-card-viewer.js','utf8');assert.match(source,/CinemaMotionSound/);assert.match(readFileSync('la-ola-cinema-club/assets/cinema-motion-sound.js','utf8'),/extends CardFlickSound/);assert.ok(!source.includes('paper-sound.js'));assert.ok(!source.includes('PaperSound'));
  }finally{delete globalThis.document;delete globalThis.matchMedia;}
 });
 
