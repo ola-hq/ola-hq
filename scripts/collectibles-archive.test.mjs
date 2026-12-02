@@ -72,16 +72,16 @@ test('changed public runtimes and catalog have exact current byte pins for earli
 
 test('reviewed image batches are discoverable and preserve the public1782record archive',async()=>{
  const items=JSON.parse(read('catalog.json')).items;
- const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,299);
- assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,279);
- const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 299 card-image references/);
- const html=await r.route('#explore?view=cards&image_verification=design_reference_not_owned_copy');
- assert.match(html,/299 card records/);assert.match(html,/Card design reference · different copy/);
+ const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,389);
+ assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,369);
+ const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 389 card-image references/);
+ const html=await r.route('#explore?view=cards&has_image=1');
+ assert.match(html,/389 card records/);assert.match(html,/Card design reference · different copy/);
  assert.doesNotMatch(html,/Licensed exact-card reference|Reviewed owner photograph/);
 });
 
 test('reference detail credits its source without claiming license, stock, serial or condition verification',async()=>{
- const items=JSON.parse(read('catalog.json')).items,x=items.find(x=>x.images.length);
+ const items=JSON.parse(read('catalog.json')).items,x=items.find(x=>x.images[0]?.source_type==='design_reference');
  const r=await runtime(items,'#card/'+x.public_id);const html=r.main.innerHTML;
  assert.match(html,/Reference image only/);assert.match(html,/no image-license or exact-owned-copy certification/);
  assert.match(html,/Archive display only · not offered for sale/);
@@ -113,4 +113,42 @@ test('image failure restores original branded placeholder without substituting a
  for(const handler of handlers)handler({target:{tagName:'IMG',closest:selector=>selector==='.av-photo[data-archive-fallback]'?figure:null}});
  assert.equal(removed,true);assert.match(fallback,/EXACT PHOTO AWAITING REVIEW/);assert.match(fallback,/Recorded Product/);
  assert.doesNotMatch(fallback,/assets\/athletes|assets\/cards/);
+});
+
+function listingReferenceFixture(){
+ const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json'));
+ const item=catalog.items.find(x=>x.images.length),im=item.images[0];
+ delete im.not_owned_copy;
+ Object.assign(im,{source_type:'listing_reference',display_label:'Listing photo reference · physical copy unverified',copy_identity_unverified:true,grade_not_certified:true,physical_receipt_not_certified:true,stock_not_certified:true,source_name:'eBay listing photograph',source_url:'https://www.ebay.com/'});
+ item.image_verification='listing_reference_copy_unverified';
+ Object.assign(policy.card_image_publication,{source_type:'reviewed_references',source_types:['design_reference','listing_reference']});
+ policy.card_image_publication.approved_records.find(x=>x.public_id===item.public_id).source_type='listing_reference';
+ return {catalog,policy,item};
+}
+
+test('listing reference preserves unknown copy identity without weakening design references',()=>{
+ const {catalog,policy,item}=listingReferenceFixture();assert.equal(validatePublicCatalog(catalog,policy),true);
+ assert.equal('not_owned_copy' in item.images[0],false);
+ for(const mutate of [im=>im.copy_identity_unverified=false,im=>im.grade_not_certified=false,im=>im.physical_receipt_not_certified=false,im=>im.stock_not_certified=false,im=>im.finish_not_certified=false,im=>im.condition_not_certified=false,im=>im.not_owned_copy=true,im=>im.display_label='Card design reference · different copy',im=>im.source_url='https://www.ebay.com/ord/private',im=>im.certified_owner_photo=true]){
+  const copy=structuredClone(catalog);mutate(copy.items.find(x=>x.public_id===item.public_id).images[0]);assert.throws(()=>validatePublicCatalog(copy,policy));
+ }
+ const unapproved=structuredClone(policy);delete unapproved.card_image_publication.approved_records.find(x=>x.public_id===item.public_id).source_type;assert.throws(()=>validatePublicCatalog(catalog,unapproved));
+ const legacy=structuredClone(policy);legacy.card_image_publication.source_type='design_reference';assert.throws(()=>validatePublicCatalog(catalog,legacy));
+ const untouched=JSON.parse(read('catalog.json')),baseline=JSON.parse(read('catalog-policy.json'));untouched.items.find(x=>x.images.length).images[0].not_owned_copy=false;assert.throws(()=>validatePublicCatalog(untouched,baseline));
+});
+
+test('listing reference gallery and detail state uncertainty without a false different-copy or receipt claim',async()=>{
+ const {item}=listingReferenceFixture(),r=await runtime([item],'#card/'+item.public_id);let html=r.main.innerHTML;
+ assert.match(html,/Listing photo reference · physical copy unverified/);assert.match(html,/Physical copy, receipt, stock, grade, finish and condition unverified/);
+ assert.match(html,/eBay listing photograph/);assert.match(html,/no image-license or exact-owned-copy certification/);assert.match(html,/Archive display only · not offered for sale/);
+ assert.doesNotMatch(html,/different copy|Different-copy|Not this physical copy|Reviewed owner photograph|owner_id|order_number|Review private cost/);
+ html=await r.route('#explore?view=cards&has_image=1');assert.match(html,/1 card records/);assert.match(html,/Card images available/);assert.doesNotMatch(html,/Has Image: 1/);assert.match(html,/physical copy unverified/);assert.doesNotMatch(html,/Not this physical copy|different copy/);
+});
+
+test('all-image browse includes both reference classes and excludes unpictured records',()=>{
+ const ctx=vm.createContext({window:{},URLSearchParams});vm.runInContext(read('public-core.js'),ctx);const C=ctx.window.OLAPublic;
+ const fixtures=[{public_id:'DESIGN',player:'A',images:[{source_type:'design_reference'}],image_verification:'design_reference_not_owned_copy'},{public_id:'LISTING',player:'B',images:[{source_type:'listing_reference'}],image_verification:'listing_reference_copy_unverified'},{public_id:'EMPTY',player:'C',images:[]}];
+ assert.deepEqual([...C.filter(fixtures,{has_image:'1'})].map(x=>x.public_id),['DESIGN','LISTING']);
+ assert.deepEqual([...C.filter(fixtures,{image_verification:'design_reference_not_owned_copy'})].map(x=>x.public_id),['DESIGN']);
+ assert.equal(C.parse('#explore?has_image=1').query.has_image,'1');
 });
