@@ -103,3 +103,5 @@ body[data-ocean-artwork=original] .living-ocean{display:none}
 .score-comparison[data-counts=brain] .comparison-count,.score-comparison[data-counts=brain] .comparison-count-heading{color:#f08bbb}.score-comparison[data-counts=heart] .comparison-count,.score-comparison[data-counts=heart] .comparison-count-heading{color:#a2b7ff}
 .comparison-series:hover,.comparison-series:focus-visible{outline:2px solid var(--series);outline-offset:3px;background:#ffffff08}
 @media(max-width:700px){.comparison-headings,.comparison-row{grid-template-columns:48px minmax(0,1fr) 42px;gap:10px}.comparison-series{grid-template-columns:40px minmax(0,1fr);gap:6px;min-height:44px}.comparison-headings{font-size:14px}}
+
+body.collection-compact.living-cinema .site-header{background:transparent;backdrop-filter:none}body.collection-compact.living-cinema .site-nav{background:#07152470;border-radius:18px}body.collection-compact.living-cinema main::before{height:0;min-height:0;display:none}

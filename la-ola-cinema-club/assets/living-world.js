@@ -1,4 +1,4 @@
-import {oceanComposition,originalOceanComposition} from './ocean-layout.js?v=20261125-worlds35';
+import {oceanComposition,originalOceanComposition,collectionOceanComposition} from './ocean-layout.js?v=20261201-104';
 // Reuses the supplied complete moon/ocean scenes. No private account access.
 const base=new URL('../',import.meta.url), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const constrained=()=>reduced.matches||navigator.connection?.saveData;
@@ -21,7 +21,7 @@ function layout(){
  // prevents scrolling from making the moon chase the navigation row.
  const main=document.querySelector('main'),nav=document.querySelector('#review-navigation');
  const boundary=document.body.dataset.filmId&&main?Math.max(headerBottom,main.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(main).paddingTop||0)+(nav?.offsetHeight||62)):headerBottom;
- const view=originalWallpaper?originalOceanComposition(innerWidth,innerHeight,boundary,Boolean(document.body.dataset.filmId)):oceanComposition(innerWidth,boundary);
+ const view=document.body.classList.contains('collection-compact')?collectionOceanComposition(innerWidth,innerHeight,headerBottom,!originalWallpaper):originalWallpaper?originalOceanComposition(innerWidth,innerHeight,boundary,Boolean(document.body.dataset.filmId)):oceanComposition(innerWidth,boundary);
  for(const [name,value]of Object.entries({left:view.left,top:view.top,width:view.mediaWidth,height:view.mediaHeight,gap:view.skyGap}))document.body.style.setProperty('--ocean-'+name,value+'px');
  const next=view.portrait?'mobile':'desktop';if(next!==variant){variant=next;source=new URL('assets/living-world/ocean-'+variant+'.mp4',base).href;still.src=new URL(originalWallpaper?'assets/la-ola-wave-banner-v3.webp':'assets/living-world/ocean-'+variant+'.jpg',base);video.poster=new URL('assets/living-world/ocean-'+variant+'.jpg',base).href;if(livingBackground&&!paused&&!constrained())play();}
 }
