@@ -69,3 +69,48 @@ test('changed public runtimes and catalog have exact current byte pins for earli
  assert.ok(read('showroom.js').includes('catalog.json?v='+createHash('sha256').update(read('catalog.json')).digest('hex').slice(0,12)));
  assert.ok(read('showroom.js').includes("cache:'no-cache'"));
 });
+
+test('first100 references are discoverable and preserve the public1782record archive',async()=>{
+ const items=JSON.parse(read('catalog.json')).items;
+ const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,100);
+ assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,89);
+ const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 100 card-image references/);
+ const html=await r.route('#explore?view=cards&image_verification=design_reference_not_owned_copy');
+ assert.match(html,/100 card records/);assert.match(html,/Card design reference · different copy/);
+ assert.doesNotMatch(html,/Licensed exact-card reference|Reviewed owner photograph/);
+});
+
+test('reference detail credits its source without claiming license, stock, serial or condition verification',async()=>{
+ const items=JSON.parse(read('catalog.json')).items,x=items.find(x=>x.images.length);
+ const r=await runtime(items,'#card/'+x.public_id);const html=r.main.innerHTML;
+ assert.match(html,/Reference image only/);assert.match(html,/no image-license or exact-owned-copy certification/);
+ assert.match(html,/Archive display only · not offered for sale/);
+ assert.match(html,/Not this physical copy; finish and condition unverified/);
+ assert.match(html,/noopener noreferrer/);assert.doesNotMatch(html,/Review private cost|owner_id|receipt|order_number/);
+});
+
+test('card-image contract rejects forged copy claims, external paths, private provenance and changed scope',()=>{
+ const original=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json'));
+ const index=original.items.findIndex(x=>x.images.length);
+ for(const mutate of [
+  x=>x.items[index].images[0].not_owned_copy=false,
+  x=>x.items[index].images[0].source_type='owner_photo',
+  x=>x.items[index].images[0].url='../private.jpg',
+  x=>x.items[index].images[0].url='https://example.test/image.jpg',
+  x=>x.items[index].images[0].receipt='private',
+  x=>x.items[index].images[0].source_url='https://www.ebay.com/ord/private',
+  x=>x.items[index].images[0].sha256='0'.repeat(64),
+  x=>x.items[index].images[0].source_name='Licensed owner image',
+  x=>x.items[index].image_verification='verified',
+  x=>x.items[index].images=[],
+ ]){const copy=structuredClone(original);mutate(copy);assert.throws(()=>validatePublicCatalog(copy,policy));}
+});
+
+test('image failure restores original branded placeholder without substituting an athlete portrait',()=>{
+ const handlers=[];const ctx=vm.createContext({window:{},document:{addEventListener:(type,fn)=>{if(type==='error')handlers.push(fn);}}});
+ vm.runInContext(read('archive-visual.js'),ctx);let fallback='',removed=false;
+ const figure={dataset:{archiveFallback:JSON.stringify({player:'Reference Player',product:'Recorded Product',sport:'Soccer'})},insertAdjacentHTML:(where,html)=>fallback=html,remove:()=>removed=true};
+ for(const handler of handlers)handler({target:{tagName:'IMG',closest:selector=>selector==='.av-photo[data-archive-fallback]'?figure:null}});
+ assert.equal(removed,true);assert.match(fallback,/EXACT PHOTO AWAITING REVIEW/);assert.match(fallback,/Recorded Product/);
+ assert.doesNotMatch(fallback,/assets\/athletes|assets\/cards/);
+});
