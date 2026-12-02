@@ -1,5 +1,7 @@
 # Shared cursor · actual approved artwork · December 1, 2026
 
+This artwork release is historical. Jonathan subsequently asked to remove the wheel for now; [native cursor restoration](NATIVE_CURSOR_RESTORATION_20261201.md) supersedes active use of the emblem. The artwork, comparison and publication history are retained.
+
 ## Latest owner direction
 
 Jonathan saw the first live simplified cursor and asked for the actual Great Wave artwork or the actual La Ola Cinema reel/wave mark. The coordinating chat relayed this as a replacement in the existing shared-cursor lane. The earlier simplified cream/gold artwork approval is superseded; no cursor behavior was reported broken. No new artwork generation, tracing or abstract stand-in is authorized or used.

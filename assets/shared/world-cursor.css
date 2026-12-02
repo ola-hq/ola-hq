@@ -1,9 +1,7 @@
-/* One native-size cursor for the shared world background. No overlay or listener.
-   Inherit from html: each world's explicit grab/zoom/wait/etc. still wins.
+/* Native cursor affordances only. The owner retired the image cursor.
+   No html/body override: the browser chooses the normal arrow and text cues.
    Zero-specificity control rules also yield to the world's own cursor rules. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  html { cursor: url("la-ola-reel-cursor-20261201.png") 16 15, auto; }
-
   :where(a[href], area[href], button, summary, label[for],
     [role="button"], [role="link"], [role="tab"], [role="menuitem"],
     input[type="button"], input[type="submit"], input[type="reset"],
