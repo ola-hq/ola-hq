@@ -19,3 +19,6 @@ export function originalOceanComposition(width,height,headerBottom=160,forceSky=
  const moonY=headerBottom+32+radius;
  return {portrait,mediaWidth,mediaHeight,left:moonX-mediaWidth*.684,top:moonY-mediaHeight*82/667,moonX,moonY,radius,skyGap:reserveSky?radius*2+65:0};
 }
+
+// Collection keeps the real moon in the header corner and reserves no blank sky above reviews.
+export function collectionOceanComposition(width,height,headerBottom=160,living=false){const portrait=width<=700,v=living?oceanComposition(width,headerBottom):originalOceanComposition(width,height,headerBottom);if(!living){v.mediaHeight=portrait?420:Math.min(820,Math.max(640,height-headerBottom+20));v.mediaWidth=v.mediaHeight*2000/667;v.radius=v.mediaHeight*47/667;}const radius=v.radius,moonX=width-radius-20,moonY=portrait?34:radius+8;return{...v,moonX,moonY,left:moonX-v.mediaWidth*(living?(v.portrait?.433:.476):.684),top:moonY-v.mediaHeight*(living?(v.portrait?.28:.262):82/667),skyGap:0};}
