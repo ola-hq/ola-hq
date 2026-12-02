@@ -23,7 +23,7 @@ export function validatePublicCatalog(catalog,policy) {
       requireThat(im.side==='front' && im.source_type==='design_reference' && im.display_label==='Card design reference · different copy','unapproved image classification');
       requireThat(im.not_owned_copy===true && im.finish_not_certified===true && im.condition_not_certified===true,'unverified owned-copy/finish/condition assertion');
       requireThat(Number.isInteger(im.width) && Number.isInteger(im.height) && Math.min(im.width,im.height)>=140 && Math.max(im.width,im.height)>=200,'unreviewed image dimensions');
-      requireThat((im.source_name==='SportsCardsPro card reference' && im.source_url==='https://www.sportscardspro.com/') || (im.source_name==='eBay listing photograph' && im.source_url==='https://www.ebay.com/'),'unapproved source attribution');
+      requireThat((im.source_name==='SportsCardsPro card reference' && im.source_url==='https://www.sportscardspro.com/') || (im.source_name==='eBay listing photograph' && im.source_url==='https://www.ebay.com/') || (im.source_name==='Sports Card Investor card reference' && im.source_url==='https://www.sportscardinvestor.com/'),'unapproved source attribution');
       requireThat(item.image_verification==='design_reference_not_owned_copy' && item.attribute_states?.image_verification==='reference_only','image incorrectly marked verified');
       const approved=policy.card_image_publication?.approved_records?.find(x=>x.public_id===item.public_id);
       requireThat(approved?.url===im.url && approved?.sha256===im.sha256,'image assignment not in reviewed batch');
@@ -70,6 +70,8 @@ export function verifyCollectiblesArchive() {
     requireThat(createHash('sha256').update(readFileSync('collectibles/'+im.url)).digest('hex')===im.sha256,'reviewed card reference bytes changed');
   }
   const walk = folder => readdirSync(folder, {withFileTypes:true}).flatMap(e => e.isDirectory() ? walk(join(folder,e.name)) : [join(folder,e.name)]);
+  const approvedCardPaths=new Set(catalog.items.flatMap(item=>item.images.map(im=>'collectibles/'+im.url)));
+  for(const file of walk('collectibles/assets/cards')) requireThat(approvedCardPaths.has(file),'unreviewed orphan card image in public tree');
   for (const file of walk('collectibles')) {
     requireThat(!/\.(?:sqlite3?|db|py|zip|csv)$/i.test(file), 'private source/export in public tree');
     if (/\.(?:html|js|json|css|svg|txt)$/i.test(file)) requireThat(!/tail1b5f63|\/Users\/jonathan|CAP-\d{8}-|CARD-[A-F0-9]{12,}/.test(readFileSync(file,'utf8')), 'private data or local path in public tree');
