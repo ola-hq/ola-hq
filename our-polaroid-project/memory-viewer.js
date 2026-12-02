@@ -1,4 +1,4 @@
-import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=toggle62';
+import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=experience63';
 import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physical45';
 import {PaperSound} from './paper-sound.js?v=20261125-polaroid45';
 import {PolaroidTrackpad} from './trackpad.js?v=20261127-trackpad52';
@@ -26,6 +26,25 @@ export class PolaroidCardViewer extends CardViewer {
   zoom(scale, options) { if (!options?.keepPan) this.trackpad?.cancel(); return super.zoom(scale, options); }
   down(event) { this.trackpad?.cancel(); return super.down(event); }
   destroy() { this.stopFavorites?.(); this.trackpad.destroy(); return super.destroy(); }
+  drag(event) {
+    const start=this.start,tracked=this.pointers.has(event.pointerId),single=tracked&&this.pointers.size===1&&!this.multi;
+    if(single&&start&&!this.turning&&!this.flipped){
+      const dx=event.clientX-start.x,dy=event.clientY-start.y,box=this.stage.getBoundingClientRect();
+      const band=Math.max(18,Math.min(32,box.width*.05));
+      const direction=dx<0?-1:1;
+      const edge=direction<0?event.clientX<=box.left+band:event.clientX>=box.right-band;
+      if(edge&&Math.abs(dx)>=48&&Math.abs(dx)>Math.abs(dy)*1.2){
+        const delta=direction<0?1:-1;
+        if(this.loopPhotos||this.index+delta>=0&&this.index+delta<this.items.length){
+          this.pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+          this.panX=start.panX+dx*.85;this.panY=start.panY+dy*.85;this.paint();
+          this.suppressTap=true;this.clearPhotoTap();this.consumedPointers=new Set(this.pointers.keys());this.pointers.clear();this.dialog.dataset.dragging='false';
+          void this.toss(delta);return;
+        }
+      }
+    }
+    return super.drag(event);
+  }
   // A deliberate Polaroid fling requests its one-shot motion without changing the system preference.
   async loft(options = {}) {
     if(this.turning||this.pointers.size||this.favoriteSaving)return;
@@ -255,7 +274,7 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
   let css = document.querySelector('link[data-polaroid-memory]');
   if (!css) {
     css = element('link'); css.rel = 'stylesheet';
-    css.href = new URL('./memory-viewer.css?v=favorites61', import.meta.url);
+    css.href = new URL('./memory-viewer.css?v=experience63', import.meta.url);
     css.dataset.polaroidMemory = ''; document.head.append(css);
   }
   try { await Promise.all([stylesheetReady(css), stylesheetReady(document.querySelector('link[data-ola-viewer]'))]); }
