@@ -67,3 +67,5 @@ test('owner-curated guide examples diversify Drama and label the Historical fall
 
 import "./cinema-rating-comparison.test.mjs";
 import "./cinema-review-header.test.mjs";
+
+import "./cinema-gestures.test.mjs";

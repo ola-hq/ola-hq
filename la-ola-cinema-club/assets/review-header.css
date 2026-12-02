@@ -21,15 +21,8 @@ body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#revie
 .cinema-review-header .review-title-share{position:absolute;right:0;top:-44px;max-width:140px}
 @media(max-width:700px){body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details{min-height:136px;padding:14px 0 22px;font-size:clamp(44px,16cqi,68px);line-height:1.13}body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details[data-title-size=short]{font-size:clamp(58px,21cqi,88px)}body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details[data-title-size=long]{font-size:clamp(34px,12cqi,52px)}body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details[data-title-size=extended]{font-size:clamp(28px,10.2cqi,42px)}.cinema-review-header .review-title-share{top:-46px}}
 
-/* The existing La Ola film-wave anchors the title without becoming another logo. */
-.cinema-review-header .review-title-row{isolation:isolate}
-.cinema-review-header .review-title-row::before{content:"";position:absolute;inset:0 -20px;z-index:-1;pointer-events:none;border-radius:24px;background:linear-gradient(90deg,#08172570,#08172535 50%,#08172555),url('./la-ola-wave-banner-v3.webp') 78% 58%/cover no-repeat;opacity:.78;mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 35%,transparent 78%)}
-.cinema-review-header .review-title-row h1#review-details{text-shadow:0 3px 5px #05111be6,0 0 24px #05111bc9}
-@media(max-width:700px){.cinema-review-header .review-title-row::before{inset:0 -12px;background-position:76% 55%;opacity:.75}}
-
 /* The name and the Cinema wave form one illustrated title plate. */
 .cinema-review-header .review-title-row{margin:14px 0 24px;padding:10px 18px;border:1px solid #c8a86c80;border-radius:22px;box-shadow:inset 0 0 0 5px #06132130,0 10px 30px #030b1433}
-.cinema-review-header .review-title-row::before{inset:0;opacity:1;mask-image:none;background:linear-gradient(90deg,#0513205c,#04111d38 45%,#05132040),url('./la-ola-wave-banner-v3.webp') 79% 56%/cover no-repeat;border-radius:inherit}
 .cinema-review-header .review-title-share{top:-54px}
 body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details{padding:22px 0;min-height:190px;text-shadow:0 2px 4px #020a13,0 0 18px #03111be6}
 body[data-film-id] .story{font-family:Club,Georgia,serif;font-size:clamp(1.15rem,1.65vw,1.3rem);line-height:1.72;letter-spacing:.005em}
@@ -46,3 +39,14 @@ body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#revie
 body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details[data-title-size=extended]{--title-size:clamp(36px,8.8cqi,62px)}
 body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details[data-title-size]{font-size:min(var(--title-size),calc((100cqi - 12px)/var(--title-word-em,1)))}
 @media(max-width:700px){body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details{--title-size:clamp(44px,16cqi,68px)}body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details[data-title-size=short]{--title-size:clamp(58px,21cqi,88px)}body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details[data-title-size=long]{--title-size:clamp(34px,12cqi,52px)}body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details[data-title-size=extended]{--title-size:clamp(28px,10.2cqi,42px)}}
+
+/* Mirrored crops of the approved emblem form a distinct, raised wave marquee. */
+.cinema-review-header .review-title-row{isolation:isolate;background:#092235;border:2px solid #caa45d;border-radius:42px 42px 22px 22px;box-shadow:inset 0 0 0 4px #082032,inset 0 0 0 5px #e8c78070,0 6px 0 #06121e,0 10px 25px #020b1655}
+.cinema-review-header .review-title-row::before{display:none}
+.cinema-wave-marquee{position:absolute;inset:5px;z-index:-1;overflow:hidden;border-radius:35px 35px 15px 15px;pointer-events:none;user-select:none;background:radial-gradient(ellipse at 50% 0,#214354,#081c2d 75%)}
+.marquee-wave{position:absolute;inset:0 auto 0 0;width:42%;overflow:hidden;opacity:.85;mask-image:linear-gradient(90deg,#000 72%,transparent)}
+.marquee-wave--right{left:auto;right:0;transform:scaleX(-1)}
+.marquee-wave img{position:absolute;max-width:none;width:230%;height:auto;left:-46%;bottom:-8%;filter:drop-shadow(0 2px 2px #06131b)}
+.cinema-wave-marquee::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#071c2b55 22%,#071c2bcd 40%,#071c2bcd 60%,#071c2b55 78%,transparent)}
+body[data-film-id] .film-layout .cinema-review-header .review-title-row h1#review-details{text-shadow:0 1px #fff2c0,0 2px #ad7e36,0 3px #805a2d,0 5px #03121d,0 8px 12px #020c18;position:relative}
+@media(max-width:700px){.cinema-review-header .review-title-row{border-radius:29px 29px 18px 18px}.cinema-wave-marquee{border-radius:23px 23px 12px 12px}.marquee-wave{width:40%}.marquee-wave img{width:400%;left:-143%;bottom:-4%}}
