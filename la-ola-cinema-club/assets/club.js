@@ -1,18 +1,18 @@
 import {readSaved,setSaved,watchSaved} from './favorites-store.js?v=20261201-101';
-import {initReviewHeaders} from './review-header.js?v=20261201-102b';
+import {initReviewHeaders} from './review-header.js?v=20261201-103';
 import {initRatingComparison} from './rating-comparison.js?v=20261201-98';
 import {initHomeDeck} from './home-deck.js?v=20261201-100b';
-import {initScreenings} from './screenings.js?v=20261201-102b';
+import {initScreenings} from './screenings.js?v=20261201-103';
 import {matchesFilmSearch} from './film-search.js?v=20261129-77';
 import {initClubNavigation} from './club-navigation.js?v=20261129-77';
 import {initFilmFeedback} from './film-feedback.js?v=20261201-98';
 import {initReviewNavigation} from './review-navigation.js?v=20261127-conversation67';
 import {initCinemaEvents} from './cinema-events.js?v=20261201-101';
-import {initContactSheet} from './contact-sheet.js?v=20261201-102b';
+import {initContactSheet} from './contact-sheet.js?v=20261201-103';
 import {scoreText, matchesDate, applyArtwork, artworkURL} from './collection-data.js?v=20261125-worlds35';
 export {scoreText} from './collection-data.js?v=20261125-worlds35';
-import {initArtViewer} from './art-viewer.js?v=20261201-102b';
-import {collectionStats} from './stats-data.js?v=20261125-worlds35';
+import {initArtViewer} from './art-viewer.js?v=20261201-103';
+import {collectionStats,watchedRecords} from './stats-data.js?v=20261125-worlds35';
 const base=new URL('../',import.meta.url);
 const $=(s,r=document)=>r.querySelector(s);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -78,7 +78,7 @@ async function run(){
   const [records,manifest]=await Promise.all([load('data/films.json'),load('data/artwork.json')]);const films=applyArtwork(records,manifest);
   for(const f of films){const entry={...manifest.films[f.id]};f.image=artworkURL(entry,'image',base);f.thumbnail=artworkURL(entry,'thumbnail',base);}document.dispatchEvent(new CustomEvent('club-collection',{detail:{films,base}}));
   initHomeDeck($('[data-latest-phone]'),filterFilms(films),base);
-  const homeStats=$('[data-home-stats]');if(homeStats){const summary=collectionStats(films);homeStats.replaceChildren(...[[String(summary.total),'Films on the shelf'],[scoreText(summary.average,2)+'/10','Average recorded score'],[String(summary.pairs),'Brain + Heart rating pairs']].map(([value,label])=>{const a=el('a','stat');a.href=new URL(label==='Average recorded score'?'stats/#score-shape':'stats/',base);a.append(el('strong',null,value),el('span',null,label));return a;}));}
+  const homeStats=$('[data-home-stats]');if(homeStats){const summary=collectionStats(films),year=String(new Date().getFullYear());homeStats.replaceChildren(...[[String(summary.total),'Reviewed films'],[scoreText(summary.average,2)+'/10','Average Club score'],[String(watchedRecords(films,{year}).length),'Films this year · '+year]].map(([value,label])=>{const a=el('a','stat');a.href=new URL(label==='Average Club score'?'stats/#score-shape':label.startsWith('Films this year')?'recaps/#'+year:'stats/',base);a.append(el('strong',null,value),el('span',null,label));return a;}));if(!homeStats.nextElementSibling?.matches('[data-watch-scope]')){const note=el('p','muted home-watch-scope','Our theater watches, reviewed for the Club—not every movie we watch. Year totals follow when we saw them in theaters, not when they were released.');note.dataset.watchScope='';homeStats.after(note);}}
   const insights=$('[data-collection-insights]');if(insights){if(location.hash==='#insights')insights.closest('details').open=true;const rated=films.filter(f=>Number.isFinite(f.clubScore));for(const [label,value] of [['Films rated',String(rated.length)],['Average La Ola score',scoreText(rated.length?rated.reduce((sum,f)=>sum+f.clubScore,0)/rated.length:null,2)+'/10'],['Current Club cards',String(films.filter(f=>f.currentClubCard).length)]]){const box=el('div','stat');box.append(el('strong',null,value),el('span',null,label));insights.append(box)}}
   if(latest){latest.replaceChildren(...filterFilms(films.filter(f=>f.currentClubCard)).slice(0,8).map(card));$('[data-review-count]')?.replaceChildren(document.createTextNode(String(films.length)));}
   if(genres){const guide=await load('data/guide.json');for(const [name,color]of Object.entries(guide.genres)){
