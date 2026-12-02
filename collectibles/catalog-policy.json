@@ -2,7 +2,7 @@
   "schema": "ola-public-catalog-policy-v1",
   "publication_scope": "Owner requested the collection public and financial details private on2026-11-29.",
   "record_count": 1782,
-  "catalog_sha256": "836b751b9dc7f51ad70fbe45e623b3efb0324e9162942d909fc002460746b38f",
+  "catalog_sha256": "6bbdb620dd5128ec222efad51fcd744d5a6bb9ed6f43ca19b36fde9ea1fe0831",
   "item_fields": [
     "athlete_portrait",
     "attribute_states",
@@ -69,7 +69,7 @@
   "athlete_portrait_assets": 124,
   "card_image_publication": {
     "batch": "2026-12-01-003",
-    "record_count": 300,
+    "record_count": 299,
     "unique_assets": 279,
     "source_type": "design_reference",
     "third_party_license": "not_established",
@@ -1231,11 +1231,6 @@
         "sha256": "903d873d2edf5350ff3d6c60ab0cd9104562e21c241f1ebfcbdcba758d22d7e6"
       },
       {
-        "public_id": "COL-17ADE2782F3C775F",
-        "url": "assets/cards/ccdcc91bcae3c32819dab18f3956c976e1bf3bafce154e5a687c3f9fd1eab156.jpg",
-        "sha256": "ccdcc91bcae3c32819dab18f3956c976e1bf3bafce154e5a687c3f9fd1eab156"
-      },
-      {
         "public_id": "COL-E617A5AED0E330D4",
         "url": "assets/cards/3f7503dc94b201d7e957d284e60e029e6ad585452ed66007be6fef923b16bc16.jpg",
         "sha256": "3f7503dc94b201d7e957d284e60e029e6ad585452ed66007be6fef923b16bc16"
@@ -1577,6 +1572,6 @@
       }
     ],
     "previous_published_image_records": 200,
-    "latest_batch_size": 100
+    "latest_batch_size": 99
   }
 }
