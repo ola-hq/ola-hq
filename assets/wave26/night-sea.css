@@ -1,15 +1,15 @@
 /* Latest owner direction: the actual Great Wave, in Wave26's cream-and-indigo illustrated world. */
 body.wave26-sea-page{--paper:#f7edda;--white:#fff9eb;--ink:#13395c;--navy:#0b365d;--blue:#245e89;--teal:#235e80;--muted:#526776;background:#f4ead2;color:var(--ink);isolation:isolate}
 .wave26-night-sea{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;user-select:none;contain:strict;background:#f4ead2}
-.wave26-night-sea::before{content:"";position:absolute;inset:-24px;background:url('./ink-world-20261130.webp') 50% 50%/cover no-repeat;transform:translate3d(0,var(--sea-offset,0px),0);will-change:transform}
-.wave26-night-sea::after{display:none}
+.wave26-night-sea::before{content:"";position:absolute;inset:-24px;background:url('./ink-world-20261130.webp') 50% 50%/cover no-repeat;transform:none;will-change:auto}
+.wave26-night-sea::after{content:"";position:absolute;inset:0;background:#f7edda;opacity:.65}
 .wave26-sea-page>header{background:#fff6e6f5;border-bottom:2px solid #13395c;box-shadow:0 5px 0 #13395c18}
 .wave26-sea-page main{position:relative}
 .wave26-sea-page .hero-frame,.wave26-sea-page .album-detail-grid>div,.wave26-sea-page .library-intro,.wave26-sea-page .lib-section{background:linear-gradient(#fff9eb,#fff9eb) padding-box,url('./ink-world-20261130.webp') center/560px auto border-box;border:8px solid transparent;outline:2px solid #13395c;border-radius:12px;box-shadow:6px 7px 0 #13395c24}
 .wave26-sea-page .hero-frame{padding:clamp(6px,1vw,12px)}
 .wave26-sea-page .hero-caption{background:#fff6e6;padding:10px 14px;color:#13395c;font-size:12px;border:2px solid #13395c;border-top:0;border-radius:0 0 12px 12px}
 .wave26-sea-page .hero-caption span:last-child{color:#245e89}
-.wave26-sea-page .page-head{color:#13395c;border-bottom:2px solid #13395c;background:url('./ink-world-20261130.webp') center/640px auto;padding:18px 12px;gap:12px;border-radius:12px}
+.wave26-sea-page .page-head{color:#13395c;border-bottom:2px solid #13395c;background:#fff8e8;padding:18px 12px;gap:12px;border-radius:12px}
 .wave26-sea-page .page-head h1{font:italic 700 clamp(42px,6vw,82px)/.95 Georgia,serif;letter-spacing:-.05em;text-transform:none;text-shadow:none;background:#fff8e8;border:2px solid #13395c;border-radius:14px;padding:10px 18px;min-width:0;box-shadow:3px 3px 0 #13395c26}
 .wave26-sea-page .back{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
 .wave26-sea-page .page-head .back{background:#fff8e8;color:#13395c;border:2px solid #13395c;border-radius:20px;padding:8px 14px}
@@ -30,7 +30,7 @@ body.wave26-sea-page{--paper:#f7edda;--white:#fff9eb;--ink:#13395c;--navy:#0b365
 .wave26-sea-page .great-wave-print img{display:block;width:100%;height:auto;object-fit:contain;object-position:center}
 .wave26-sea-page .great-wave-print figcaption{padding:0 14px;border-top:1px solid #13395c55;font:14px/1.5 Arial,sans-serif;background:#fff8e8;color:#13395c}
 .wave26-sea-page .great-wave-print figcaption a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-.wave26-sea-page .great-wave-banner .library-brand-copy{position:static;left:auto;top:auto;transform:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-width:0;padding:clamp(18px,3vw,40px);color:#13395c;background:url('./ink-world-20261130.webp') center/cover;border-left:2px solid #13395c}
+.wave26-sea-page .great-wave-banner .library-brand-copy{position:static;left:auto;top:auto;transform:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-width:0;padding:clamp(18px,3vw,40px);color:#13395c;background:#13395c;border-left:2px solid #13395c}
 .wave26-sea-page .library-brand-kicker{font-size:12px;background:#fff8e8;border:2px solid #13395c;padding:7px 9px;border-radius:12px;letter-spacing:.12em}
 .wave26-sea-page .great-wave-banner h2{font:italic 700 clamp(40px,5.3vw,76px)/.95 Georgia,serif;letter-spacing:-.06em;margin:0;max-width:100%;padding:14px;background:#fff8e8;border:2px solid #13395c;border-radius:14px}
 .wave26-sea-page .library-intro,.wave26-sea-page .lib-section{padding:clamp(16px,2.2vw,30px)}
