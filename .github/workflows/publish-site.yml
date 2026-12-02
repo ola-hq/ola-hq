@@ -64,6 +64,7 @@ jobs:
           node --test scripts/fpl-sync.test.mjs scripts/publishing.test.mjs scripts/arsenal-sync.test.mjs scripts/arsenal-scores-sync.test.mjs scripts/festival-updates.test.mjs
           python3 scripts/sync-letterboxd.py --self-test
           python3 scripts/verify-workflows.py
+          python3 scripts/test-live-protected-retry.py
       - name: Record exact source
         id: source
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -113,15 +114,45 @@ jobs:
         run: |
           curl --fail --retry 3 --max-time 30 -sS "${SITE_URL}release.json?run=${GITHUB_RUN_ID}" -o /tmp/ola-release.json
           python3 - <<'PY'
-          import hashlib,json,os,time,urllib.request
+          import hashlib,json,os,time,urllib.request,urllib.error
           from datetime import datetime
+          from email.utils import parsedate_to_datetime
+          retry_wait_seconds=0
+          def read_live_bytes(path):
+              # Only temporary503 responses may retry the exact original URL.
+              # Three attempts per read; at most15seconds total retry sleep for this verification.
+              global retry_wait_seconds
+              url=os.environ['SITE_URL']+path+'?run='+os.environ['GITHUB_RUN_ID']
+              for attempt in range(1,4):
+                  try:
+                      with urllib.request.urlopen(url,timeout=30) as response: return response.read()
+                  except urllib.error.HTTPError as error:
+                      print(f'Live read HTTP{error.code}: {path}, attempt{attempt}/3',flush=True)
+                      if error.code!=503 or attempt==3: raise
+                      delay=(2,5)[attempt-1]
+                      value=error.headers.get('Retry-After') if error.headers else None
+                      if value is not None:
+                          value=value.strip()
+                          try:
+                              if value.isascii() and value.isdigit(): requested=int(value)
+                              else:
+                                  date=parsedate_to_datetime(value)
+                                  if date.tzinfo is None: raise ValueError('Missing Retry-After timezone')
+                                  requested=max(0,date.timestamp()-time.time())
+                          except (ValueError,TypeError,OverflowError) as invalid:
+                              raise RuntimeError('Invalid Retry-After: '+path) from invalid
+                          delay=max(delay,requested)
+                      if retry_wait_seconds+delay>15:
+                          raise RuntimeError('Live503 retry wait budget exceeded: '+path) from error
+                      retry_wait_seconds+=delay
+                      print(f'Retrying same live URL in{delay}s; total retry wait{retry_wait_seconds}/15s',flush=True)
+                      time.sleep(delay)
           release=json.load(open('/tmp/ola-release.json'))
           assert release['source_sha']==os.environ['SOURCE_SHA'], 'Live revision mismatch'
           for path,expected in release['protected_sha256'].items():
-              url=os.environ['SITE_URL']+path+'?run='+os.environ['GITHUB_RUN_ID']
-              with urllib.request.urlopen(url,timeout=30) as response: actual=hashlib.sha256(response.read()).hexdigest()
+              actual=hashlib.sha256(read_live_bytes(path)).hexdigest()
               assert actual==expected, 'Live byte mismatch: '+path
-          with urllib.request.urlopen(os.environ['SITE_URL']+'data/fpl/league-18767.json?run='+os.environ['GITHUB_RUN_ID'],timeout=30) as response: fpl=json.load(response)
+          fpl=json.loads(read_live_bytes('data/fpl/league-18767.json'))
           assert fpl['meta']['fetched_at']==release['fpl_fetched_at'], 'Live FPL snapshot mismatch'
           age=time.time()-datetime.fromisoformat(fpl['meta']['fetched_at'].replace('Z','+00:00')).timestamp()
           assert age >= -300, 'FPL snapshot timestamp is in the future'
