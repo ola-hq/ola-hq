@@ -1,6 +1,7 @@
 import './polaroid-evo.test.mjs';
 import './polaroid-favorites.test.mjs';
 import test from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PolaroidCardViewer} from '../our-polaroid-project/memory-viewer.js';
@@ -39,4 +40,16 @@ test('closing or replacing a film cancels its pending resume even when the same 
   return {afterCloseReopen,afterReplacement:{time:video.currentTime,pending:listeners.size}};
  `);
  assert.deepEqual(exercise(URL),{afterCloseReopen:{time:0,pending:0},afterReplacement:{time:5,pending:0}});
+});
+
+test('decorative portal query and redirect-safe frame marker each suppress the whole intro and replay mount',async()=>{
+ const source=readFileSync('our-polaroid-project/intro.js','utf8').replace("new URL('./',import.meta.url)","new URL('https://example.test/our-polaroid-project/')");
+ for(const [query,marker,expected]of [['?olaPortalPreview=1',false,0],['',true,0],['',false,1]]){
+  const created=[];let playCalls=0,storageReads=0;
+  class Element{constructor(tag){this.tagName=tag;this.open=false;this.hidden=false;this.children=[];this.isConnected=true;}append(...n){this.children.push(...n);}querySelector(){return null;}setAttribute(){}removeAttribute(){}addEventListener(){}showModal(){this.open=true;}close(){this.open=false;}focus(){}pause(){}load(){}play(){playCalls++;return Promise.reject(Error('autoplay denied'));}}
+  const main=new Element('main'),hero=new Element('div');
+  const document={body:new Element('body'),activeElement:new Element('a'),hidden:false,querySelector(s){if(s==='main')return main;if(s==='.hero>div')return hero;if(s==='dialog[open]')return created.find(n=>n.tagName==='dialog'&&n.open)||null;return null;},createElement(tag){const n=new Element(tag);created.push(n);return n;},addEventListener(){}};
+  vm.runInNewContext(source,{URL,document,location:{href:'https://example.test/our-polaroid-project/'+query,hash:''},window:{frameElement:marker?{dataset:{olaPortalPreview:'true'}}:null,addEventListener(){}},localStorage:{getItem(){storageReads++;return null;},setItem(){}},navigator:{connection:{saveData:false}},matchMedia:()=>({matches:false,addEventListener(){}}),MutationObserver:class{observe(){}},setTimeout:()=>1,clearTimeout(){}});
+  await Promise.resolve();assert.equal(created.filter(n=>n.tagName==='dialog'&&n.open).length,expected);assert.equal(hero.children.length,expected);assert.equal(playCalls,expected);if(!expected)assert.equal(storageReads,0);
+ }
 });
