@@ -5,7 +5,9 @@ import {stripTypeScriptTypes} from 'node:module';
 import {runInNewContext} from 'node:vm';
 import {webcrypto} from 'node:crypto';
 import {createPlayMeter} from '../assets/wave26/play-meter.js';
-import {validTotals,automaticPlaysAllowed} from '../assets/wave26/engagement.js';
+import {validTotals,automaticPlaysAllowed,initTrackEngagement} from '../assets/wave26/engagement.js';
+import {chooseAlbum,filterFilms} from '../assets/wave26/library.js';
+import {catalog} from '../assets/wave26/catalog.js';
 const audible={playing:true,waiting:false,seeking:false,muted:false,volume:.65,error:'',ready:4,rate:1};
 function advance(m,from,to,start=0,extra={}){for(let t=from;t<=to;t++)m.sample({...audible,...extra,time:t},start+(t-from)*1000);return m.state();}
 test('A meaningful play needs thirty seconds of audible time and distinct audio',()=>{const m=createPlayMeter(300);assert(!advance(m,0,29).qualified);assert(advance(m,30,31,30000).qualified);});
@@ -19,3 +21,31 @@ test('The gateway rejects wrong origins, bad inputs, automation and forged elaps
 test('Only keyed visitor/source hashes reach SQL; summary and mutation use separate RPCs',async()=>{const s=server(),voter=webcrypto.randomUUID(),track='they-used-to-be-thoughts-94d1d3c6';assert.equal((await s.request({action:'summary',tracks:[track],voter})).status,200);assert.equal((await s.request({action:'react',track,voter,reaction:1},{'x-forwarded-for':'192.0.2.22'})).status,200);assert.equal(s.calls[0].name,'wave26_summary');assert.equal(s.calls[1].name,'wave26_respond');assert.match(s.calls[1].args.p_voter,/^[a-f0-9]{64}$/);assert.match(s.calls[1].args.p_source,/^[a-f0-9]{64}$/);assert(!JSON.stringify(s.calls).includes(voter));assert(!JSON.stringify(s.calls).includes('192.0.2.22'));});
 
 test('Play counting respects site opt-out, browser privacy signals and unavailable storage',()=>{const source='('+automaticPlaysAllowed.toString()+')()',base={localStorage:{getItem:()=>null},navigator:{},window:{}};assert.equal(runInNewContext(source,base),true);for(const context of [{...base,localStorage:{getItem:()=> 'true'}},{...base,navigator:{doNotTrack:'1'}},{...base,window:{doNotTrack:'1'}},{...base,navigator:{globalPrivacyControl:true}},{...base,localStorage:{getItem(){throw Error('unavailable')}}}])assert.equal(runInNewContext(source,context),false);});
+
+test('Surprise me selects a playable preset, avoids the current album and handles an empty shelf',()=>{
+ const albums=catalog.presets.map(id=>catalog.albums.find(a=>a.id===id));
+ for(const current of albums)for(const value of [0,.2,.5,.999999,1]){
+  const picked=chooseAlbum(albums,current.title,()=>value);
+  assert(albums.includes(picked));assert.notEqual(picked.id,current.id);assert(picked.trackEntries.every(e=>catalog.tracks.some(t=>t.id===e.recordingId)));
+ }
+ assert.equal(chooseAlbum([],''),null);assert.equal(chooseAlbum([albums[0]],albums[0].title),albums[0]);
+});
+test('Visual Vault filters finished films by type and title without losing accented titles',()=>{
+ assert.equal(filterFilms(catalog.films).length,37);
+ assert.equal(filterFilms(catalog.films,'song').length,26);
+ assert.equal(filterFilms(catalog.films,'show').length,5);
+ assert.equal(filterFilms(catalog.films,'moment').length,6);
+ assert(filterFilms(catalog.films,'song','oui si yes').some(f=>f.title==='Oui Sí Yes'));
+ assert.equal(filterFilms(catalog.films,'all','not an actual film title').length,0);
+});
+test('Reaction controls retain changeable shared choices without exposing numeric totals',async()=>{
+ const events={},attrs=[{},{}],status={textContent:''},requests=[],storage=new Map();let mine=null;
+ const buttons=[1,-1].map((n,i)=>({dataset:{trackReaction:String(n)},setAttribute:(k,v)=>attrs[i][k]=v,closest:()=>bar}));
+ const bar={dataset:{trackEngagement:'test-song'},querySelectorAll:()=>buttons,querySelector:selector=>{assert.equal(selector,'[data-engagement-status]');return status},closest:()=>null};
+ const context={location:{hostname:'ola-hq.github.io'},document:{querySelectorAll:()=>[bar],addEventListener:(name,handler)=>events[name]=handler},window:{addEventListener(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},crypto:webcrypto,Date,esc:s=>s,validUUID:x=>!!x,VISITOR:'test-visitor',COOLDOWN:1800000,automaticPlaysAllowed:()=>true,setInterval:()=>1,clearInterval(){},queueMicrotask(){},options:{session:{},tracks:[{id:'test-song',title:'A real recording'}],request:async body=>{requests.push(body);if(body.action==='react')mine=body.reaction;return {totals:{'test-song':{likes:mine===1?1:0,dislikes:mine===-1?1:0,plays:123,mine}}}}},validTotals};
+ const ui=runInNewContext('('+initTrackEngagement.toString()+')(options)',context);
+ const markup=ui.markup('test-song');assert(!markup.includes('data-reaction-count'));assert(!markup.includes('data-track-plays'));assert(!markup.includes('123'));assert(markup.includes('Like'));assert(markup.includes('Dislike'));
+ await ui.refresh();
+ for(const [index,expected] of [[0,'true'],[1,'true'],[1,'false']]){await events.click({target:{closest:()=>buttons[index]}});assert.equal(attrs[index]['aria-pressed'],expected);assert.equal(attrs[1-index]['aria-pressed'],'false');}
+ assert.deepEqual(requests.filter(r=>r.action==='react').map(r=>r.reaction),[1,-1,null]);ui.dispose();
+});

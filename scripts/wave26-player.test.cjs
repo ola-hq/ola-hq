@@ -57,7 +57,7 @@ test('The world has a native player, album mini players and stable app route',()
 test('Extended controls are optional and Songbook has a collection filter',()=>{const page=fs.readFileSync(path.join(root,'wave-26.html'),'utf8'),ui=fs.readFileSync(path.join(assets,'player.js'),'utf8'),css=fs.readFileSync(path.join(assets,'player.css'),'utf8');assert(page.includes('id="songCollection"'));assert(ui.includes('Extended view'));assert(ui.includes('setExtended(false)'));assert(ui.includes('data-songbook'));assert(css.includes('.songbook .song button .device-icon{width:16px;height:16px'));});
 
 test('Show-only recordings remain preserved while their presentation is scoped',()=>{const {catalog,s}=harness();assert.equal(catalog.tracks.filter(t=>t.collection==='Show Audio').length,6);const ui=fs.readFileSync(path.join(assets,'player.js'),'utf8');assert(ui.includes('catalog.tracks.filter(t=>!isShowAudio(t))'));assert(ui.includes('const showQueue='));assert(ui.includes('class="show-copy"'));assert(ui.includes('class="show-action"'));assert(ui.includes('portalCuts'));s.dispose();});
-test('Project Suno destinations match the owner supplied URLs',()=>{const {catalog,s}=harness();assert.equal(catalog.projects.find(p=>p.title==='Ground Control').suno,'https://suno.com/playlist/7cf74bb4-e5c2-45ed-9408-8760346c58da');assert.equal(catalog.projects.find(p=>p.title==='Love Lore').suno,'https://suno.com/playlist/b31ffd75-4492-4300-89c5-c2428973f640');s.dispose();});
+test('Project Suno destinations match the owner supplied URLs',()=>{const {catalog,s}=harness();assert.equal(catalog.projects.find(p=>p.title==='Purple Wings').suno,'https://suno.com/playlist/7cf74bb4-e5c2-45ed-9408-8760346c58da');assert.equal(catalog.projects.find(p=>p.title==='Love Lore').suno,'https://suno.com/playlist/b31ffd75-4492-4300-89c5-c2428973f640');s.dispose();});
 
 // Unavailable plans stay in the owner's local recovery record, outside the public catalog.
 test('Public songbook and album entries all have playable recordings',()=>{
@@ -89,4 +89,12 @@ test('Finished films are real on-demand MP4s with posters and exact song associa
 test('Song details use sourced lyrics and film playback remains separate from the shared deck',()=>{
  const {catalog,s}=harness();const lyrical=catalog.tracks.filter(t=>t.lyrics);assert.equal(lyrical.length,91);assert(lyrical.every(t=>t.sunoId&&t.lyricsSource==='Suno song lyrics'&&t.lyrics.length>100));
  const ui=fs.readFileSync(path.join(assets,'player.js'),'utf8');assert(ui.includes('class="song-notes"'));assert(ui.includes('filmDialog.showModal()'));assert(ui.includes("filmVideo.addEventListener('play',()=>session.pause())"));assert(ui.includes('filmVideo.removeAttribute(\'src\')'));assert(ui.includes('playsinline preload="none"'));s.dispose();
+});
+
+
+test('Every album has distinct artwork, preserving the four original covers and the original song title',()=>{
+ const {catalog,s}=harness();assert.equal(new Set(catalog.albums.map(a=>a.art)).size,9);
+ assert.deepEqual(Array.from(catalog.albums.slice(0,4),a=>a.art),['assets/worlds/la-ola-track-01.png','assets/worlds/oui-si-yes.png','assets/worlds/to-ai-or-not.png','assets/worlds/love-lore.png']);
+ assert.equal(catalog.albums.find(a=>a.id==='oui').title,'Oui Sí Yes');assert.equal(catalog.albums.find(a=>a.id==='ground-control').title,'Purple Wings');assert(catalog.tracks.some(t=>t.title==='Mommy? Daddy? Ground Control.'));
+ for(const a of catalog.albums.slice(4)){const bytes=fs.readFileSync(path.join(root,a.art));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<1024*1024)}s.dispose();
 });
