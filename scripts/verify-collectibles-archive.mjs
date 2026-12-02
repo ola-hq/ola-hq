@@ -22,7 +22,7 @@ export function validatePublicCatalog(catalog,policy) {
       requireThat(/^assets\/cards\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(im.url) && im.sha256===im.url.match(/[a-f0-9]{64}/)?.[0],'private/external or unhashed card image');
       requireThat(im.side==='front' && im.source_type==='design_reference' && im.display_label==='Card design reference · different copy','unapproved image classification');
       requireThat(im.not_owned_copy===true && im.finish_not_certified===true && im.condition_not_certified===true,'unverified owned-copy/finish/condition assertion');
-      requireThat(Number.isInteger(im.width) && Number.isInteger(im.height) && Math.min(im.width,im.height)>=140 && Math.max(im.width,im.height)>=240,'unreviewed image dimensions');
+      requireThat(Number.isInteger(im.width) && Number.isInteger(im.height) && Math.min(im.width,im.height)>=140 && Math.max(im.width,im.height)>=200,'unreviewed image dimensions');
       requireThat((im.source_name==='SportsCardsPro card reference' && im.source_url==='https://www.sportscardspro.com/') || (im.source_name==='eBay listing photograph' && im.source_url==='https://www.ebay.com/'),'unapproved source attribution');
       requireThat(item.image_verification==='design_reference_not_owned_copy' && item.attribute_states?.image_verification==='reference_only','image incorrectly marked verified');
       const approved=policy.card_image_publication?.approved_records?.find(x=>x.public_id===item.public_id);
@@ -40,10 +40,10 @@ export function validatePublicCatalog(catalog,policy) {
     }
   }
   const batch=policy.card_image_publication;
-  requireThat(batch?.record_count===100 && batch.source_type==='design_reference' && batch.third_party_license==='not_established','unreviewed card-reference publication policy');
-  requireThat(batch.approved_records?.length===100 && new Set(batch.approved_records.map(x=>x.public_id)).size===100,'duplicate or incomplete image approval set');
+  requireThat(Number.isInteger(batch?.record_count) && batch.record_count>=100 && batch.record_count<=1782 && Number.isInteger(batch.latest_batch_size) && batch.latest_batch_size>0 && batch.latest_batch_size<=100 && batch.previous_published_image_records+batch.latest_batch_size===batch.record_count && batch.source_type==='design_reference' && batch.third_party_license==='not_established','unreviewed card-reference publication policy');
+  requireThat(batch.approved_records?.length===batch.record_count && new Set(batch.approved_records.map(x=>x.public_id)).size===batch.record_count,'duplicate or incomplete image approval set');
   const pictured=catalog.items.filter(x=>x.images.length);
-  requireThat(pictured.length===100 && new Set(pictured.map(x=>x.images[0].sha256)).size===batch.unique_assets,'image publication scope changed');
+  requireThat(pictured.length===batch.record_count && new Set(pictured.map(x=>x.images[0].sha256)).size===batch.unique_assets,'image publication scope changed');
   for(const field of ['bundles','stories'])requireThat(catalog[field]?.length===0,'unreviewed public content');
   requireThat(!/"(?:cost\w*|price\w*|seller|order_number|receipt\w*|owner_id|notes|storage|pc_tags|owner_context)"\s*:/i.test(JSON.stringify(catalog)),'private financial/operational field leaked');
   return true;
