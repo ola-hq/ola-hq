@@ -1,6 +1,6 @@
 import {matchesFilmSearch} from './film-search.js?v=20261129-77';
 import {rememberBrowse} from './browse-context.js?v=20261125-worlds35';
-import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-103';
+import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-104';
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
 // One full collection, sourced from the approved registry-resolved records used by the shelf.
 export function initContactSheet(){
@@ -28,6 +28,6 @@ export function initContactSheet(){
   search.addEventListener('input',render);close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>{hideLens();viewer?.close();document.documentElement.style.overflow=oldOverflow;opener?.focus({preventScroll:true});});
   dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const all=[...dialog.querySelectorAll('button,input,a[href]')].filter(e=>e.getClientRects().length),first=all[0],last=all.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
   const b=node('button','button secondary','Browse every card');b.type='button';b.dataset.contactOpen='';b.dataset.world='cinema-contact-sheet';b.onclick=()=>{opener=b;oldOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';render();dialog.showModal();search.focus();};
-  const home=document.querySelector('[data-latest-grid]');const target=home?.parentElement||document.querySelector('.page-intro');if(home)target.insertBefore(b,home);else target.append(b);
+  const home=document.querySelector('[data-latest-grid]');const target=home?.parentElement||document.querySelector('[data-collection-options]')||document.querySelector('.page-intro');if(home)target.insertBefore(b,home);else target.append(b);
  });
 }

@@ -183,3 +183,27 @@ body[data-film-id] .ocean-motion-control{position:static;inset:auto;min-height:4
 .film-card:has(>.film-summary)>.card-bottom{justify-content:flex-end;align-items:flex-end}
 
 .home-watch-scope{max-width:780px;margin:12px auto 0;text-align:center;font-size:.9rem;line-height:1.6}
+
+/* Explicit slots keep the selected review centered, independent of DOM order. */
+body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone]{position:relative;display:block;min-height:330px;margin:8px 0 12px;padding:0;isolation:isolate}
+body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone] a[data-deck-position]{position:absolute;left:50%;top:12px;width:62%;margin:0;transform-origin:50% 80%;transition:none;order:unset}
+body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone] a[data-deck-position="0"]{transform:translate(-77%,18px) rotate(-14deg) scale(.88);z-index:1}
+body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone] a[data-deck-position="2"]{transform:translate(-23%,18px) rotate(14deg) scale(.88);z-index:2}
+body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone] a[data-deck-position="1"]{transform:translate(-50%,0) rotate(0deg);z-index:4}
+body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone] a img{width:100%;height:auto;display:block}
+@media(hover:hover) and (pointer:fine){body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone] a[data-deck-position]:hover,body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone] a[data-deck-position]:focus-visible{transform:translate(-50%,-18px) rotate(0deg) scale(1.04);z-index:6}}
+@media(max-width:700px){body.cinema-home .hero-world .cinema-stage .stage-cards[data-latest-phone]{min-height:280px}}
+/* Collection controls are deliberately small, closed by default, with reviews directly below. */
+.collection-compact main{padding-top:12px}.collection-compact main::before{display:none!important;height:0!important;min-height:0!important}
+.collection-compact .site-header{background:transparent}.collection-compact .page-intro.collection-heading{padding:0;margin:0 0 8px;background:none;border:0;border-radius:0}
+.collection-heading>.eyebrow{margin:0 0 8px;font-size:11px}.collection-disclosure{border:1px solid #c4a66355;border-radius:14px;background:#0b1b2bd9;margin:0 0 8px}
+.collection-disclosure>summary,.shelf-picker>summary{cursor:pointer;min-height:48px;padding:12px 16px;color:var(--cream);font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.collection-disclosure>summary::after,.shelf-picker>summary::after{content:'+';color:var(--gold);font-size:20px}.collection-disclosure[open]>summary::after,.shelf-picker[open]>summary::after{content:'−'}
+.collection-disclosure>summary::-webkit-details-marker,.shelf-picker>summary::-webkit-details-marker{display:none}
+.collection-compact .collection-heading h1{font:400 clamp(1.15rem,2vw,1.65rem)/1.3 ClubDisplay,Club,Georgia,serif;margin:0}
+.collection-panel{padding:0 16px 16px}.collection-panel .filters{margin:0;padding:16px 0;border:0;background:none}.collection-panel p{font-size:.9rem;margin:8px 0}
+.collection-compact .review-toolbar{display:flex;align-items:center;gap:12px;margin:8px 0 18px;padding:0;border:0;background:none;flex-wrap:wrap}.shelf-picker{position:relative;min-width:145px;border:1px solid #c4a66355;border-radius:14px;background:#0b1b2bed}
+.shelf-picker>[data-collection-options]{position:absolute;top:100%;left:0;min-width:220px;padding:12px;background:#0b1b2b;border:1px solid var(--line);border-radius:14px;z-index:12;box-shadow:0 12px 25px #0008}
+.shelf-picker .tabs{display:grid;margin:0;gap:6px}.shelf-picker .tabs button{width:100%;text-align:left}.shelf-picker [data-contact-open]{margin:10px 0 0;font-size:13px}.collection-compact .result-count{margin:0 0 0 auto;font-size:13px}.collection-compact [data-clear]{font-size:12px;padding:6px 10px}
+.collection-compact .film-grid{margin-top:0}.collection-compact .ocean-canvas{opacity:.95}
+@media(max-width:700px){.collection-compact main{padding-top:8px}.collection-compact .site-header{padding-block:14px}.collection-compact .collection-disclosure>summary{min-height:46px;padding:10px 14px}.collection-compact .review-toolbar{gap:8px;margin-bottom:14px}.collection-compact .shelf-picker>summary{min-height:44px;padding:10px 14px}}
