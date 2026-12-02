@@ -72,11 +72,11 @@ test('changed public runtimes and catalog have exact current byte pins for earli
 
 test('reviewed image batches are discoverable and preserve the public1782record archive',async()=>{
  const items=JSON.parse(read('catalog.json')).items;
- const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,389);
- assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,369);
- const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 389 card-image references/);
+ const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,437);
+ assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,415);
+ const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 437 card-image references/);
  const html=await r.route('#explore?view=cards&has_image=1');
- assert.match(html,/389 card records/);assert.match(html,/Card design reference · different copy/);
+ assert.match(html,/437 card records/);assert.match(html,/Card design reference · different copy/);
  assert.doesNotMatch(html,/Licensed exact-card reference|Reviewed owner photograph/);
 });
 
