@@ -1,6 +1,6 @@
-import {screeningForFilm,openScreening} from './screenings.js?v=20261130-94';
+import {screeningForFilm,openScreening} from './screenings.js?v=20261201-102';
 import {readBrowse,rememberBrowse,orderedReviews} from './browse-context.js?v=20261125-worlds35';
-import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-101';
+import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-102';
 import {scoreText} from './collection-data.js?v=20261125-worlds35';
 export function tiltAt(x,y,b){const clamp=n=>Math.max(-1,Math.min(1,n));return {x:-clamp(b.height?(y-b.top)/b.height*2-1:0)*9,y:clamp(b.width?(x-b.left)/b.width*2-1:0)*12};}
 export function initArtViewer(){
@@ -11,7 +11,8 @@ export function initArtViewer(){
  const withFeedback=v=>{const watch=v.button('Watch the original short',()=>{const id=screeningForFilm(v.items[v.index]?.film?.id);if(id)openScreening(id,watch);});watch.className='cinema-stage-watch';watch.hidden=true;v.dialog.append(watch);const show=v.show.bind(v);v.show=(...args)=>{show(...args);watch.hidden=!screeningForFilm(v.items[v.index]?.film?.id);};const b=v.button('Leave your review',()=>{const item=v.items[v.index];v.close();location.assign(new URL('films/'+item.film.slug+'/?details=1#community-feedback',base));});v.tools.append(b);return v;};
  const returnToCollection=()=>{if(document.body.dataset.filmId)location.assign(readBrowse(records,document.body.dataset.filmId,base).returnURL);};
  const revealReview=item=>location.assign(new URL('films/'+item.film.slug+'/?details=1#review-details',base));
- const getViewer=()=>viewer||(viewer=withFeedback(new CinemaCardViewer({sound:true,label:'Cinema Club card viewer',renderBack:renderReview,onActivate:revealReview,onDismiss:returnToCollection})));
+ const randomItems=()=>orderedReviews(records).map(f=>({id:f.id,src:new URL(f.image,base).href,title:f.title,film:f}));
+ const getViewer=()=>viewer||(viewer=withFeedback(new CinemaCardViewer({sound:true,randomItems,label:'Cinema Club card viewer',renderBack:renderReview,onActivate:revealReview,onDismiss:returnToCollection})));
  const open=(id,opener)=>{const source=collection.some(f=>f.id===id)?collection:records;rememberBrowse(source,base,document.body.dataset.filmId?readBrowse(records,document.body.dataset.filmId,base).returnURL:location.href);const items=source.map(f=>({id:f.id,src:new URL(f.image,base).href,title:f.title,film:f}));getViewer().open(items,items.findIndex(f=>f.id===id),opener);};
  document.addEventListener('club-collection',e=>{records=e.detail.films;base=e.detail.base;collection=document.body.dataset.filmId?readBrowse(records,document.body.dataset.filmId,base).films:orderedReviews(records);const f=records.find(f=>f.id===document.body.dataset.filmId);if(f){const a=document.querySelector('.film-art-column a');if(a){if(!directTouch())a.addEventListener('click',event=>{event.preventDefault();open(f.id,a)});const img=a.querySelector('img');if(img)img.src=new URL(f.image,base);}if(f.artworkNotice&&!document.querySelector('[data-edition-notice]')){const p=el('p',f.artworkNotice);p.className='artwork-edition-note';a?.after(p);}}});
  document.addEventListener('click',event=>{if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const anchor=event.target.closest('.film-card .film-art');if(!anchor||!base)return;const film=records.find(f=>anchor.href===new URL('films/'+f.slug+'/',base).href);if(!film)return;event.preventDefault();open(film.id,anchor);});
@@ -26,7 +27,7 @@ export function initArtViewer(){
    const original=detail.querySelector('a');detail.dataset.viewerReady='true';detail.dataset.reviewCard='true';const reviewHeading=document.querySelector('h1');if(reviewHeading)reviewHeading.id='review-details';
    const source=collection.some(f=>f.id===current.id)?collection:records;const items=source.map(f=>({id:f.id,src:new URL(f.image,base).href,title:f.title,film:f}));
    const reveal=item=>{const target=new URL('films/'+item.film.slug+'/?details=1#review-details',base);if(item.id===current.id){history.replaceState(null,'',target);requestAnimationFrame(()=>document.querySelector('#review-details')?.scrollIntoView({block:'start',behavior:'instant'}));}else location.assign(target);};
-   inlineFilmId=current.id;inlineViewer=withFeedback(new CinemaCardViewer({sound:true,label:'Cinema card stage',renderBack:renderReview,onActivate:reveal,onDismiss:returnToCollection}));
+   inlineFilmId=current.id;inlineViewer=withFeedback(new CinemaCardViewer({sound:true,randomItems,label:'Cinema card stage',renderBack:renderReview,onActivate:reveal,onDismiss:returnToCollection}));
    original.addEventListener('click',event=>{event.preventDefault();inlineViewer.open(items,items.findIndex(f=>f.id===current.id),original);});
    // The collection opens with just the card; tapping it reveals this review's full page.
    if(!new URL(location.href).searchParams.has('details')&&location.hash!=='#rating-comparison')inlineViewer.open(items,items.findIndex(f=>f.id===current.id),original);else if(!history.state?.cinemaPosition){const focusReview=()=>requestAnimationFrame(()=>document.querySelector(['#review-navigation','#community-feedback','#rating-comparison'].includes(location.hash)?location.hash:'#review-details')?.scrollIntoView({block:'start',behavior:'instant'}));document.fonts?.ready.then(focusReview);if(document.readyState==='complete')focusReview();else addEventListener('load',focusReview,{once:true});}

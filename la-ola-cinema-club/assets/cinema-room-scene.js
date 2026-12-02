@@ -47,7 +47,7 @@ export class CinemaRoomScene{
   this.reduced=matchMedia('(prefers-reduced-motion: reduce)');
   this.move=event=>{
    if(this.reduced.matches||!this.visible())return;
-   const box=stage.getBoundingClientRect(),amount=event.pointerType==='touch'?.035:.11;
+   const box=stage.getBoundingClientRect(),amount=event.pointerType==='touch'||event.buttons?0:.008;
    this.target=[Math.max(-1,Math.min(1,(event.clientX-box.left)/box.width*2-1))*amount,-Math.max(-1,Math.min(1,(event.clientY-box.top)/box.height*2-1))*amount*.6];this.request();
   };
   this.center=()=>{this.target=[0,0];this.request();};
