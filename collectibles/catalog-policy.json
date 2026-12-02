@@ -2,7 +2,7 @@
   "schema": "ola-public-catalog-policy-v1",
   "publication_scope": "Owner requested the collection public and financial details private on2026-11-29.",
   "record_count": 1782,
-  "catalog_sha256": "ab9d2bfe01a422ece58ff62dc2ae9123ad603ab9cdb2ecb317e16d951c95c343",
+  "catalog_sha256": "cc665220d485df27de21b8deedf77de5a159ad41312015ea0f4728913be07398",
   "item_fields": [
     "athlete_portrait",
     "attribute_states",
@@ -68,9 +68,9 @@
   "images": "Existing rights-checked athlete portraits remain separate. Owner-authorized card-design reference display: outside copies, not owned-copy, finish, serial or condition certification. Third-party reuse license is not established; no license claim is made for these card references.",
   "athlete_portrait_assets": 124,
   "card_image_publication": {
-    "batch": "2026-12-01-005",
-    "record_count": 437,
-    "unique_assets": 415,
+    "batch": "2026-12-01-006",
+    "record_count": 446,
+    "unique_assets": 416,
     "source_type": "reviewed_references",
     "third_party_license": "not_established",
     "display_authorization": "Owner requested existing recovered images published in100-record batches on2026-12-01.",
@@ -184,11 +184,6 @@
         "public_id": "COL-0F3398CDE974B4DA",
         "url": "assets/cards/68416d9a1d4da5a7bc1b5db19314c1a2c69ee48cbfbda1e450e283ed8d69cce1.jpg",
         "sha256": "68416d9a1d4da5a7bc1b5db19314c1a2c69ee48cbfbda1e450e283ed8d69cce1"
-      },
-      {
-        "public_id": "COL-22F122F634E79F1D",
-        "url": "assets/cards/46622c8344658b9076c3460707f3f681d18c31a46fee3852dc76c4c625a5917a.jpg",
-        "sha256": "46622c8344658b9076c3460707f3f681d18c31a46fee3852dc76c4c625a5917a"
       },
       {
         "public_id": "COL-6681BDCBC346E0EC",
@@ -2399,13 +2394,136 @@
         "public_id": "COL-A4A261B6E549584F",
         "url": "assets/cards/e0a2fe09795e68c5f07810ac00e327e33364c821755bcedf22dedc50992b3b03.webp",
         "sha256": "e0a2fe09795e68c5f07810ac00e327e33364c821755bcedf22dedc50992b3b03"
+      },
+      {
+        "public_id": "COL-8246E341F4A7D2D7",
+        "url": "assets/cards/3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f.webp",
+        "sha256": "3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          785,
+          1040,
+          385,
+          555
+        ]
+      },
+      {
+        "public_id": "COL-702B9B1C115BFD22",
+        "url": "assets/cards/3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f.webp",
+        "sha256": "3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          1155,
+          488,
+          399,
+          491
+        ]
+      },
+      {
+        "public_id": "COL-B5BDEFD456F61163",
+        "url": "assets/cards/3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f.webp",
+        "sha256": "3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          1175,
+          1037,
+          419,
+          559
+        ]
+      },
+      {
+        "public_id": "COL-71DEE9ABE40DD335",
+        "url": "assets/cards/3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f.webp",
+        "sha256": "3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          402,
+          489,
+          395,
+          512
+        ]
+      },
+      {
+        "public_id": "COL-337416BF5D0070F9",
+        "url": "assets/cards/3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f.webp",
+        "sha256": "3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          385,
+          1038,
+          391,
+          560
+        ]
+      },
+      {
+        "public_id": "COL-3ACE62129DF22546",
+        "url": "assets/cards/3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f.webp",
+        "sha256": "3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          485,
+          18,
+          338,
+          438
+        ]
+      },
+      {
+        "public_id": "COL-3519F9208FB29EF7",
+        "url": "assets/cards/3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f.webp",
+        "sha256": "3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          0,
+          1038,
+          397,
+          560
+        ]
+      },
+      {
+        "public_id": "COL-401FC9DAA5A37343",
+        "url": "assets/cards/3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f.webp",
+        "sha256": "3edb099f1400cefadda2ad8daf7119d576199ced78c71e6ae2bc5a20b672ac8f",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          52,
+          519,
+          352,
+          486
+        ]
+      },
+      {
+        "public_id": "COL-DF9E41B6F1E31BFC",
+        "url": "assets/cards/eaf53cec567cf305277ca994b97221e49f8a537c8134668642359d4685c31f9d.webp",
+        "sha256": "eaf53cec567cf305277ca994b97221e49f8a537c8134668642359d4685c31f9d",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          0,
+          237,
+          466,
+          605
+        ]
+      },
+      {
+        "public_id": "COL-4C8139A93CCBB7F5",
+        "url": "assets/cards/eaf53cec567cf305277ca994b97221e49f8a537c8134668642359d4685c31f9d.webp",
+        "sha256": "eaf53cec567cf305277ca994b97221e49f8a537c8134668642359d4685c31f9d",
+        "source_type": "listing_reference",
+        "crop_viewport_xywh": [
+          478,
+          237,
+          482,
+          605
+        ]
       }
     ],
-    "previous_published_image_records": 389,
-    "latest_batch_size": 48,
+    "previous_published_image_records": 437,
+    "latest_batch_size": 10,
     "source_types": [
       "design_reference",
       "listing_reference"
+    ],
+    "latest_batch_withdrawn_public_ids": [
+      "COL-22F122F634E79F1D"
     ]
   }
 }
