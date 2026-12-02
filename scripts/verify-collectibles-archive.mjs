@@ -14,7 +14,20 @@ export function validatePublicCatalog(catalog,policy) {
     requireThat(Object.keys(item).every(k=>PUBLIC_FIELDS.has(k)),'unapproved item field');
     for(const [key,value] of Object.entries(item)) if(!['athlete_portrait','attribute_states','parallel_context','images','commerce','story','rookie_verified','navigation_conflict'].includes(key)) requireThat(value===null || typeof value==='string','unexpected nested value');
     requireThat(/^COL-[A-F0-9]{16}$/.test(item.public_id),'internal/raw identifier');
-    requireThat(item.commerce===null && item.story===null && item.images?.length===0,'unapproved sale/story/exact-card imagery');
+    requireThat(item.commerce===null && item.story===null,'unapproved sale/story content');
+    requireThat(Array.isArray(item.images) && item.images.length<=1,'unreviewed image set');
+    for(const im of item.images) {
+      const keys='url sha256 side source_type display_label not_owned_copy finish_not_certified condition_not_certified source_name source_url width height'.split(' ');
+      requireThat(Object.keys(im).length===keys.length && Object.keys(im).every(k=>keys.includes(k)),'unapproved card image field');
+      requireThat(/^assets\/cards\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(im.url) && im.sha256===im.url.match(/[a-f0-9]{64}/)?.[0],'private/external or unhashed card image');
+      requireThat(im.side==='front' && im.source_type==='design_reference' && im.display_label==='Card design reference · different copy','unapproved image classification');
+      requireThat(im.not_owned_copy===true && im.finish_not_certified===true && im.condition_not_certified===true,'unverified owned-copy/finish/condition assertion');
+      requireThat(Number.isInteger(im.width) && Number.isInteger(im.height) && Math.min(im.width,im.height)>=140 && Math.max(im.width,im.height)>=240,'unreviewed image dimensions');
+      requireThat((im.source_name==='SportsCardsPro card reference' && im.source_url==='https://www.sportscardspro.com/') || (im.source_name==='eBay listing photograph' && im.source_url==='https://www.ebay.com/'),'unapproved source attribution');
+      requireThat(item.image_verification==='design_reference_not_owned_copy' && item.attribute_states?.image_verification==='reference_only','image incorrectly marked verified');
+      const approved=policy.card_image_publication?.approved_records?.find(x=>x.public_id===item.public_id);
+      requireThat(approved?.url===im.url && approved?.sha256===im.sha256,'image assignment not in reviewed batch');
+    }
     requireThat(Object.keys(item.attribute_states||{}).every(k=>attributeFields.has(k)),'unapproved nested attribute');
     requireThat(Object.keys(item.parallel_context||{}).every(k=>['manufacturer','product','season','recorded_name','checklist_validation'].includes(k)),'unapproved nested context');
     const p=item.athlete_portrait;
@@ -26,6 +39,11 @@ export function validatePublicCatalog(catalog,policy) {
       requireThat(p.source_url.startsWith('https://commons.wikimedia.org/wiki/File:') && p.creator && p.not_a_card_photo===true,'portrait provenance incomplete');
     }
   }
+  const batch=policy.card_image_publication;
+  requireThat(batch?.record_count===100 && batch.source_type==='design_reference' && batch.third_party_license==='not_established','unreviewed card-reference publication policy');
+  requireThat(batch.approved_records?.length===100 && new Set(batch.approved_records.map(x=>x.public_id)).size===100,'duplicate or incomplete image approval set');
+  const pictured=catalog.items.filter(x=>x.images.length);
+  requireThat(pictured.length===100 && new Set(pictured.map(x=>x.images[0].sha256)).size===batch.unique_assets,'image publication scope changed');
   for(const field of ['bundles','stories'])requireThat(catalog[field]?.length===0,'unreviewed public content');
   requireThat(!/"(?:cost\w*|price\w*|seller|order_number|receipt\w*|owner_id|notes|storage|pc_tags|owner_context)"\s*:/i.test(JSON.stringify(catalog)),'private financial/operational field leaked');
   return true;
@@ -47,6 +65,9 @@ export function verifyCollectiblesArchive() {
   requireThat(createHash('sha256').update(readFileSync('collectibles/catalog.json')).digest('hex')===policy.catalog_sha256,'reviewed catalog bytes changed');
   for(const p of new Map(catalog.items.filter(x=>x.athlete_portrait).map(x=>[x.athlete_portrait.url,x.athlete_portrait])).values()) {
     requireThat(createHash('sha256').update(readFileSync('collectibles/'+p.url)).digest('hex')===p.url.match(/[a-f0-9]{64}/)[0],'licensed portrait bytes changed');
+  }
+  for(const im of new Map(catalog.items.flatMap(x=>x.images).map(im=>[im.url,im])).values()) {
+    requireThat(createHash('sha256').update(readFileSync('collectibles/'+im.url)).digest('hex')===im.sha256,'reviewed card reference bytes changed');
   }
   const walk = folder => readdirSync(folder, {withFileTypes:true}).flatMap(e => e.isDirectory() ? walk(join(folder,e.name)) : [join(folder,e.name)]);
   for (const file of walk('collectibles')) {
