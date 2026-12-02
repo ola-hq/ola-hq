@@ -1,3 +1,4 @@
+import './polaroid-experience.test.mjs';
 import {beforeDateRefinement} from './cinema-date-baseline.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';

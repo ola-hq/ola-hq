@@ -92,7 +92,7 @@ async function start() {
   const segments = location.pathname.slice(eventsURL.pathname.length).split('/').filter(Boolean);
   if (segments.length !== 1 && !(segments.length === 2 && segments[1] === 'index.html')) return;
   try {
-    const response = await fetch(new URL('event-films.json?v=memory60', eventsURL));
+    const response = await fetch(new URL('event-films.json?v=voyage63', eventsURL));
     if (!response.ok) return;
     const registry = await response.json();
     const film = resolveEventFilm(registry.events?.[segments[0]], new URL('../films/', eventsURL));
