@@ -20,3 +20,23 @@ test('zoomed and rotated cards still commit screen-space edges, while multitouch
 });
 test('native touch listeners consume an accepted edge stroke exactly once',async()=>{const v=viewer();try{const touch=x=>({identifier:4,clientX:x,clientY:300,target:v.image});v.stage.emit('touchstart',{changedTouches:[touch(200)],timeStamp:1000});v.stage.emit('touchmove',{changedTouches:[touch(18)],timeStamp:2000});v.stage.emit('touchend',{changedTouches:[touch(18)],timeStamp:2200});await flush();assert.equal(v.index,2);assert.equal(v.pointers.size,0);assert.equal(v.consumedPointers.size,0);}finally{cleanup(v);}});
 test('bounded event collections keep their endpoints and explicit quality removals stay absent',async()=>{const v=viewer({loop:false});try{v.index=0;v.show();v.down({...point(200,300),target:v.image});v.drag(point(382,300,1,2000));v.up(point(382,300,1,2100),true);await flush();assert.equal(v.index,0);}finally{cleanup(v);}const c=JSON.parse(readFileSync('our-polaroid-project/evo/collection.json'));assert.equal(c.photos.length,553);assert.equal(c.photos.some(p=>p.id==='EVO-037b352d274d'),false);});
+
+// Exercise the actual room load/close functions with delayed native metadata events.
+test('closing or replacing a film cancels its pending resume even when the same URL reopens',()=>{
+ const source=readFileSync('our-polaroid-project/film-room.js','utf8');
+ const functions=['clearResume','load','finish'].map(name=>source.split('\n').find(line=>line.startsWith('function '+name+'('))).join('\n');
+ const exercise=new Function('URL',`
+  const listeners=new Set();let resumeMetadata=null;
+  const video={src:'',currentTime:0,duration:100,poster:'',pause(){},load(){},setAttribute(){},removeAttribute(){this.src='';},addEventListener(type,fn){listeners.add(fn);},removeEventListener(type,fn){listeners.delete(fn);}};
+  const identity=src=>new URL(src,'https://example.test/').pathname;
+  const title={},position={},previous={},next={},status={},document={documentElement:{style:{}}};
+  const stopMotion=()=>{},notify=()=>{};
+  let items=[{src:'https://example.test/a.mp4',title:'A'}],index=0,turn=1,busy=false,gesture=null,oldOverflow='',opener=null;
+  ${functions}
+  load(items[0],20);const obsolete=[...listeners][0];finish();video.currentTime=0;load(items[0],0);obsolete();for(const fn of [...listeners])fn();
+  const afterCloseReopen={time:video.currentTime,pending:listeners.size};
+  load(items[0],20);const replaced=[...listeners][0];load(items[0],5);replaced();for(const fn of [...listeners])fn();
+  return {afterCloseReopen,afterReplacement:{time:video.currentTime,pending:listeners.size}};
+ `);
+ assert.deepEqual(exercise(URL),{afterCloseReopen:{time:0,pending:0},afterReplacement:{time:5,pending:0}});
+});
