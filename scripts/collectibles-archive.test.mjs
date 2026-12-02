@@ -72,16 +72,16 @@ test('changed public runtimes and catalog have exact current byte pins for earli
 
 test('reviewed image batches are discoverable and preserve the public1782record archive',async()=>{
  const items=JSON.parse(read('catalog.json')).items;
- const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,299);
- assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,279);
- const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 299 card-image references/);
- const html=await r.route('#explore?view=cards&image_verification=design_reference_not_owned_copy');
- assert.match(html,/299 card records/);assert.match(html,/Card design reference · different copy/);
+ const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,389);
+ assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,369);
+ const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 389 card-image references/);
+ const html=await r.route('#explore?view=cards&has_image=1');
+ assert.match(html,/389 card records/);assert.match(html,/Card design reference · different copy/);
  assert.doesNotMatch(html,/Licensed exact-card reference|Reviewed owner photograph/);
 });
 
 test('reference detail credits its source without claiming license, stock, serial or condition verification',async()=>{
- const items=JSON.parse(read('catalog.json')).items,x=items.find(x=>x.images.length);
+ const items=JSON.parse(read('catalog.json')).items,x=items.find(x=>x.images[0]?.source_type==='design_reference');
  const r=await runtime(items,'#card/'+x.public_id);const html=r.main.innerHTML;
  assert.match(html,/Reference image only/);assert.match(html,/no image-license or exact-owned-copy certification/);
  assert.match(html,/Archive display only · not offered for sale/);
@@ -142,7 +142,7 @@ test('listing reference gallery and detail state uncertainty without a false dif
  assert.match(html,/Listing photo reference · physical copy unverified/);assert.match(html,/Physical copy, receipt, stock, grade, finish and condition unverified/);
  assert.match(html,/eBay listing photograph/);assert.match(html,/no image-license or exact-owned-copy certification/);assert.match(html,/Archive display only · not offered for sale/);
  assert.doesNotMatch(html,/different copy|Different-copy|Not this physical copy|Reviewed owner photograph|owner_id|order_number|Review private cost/);
- html=await r.route('#explore?view=cards&has_image=1');assert.match(html,/1 card records/);assert.match(html,/physical copy unverified/);assert.doesNotMatch(html,/Not this physical copy|different copy/);
+ html=await r.route('#explore?view=cards&has_image=1');assert.match(html,/1 card records/);assert.match(html,/Card images available/);assert.doesNotMatch(html,/Has Image: 1/);assert.match(html,/physical copy unverified/);assert.doesNotMatch(html,/Not this physical copy|different copy/);
 });
 
 test('all-image browse includes both reference classes and excludes unpictured records',()=>{
