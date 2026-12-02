@@ -32,7 +32,7 @@ export class CinemaTrackpad {
      const direction=s.x>0?1:-1;this.cancel();viewer.move(direction);return;
     }
     if(mode==='browse'&&Math.abs(s.y)>=110&&Math.abs(s.y)>Math.abs(s.x)*1.7){
-     viewer.panX=s.panX;viewer.panY=s.panY;viewer.paint();const upward=s.y<0;this.cancel();if(upward)viewer.loft();else viewer.dismiss();return;
+     viewer.panX=s.panX;viewer.panY=s.panY;viewer.paint();const upward=s.y>0;this.cancel();if(upward)viewer.loft();else viewer.dismiss();return;
     }
     viewer.panX=clamp(viewer.panX-x,-this.stage.clientWidth*.45,this.stage.clientWidth*.45);
     viewer.panY=clamp(viewer.panY-y,-this.stage.clientHeight*.45,this.stage.clientHeight*.45);viewer.paint();
