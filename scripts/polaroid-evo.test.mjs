@@ -7,7 +7,7 @@ const catalog=JSON.parse(readFileSync('data/events/index.json','utf8'));
 const loose=JSON.parse(readFileSync('data/events/loose-frames.json','utf8')).events[0];
 
 test('EVO contains only the final curated set, unique IDs and existing local media with qualified camera dates',()=>{
- assert.equal(data.photos.length,559);assert.equal(new Set(data.photos.map(p=>p.id)).size,559);assert.equal(data.moments.length,16);assert.equal(data.moments.reduce((n,m)=>n+m.count,0),559);
+ assert.equal(data.photos.length,553);assert.equal(new Set(data.photos.map(p=>p.id)).size,553);assert.equal(data.moments.length,16);assert.equal(data.moments.reduce((n,m)=>n+m.count,0),553);
  assert.doesNotMatch(JSON.stringify(data),/\/Users\/|Desktop|Downloads|sourceSHA|sha256|google\.com|cameraDateRaw|GPS/);
  for(const p of data.photos){assert.ok(data.moments.some(m=>m.id===p.moment));assert.match(p.date,/^Camera recorded \d{1,2} [A-Z][a-z]+ 202[45]$/);assert.ok(p.width<=1280&&p.height<=1280);for(const path of [p.src,p.thumbnail])assert.ok(existsSync('our-polaroid-project/evo/'+path));}
 });
@@ -44,8 +44,8 @@ test('event details use explicit photo metadata first and label collection dates
 // the DOM, network response and shared viewer boundary substituted.
 async function pageHarness({deferViewer=false}={}){
  const vm=await import('node:vm'),events=new Map(),controls=new Map(),calls={open:[],destroy:0,close:0};
- const node=()=>({value:'',dataset:{},children:[],hidden:false,handlers:new Map(),setAttribute(k,v){this[k]=v;},append(...items){this.children.push(...items);},replaceChildren(fragment){this.children=[...fragment.children];},addEventListener(k,fn){this.handlers.set(k,fn);}});
- for(const id of ['moment','year','find','wall','more','empty','total'])controls.set(id,node());const form=node();
+ const node=()=>({classList:{toggle(){}},value:'',dataset:{},children:[],hidden:false,handlers:new Map(),setAttribute(k,v){this[k]=v;},append(...items){this.children.push(...items);},replaceChildren(fragment){this.children=[...fragment.children];},addEventListener(k,fn){this.handlers.set(k,fn);}});
+ for(const id of ['moment','year','find','wall','more','empty','total','group-back','group-details','group-title','group-date','group-count'])controls.set(id,node());const form=node();
  const location=new URL('https://example.test/ola-hq/our-polaroid-project/evo/');location.assign=value=>{location.href=value;};
  let complete;const ready=new Promise(resolve=>{complete=resolve;}),view={open(photos,index,opener,context){calls.open.push({photos,index,context});return true;},close(){calls.close++;},destroy(){calls.destroy++;}};
  if(!deferViewer)complete(view);
@@ -55,13 +55,14 @@ async function pageHarness({deferViewer=false}={}){
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  return {controls,form,calls,location,flush,complete:()=>complete(view),event:k=>events.get(k)?.(),change:async(id,value)=>{controls.get(id).value=value;controls.get(id).handlers.get(id==='find'?'input':'change')?.();await flush();},open:async()=>{const button=controls.get('wall').children[0];controls.get('wall').handlers.get('click')({target:{closest:()=>button}});await flush();}};
 }
-test('Show everything resets the visible set and URL together after combined filters',async()=>{
- const p=await pageHarness();await p.change('find','Vegas');assert.equal(p.controls.get('wall').children.length,25);assert.match(p.location.search,/Vegas/);
- await p.change('year','2025');assert.equal(p.controls.get('wall').children.length,0);let prevented=false;p.form.handlers.get('reset')({preventDefault(){prevented=true;}});await p.flush();assert.equal(prevented,true);assert.equal(p.location.search,'');assert.equal(p.controls.get('wall').children.length,96);assert.match(p.controls.get('total').textContent,/559 photographs/);
+test('EVO opens as sixteen meaningful group cards, year filters groups, and reset returns to all groups',async()=>{
+ const p=await pageHarness();assert.equal(p.controls.get('wall').children.length,16);assert.match(p.controls.get('total').textContent,/16 moments/);
+ await p.change('moment','vegas-2024');assert.equal(p.controls.get('wall').children.length,25);assert.match(p.location.search,/vegas-2024/);
+ await p.change('year','2025');assert.equal(p.controls.get('wall').children.length,0);let prevented=false;p.form.handlers.get('reset')({preventDefault(){prevented=true;}});await p.flush();assert.equal(prevented,true);assert.equal(p.location.search,'');assert.equal(p.controls.get('wall').children.length,16);assert.match(p.controls.get('total').textContent,/553 photographs/);
 });
 test('late viewer load cannot reopen a photo after filters change and later opens use only the new filtered set',async()=>{
- const p=await pageHarness({deferViewer:true});await p.open();await p.change('find','Vegas');p.complete();await p.flush();assert.equal(p.calls.open.length,0);await p.open();assert.equal(p.calls.open.length,1);assert.equal(p.calls.open[0].photos.length,25);assert.ok(p.calls.open[0].photos.every(photo=>photo.story==='Vegas, 2024'));assert.match(p.location.hash,/^#photo=EVO-/);
+ const p=await pageHarness({deferViewer:true});await p.change('moment','everyday');await p.open();await p.change('moment','vegas-2024');p.complete();await p.flush();assert.equal(p.calls.open.length,0);await p.open();assert.equal(p.calls.open.length,1);assert.equal(p.calls.open[0].photos.length,25);assert.ok(p.calls.open[0].photos.every(photo=>photo.story==='Las Vegas · December 2024'));assert.match(p.location.hash,/^#photo=EVO-/);
 });
 test('a viewer resolving after pagehide is destroyed rather than reopening on a restored page',async()=>{
- const p=await pageHarness({deferViewer:true});await p.open();p.event('pagehide');p.event('pageshow');p.complete();await p.flush();assert.equal(p.calls.open.length,0);assert.ok(p.calls.destroy>=1);
+ const p=await pageHarness({deferViewer:true});await p.change('moment','everyday');await p.open();p.event('pagehide');p.event('pageshow');p.complete();await p.flush();assert.equal(p.calls.open.length,0);assert.ok(p.calls.destroy>=1);
 });

@@ -42,7 +42,7 @@ test('event-film registry exposes only existing approved galleries and real publ
 });
 test('every leaf event entrance loads the Polaroid-only film enhancement without changing shared gallery code',()=>{
  const catalog=JSON.parse(readFileSync('data/events/index.json'));
- for(const event of catalog.events){const page=readFileSync(`our-polaroid-project/events/${event.id}/index.html`,'utf8');assert.equal((page.match(/event-films\.js\?v=memory60/g)||[]).length,1,event.id);assert.equal((page.match(/event-films\.css\?v=event58/g)||[]).length,1,event.id);}
+ for(const event of catalog.events){const page=readFileSync(`our-polaroid-project/events/${event.id}/index.html`,'utf8');assert.equal((page.match(/event-films\.js\?v=voyage63/g)||[]).length,1,event.id);assert.equal((page.match(/event-films\.css\?v=event58/g)||[]).length,1,event.id);}
  assert.match(source,/oldCover\.replaceWith\(top\)/);assert.match(source,/cover\.removeAttribute\('aria-hidden'\)/);assert.match(source,/if \(!film\) return/);
 });
 
