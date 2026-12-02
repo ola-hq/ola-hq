@@ -17,16 +17,19 @@ export function validatePublicCatalog(catalog,policy) {
     requireThat(item.commerce===null && item.story===null,'unapproved sale/story content');
     requireThat(Array.isArray(item.images) && item.images.length<=1,'unreviewed image set');
     for(const im of item.images) {
-      const keys='url sha256 side source_type display_label not_owned_copy finish_not_certified condition_not_certified source_name source_url width height'.split(' ');
+      const listing=im.source_type==='listing_reference';
+      const keys=('url sha256 side source_type display_label finish_not_certified condition_not_certified source_name source_url width height '+(listing?'copy_identity_unverified grade_not_certified physical_receipt_not_certified stock_not_certified':'not_owned_copy')).split(' ');
       requireThat(Object.keys(im).length===keys.length && Object.keys(im).every(k=>keys.includes(k)),'unapproved card image field');
       requireThat(/^assets\/cards\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(im.url) && im.sha256===im.url.match(/[a-f0-9]{64}/)?.[0],'private/external or unhashed card image');
-      requireThat(im.side==='front' && im.source_type==='design_reference' && im.display_label==='Card design reference · different copy','unapproved image classification');
-      requireThat(im.not_owned_copy===true && im.finish_not_certified===true && im.condition_not_certified===true,'unverified owned-copy/finish/condition assertion');
+      requireThat(im.side==='front' && (listing?im.display_label==='Listing photo reference · physical copy unverified':im.source_type==='design_reference' && im.display_label==='Card design reference · different copy'),'unapproved image classification');
+      requireThat((listing?im.copy_identity_unverified===true && im.grade_not_certified===true && im.physical_receipt_not_certified===true && im.stock_not_certified===true:im.not_owned_copy===true) && im.finish_not_certified===true && im.condition_not_certified===true,'unverified copy/receipt/stock/grade/finish/condition assertion');
       requireThat(Number.isInteger(im.width) && Number.isInteger(im.height) && Math.min(im.width,im.height)>=140 && Math.max(im.width,im.height)>=200,'unreviewed image dimensions');
       requireThat((im.source_name==='SportsCardsPro card reference' && im.source_url==='https://www.sportscardspro.com/') || (im.source_name==='eBay listing photograph' && im.source_url==='https://www.ebay.com/') || (im.source_name==='Sports Card Investor card reference' && im.source_url==='https://www.sportscardinvestor.com/'),'unapproved source attribution');
-      requireThat(item.image_verification==='design_reference_not_owned_copy' && item.attribute_states?.image_verification==='reference_only','image incorrectly marked verified');
+      requireThat(!listing || (im.source_name==='eBay listing photograph' && im.source_url==='https://www.ebay.com/'),'listing reference must retain safe original source credit');
+      requireThat(item.image_verification===(listing?'listing_reference_copy_unverified':'design_reference_not_owned_copy') && item.attribute_states?.image_verification==='reference_only','image incorrectly marked verified');
       const approved=policy.card_image_publication?.approved_records?.find(x=>x.public_id===item.public_id);
       requireThat(approved?.url===im.url && approved?.sha256===im.sha256,'image assignment not in reviewed batch');
+      requireThat((approved?.source_type||'design_reference')===im.source_type,'image class not in reviewed assignment');
     }
     requireThat(Object.keys(item.attribute_states||{}).every(k=>attributeFields.has(k)),'unapproved nested attribute');
     requireThat(Object.keys(item.parallel_context||{}).every(k=>['manufacturer','product','season','recorded_name','checklist_validation'].includes(k)),'unapproved nested context');
@@ -40,9 +43,12 @@ export function validatePublicCatalog(catalog,policy) {
     }
   }
   const batch=policy.card_image_publication;
-  requireThat(Number.isInteger(batch?.record_count) && batch.record_count>=100 && batch.record_count<=1782 && Number.isInteger(batch.latest_batch_size) && batch.latest_batch_size>0 && batch.latest_batch_size<=100 && batch.previous_published_image_records+batch.latest_batch_size===batch.record_count && batch.source_type==='design_reference' && batch.third_party_license==='not_established','unreviewed card-reference publication policy');
+  const sourceTypes=batch?.source_type==='design_reference'?['design_reference']:batch?.source_type==='reviewed_references' && Array.isArray(batch.source_types) && JSON.stringify(batch.source_types)==='["design_reference","listing_reference"]'?batch.source_types:[];
+  requireThat(Number.isInteger(batch?.record_count) && batch.record_count>=100 && batch.record_count<=1782 && Number.isInteger(batch.latest_batch_size) && batch.latest_batch_size>0 && batch.latest_batch_size<=100 && batch.previous_published_image_records+batch.latest_batch_size===batch.record_count && sourceTypes.length>0 && batch.third_party_license==='not_established','unreviewed card-reference publication policy');
   requireThat(batch.approved_records?.length===batch.record_count && new Set(batch.approved_records.map(x=>x.public_id)).size===batch.record_count,'duplicate or incomplete image approval set');
   const pictured=catalog.items.filter(x=>x.images.length);
+  requireThat(pictured.every(x=>sourceTypes.includes(x.images[0].source_type)),'image class absent from publication policy');
+  requireThat(batch.approved_records.every(x=>Object.keys(x).every(k=>['public_id','url','sha256','source_type'].includes(k))),'private or unexpected image approval field');
   requireThat(pictured.length===batch.record_count && new Set(pictured.map(x=>x.images[0].sha256)).size===batch.unique_assets,'image publication scope changed');
   for(const field of ['bundles','stories'])requireThat(catalog[field]?.length===0,'unreviewed public content');
   requireThat(!/"(?:cost\w*|price\w*|seller|order_number|receipt\w*|owner_id|notes|storage|pc_tags|owner_context)"\s*:/i.test(JSON.stringify(catalog)),'private financial/operational field leaked');
