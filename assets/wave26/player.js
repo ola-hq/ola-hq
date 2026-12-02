@@ -1,6 +1,7 @@
-import {initTrackEngagement} from './engagement.js?v=wave26-engagement-privacy-20261130';
-import {catalog} from './catalog.js?v=wave26-engagement-20261130';
-import {soundtrack as session} from './audio-session.js?v=wave26-engagement-20261130';
+import {chooseAlbum,filterFilms,filmKindLabel} from './library.js?v=wave26-refinement-20261201';
+import {initTrackEngagement} from './engagement.js?v=wave26-refinement-20261201';
+import {catalog} from './catalog.js?v=wave26-refinement-20261201';
+import {soundtrack as session} from './audio-session.js?v=wave26-refinement-20261201';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
@@ -27,7 +28,7 @@ deck.innerHTML=`<div class="deck-heading"><div><p class="deck-eyebrow">WAVE26 ·
  <div id="left-speaker" class="speaker-visualizer left-speaker" aria-hidden="true"><canvas></canvas></div><div id="right-speaker" class="speaker-visualizer right-speaker" aria-hidden="true"><canvas></canvas></div>
  <div class="boombox-presets" id="face-presets" aria-label="Album presets">${presetAlbums.map((a,i)=>`<button type="button" data-preset="${a.id}" title="${esc(a.title)}" aria-label="Play album ${i+1}: ${esc(a.title)}">${i+1}</button>`).join('')}</div>
  <div class="boombox-keys" aria-label="Illustrated playback controls">${[['prev','Previous track'],['play','Play'],['pause','Pause'],['stop','Stop and rewind'],['next','Next track']].map(([k,n])=>`<button data-face="${k}" aria-label="${n}" title="${n}"><span class="sr-only">${n}</span></button>`).join('')}</div></div></div>
- <div class="album-presets" aria-label="Choose an album">${presetAlbums.map((a,i)=>`<button type="button" data-preset="${a.id}" aria-pressed="false"><b>${i+1}</b><span>${esc(a.title)}</span></button>`).join('')}</div>
+ <div class="album-presets" aria-label="Choose an album">${presetAlbums.map((a,i)=>`<button type="button" data-preset="${a.id}" aria-pressed="false"><b>${i+1}</b><span>${esc(a.title)}</span></button>`).join('')}<button type="button" data-random-album aria-label="8: Surprise me. Choose an album at random"><b>8</b><span>Surprise me</span></button></div>
  <div class="music-console" id="wave26-studio"><div class="track-heading"><div class="track-art-reserved"><img id="track-cover" width="72" height="72" alt=""></div><div class="track-readout"><span id="track-counter"></span><h2 id="track-title"></h2><p id="audio-state" role="status"></p><div id="deck-track-engagement"></div></div></div>
  <label class="sr-only" for="seek">Track progress</label><input id="seek" type="range" min="0" max="100" value="0" step=".1"><div class="tape-time"><span id="elapsed">0:00</span><span id="duration">—</span></div>
  <div class="playlist-selector"><label class="sr-only" for="track-select">Choose a recording</label><select id="track-select">${catalog.tracks.map(t=>`<option value="${esc(t.id)}">${esc(label(t))}</option>`).join('')}</select></div><div id="tape-slots" class="tape-slots"></div>
@@ -97,7 +98,7 @@ function navigate(view,album=null,{replace=false}={}){
  window.scrollTo({top:0,behavior:'instant'});
  update(session.state());window.dispatchEvent(new Event('wave26:layout'));
 }
-function restore(){const hash=location.hash.slice(1);if(hash.startsWith('album-'))navigate('albums',hash.slice(6),{replace:true});else navigate(['albums','library'].includes(hash)?hash:'landing',null,{replace:true});}
+function restore(){const hash=location.hash.slice(1);if(hash.startsWith('album-'))navigate('albums',hash.slice(6),{replace:true});else navigate(['albums','library','visuals'].includes(hash)?hash:'landing',null,{replace:true});}
 window.addEventListener('popstate',restore);
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>navigate(b.dataset.open));
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>navigate(b.dataset.back));
@@ -152,6 +153,14 @@ const showQueue=catalog.showAudio.flatMap(t=>showCuts(t).map(c=>c.id));
 $('showGrid').innerHTML=catalog.showAudio.map(t=>{const primary=trackById.get(t.recordingId),alternates=showCuts(t).filter(c=>c.id!==t.recordingId);return `<article class="show-card"><div class="show-copy"><h3>${esc(t.title)}</h3>${primary?.variant?`<p class="show-cut">${esc(primary.variant)}</p>`:''}${alternates.length?`<details class="show-cuts"><summary>${alternates.length} alternate cut</summary>${alternates.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-show-audio aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>${engagement.markup(c.id)}`).join('')}</details>`:''}</div><div class="show-action">${primary?`<span class="show-time">${clock(primary.duration)}</span><button type="button" data-play="${primary.id}" data-show-audio aria-label="Play ${esc(label(primary))}">${deviceIcon('play')}</button>`:'<span class="audio-needed">Recording to add</span>'}</div>${primary?engagement.markup(primary.id):''}</article>`;}).join('');
 const filmsById=new Map(catalog.films.map(f=>[f.id,f]));
 for(const row of catalog.showAudio){const film=filmsById.get(row.filmId);if(!film)continue;const card=[...$('showGrid').children].find(card=>card.querySelector('h3')?.textContent===row.title);card.insertAdjacentHTML('beforeend',`<div class="show-visual"><button type="button" class="watch-film" data-film="${film.id}"><img src="${film.poster}" alt="" loading="lazy"><span>Watch the finished intro</span></button></div>`);}
+const vaultSearch=$('visualSearch'),vaultKind=$('visualKind');
+function renderVisualVault(){
+ const films=filterFilms(catalog.films,vaultKind.value||'all',vaultSearch.value);
+ $('visualResults').textContent=films.length+' '+(films.length===1?'visual':'visuals');
+ $('visualGrid').innerHTML=films.map(f=>`<article class="film-card"><button type="button" class="visual-cover" data-film="${esc(f.id)}" aria-label="Watch ${esc(f.title)}"><img src="${esc(f.poster)}" alt="" loading="lazy" width="640" height="360"><span aria-hidden="true">${deviceIcon('play')}</span></button><div class="visual-copy"><small>${filmKindLabel(f.kind)} · ${clock(f.duration)}${f.silent?' · Silent loop':''}</small><h2>${esc(f.title)}</h2><button type="button" class="watch-film" data-film="${esc(f.id)}">Watch visual</button></div></article>`).join('');
+ $('visualEmpty').hidden=!!films.length;
+}
+vaultSearch.addEventListener('input',renderVisualVault);vaultKind.addEventListener('change',renderVisualVault);renderVisualVault();
 const moments=catalog.films.filter(f=>f.kind==='moment').sort((a,b)=>a.order-b.order);
 $('showGrid').insertAdjacentHTML('afterend',`<h3 class="show-moments-heading">Moments from the night</h3><div class="show-film-grid">${moments.map(f=>`<article class="film-card"><img src="${f.poster}" alt="${esc(f.title)} visual" loading="lazy"><h3>${esc(f.title)}</h3><button type="button" class="watch-film" data-film="${f.id}">${f.silent?'Watch silent loop':'Watch film'}</button></article>`).join('')}</div>`);
 const filmDialog=document.createElement('dialog');filmDialog.className='film-dialog';filmDialog.setAttribute('aria-labelledby','film-title');filmDialog.innerHTML=`<header><h2 id="film-title"></h2><button type="button" data-close-film>Close</button></header><video controls playsinline preload="none"></video><p id="film-status" role="status"></p>`;document.body.append(filmDialog);
@@ -175,12 +184,12 @@ document.addEventListener('click',e=>{
   let ids=allIds,context='All songs';
   if(target.dataset.queueAlbum){const a=catalog.albums.find(a=>a.id===target.dataset.queueAlbum);ids=a.trackEntries.flatMap(t=>t.recordingId?[t.recordingId]:[]);context=a.title;}
   if(target.hasAttribute('data-show-audio')){ids=showQueue;context='Show Audio';}
-  if(target.dataset.project==='ground-control'){ids=ground.map(t=>t.id);context='Ground Control';}
+  if(target.dataset.project==='ground-control'){ids=ground.map(t=>t.id);context='Purple Wings';}
   if(target.hasAttribute('data-songbook')){ids=songQueue;context=collection.options[collection.selectedIndex].textContent;}
   if(target.dataset.play===session.state().track.id&&session.state().wantPlaying)session.pause();
   else playTrack(target.dataset.play,ids,context);
  }
- const preset=e.target.closest('[data-preset]');if(preset){const a=albumById.get(preset.dataset.preset),ids=albumQueue(a);collection.value='album-'+a.id;renderSongs();$('music-tray').hidden=false;$('music-tray-toggle').setAttribute('aria-expanded','true');playTrack(ids[0],ids,a.title);}
+ const preset=e.target.closest('[data-preset]'),surprise=e.target.closest('[data-random-album]');if(preset||surprise){const a=surprise?chooseAlbum(presetAlbums,queueLabel):albumById.get(preset.dataset.preset);if(a){const ids=albumQueue(a);collection.value='album-'+a.id;renderSongs();$('music-tray').hidden=false;$('music-tray-toggle').setAttribute('aria-expanded','true');playTrack(ids[0],ids,a.title);}}
  const album=e.target.closest('[data-album]');if(album)navigate('albums',album.dataset.album);
  if(e.target.closest('[data-external-listen]'))session.pause();
 });
@@ -199,7 +208,8 @@ function update(s){
  const message=s.error?'Tap Play to retry':s.interrupted?'Interrupted · tap Play':s.pendingSeek?'Seeking…':s.waiting?'Loading…':s.playing?'Playing':'Ready when you are';
  const activeEngagement=$('deck-track-engagement');if(activeEngagement.dataset.track!==t.id){activeEngagement.dataset.track=t.id;activeEngagement.innerHTML=engagement.markup(t.id);engagement.mount();}
  $('track-title').textContent=label(t);$('track-counter').textContent=queueLabel==='All songs'?queueLabel+' · '+t.collection:queueLabel;$('audio-state').textContent=message;
- for(const id of ['track-cover','face-cover']){const image=$(id);if(image.getAttribute('src')!==t.cover)image.src=t.cover;image.alt=t.collection+' artwork';}
+ const queueAlbum=albums.find(a=>a.title===queueLabel),cover=queueAlbum?.art||t.cover,coverTitle=queueAlbum?.title||t.collection;
+ for(const id of ['track-cover','face-cover']){const image=$(id);if(image.getAttribute('src')!==cover)image.src=cover;image.alt=coverTitle+' artwork';}
  $('face-title').textContent=label(t);$('face-state').textContent=message;$('face-time').textContent=clock(s.displayTime)+' / '+clock(s.duration);
  if(!scrubbing)seek.value=s.duration?s.displayTime/s.duration*100:0;seek.disabled=!s.seekable;seek.setAttribute('aria-valuetext',clock(s.displayTime)+' of '+clock(s.duration));
  $('elapsed').textContent=clock(s.displayTime);$('duration').textContent=clock(s.duration);$('volume').value=s.volume;$('volume-value').textContent=Math.round(s.volume*100)+'%';
