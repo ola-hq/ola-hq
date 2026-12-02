@@ -31,3 +31,6 @@
 .av-design-reference figcaption small{display:block;font-size:9px;color:#b6c7de}
 .card-reference-credit{font-size:12px;line-height:1.7;color:#bfcee4}
 .card-reference-credit a{text-decoration:underline}
+
+/* A reviewed rectangular view shows unchanged source pixels at native aspect/size. */
+.av-design-reference svg.av-lot-viewport{display:block;width:auto;height:auto;max-width:100%;max-height:78%;flex-shrink:1;overflow:hidden}

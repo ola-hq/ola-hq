@@ -65,18 +65,19 @@ test('unidentified records stay distinct while named player copies remain separa
 });
 
 test('changed public runtimes and catalog have exact current byte pins for earlier visitors',()=>{
- const html=read('index.html');for(const name of ['showroom.js','public-core.js','archive-visual.js'])assert.ok(html.includes(name+'?v='+createHash('sha256').update(read(name)).digest('hex').slice(0,12)));
+ const html=read('index.html');for(const name of ['showroom.js','public-core.js','archive-visual.js','archive-visual.css'])assert.ok(html.includes(name+'?v='+createHash('sha256').update(read(name)).digest('hex').slice(0,12)));
  assert.ok(read('showroom.js').includes('catalog.json?v='+createHash('sha256').update(read('catalog.json')).digest('hex').slice(0,12)));
  assert.ok(read('showroom.js').includes("cache:'no-cache'"));
 });
 
 test('reviewed image batches are discoverable and preserve the public1782record archive',async()=>{
  const items=JSON.parse(read('catalog.json')).items;
- const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,437);
- assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,415);
- const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 437 card-image references/);
+ const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,446);
+ assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,416);
+ const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 446 card-image references/);
  const html=await r.route('#explore?view=cards&has_image=1');
- assert.match(html,/437 card records/);assert.match(html,/Card design reference · different copy/);
+ assert.match(html,/446 card records/);
+ const design=await r.route('#explore?view=cards&image_verification=design_reference_not_owned_copy');assert.match(design,/Card design reference · different copy/);
  assert.doesNotMatch(html,/Licensed exact-card reference|Reviewed owner photograph/);
 });
 
@@ -117,7 +118,7 @@ test('image failure restores original branded placeholder without substituting a
 
 function listingReferenceFixture(){
  const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json'));
- const item=catalog.items.find(x=>x.images.length),im=item.images[0];
+ const item=catalog.items.find(x=>x.images.length&&!Object.hasOwn(x.images[0],'crop_viewport_xywh')),im=item.images[0];
  delete im.not_owned_copy;
  Object.assign(im,{source_type:'listing_reference',display_label:'Listing photo reference · physical copy unverified',copy_identity_unverified:true,grade_not_certified:true,physical_receipt_not_certified:true,stock_not_certified:true,source_name:'eBay listing photograph',source_url:'https://www.ebay.com/'});
  item.image_verification='listing_reference_copy_unverified';
@@ -151,4 +152,64 @@ test('all-image browse includes both reference classes and excludes unpictured r
  assert.deepEqual([...C.filter(fixtures,{has_image:'1'})].map(x=>x.public_id),['DESIGN','LISTING']);
  assert.deepEqual([...C.filter(fixtures,{image_verification:'design_reference_not_owned_copy'})].map(x=>x.public_id),['DESIGN']);
  assert.equal(C.parse('#explore?has_image=1').query.has_image,'1');
+});
+
+function cropFixture(){
+ const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json'));
+ const item=catalog.items.find(x=>Object.hasOwn(x.images[0]||{},'crop_viewport_xywh'));
+ return {catalog,policy,item,approved:policy.card_image_publication.approved_records.find(x=>x.public_id===item.public_id)};
+}
+
+test('lot viewport rejects malformed geometry even if repeated in policy',()=>{
+ const valid=cropFixture();assert.equal(validatePublicCatalog(valid.catalog,valid.policy),true);
+ for(const rect of [null,'0 0 300 400',{},[0,0,300],[0,0,300,400,5],[true,0,300,400],[0.1,0,300,400],['0',0,300,400],[-1,0,300,400],[0,-1,300,400],[0,0,0,400],[0,0,139,400],[0,0,150,199],[0,0,99999,400],[9999,0,300,400],[0,9999,300,400]]){
+  const {catalog,policy,item,approved}=cropFixture();item.images[0].crop_viewport_xywh=rect;approved.crop_viewport_xywh=rect;
+  assert.throws(()=>validatePublicCatalog(catalog,policy));
+ }
+});
+
+test('lot geometry is bound to its reviewed listing assignment without weakening design references',()=>{
+ const {catalog,policy,item,approved}=cropFixture();approved.crop_viewport_xywh=[0,0,300,400];assert.throws(()=>validatePublicCatalog(catalog,policy),/not in reviewed assignment/);
+ const plainCatalog=JSON.parse(read('catalog.json')),plainPolicy=JSON.parse(read('catalog-policy.json')),plain=plainCatalog.items.find(x=>x.images.length&&!Object.hasOwn(x.images[0],'crop_viewport_xywh'));
+ plainPolicy.card_image_publication.approved_records.find(x=>x.public_id===plain.public_id).crop_viewport_xywh=null;assert.throws(()=>validatePublicCatalog(plainCatalog,plainPolicy),/not in reviewed assignment/);
+ const next=cropFixture(),im=next.item.images[0];im.source_type='design_reference';im.not_owned_copy=true;im.display_label='Card design reference · different copy';next.approved.source_type='design_reference';
+ assert.throws(()=>validatePublicCatalog(next.catalog,next.policy),/lot viewport requires listing/);
+ for(const key of ['copy_identity_unverified','physical_receipt_not_certified','stock_not_certified','grade_not_certified','finish_not_certified','condition_not_certified']){
+  const x=cropFixture();x.item.images[0][key]=false;assert.throws(()=>validatePublicCatalog(x.catalog,x.policy));
+ }
+});
+
+test('actual lot renderer uses only fixed clipped original bitmap geometry and honest accessible labels',async()=>{
+ const all=JSON.parse(read('catalog.json')).items.filter(x=>x.images[0]?.crop_viewport_xywh),a=all[0],b=all.find(x=>x.public_id!==a.public_id&&x.images[0].sha256===a.images[0].sha256);
+ assert.ok(b);assert.notDeepEqual(a.images[0].crop_viewport_xywh,b.images[0].crop_viewport_xywh);
+ const r=await runtime([a,b],'#explore?view=cards&has_image=1');let html=r.main.innerHTML;
+ assert.match(html,/2 card records/);assert.match(html,/Listing lot-photo crop reference · physical copy unverified/);assert.match(html,/no reconstructed pixels/);
+ for(const item of [a,b]){assert.ok(html.includes('viewBox="'+item.images[0].crop_viewport_xywh.join(' ')+'"'));assert.ok(html.includes('href="'+item.images[0].url+'"'));}
+ assert.match(html,/overflow="hidden" role="img" aria-label=/);assert.match(html,/Physical copy, receipt, stock, grade, finish and condition unverified/);
+ assert.doesNotMatch(html,/Not this physical copy|different copy|Reviewed owner photograph|<foreignObject|<iframe|<script|data:image/);
+ html=await r.route('#card/'+a.public_id);assert.match(html,/eBay listing photograph/);assert.match(html,/no image-license or exact-owned-copy certification/);
+});
+
+test('invalid runtime viewport shows original branded placeholder rather than a full lot or another card',async()=>{
+ for(const rect of [[-1,0,300,400],[0,0,0,400],[0,0,100,130],[0,0,99999,400],['0',0,300,400]]){
+  const {item}=cropFixture();item.images[0].crop_viewport_xywh=rect;const url=item.images[0].url;
+  const r=await runtime([item],'#card/'+item.public_id);assert.match(r.main.innerHTML,/EXACT PHOTO AWAITING REVIEW/);assert.ok(!r.main.innerHTML.includes(url));assert.doesNotMatch(r.main.innerHTML,/<image href=/);
+ }
+ const {item}=cropFixture();item.images[0].url='https://example.invalid/untrusted.svg';const r=await runtime([item],'#card/'+item.public_id);assert.match(r.main.innerHTML,/EXACT PHOTO AWAITING REVIEW/);assert.doesNotMatch(r.main.innerHTML,/untrusted\.svg/);
+});
+
+test('SVG bitmap errors restore the same safe archive placeholder',()=>{
+ const handlers=[],context=vm.createContext({window:{},document:{addEventListener:(type,fn)=>{if(type==='error')handlers.push(fn);}}});vm.runInContext(read('archive-visual.js'),context);
+ let fallback='',removed=false;const figure={dataset:{archiveFallback:JSON.stringify({player:'Known recorded player',product:'Recorded set',sport:'Soccer'})},insertAdjacentHTML:(where,html)=>fallback=html,remove:()=>removed=true};
+ for(const handler of handlers)handler({target:{tagName:'image',closest:selector=>selector==='.av-photo[data-archive-fallback]'?figure:null}});
+ assert.equal(removed,true);assert.match(fallback,/EXACT PHOTO AWAITING REVIEW/);assert.doesNotMatch(fallback,/assets\/cards|assets\/athletes/);
+});
+
+test('one withdrawn old association stays an unpictured unchanged record and is counted separately',()=>{
+ const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json')),batch=policy.card_image_publication;
+ assert.equal(batch.latest_batch_size,10);assert.equal(batch.previous_published_image_records,437);assert.equal(batch.record_count,446);assert.deepEqual(batch.latest_batch_withdrawn_public_ids,['COL-22F122F634E79F1D']);
+ const saliba=catalog.items.find(x=>x.public_id==='COL-22F122F634E79F1D');assert.equal(saliba.season,'2025-26');assert.equal(saliba.card_number,'113');assert.deepEqual(saliba.images,[]);
+ for(const ids of [['COL-22F122F634E79F1D','COL-22F122F634E79F1D'],['PRIVATE-OWNER-ID'],[catalog.items.find(x=>x.images.length).public_id]]){
+  const copy=structuredClone(policy);copy.card_image_publication.latest_batch_withdrawn_public_ids=ids;assert.throws(()=>validatePublicCatalog(catalog,copy));
+ }
 });
