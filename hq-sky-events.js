@@ -17,14 +17,14 @@
  // envelope settles smoothly, while idle, hidden and reduced-motion stay calm.
  function createSpinScene(){
   let energy=0,phase=0,age=1000,x=0,y=0;
-  return {travel(angle,dx=0,dy=0){if(!Number.isFinite(angle)||angle<=0)return;phase+=Math.min(Math.PI,angle);energy=Math.min(1,energy+angle*2.4);age=0;x=Math.max(-18,Math.min(18,x+dx*12));y=Math.max(-12,Math.min(12,y+dy*10))},
+  return {travel(angle,dx=0,dy=0){if(!Number.isFinite(angle)||angle<=0)return;phase+=Math.min(Math.PI,angle);energy=Math.min(1,Math.max(.38+angle*2,energy+angle*3));age=0;x=Math.max(-42,Math.min(42,x+dx*30));y=Math.max(-30,Math.min(30,y+dy*24))},
    step(ms,reduced=false){const dt=Math.max(0,Math.min(100,Number(ms)||0));age+=dt;if(age>120)energy*=Math.exp(-dt/180);if(energy<.002)energy=0;return {energy:reduced?0:energy,phase,x:reduced?0:x*energy,y:reduced?0:y*energy}},
    snapshot(){return {energy,phase,x:x*energy,y:y*energy}},stop(){energy=0;age=1000;x=y=0}};
  }
  function spinVesselPose(width,height,phase=0,energy=0,landing=.5){
   const margin=Math.min(width*.42,width<600?118:142),homeX=Math.max(margin,Math.min(width-margin,width*(.23+clamp(landing)*.54))),homeY=height*(.10+clamp(1-landing)*.07);
   if(!energy)return {x:homeX,y:homeY,angle:0};
-  return {x:homeX+Math.sin(phase*.45)*18*energy,y:homeY+Math.sin(phase*.7)*7*energy,angle:Math.sin(phase*.3)*3*energy};
+  return {x:clamp(homeX+Math.sin(phase*.8)*Math.min(width*.22,220)*energy,margin,width-margin),y:homeY+Math.sin(phase*.65)*Math.min(height*.075,65)*energy,angle:Math.sin(phase*.6)*12*energy};
  }
  function vesselPose(width,height,time,reduced=false){
   const t=Math.max(0,Number(time)||0)/1000,entry=ease(t/6),loop=smooth(((t-18)%42)/8),wandering=t>18&&((t-18)%42)<8;

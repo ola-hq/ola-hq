@@ -89,7 +89,7 @@ test('animated entry navigates exactly once despite rapid repeat taps, then rese
   a.api.enter(card,()=>entries++);assert.equal(a.overlays.length,2);a.tasks[1]();assert.equal(entries,2);
 });
 
-function starScene({fine=true,reduced=false,width=1920,height=1080,app=false,home=false}={}){
+function starScene({fine=true,reduced=false,width=1920,height=1080,app=false,home=false,random=()=>.5}={}){
  const listeners={},docListeners={},frames=new Map(),nodes=[];let next=0,arcs=[],observer;
  const style=()=>({values:{},setProperty(k,v){this.values[k]=v}});
  const ctx={setTransform(){},clearRect(){arcs=[]},beginPath(){},arc(x,y,r){arcs.push({x,y,r})},fill(){},moveTo(){},lineTo(){},stroke(){}};
@@ -101,7 +101,7 @@ function starScene({fine=true,reduced=false,width=1920,height=1080,app=false,hom
   querySelector:selector=>selector==='.portal-globe-door,#hero-world-jump'&&home?{}:selector==='.home-six-waves,.deeper-entrances'&&!app?section:null,
   querySelectorAll:()=>[],addEventListener(k,fn){docListeners[k]=fn}};
  const media={matches:reduced,addEventListener(k,fn){this.changed=fn}};
- const math=Object.create(Math);math.random=()=>.5;
+ const math=Object.create(Math);math.random=random;
  const context={document:doc,window:home?{OLACosmos:{scene:()=>spin}}:{},matchMedia:q=>q.includes('prefers-reduced')?media:{matches:fine},innerWidth:width,innerHeight:height,devicePixelRatio:2,Math:math,
   MutationObserver:class{constructor(fn){observer=fn}observe(){}},setTimeout(){},clearTimeout(){},
   requestAnimationFrame(fn){frames.set(++next,fn);return next},cancelAnimationFrame(id){frames.delete(id)},addEventListener(k,fn){listeners[k]=fn}};
@@ -111,6 +111,14 @@ function starScene({fine=true,reduced=false,width=1920,height=1080,app=false,hom
 test('denser desktop stars retain bounded mobile and retina rendering budgets',()=>{
  const desktop=starScene();assert.equal(desktop.arcs.length,1400);assert.equal(desktop.canvas.width,2880);
  const mobile=starScene({fine:false,width:390,height:844});assert.equal(mobile.arcs.length,274);assert.ok(mobile.arcs.length<=320);
+});
+test('homepage spin moves the starfield without pointer hover and settles after energy ends',()=>{
+ let i=0;const values=[.75,.3,.5,.5,.9],s=starScene({width:1200,height:800,home:true,random:()=>values[i++%values.length]}),initial={...s.arcs[0]};
+ s.spin.energy=1;s.spin.phase=.5;s.frame(40);const moved={...s.arcs[0]};
+ assert.ok(Math.hypot(moved.x-initial.x,moved.y-initial.y)>20);
+ assert.ok(moved.r>initial.r);
+ s.spin.energy=0;for(let frame=2;frame<80;frame++)s.frame(frame*40);
+ assert.ok(Math.hypot(s.arcs[0].x-initial.x,s.arcs[0].y-initial.y)<1);
 });
 test('cursor moves nearby stars away and leaving allows them to settle back',()=>{
  const s=starScene({width:1200,height:800}),initial=s.arcs[0].x;
