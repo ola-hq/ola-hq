@@ -12,7 +12,7 @@ function schedule(delay=65000+Math.random()*40000){clearTimeout(timer);timer=0;i
 function roomForVisit(){
  const width=innerWidth<600?104:144,height=innerWidth<600?96:120,margin=12;
  if(innerWidth<300||innerHeight<360)return null;
- const occupied=[...document.querySelectorAll(protectedContent)].filter(el=>el!==active).flatMap(el=>[...el.getClientRects()]).filter(r=>r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth);
+ const occupied=[...document.querySelectorAll(protectedContent)].filter(el=>el!==active).flatMap(el=>{if(el.matches('p,h1,h2,h3,h4,h5,h6,label')){const range=document.createRange();range.selectNodeContents(el);return [...range.getClientRects()];}return [...el.getClientRects()];}).filter(r=>r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth);
  const candidates=[];for(const y of [.78,.58,.38])for(const x of [margin,innerWidth-width-margin])candidates.push({left:x,top:Math.min(innerHeight-height-32,Math.max(100,innerHeight*y-height/2)),width,height});
  for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
  return candidates.find(b=>!occupied.some(r=>r.left<b.left+b.width+8&&r.right>b.left-8&&r.top<b.top+b.height+8&&r.bottom>b.top-8));
