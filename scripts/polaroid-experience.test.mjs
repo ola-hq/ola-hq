@@ -1,3 +1,4 @@
+import './polaroid-ocean.test.mjs';
 import './polaroid-evo.test.mjs';
 import './polaroid-favorites.test.mjs';
 import test from 'node:test';

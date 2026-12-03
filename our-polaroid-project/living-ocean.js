@@ -5,9 +5,9 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),entries=new Set();l
 const hash=s=>[...s].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
 const art=Object.fromEntries([
  ['camera','instant-camera'],['ducks','rave-duck-trio'],['capybara','capybara'],['ship','ola-explorer-ship'],['film','cinema-film-strip'],['ticket','cinema-ticket'],['record','wave-record']
-].map(([key,file])=>{const image=new Image();image.src=new URL('assets/ocean65/'+file+'.webp',ROOT);return [key,image];}));
+].map(([key,file])=>{const image=new Image();image.assetURL=new URL('assets/ocean65/'+file+'.webp',ROOT).href;return [key,image];}));
 const scenes=['boat','ducks','camera','capybara','ship','boat','film','ducks','ticket','record','capybara','boat'];
-function visitor(c,kind,x,y,t){const image=kind==='boat'?boat:art[kind];if(!image?.complete||!image.naturalWidth)return;
+function visitor(c,kind,x,y,t){const image=kind==='boat'?boat:art[kind];if(image?.assetURL&&!image.src)image.src=image.assetURL;if(!image?.complete||!image.naturalWidth)return;
  const maxWidth=kind==='ducks'?202:kind==='ship'?194:180,maxHeight=kind==='boat'?112:116;
  const fit=Math.min(maxWidth/image.naturalWidth,maxHeight/image.naturalHeight),w=image.naturalWidth*fit,h=image.naturalHeight*fit;
  c.save();c.translate(x,y);c.rotate(Math.sin(t*(kind==='record'?.45:1.25))*(kind==='record'?.09:.04));c.drawImage(image,-w/2,-h/2,w,h);c.restore();
