@@ -14,8 +14,8 @@ test('all 16 worlds have matching artwork in website and app without losing comm
     assert.ok((home+deeper).includes(path),key+' website art'); assert.ok(app.includes('../'+path),key+' app art');
     assert.ok(existsSync(new URL('../'+path,import.meta.url)),key+' local asset');
   }
-  assert.ok(deeper.includes('worlds-beta/assets/village-cinematic.webp'));
-  assert.ok(app.includes('../worlds-beta/assets/village-cinematic.webp'));
+  assert.ok(deeper.includes('assets/portals-20261124/worlds-doorway-20261202.webp'));
+  assert.ok(app.includes('../assets/portals-20261124/worlds-doorway-20261202.webp'));
   assert.ok(deeper.includes('assets/entrances/arsenal-academy-clubhouse.jpg'));
   assert.ok(app.includes('../assets/entrances/arsenal-academy-clubhouse.jpg'));
   const firstHome=[...home.matchAll(/<a class="room" href="([^"]+)"/g)].slice(0,3).map(x=>x[1]);assert.deepEqual(firstHome,['la-ola-cinema-club/','our-polaroid-project/','la-ola-de-amor/']);
@@ -134,4 +134,15 @@ test('app experience hides the HQ ocean backdrop and restores it on return',()=>
  const s=starScene({app:true});s.section.box={top:50,bottom:2400};s.listeners.scroll();
  assert.equal(s.wave.style.values['--wave-presence'],'0.820');s.universe.hidden=true;s.mutate();assert.equal(s.wave.style.values['--wave-presence'],'0.000');
  s.universe.hidden=false;s.mutate();assert.equal(s.wave.style.values['--wave-presence'],'0.820');
+});
+
+
+test('WORLDS is the last doorway in both deeper groups and uses the approved dedicated banner',()=>{
+ const deeper=read('more-waves.html'), app=read('app/index.html');
+ const titles=[...deeper.matchAll(/<h2(?: id="academy-card-title")?>([^<]+)<\/h2>/g)].map(m=>m[1]);
+ assert.deepEqual(titles,['Simulation Wave','GDB Wave','Arsenal','Arsenal Academy Worlds','Offbrand Wave','Willpwr Wave','Wu Wei Wave','Purple Angels · HOME BASE','Capybara Wave','OLA WORLDS · Beta']);
+ const worlds=[...app.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]);assert.equal(worlds.at(-1),'worlds');
+ assert.equal((app.match(/data-world="worlds"/g)||[]).length,1);assert.match(app,/data-hq-portal="worlds"/);
+ const banner=readFileSync(new URL('../assets/portals-20261124/worlds-doorway-20261202.webp',import.meta.url));
+ assert.equal(banner.subarray(0,4).toString(),'RIFF');assert.equal(banner.subarray(8,12).toString(),'WEBP');assert.ok(banner.length<1024*1024);
 });
