@@ -98,3 +98,14 @@ test('Every album has distinct artwork, preserving the four original covers and 
  assert.equal(catalog.albums.find(a=>a.id==='oui').title,'Oui Sí Yes');assert(!JSON.stringify(catalog).includes('We See Yes'));assert.equal(catalog.albums.find(a=>a.id==='ground-control').title,'Purple Wings');assert(catalog.tracks.some(t=>t.title==='Mommy? Daddy? Ground Control.'));
  for(const a of catalog.albums.slice(4)){const bytes=fs.readFileSync(path.join(root,a.art));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<1024*1024)}s.dispose();
 });
+
+
+test('Every recording has optimized song images while album artwork and version IDs remain separate',()=>{
+ const {catalog,s}=harness(),art=new Set(),thumbs=new Set();
+ for(const t of catalog.tracks){if(t.title==='Obviously, I Do'){assert.equal(t.songArt,t.cover);}else{assert(t.songArt?.startsWith('assets/wave26/song-art/'));assert.notEqual(t.songArt,t.cover);}assert(t.songThumbnail?.startsWith('assets/wave26/song-art/'));art.add(t.songArt);thumbs.add(t.songThumbnail);
+  for(const [file,max] of [[t.songArt,t.title==='Obviously, I Do'?1000000:400000],[t.songThumbnail,65000]]){const bytes=fs.readFileSync(path.join(root,file));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<max,file);}
+ }
+ assert.equal(art.size,109);assert.equal(thumbs.size,109);
+ const timeMachine=catalog.tracks.filter(t=>t.title==='La Máquina del Tiempo');assert.equal(timeMachine.length,2);assert.notEqual(timeMachine[0].songArt,timeMachine[1].songArt);assert.notEqual(timeMachine[0].id,timeMachine[1].id);
+ assert.equal(new Set(catalog.albums.map(a=>a.art)).size,9);s.dispose();
+});
