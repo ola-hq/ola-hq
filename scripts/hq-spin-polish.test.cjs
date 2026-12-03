@@ -1,5 +1,19 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const Sky=require('../hq-sky-events.js'),Model=require('../hq-globe-model.js');
+test('the public globe restores the original sculpted 3D model without replacing either historical asset',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'../hq-globe.js'),'utf8');
+ assert.match(source,/assets\/models\/ola-hq-sculpted-globe-v7\.glb\?v=20261203-restored1/);
+ assert.doesNotMatch(source,/fictional-globe-v8/);
+});
+test('a short spin gives the resident a visible displacement on phone and desktop, then settles',()=>{
+ for(const [w,h] of [[390,844],[1280,720]]){
+  const scene=Sky.createSpinScene(),idle=Sky.spinVesselPose(w,h,0,0,.5);
+  scene.travel(.224,.11,0);scene.travel(.224,0,.11);const s=scene.step(40),moving=Sky.spinVesselPose(w,h,s.phase,s.energy,.5);
+  assert.ok(Math.hypot(moving.x-idle.x,moving.y-idle.y)>w*.04);
+  for(let i=0;i<60;i++)scene.step(40);const stopped=scene.snapshot();
+  assert.deepEqual(Sky.spinVesselPose(w,h,stopped.phase,stopped.energy,.5),idle);
+ }
+});
 test('idle adds no decorative phase; real travel reacts and settles without more travel',()=>{
  const s=Sky.createSpinScene();for(let i=0;i<100;i++)s.step(40);assert.deepEqual(s.snapshot(),{energy:0,phase:0,x:0,y:0});
  s.travel(.3,.1,-.1);const active=s.step(16);assert.ok(active.energy>.5&&active.x>0&&active.y<0);const phase=active.phase;
