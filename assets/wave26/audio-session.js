@@ -1,5 +1,5 @@
 import {effectDefaults,effectLimits,effectiveEffects,anyEffect,createEffectsRack} from './audio-effects.js?v=wave26-show-20261126';
-import {approvedTracks,bonusTrack} from './catalog.js?v=wave26-refinement-20261201';
+import {approvedTracks,bonusTrack} from './catalog.js?v=wave26-song-art-20261202';
 import {createSoundPads,soundPadNames,recordedHorn,recordedSounds,sampleVersion} from './sound-pads.js?v=wave26-show-20261126';
 
 // One audio element and audible graph for the whole site, independent of room lifecycles.

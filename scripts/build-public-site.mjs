@@ -54,6 +54,10 @@ protectedPaths.push('assets/wave26/night-sea.css','assets/wave26/night-sea.js','
 protectedPaths.push('assets/wave26/engagement.js','assets/wave26/play-meter.js','analytics-privacy.html');
 protectedPaths.push('wave-26.html','assets/wave26/catalog.js','assets/wave26/player.js','assets/wave26/audio-session.js','assets/wave26/player.css');
 protectedPaths.push('assets/wave26/library.js',...['purple-wings','too-much-lore','lore-runs-deep','la-ola-archive','singles-side-roads'].map(name=>'assets/wave26/covers/'+name+'-20261201.webp'));
+// Song images are reviewed and bound to the same publication as their recording IDs.
+const waveCatalogSource=readFileSync(join(output,'assets/wave26/catalog.js'),'utf8');
+const waveCatalog=JSON.parse(waveCatalogSource.slice(waveCatalogSource.indexOf('{'),waveCatalogSource.lastIndexOf('};')+1));
+for(const path of new Set(waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail].filter(Boolean)))) if(!protectedPaths.includes(path)) protectedPaths.push(path);
 protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg','assets/shared/la-ola-reel-cursor-20261201.png');
 // The public beta has a fixed, reviewed runtime boundary; bind every file to this release.
 const worldsFiles=["assets/chill-gardens.webp", "assets/club-hq.webp", "assets/homeroom-hq.webp", "assets/light-lab-ui.webp", "assets/light-reference.webp", "assets/ola-hq-campus.webp", "assets/ola-village-map.webp", "assets/treehouse-room02-20261029-1000.webp", "assets/treehouse-room02-20261029-1672.webp", "assets/village-cinematic.webp", "club006.css", "club006.js", "dialog-keyboard.js", "index.html", "sound.js", "treehouse-presentation.css", "treehouse-presentation.js", "treehouse-retreat.css", "treehouse-retreat.js", "village-experience.css", "village-experience.js", "welcome-experience.css", "welcome-experience.js", "world-scenes.css", "world-scenes.js"];
