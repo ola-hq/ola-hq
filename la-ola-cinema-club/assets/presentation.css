@@ -18,9 +18,13 @@ body.cinema-home::before{background-position:center,calc(100% + 224.4px) -8px;ma
 .latest-actions>a{display:block;text-align:center}
 
 /* Cinema109 — the complete moon scene, and matching glass only on requested panels. */
+body.cinema-home {
+  --cinema-sky-width: max(110vw, 177.7778svh, 1600px);
+  --cinema-moon-offset: max(3.0078125vw, 4.861112svh, 43.75px);
+}
 body.cinema-home::before {
   height: max(900px, 100svh);
-  background: linear-gradient(180deg, #0715240a 0%, #07152408 36%, #0b1629 100%), url('living-world/ocean-desktop.jpg') center top / cover no-repeat;
+  background: linear-gradient(180deg, #0715240a 0%, #07152408 36%, #0b1629 100%), url('living-world/ocean-desktop.jpg') calc(50% + var(--cinema-moon-offset)) top / var(--cinema-sky-width) auto no-repeat;
   mask-image: none;
   -webkit-mask-image: none;
   z-index: -1;
@@ -29,7 +33,7 @@ body.cinema-home::after { display: none; }
 body.cinema-home .site-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 body.cinema-home .brand { justify-content: flex-start; }
 body.cinema-home .site-nav { justify-content: flex-end; }
-body.cinema-home .home-sky-window { height: 200px; }
+body.cinema-home .home-sky-window { height: max(200px, calc(26.640625vw - 205px), calc(43.0556svh - 205px)); }
 body.cinema-home .hero-world::before { display: none; }
 .club-wave .cinema-surface-panel,
 #scores.cinema-surface-panel,
