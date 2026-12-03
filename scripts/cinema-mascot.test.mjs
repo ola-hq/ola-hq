@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {upcomingElfShows,viewingReels} from '../la-ola-cinema-club/assets/cinema-mascot.js';
+import {mascotTiming,upcomingElfShows,viewingReels} from '../la-ola-cinema-club/assets/cinema-mascot.js';
 
+test('mascot encounters use five seconds out of a minute',()=>{
+  assert.deepEqual(mascotTiming,{first:5000,visible:5000,interval:60000});
+});
 test('the two Elf ticket links expire independently at Pacific showtime',()=>{
   const at = value => upcomingElfShows(Date.parse(value)).map(([,url])=>new URL(url).pathname);
   assert.deepEqual(at('2026-12-12T13:59:59-08:00'),['/purchase/5156','/purchase/5157']);
