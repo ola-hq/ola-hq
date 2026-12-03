@@ -72,11 +72,11 @@ test('changed public runtimes and catalog have exact current byte pins for earli
 
 test('reviewed image batches are discoverable and preserve the public1782record archive',async()=>{
  const items=JSON.parse(read('catalog.json')).items;
- const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,501);
- assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,469);
- const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 501 card-image references/);
+ const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,503);
+ assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,471);
+ const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 503 card-image references/);
  const html=await r.route('#explore?view=cards&has_image=1');
- assert.match(html,/501 card records/);
+ assert.match(html,/503 card records/);
  const design=await r.route('#explore?view=cards&image_verification=design_reference_not_owned_copy');assert.match(design,/Card design reference · different copy/);
  assert.doesNotMatch(html,/Licensed exact-card reference|Reviewed owner photograph/);
 });
@@ -105,6 +105,22 @@ test('card-image contract rejects forged copy claims, external paths, private pr
   x=>x.items[index].image_verification='verified',
   x=>x.items[index].images=[],
  ]){const copy=structuredClone(original);mutate(copy);assert.throws(()=>validatePublicCatalog(copy,policy));}
+});
+
+test('product-page credit is truthful and limited to design references with a safe homepage',async()=>{
+ const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json'));
+ const item=catalog.items.find(x=>x.images[0]?.source_name==='eBay product-page reference');
+ assert.ok(item);assert.equal(item.images[0].source_type,'design_reference');
+ assert.equal(validatePublicCatalog(catalog,policy),true);
+ const r=await runtime([item],'#card/'+item.public_id);
+ assert.match(r.main.innerHTML,/eBay product-page reference/);
+ assert.doesNotMatch(r.main.innerHTML,/eBay listing photograph/);
+ for(const url of ['https://www.ebay.com/p/27055879928','https://example.test/']){
+  const copy=structuredClone(catalog);copy.items.find(x=>x.public_id===item.public_id).images[0].source_url=url;
+  assert.throws(()=>validatePublicCatalog(copy,policy));
+ }
+ const fixture=listingReferenceFixture();fixture.item.images[0].source_name='eBay product-page reference';
+ assert.throws(()=>validatePublicCatalog(fixture.catalog,fixture.policy));
 });
 
 test('image failure restores original branded placeholder without substituting an athlete portrait',()=>{
@@ -207,7 +223,7 @@ test('SVG bitmap errors restore the same safe archive placeholder',()=>{
 
 test('the prior precautionary withdrawal remains held through the next image-only batch',()=>{
  const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json')),batch=policy.card_image_publication;
- assert.equal(batch.latest_batch_size,11);assert.equal(batch.previous_published_image_records,490);assert.equal(batch.record_count,501);assert.equal(batch.latest_batch_withdrawn_public_ids,undefined);
+ assert.equal(batch.latest_batch_size,2);assert.equal(batch.previous_published_image_records,501);assert.equal(batch.record_count,503);assert.equal(batch.latest_batch_withdrawn_public_ids,undefined);
  const saliba=catalog.items.find(x=>x.public_id==='COL-22F122F634E79F1D');assert.equal(saliba.season,'2025-26');assert.equal(saliba.card_number,'113');assert.deepEqual(saliba.images,[]);
  assert.equal(existsSync('collectibles/assets/cards/46622c8344658b9076c3460707f3f681d18c31a46fee3852dc76c4c625a5917a.jpg'),false);
  for(const ids of [['COL-22F122F634E79F1D','COL-22F122F634E79F1D'],['PRIVATE-OWNER-ID'],[catalog.items.find(x=>x.images.length).public_id]]){
