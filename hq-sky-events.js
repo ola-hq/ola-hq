@@ -9,9 +9,22 @@
   return {state,step(ms,active=true){if(!active)return state();time+=Math.max(0,Math.min(250,Number(ms)||0));if(began!==null&&time-began>=16000){began=null;next=time+wait()}else if(began===null&&time>=next){began=time;encounter++}return state()},
    catch(){if(began===null)return false;began=null;next=time+wait();return true}};
  }
- function courierPose(width,height,progress,variant=0){
-  const direction=variant%2?-1:1,a=-Math.PI+direction*clamp(progress)*TAU*2,rx=Math.max(20,width*.5-48),ry=Math.max(20,height*.5-65);
+ function courierPose(width,height,progress,variant=0,arrival=0){
+  const direction=variant%2?-1:1,a=-Math.PI+clamp(arrival)*TAU+direction*clamp(progress)*TAU*2,rx=Math.max(20,width*.5-48),ry=Math.max(20,height*.5-65);
   return {x:width/2+Math.cos(a)*rx,y:height/2+Math.sin(a)*ry,angle:Math.atan2(direction*ry*Math.cos(a),-direction*rx*Math.sin(a))*180/Math.PI,scale:.87+Math.sin(a)*.13};
+ }
+ // Only actual globe travel advances the decorative clock. The short energy
+ // envelope settles smoothly, while idle, hidden and reduced-motion stay calm.
+ function createSpinScene(){
+  let energy=0,phase=0,age=1000,x=0,y=0;
+  return {travel(angle,dx=0,dy=0){if(!Number.isFinite(angle)||angle<=0)return;phase+=Math.min(Math.PI,angle);energy=Math.min(1,energy+angle*2.4);age=0;x=Math.max(-18,Math.min(18,x+dx*12));y=Math.max(-12,Math.min(12,y+dy*10))},
+   step(ms,reduced=false){const dt=Math.max(0,Math.min(100,Number(ms)||0));age+=dt;if(age>120)energy*=Math.exp(-dt/180);if(energy<.002)energy=0;return {energy:reduced?0:energy,phase,x:reduced?0:x*energy,y:reduced?0:y*energy}},
+   snapshot(){return {energy,phase,x:x*energy,y:y*energy}},stop(){energy=0;age=1000;x=y=0}};
+ }
+ function spinVesselPose(width,height,phase=0,energy=0,landing=.5){
+  const homeX=width*(.23+clamp(landing)*.54),homeY=height*(.10+clamp(1-landing)*.07);
+  if(!energy)return {x:homeX,y:homeY,angle:0};
+  return {x:homeX+Math.sin(phase*.45)*18*energy,y:homeY+Math.sin(phase*.7)*7*energy,angle:Math.sin(phase*.3)*3*energy};
  }
  function vesselPose(width,height,time,reduced=false){
   const t=Math.max(0,Number(time)||0)/1000,entry=ease(t/6),loop=smooth(((t-18)%42)/8),wandering=t>18&&((t-18)%42)<8;
@@ -111,5 +124,5 @@
   win.addEventListener('pagehide',close);doc.addEventListener('visibilitychange',()=>{if(doc.hidden)close()});win.addEventListener('resize',()=>{if(scene){const canvas=scene.querySelector('canvas'),d=Math.min(win.devicePixelRatio||1,1.5),ctx=canvas.getContext('2d');canvas.width=win.innerWidth*d;canvas.height=win.innerHeight*d;ctx?.setTransform(d,0,0,d,0,0);draw(ctx,{width:win.innerWidth,height:win.innerHeight,elapsed:win.performance.now()-began,reduced:reduced(),atlas,homeward})}});
   return {open,close,get active(){return !!scene}};
  }
- const api={createCourier,courierPose,vesselPose,novaState,drawNova,convergenceState,drawConvergence,createNova,NOVA_DURATION,CONVERGENCE_DURATION};root.OLASkyEvents=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
+ const api={createCourier,courierPose,vesselPose,createSpinScene,spinVesselPose,novaState,drawNova,convergenceState,drawConvergence,createNova,NOVA_DURATION,CONVERGENCE_DURATION};root.OLASkyEvents=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

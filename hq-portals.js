@@ -48,6 +48,7 @@
   function draw(now, once = false) {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
+    const spin=window.OLACosmos?.scene?.(),home=!!document.querySelector('.portal-globe-door,#hero-world-jump'),skyClock=home?(spin?.phase||0)*1600:now;
     const active = pointer.active && !motion.matches && fine.matches;
     const parallaxX = active ? (pointer.x / width - .5) * 30 : 0;
     const parallaxY = active ? (pointer.y / height - .5) * 24 : 0;
@@ -56,12 +57,12 @@
       const dist = Math.hypot(distX, distY) || 1;
       const influence = active ? clamp(1 - dist / 250) : 0;
       const force = influence * influence * 110 * star.depth;
-      const targetX = distX / dist * force + parallaxX * star.depth;
-      const targetY = distY / dist * force + parallaxY * star.depth;
+      const targetX = distX / dist * force + (parallaxX+(spin?.x||0)) * star.depth;
+      const targetY = distY / dist * force + (parallaxY+(spin?.y||0)) * star.depth;
       star.dx = motion.matches ? 0 : star.dx + (targetX - star.dx) * .085;
       star.dy = motion.matches ? 0 : star.dy + (targetY - star.dy) * .085;
-      const drift = motion.matches ? 0 : Math.sin(now / 18000 + star.phase) * 7 * star.depth;
-      const twinkle = motion.matches ? .65 : .53 + Math.sin(now / 1800 + star.phase) * .23;
+      const drift = motion.matches ? 0 : Math.sin(skyClock / 18000 + star.phase) * 7 * star.depth;
+      const twinkle = motion.matches ? .65 : .53 + Math.sin(skyClock / 1800 + star.phase) * .23;
       const x = star.x + star.dx + drift, y = star.y + star.dy;
       const color = star.depth > .7 ? '245,216,159' : '198,222,249';
       ctx.fillStyle = `rgba(${color},${twinkle})`;
