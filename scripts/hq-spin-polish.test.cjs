@@ -7,9 +7,9 @@ test('idle adds no decorative phase; real travel reacts and settles without more
  s.travel(.2);assert.ok(s.step(16,true).energy===0);s.stop();assert.equal(s.snapshot().energy,0);
 });
 test('resident has different safe landing spots; only spin adds movement; reduced arrival stays still',()=>{
- for(const [w,h] of [[320,568],[390,844],[1440,1000]]){
+ for(const [w,h] of [[288,568],[320,568],[390,844],[1440,1000]]){
   const a=Sky.spinVesselPose(w,h,0,0,0),b=Sky.spinVesselPose(w,h,0,0,1);assert.notEqual(a.x,b.x);assert.ok(a.x>40&&b.x<w-40);
-  assert.deepEqual(Sky.spinVesselPose(w,h,0,0,.5),Sky.spinVesselPose(w,h,100,0,.5));assert.notDeepEqual(Sky.spinVesselPose(w,h,0,1,.5),Sky.spinVesselPose(w,h,1,1,.5));
+  assert.deepEqual(Sky.spinVesselPose(w,h,0,0,.5),Sky.spinVesselPose(w,h,100,0,.5));assert.notDeepEqual(Sky.spinVesselPose(w,h,0,1,.5),Sky.spinVesselPose(w,h,1,1,.5));for(const landing of [0,1])for(const phase of [0,2,5,8]){const p=Sky.spinVesselPose(w,h,phase,1,landing),half=w<600?85:110;assert.ok(p.x-half>=0&&p.x+half<=w)}
  }
 });
 test('courier arrival changes its spot without changing the finite encounter schedule or phone bounds',()=>{

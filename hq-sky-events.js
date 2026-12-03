@@ -22,7 +22,7 @@
    snapshot(){return {energy,phase,x:x*energy,y:y*energy}},stop(){energy=0;age=1000;x=y=0}};
  }
  function spinVesselPose(width,height,phase=0,energy=0,landing=.5){
-  const homeX=width*(.23+clamp(landing)*.54),homeY=height*(.10+clamp(1-landing)*.07);
+  const margin=Math.min(width*.42,width<600?118:142),homeX=Math.max(margin,Math.min(width-margin,width*(.23+clamp(landing)*.54))),homeY=height*(.10+clamp(1-landing)*.07);
   if(!energy)return {x:homeX,y:homeY,angle:0};
   return {x:homeX+Math.sin(phase*.45)*18*energy,y:homeY+Math.sin(phase*.7)*7*energy,angle:Math.sin(phase*.3)*3*energy};
  }
