@@ -89,24 +89,24 @@ test('animated entry navigates exactly once despite rapid repeat taps, then rese
   a.api.enter(card,()=>entries++);assert.equal(a.overlays.length,2);a.tasks[1]();assert.equal(entries,2);
 });
 
-function starScene({fine=true,reduced=false,width=1920,height=1080,app=false}={}){
+function starScene({fine=true,reduced=false,width=1920,height=1080,app=false,home=false}={}){
  const listeners={},docListeners={},frames=new Map(),nodes=[];let next=0,arcs=[],observer;
  const style=()=>({values:{},setProperty(k,v){this.values[k]=v}});
  const ctx={setTransform(){},clearRect(){arcs=[]},beginPath(){},arc(x,y,r){arcs.push({x,y,r})},fill(){},moveTo(){},lineTo(){},stroke(){}};
  const section={box:{top:height*2,bottom:height*4},getBoundingClientRect(){return this.box}};
- const universe={hidden:false};
+ const universe={hidden:false},spin={energy:0,phase:0,x:0,y:0};
  const node=tag=>({tag,style:style(),classList:{add(){},remove(){}},setAttribute(){},getContext:()=>ctx});
  const doc={hidden:false,body:{prepend(...n){nodes.push(...n)},append(){}},createElement:node,
   getElementById:id=>id==='universe'&&app?universe:id==='worlds'&&app?section:null,
-  querySelector:selector=>selector==='.home-six-waves,.deeper-entrances'&&!app?section:null,
+  querySelector:selector=>selector==='.portal-globe-door,#hero-world-jump'&&home?{}:selector==='.home-six-waves,.deeper-entrances'&&!app?section:null,
   querySelectorAll:()=>[],addEventListener(k,fn){docListeners[k]=fn}};
  const media={matches:reduced,addEventListener(k,fn){this.changed=fn}};
  const math=Object.create(Math);math.random=()=>.5;
- const context={document:doc,window:{},matchMedia:q=>q.includes('prefers-reduced')?media:{matches:fine},innerWidth:width,innerHeight:height,devicePixelRatio:2,Math:math,
+ const context={document:doc,window:home?{OLACosmos:{scene:()=>spin}}:{},matchMedia:q=>q.includes('prefers-reduced')?media:{matches:fine},innerWidth:width,innerHeight:height,devicePixelRatio:2,Math:math,
   MutationObserver:class{constructor(fn){observer=fn}observe(){}},setTimeout(){},clearTimeout(){},
   requestAnimationFrame(fn){frames.set(++next,fn);return next},cancelAnimationFrame(id){frames.delete(id)},addEventListener(k,fn){listeners[k]=fn}};
  vm.runInNewContext(read('hq-portals.js'),context);
- return {listeners,docListeners,doc,media,section,universe,frames,canvas:nodes.find(n=>n.className==='portal-stars'),wave:nodes.find(n=>n.className==='portal-wave-backdrop'),get arcs(){return arcs},frame(t){const [id,fn]=frames.entries().next().value;frames.delete(id);fn(t)},mutate(){observer()}};
+ return {listeners,docListeners,doc,media,section,universe,frames,spin,canvas:nodes.find(n=>n.className==='portal-stars'),wave:nodes.find(n=>n.className==='portal-wave-backdrop'),get arcs(){return arcs},frame(t){const [id,fn]=frames.entries().next().value;frames.delete(id);fn(t)},mutate(){observer()}};
 }
 test('denser desktop stars retain bounded mobile and retina rendering budgets',()=>{
  const desktop=starScene();assert.equal(desktop.arcs.length,1400);assert.equal(desktop.canvas.width,2880);
@@ -145,4 +145,11 @@ test('WORLDS is the last doorway in both deeper groups and uses the approved ded
  assert.equal((app.match(/data-world="worlds"/g)||[]).length,1);assert.match(app,/data-hq-portal="worlds"/);
  const banner=readFileSync(new URL('../assets/portals-20261124/worlds-doorway-20261202.webp',import.meta.url));
  assert.equal(banner.subarray(0,4).toString(),'RIFF');assert.equal(banner.subarray(8,12).toString(),'WEBP');assert.ok(banner.length<1024*1024);
+});
+
+test('homepage stars stay still for idle pointer movement, then respond during actual globe spin',()=>{
+ const s=starScene({width:1200,height:800,home:true}),initial={...s.arcs[0]};
+ s.listeners.pointermove({clientX:620,clientY:400,pointerType:'mouse'});
+ for(let i=1;i<=20;i++)s.frame(i*33);assert.equal(s.arcs[0].x,initial.x);assert.equal(s.arcs[0].y,initial.y);
+ s.spin.energy=1;s.spin.phase=.3;s.spin.x=12;for(let i=21;i<=40;i++)s.frame(i*33);assert.ok(Math.abs(s.arcs[0].x-initial.x)>20);
 });

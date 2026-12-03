@@ -49,7 +49,7 @@
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
     const spin=window.OLACosmos?.scene?.(),home=!!document.querySelector('.portal-globe-door,#hero-world-jump'),skyClock=home?(spin?.phase||0)*1600:now;
-    const active = pointer.active && !motion.matches && fine.matches;
+    const active = pointer.active && !motion.matches && fine.matches && (!home || (spin?.energy||0)>.002);
     const parallaxX = active ? (pointer.x / width - .5) * 30 : 0;
     const parallaxY = active ? (pointer.y / height - .5) * 24 : 0;
     for (const star of stars) {
