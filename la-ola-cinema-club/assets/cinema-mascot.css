@@ -24,4 +24,4 @@
 @media(max-width:700px){.cinema-mascot-launch{bottom:calc(84px + env(safe-area-inset-bottom))}}
 
 .cinema-mascot-launch[data-dock=intro]{top:max(calc(.5rem + env(safe-area-inset-top)),var(--cinema-pip-intro-top,4.75rem));right:calc(.75rem + env(safe-area-inset-right));bottom:auto}
-@media(max-width:700px){.cinema-mascot-launch img{height:34px}}
+@media(max-width:700px){.cinema-mascot-launch img{height:42.5px}}
