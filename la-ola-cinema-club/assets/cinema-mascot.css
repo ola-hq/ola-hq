@@ -19,3 +19,6 @@
 .cinema-mascot-tickets h2{margin:0;font-size:1.2rem}
 .cinema-mascot-tickets p{margin:.35rem 0}
 .cinema-mascot-tickets a{display:block;width:fit-content;margin-top:.45rem;color:#f2cf91;text-decoration:underline}
+/* Keep every dock clear of the ocean control and the existing mobile bar. */
+.cinema-mascot-launch[data-dock=right]{right:calc(96px + env(safe-area-inset-right))}
+@media(max-width:700px){.cinema-mascot-launch{bottom:calc(84px + env(safe-area-inset-bottom))}}
