@@ -111,3 +111,10 @@
 .hq-stellar-event[data-kind=convergence] .stellar-copy{justify-content:flex-start;padding-top:63svh}
 .hq-stellar-event[data-kind=convergence] h2{font-size:clamp(36px,6vw,78px)}
 .hq-stellar-event[data-kind=convergence] .stellar-home{margin-top:16px;font-size:clamp(15px,2vw,22px)}
+
+/* The secret courier shares the resident vessel artwork at half its old scale.
+   Keep a separate 44px touch target so the tiny ship is still catchable. */
+.hq-orbit-courier{width:46px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center}
+.hq-orbit-courier img{width:46px;height:auto;aspect-ratio:3/1;object-fit:contain}
+.hq-cosmos-aurora{transform:scale(calc(1 + var(--cosmic-breath,0)*.045));opacity:calc(.35 + var(--cosmic-energy,0)*.25 + var(--cosmic-breath,0)*.2);transform-origin:50% 45%}
+@media(max-width:600px){.hq-orbit-courier{width:44px;height:44px}.hq-orbit-courier img{width:38px}}
