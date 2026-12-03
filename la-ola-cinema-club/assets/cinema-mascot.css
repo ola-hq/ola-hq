@@ -1,0 +1,21 @@
+.cinema-mascot-launch{position:fixed;z-index:25;bottom:calc(1.2rem + env(safe-area-inset-bottom));display:grid;place-items:center;width:54px;height:67px;padding:0;border:1px solid transparent;border-radius:18px;background:#0b1629de;cursor:pointer;box-shadow:0 5px 22px #0005;touch-action:manipulation}
+.cinema-mascot-launch[data-dock=left]{left:1rem}
+.cinema-mascot-launch[data-dock=middle]{left:calc(50% - 27px)}
+.cinema-mascot-launch[data-dock=right]{right:1rem}
+.cinema-mascot-launch img{display:block;width:auto;height:51px;object-fit:contain;pointer-events:none}
+.cinema-mascot-launch:hover,.cinema-mascot-launch:focus-visible{border-color:#f0cc87}
+.cinema-mascot-panel{box-sizing:border-box;width:min(440px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;margin:auto;padding:clamp(1rem,4vw,1.65rem);border:1px solid #7d6747;border-radius:20px;background:#101d32;color:#f8eddb;box-shadow:0 14px 70px #000a}
+.cinema-mascot-panel::backdrop{background:#071121a8}
+.cinema-mascot-panel h2{margin:.15rem 0 .7rem;line-height:1.18;font-size:clamp(1.3rem,5vw,1.8rem)}
+.cinema-mascot-panel h3{margin:.4rem 0;line-height:1.2}
+.cinema-mascot-panel p{margin:.4rem 0 .75rem}
+.cinema-mascot-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#efcc90}
+.cinema-mascot-choices,.cinema-mascot-footer{display:grid;gap:.55rem}
+.cinema-mascot-footer{display:flex;justify-content:flex-end;flex-wrap:wrap;margin-top:.8rem}
+.cinema-mascot-panel button,.cinema-mascot-panel a{display:flex;align-items:center;box-sizing:border-box;min-height:44px;padding:.55rem .8rem;border:1px solid #536177;border-radius:10px;background:#1c2a41;color:#fff4e2;text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.cinema-mascot-panel button[hidden],.cinema-mascot-tickets[hidden]{display:none}
+.cinema-mascot-panel button:hover,.cinema-mascot-panel a:hover{border-color:#efcc90}
+.cinema-mascot-tickets{margin:1.25rem 0;padding:1rem;border:1px solid #7d6747;border-radius:12px;background:#101d32;color:#f8eddb}
+.cinema-mascot-tickets h2{margin:0;font-size:1.2rem}
+.cinema-mascot-tickets p{margin:.35rem 0}
+.cinema-mascot-tickets a{display:block;width:fit-content;margin-top:.45rem;color:#f2cf91;text-decoration:underline}
