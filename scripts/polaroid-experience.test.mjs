@@ -58,3 +58,19 @@ test('higher-detail loader skips ordinary films, cancels stale imports and falls
 });
 
 test('opening a card or leaving cancels delayed inline playback before it can pause the room',async()=>{const {requestFilmPlay,cancelFilmPlay}=await import('../our-polaroid-project/film-play-request.js');let resolve,plays=0;const v={isConnected:true,play(){plays++;return Promise.resolve();}},ready=new Promise(r=>resolve=r);const pending=requestFilmPlay(v,ready);cancelFilmPlay(v);resolve();assert.equal(await pending,false);assert.equal(plays,0);assert.equal(await requestFilmPlay(v,Promise.resolve()),true);assert.equal(plays,1);});
+
+test('overlapping first film-room openers both await shared styles and only the latest opens',async()=>{
+ const source=readFileSync('our-polaroid-project/film-room.js','utf8');const open=source.split('\n').find(line=>line.startsWith('async function open(original,'));assert.ok(open);
+ const result=await vm.runInNewContext(`(async()=>{
+  let stylesReady=false,resolveStyles;const styleGate=new Promise(resolve=>resolveStyles=resolve),opens=[];
+  let opening=0,room,roomReady,disposed=false;const ROOT=new URL('https://example.test/our-polaroid-project/');
+  const identity=src=>new URL(src,ROOT).pathname,library=async()=>[{video:'https://example.test/film.mp4',src:'poster.jpg',title:'Film'}];
+  const cancelFilmPlay=()=>{},pauseFilmSource=()=>{},element=()=>({});const document={head:{append(){}},querySelector(){return null;}};
+  const stylesheetReady=()=>styleGate;class FilmCardRoom{constructor(){this.dialog={open:false};}destroy(){}openFilms(_items,_index,opener){opens.push({stylesReady,opener:opener.id});this.dialog.open=true;}}
+  const original={dataset:{filmSource:'https://example.test/film.mp4'},poster:'poster.jpg',currentTime:0,getAttribute(){return 'Film';},pause(){}};
+  ${open}
+  const first=open(original,{id:'old'});await Promise.resolve();const second=open(original,{id:'new'});await Promise.resolve();
+  const before=opens.length;stylesReady=true;resolveStyles();await Promise.all([first,second]);return {before,opens};
+ })()`,{URL});
+ assert.equal(result.before,0);assert.equal(result.opens.length,1);assert.equal(result.opens[0].stylesReady,true);assert.equal(result.opens[0].opener,'new');
+});
