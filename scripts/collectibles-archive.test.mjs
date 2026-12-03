@@ -72,11 +72,11 @@ test('changed public runtimes and catalog have exact current byte pins for earli
 
 test('reviewed image batches are discoverable and preserve the public1782record archive',async()=>{
  const items=JSON.parse(read('catalog.json')).items;
- const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,446);
- assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,416);
- const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 446 card-image references/);
+ const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,490);
+ assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,460);
+ const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 490 card-image references/);
  const html=await r.route('#explore?view=cards&has_image=1');
- assert.match(html,/446 card records/);
+ assert.match(html,/490 card records/);
  const design=await r.route('#explore?view=cards&image_verification=design_reference_not_owned_copy');assert.match(design,/Card design reference · different copy/);
  assert.doesNotMatch(html,/Licensed exact-card reference|Reviewed owner photograph/);
 });
@@ -205,10 +205,11 @@ test('SVG bitmap errors restore the same safe archive placeholder',()=>{
  assert.equal(removed,true);assert.match(fallback,/EXACT PHOTO AWAITING REVIEW/);assert.doesNotMatch(fallback,/assets\/cards|assets\/athletes/);
 });
 
-test('one withdrawn old association stays an unpictured unchanged record and is counted separately',()=>{
+test('the prior precautionary withdrawal remains held through the next image-only batch',()=>{
  const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json')),batch=policy.card_image_publication;
- assert.equal(batch.latest_batch_size,10);assert.equal(batch.previous_published_image_records,437);assert.equal(batch.record_count,446);assert.deepEqual(batch.latest_batch_withdrawn_public_ids,['COL-22F122F634E79F1D']);
+ assert.equal(batch.latest_batch_size,44);assert.equal(batch.previous_published_image_records,446);assert.equal(batch.record_count,490);assert.equal(batch.latest_batch_withdrawn_public_ids,undefined);
  const saliba=catalog.items.find(x=>x.public_id==='COL-22F122F634E79F1D');assert.equal(saliba.season,'2025-26');assert.equal(saliba.card_number,'113');assert.deepEqual(saliba.images,[]);
+ assert.equal(existsSync('collectibles/assets/cards/46622c8344658b9076c3460707f3f681d18c31a46fee3852dc76c4c625a5917a.jpg'),false);
  for(const ids of [['COL-22F122F634E79F1D','COL-22F122F634E79F1D'],['PRIVATE-OWNER-ID'],[catalog.items.find(x=>x.images.length).public_id]]){
   const copy=structuredClone(policy);copy.card_image_publication.latest_batch_withdrawn_public_ids=ids;assert.throws(()=>validatePublicCatalog(catalog,copy));
  }
