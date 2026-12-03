@@ -1,0 +1,2 @@
+import {qualifiedPool} from './discovery-data.js?v=20261202-105';
+export function availableJourneyOptions(films,answers,key,options){return options.map(([value,label])=>{const perspectives=key==='perspective'?[value]:answers.perspective?[answers.perspective]:['club','brain','heart'];const ids=new Set(perspectives.flatMap(p=>qualifiedPool(films,{...answers,[key]:value,perspective:p}).map(f=>f.id)));return{value,label,count:ids.size};}).filter(o=>o.count>0);}
