@@ -1,4 +1,12 @@
-# HQ homepage: deliberate spin and a fictional ocean world
+# HQ homepage: spin response and globe history
+
+## December 3 correction — latest owner direction
+
+Jonathan rejected the published fictional v8 globe and requested an undo, reporting that the spaceship and background barely moved during actual use. The active runtime returns to the original, unchanged `ola-hq-sculpted-globe-v7.glb`: its raised original logo artwork, solid sphere and floating marquee. The v8 model, builder and 4K still export remain historical work; they are not the selected public globe. A 4K still export establishes image resolution, not artistic acceptance or a changed dimension of the live model.
+
+Actual live browser input reproduced the weak response: two arrow-key turns changed decorative energy to .538 but shifted the resident ship less than one pixel. The corrective response gives the first real rotation a visible bounded energy envelope, a wider safe ship traverse, brighter turning stars with movement independent of hover, and a clearer aurora breath. Idle phase, quick settling, reduced motion, phone bounds, input/coasting, saved mileage, constellation thresholds and the secret courier schedule stay intact. Village-first WORLDS and all newer peer changes are preserved. Current publication and rendered acceptance remain separate in the corrective release receipt.
+
+## Historical December 2 candidate — v8 visual direction retired
 
 Jonathan requested space and ship movement responding to globe spinning, a cleaner logo-inspired 3D globe with imaginary geography, the small secret ship matching the larger vessel at about half its previous size, varied arrival locations, and WORLDS showing the full Village immediately. This candidate follows that latest direction; the official original logo and v7 model remain intact.
 
