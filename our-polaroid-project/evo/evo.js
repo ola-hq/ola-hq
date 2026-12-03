@@ -1,4 +1,4 @@
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=experience63';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=living64';
 import {filterPhotos,mediaURL} from './evo-model.js?v=curation59';
 const $=id=>document.getElementById(id),base=new URL('./',import.meta.url);
 let catalog,filtered=[],shown=96,viewer,viewerPromise,request=0,disposed=false;
@@ -34,5 +34,5 @@ $('wall').addEventListener('click',event=>{const button=event.target.closest('bu
 document.querySelector('.evo-filters').addEventListener('submit',event=>event.preventDefault());
 for(const id of ['moment','year'])$(id).addEventListener('change',apply);
 document.querySelector('.evo-filters').addEventListener('reset',event=>{event.preventDefault();for(const id of ['moment','year'])$(id).value='';apply();});
-try{const response=await fetch(new URL('collection.json?v=experience63',base));if(!response.ok)throw Error('Collection unavailable');catalog=await response.json();for(const moment of catalog.moments){const option=document.createElement('option');option.value=moment.id;option.textContent=moment.title;$('moment').append(option);}const params=new URLSearchParams(location.search);for(const id of ['moment','year'])$(id).value=params.get(id)||'';const wanted=catalog.photos.find(p=>p.id===photoId());if(wanted&&!$('moment').value)$('moment').value=wanted.moment;filtered=filterPhotos(catalog.photos,state());draw();if(wanted)open(wanted.id,null);}
+try{const response=await fetch(new URL('collection.json?v=living64',base));if(!response.ok)throw Error('Collection unavailable');catalog=await response.json();for(const moment of catalog.moments){const option=document.createElement('option');option.value=moment.id;option.textContent=moment.title;$('moment').append(option);}const params=new URLSearchParams(location.search);for(const id of ['moment','year'])$(id).value=params.get(id)||'';const wanted=catalog.photos.find(p=>p.id===photoId());if(wanted&&!$('moment').value)$('moment').value=wanted.moment;filtered=filterPhotos(catalog.photos,state());draw();if(wanted)open(wanted.id,null);}
 catch{$('total').textContent='The collection couldn’t load. Please check your connection and reload.';}
