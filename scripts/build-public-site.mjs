@@ -59,6 +59,7 @@ const waveCatalogSource=readFileSync(join(output,'assets/wave26/catalog.js'),'ut
 const waveCatalog=JSON.parse(waveCatalogSource.slice(waveCatalogSource.indexOf('{'),waveCatalogSource.lastIndexOf('};')+1));
 for(const path of new Set(waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail].filter(Boolean)))) if(!protectedPaths.includes(path)) protectedPaths.push(path);
 protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg','assets/shared/la-ola-reel-cursor-20261201.png');
+protectedPaths.push('assets/portals-20261124/worlds-doorway-20261202.webp');
 // The public beta has a fixed, reviewed runtime boundary; bind every file to this release.
 const worldsFiles=["assets/chill-gardens.webp", "assets/club-hq.webp", "assets/homeroom-hq.webp", "assets/light-lab-ui.webp", "assets/light-reference.webp", "assets/ola-hq-campus.webp", "assets/ola-village-map.webp", "assets/treehouse-room02-20261029-1000.webp", "assets/treehouse-room02-20261029-1672.webp", "assets/village-cinematic.webp", "club006.css", "club006.js", "dialog-keyboard.js", "index.html", "sound.js", "treehouse-presentation.css", "treehouse-presentation.js", "treehouse-retreat.css", "treehouse-retreat.js", "village-experience.css", "village-experience.js", "welcome-experience.css", "welcome-experience.js", "world-scenes.css", "world-scenes.js"];
 protectedPaths.push(...worldsFiles.map(path=>'worlds-beta/'+path));

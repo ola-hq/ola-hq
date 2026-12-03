@@ -45,6 +45,91 @@
     paint();
   }
   document.querySelectorAll('#mapShell .village-world-card').forEach(bindVillageCard);
+  // One scene, two control layouts: desktop presentation and a phone bottom sheet.
+  const map=$('mapShell'), directory=map.querySelector('.village-directory');
+  directory.id='villageDirectory';
+  const phone=matchMedia('(max-width: 800px)');
+  const dock=document.createElement('nav');
+  dock.className='village-dock';dock.setAttribute('aria-label','Village display controls');
+  dock.innerHTML='<button type="button" id="villageDirectoryToggle" aria-controls="villageDirectory" aria-expanded="false">Worlds &amp; controls</button><button type="button" id="villagePresent">Present scene</button><button type="button" id="villageDockStop">Stop All Sound</button>';
+  map.append(dock);
+  const close=document.createElement('button');close.type='button';close.className='village-directory-close';close.textContent='Close menu';directory.prepend(close);
+  const controls=map.querySelector('.village-controls'), heading=map.querySelector('.village-heading');
+  const controlsHome=controls.parentNode;
+  let presenting=false,menuOpen=false,menuTrigger=null,returnMenu=false;
+  const compact=()=>phone.matches||presenting;
+  function paintDirectory(){
+    const modal=compact()&&menuOpen;
+    directory.hidden=compact()&&!menuOpen;
+    directory.classList.toggle('is-sheet',compact());
+    directory.toggleAttribute('aria-modal',modal);
+    if(modal){directory.setAttribute('aria-modal','true');directory.setAttribute('role','dialog');}
+    else directory.removeAttribute('role');
+    directory.setAttribute('aria-label','Worlds and Village controls');
+    $('villageDirectoryToggle').setAttribute('aria-expanded',String(menuOpen));
+    close.hidden=!compact();
+    map.querySelector('.village-canvas').inert=modal;
+    heading.inert=modal;
+    document.querySelector('#app .top').inert=modal;
+    dock.inert=modal;
+    const footer=document.querySelector('#app .footer');if(footer)footer.inert=modal;
+    if(compact())directory.insertBefore(controls,directory.querySelector('.eyebrow'));
+    else controlsHome.append(controls);
+  }
+  function setMenu(open,restore=true){
+    if(open)menuTrigger=document.activeElement;
+    menuOpen=open;paintDirectory();
+    if(open)close.focus({preventScroll:true});
+    else if(restore&&menuTrigger?.getClientRects().length)menuTrigger.focus({preventScroll:true});
+  }
+  function setPresentation(on){
+    presenting=on;map.classList.toggle('is-presenting',on);
+    document.body.classList.toggle('village-presenting',on);
+    $('villagePresent').textContent=on?'Exit presentation':'Present scene';
+    menuOpen=false;paintDirectory();
+  }
+  $('villageDirectoryToggle').addEventListener('click',()=>setMenu(!menuOpen));
+  close.addEventListener('click',()=>setMenu(false));
+  $('villageDockStop').addEventListener('click',()=>$('mapStopAll').click());
+  $('villagePresent').addEventListener('click',()=>{
+    if(presenting){setPresentation(false);if(document.fullscreenElement===$('app'))document.exitFullscreen?.().catch(()=>{});}
+    else {setPresentation(true);$('app').requestFullscreen?.().catch(()=>{});}
+  });
+  // The existing global Full screen control uses the same scene-first layout in Village.
+  $('fullscreen').addEventListener('click',event=>{
+    if(map.hidden)return;event.stopImmediatePropagation();$('villagePresent').click();
+  },true);
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&presenting)setPresentation(false);});
+  document.addEventListener('keydown',event=>{
+    if(map.hidden||event.key!=='Escape'||event.defaultPrevented)return;
+    if(menuOpen){event.preventDefault();setMenu(false);}
+    else if(presenting){event.preventDefault();$('villagePresent').click();$('fullscreen').focus();}
+  });
+  document.addEventListener('click',event=>{
+    if(!map.hidden&&event.target.closest('#mapShell [data-enter],#mapShell [data-club-station]')&&presenting){
+      setPresentation(false);
+      // Club owns a sibling root outside #app, so release native fullscreen too.
+      if(document.fullscreenElement===$('app'))document.exitFullscreen?.().catch(()=>{});
+    }
+  },true);
+  directory.addEventListener('click',event=>{
+    if(event.target.closest('[data-enter],[data-club-station],[data-future],#villageOps')){
+      returnMenu=compact();if(menuOpen)setMenu(false,false);
+    }
+  },true);
+  phone.addEventListener('change',()=>{const focusInside=directory.contains(document.activeElement);menuOpen=false;paintDirectory();if(focusInside&&compact())$('villageDirectoryToggle').focus();});
+  new MutationObserver(()=>{
+    if(map.hidden){if(presenting)setPresentation(false);setMenu(false,false);}
+    else if(returnMenu){returnMenu=false;if(compact()){setMenu(true);menuTrigger=$('villageDirectoryToggle');}}
+  }).observe(map,{attributes:true,attributeFilter:['hidden']});
+  // The founding-story dialog does not change screens; restore its hidden sheet too.
+  new MutationObserver(()=>{
+    if($('olaMapDialog').hidden&&returnMenu&&!map.hidden&&compact()){
+      returnMenu=false;setMenu(true);menuTrigger=$('villageDirectoryToggle');
+      directory.querySelector('[data-future="plaza"]')?.focus({preventScroll:true});
+    }
+  }).observe($('olaMapDialog'),{attributes:true,attributeFilter:['hidden']});
+  paintDirectory();
   let lastTrigger=null,scrollPositions={};
   document.addEventListener('click',event=>{const trigger=event.target.closest('#mapShell button');if(trigger){lastTrigger=trigger;Object.entries(scenes).forEach(([name,el])=>scrollPositions[name]=el.scrollLeft);}},true);
   function restoreVillageContext(){if($('mapShell').hidden)return;requestAnimationFrame(()=>{Object.entries(scenes).forEach(([name,el])=>el.scrollLeft=scrollPositions[name]??(innerWidth<=800?Math.max(0,(el.scrollWidth-el.clientWidth)/2):0));const returnTarget=lastTrigger?.getClientRects().length?lastTrigger:lastTrigger?.closest('.village-world-card')?.querySelector('[data-village-expand]');if(returnTarget?.isConnected&&returnTarget.getClientRects().length)returnTarget.focus({preventScroll:true});});}
@@ -71,7 +156,7 @@
   renderProjects();
   $('olaProjectForm').addEventListener('submit',event=>{event.preventDefault();const name=$('olaProjectName').value.trim(),next=$('olaProjectNext').value.trim();if(!name||!next)return;projects.push({name,next,status:'Planned'});saveProjects();renderProjects();event.target.reset();$('olaProjectName').focus();});
   $('villageOps').addEventListener('click',()=>{opsTrigger=document.activeElement;ops.hidden=false;document.body.classList.add('ola-room-open');window.olaSound.stop();$('olaOpsClose').focus();});
-  function closeOps(){ops.hidden=true;document.body.classList.remove('ola-room-open');opsTrigger?.focus();}
+  function closeOps(){ops.hidden=true;document.body.classList.remove('ola-room-open');if(compact()){returnMenu=false;setMenu(true);menuTrigger=$('villageDirectoryToggle');}opsTrigger?.focus();}
   $('olaOpsClose').addEventListener('click',closeOps);document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!ops.hidden){event.preventDefault();closeOps();}});
   $('olaProjectExport').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({format:'OLA_HQ_LOCAL_PROJECTS_V1',projects},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ola-hq-project-desk.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 })();
