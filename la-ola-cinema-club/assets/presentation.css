@@ -16,3 +16,49 @@ body.cinema-home::before{background-position:center,calc(100% + 224.4px) -8px;ma
 .wheel-display .wheel-result{grid-template-columns:minmax(0,1fr)}body.cinema-home::before{mask-image:radial-gradient(ellipse 350px 220px at calc(100% - 90px) 80px,#000 28%,transparent 75%)}@media(max-width:700px){body.cinema-home::before{mask-image:radial-gradient(ellipse 170px 135px at calc(100% - 44px) 34px,#000 28%,transparent 70%)}}
 .activity-hub button[aria-pressed=true]{background:linear-gradient(145deg,#1c3548dd,#071526c9),url('surfaces/journal-foil-v106.webp') center/cover;color:var(--cream)}.activity-back{grid-column:1/-1;justify-self:start;display:block;min-height:44px;width:fit-content;padding:8px 0;margin:12px 0 0;border:0;background:none;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .latest-actions>a{display:block;text-align:center}
+
+/* Cinema109 — the complete moon scene, and matching glass only on requested panels. */
+body.cinema-home::before {
+  height: max(900px, 100svh);
+  background: linear-gradient(180deg, #0715240a 0%, #07152408 36%, #0b1629 100%), url('living-world/ocean-desktop.jpg') center top / cover no-repeat;
+  mask-image: none;
+  -webkit-mask-image: none;
+  z-index: -1;
+}
+body.cinema-home::after { display: none; }
+body.cinema-home .site-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+body.cinema-home .brand { justify-content: flex-start; }
+body.cinema-home .site-nav { justify-content: flex-end; }
+body.cinema-home .home-sky-window { height: 200px; }
+body.cinema-home .hero-world::before { display: none; }
+.club-wave .cinema-surface-panel,
+#scores.cinema-surface-panel,
+.club-wave .club-portrait.cinema-surface-panel {
+  box-sizing: border-box;
+  max-width: none;
+  padding: clamp(26px, 4vw, 52px);
+  border: 1px solid #9faec24d;
+  border-radius: 26px;
+  background: linear-gradient(120deg, #07152696, #07152642), url('surfaces/latest-glass-v106.webp') center / cover no-repeat;
+}
+.cinema-surface-panel .lead { max-width: 700px; }
+.club-wave .club-portrait.cinema-surface-panel { margin: 30px 0 40px; }
+.club-portrait.cinema-surface-panel img { width: min(100%, 460px); margin-inline: auto; }
+.about-card.cinema-surface-panel { padding: 34px; }
+#our-taste > .taste-intro { margin-bottom: 32px; }
+#our-taste > .taste-intro > :last-child { margin-bottom: 0; }
+#scores.cinema-surface-panel { margin-block: 30px; }
+.cinema-home .film-card.perfect-score { box-shadow: 0 0 0 1px #f9d88499, 0 0 28px #edbe535c; }
+.cinema-home .film-card.perfect-score .film-summary { background: transparent; }
+.film-card.perfect-score .score-chip { background: transparent; border: 0; box-shadow: none; color: #ffe4a5; }
+@media (max-width: 700px) {
+  body.cinema-home::before {
+    height: 1100px;
+    background: linear-gradient(180deg, #0715240a, #07152408 42%, #0b1629 100%), url('living-world/ocean-mobile.jpg') calc(50% + 54px) top / max(calc(100vw + 108px), 618.75px) auto no-repeat;
+  }
+  body.cinema-home .site-header { justify-content: center; }
+  body.cinema-home .home-sky-window { height: 300px; }
+  .cinema-surface-panel,
+  .club-wave .club-portrait.cinema-surface-panel { padding: 26px 20px; border-radius: 20px; }
+  .about-card.cinema-surface-panel { padding: 24px; }
+}
