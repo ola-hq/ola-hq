@@ -1,7 +1,7 @@
 import {chooseAlbum,filterFilms,filmKindLabel} from './library.js?v=wave26-refinement-20261201';
 import {initTrackEngagement} from './engagement.js?v=wave26-refinement-20261201';
-import {catalog} from './catalog.js?v=wave26-refinement-20261201';
-import {soundtrack as session} from './audio-session.js?v=wave26-refinement-20261201';
+import {catalog} from './catalog.js?v=wave26-song-art-20261202';
+import {soundtrack as session} from './audio-session.js?v=wave26-song-art-20261202';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
@@ -16,7 +16,11 @@ const albums=catalog.albums,albumById=new Map(albums.map(a=>[a.id,a]));
 const albumQueue=a=>a.trackEntries.map(e=>e.recordingId).filter(id=>trackById.has(id));
 const presetAlbums=catalog.presets.map(id=>albumById.get(id));
 let activeQueue=[...allIds];
-const noteMarkup=t=>`<details class="song-notes"><summary>${esc(t.title)}</summary><div class="song-note-body">${t.about?`<p>${esc(t.about)}</p>`:''}${t.lyrics?`<h4>${t.lyricsExcerpt?'Lyrics excerpt':'Lyrics'}</h4><p class="song-lyrics">${esc(t.lyrics)}</p>`:''}<p class="recording-origin">${t.variant?esc(t.variant)+' · ':''}${t.sourceFormat==='WAV'?'From the saved WAV master.':'Saved recording.'}${t.lyrics?' Lyrics from the original Suno song page.':''}</p>${t.sourceUrl?`<a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener" data-external-listen>Original song on Suno</a>`:''}${t.filmId?`<button type="button" class="watch-film" data-film="${esc(t.filmId)}">Watch visualizer</button>`:''}</div></details>`;
+const songCover=t=>t.songArt||t.cover;
+const songThumb=t=>`<img class="song-thumb" data-fallback-src="${esc(t.cover)}" src="${esc(t.songThumbnail||songCover(t))}" width="48" height="48" alt="" loading="lazy" decoding="async">`;
+const noteMarkup=t=>`<details class="song-notes"><summary>${songThumb(t)}<span class="song-note-title">${esc(t.title)}</span></summary><div class="song-note-body">${t.about?`<p>${esc(t.about)}</p>`:''}${t.lyrics?`<h4>${t.lyricsExcerpt?'Lyrics excerpt':'Lyrics'}</h4><p class="song-lyrics">${esc(t.lyrics)}</p>`:''}<p class="recording-origin">${t.variant?esc(t.variant)+' · ':''}${t.sourceFormat==='WAV'?'From the saved WAV master.':'Saved recording.'}${t.lyrics?' Lyrics from the original Suno song page.':''}</p>${t.sourceUrl?`<a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener" data-external-listen>Original song on Suno</a>`:''}${t.filmId?`<button type="button" class="watch-film" data-film="${esc(t.filmId)}">Watch visualizer</button>`:''}</div></details>`;
+// A failed new image falls back once to its existing album artwork.
+document.addEventListener('error',event=>{const image=event.target;if(image?.tagName!=='IMG'||!image.dataset.fallbackSrc)return;const fallback=image.dataset.fallbackSrc;if(image.getAttribute('src')!==fallback){image.dataset.failedArt=image.getAttribute('src');image.src=fallback;}},true);
 const normal=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
 const label=t=>t.title+(t.variant?' · '+t.variant:'');
 let albumId=null,queueLabel='All songs',started=false,uiReady=false;
@@ -150,7 +154,7 @@ function renderSongs(){
 search.addEventListener('input',renderSongs);collection.addEventListener('change',renderSongs);renderSongs();
 const showCuts=t=>catalog.tracks.filter(c=>isShowAudio(c)&&normal(c.title)===normal(t.title)).sort((a,b)=>Number(b.id===t.recordingId)-Number(a.id===t.recordingId));
 const showQueue=catalog.showAudio.flatMap(t=>showCuts(t).map(c=>c.id));
-$('showGrid').innerHTML=catalog.showAudio.map(t=>{const primary=trackById.get(t.recordingId),alternates=showCuts(t).filter(c=>c.id!==t.recordingId);return `<article class="show-card"><div class="show-copy"><h3>${esc(t.title)}</h3>${primary?.variant?`<p class="show-cut">${esc(primary.variant)}</p>`:''}${alternates.length?`<details class="show-cuts"><summary>${alternates.length} alternate cut</summary>${alternates.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-show-audio aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>${engagement.markup(c.id)}`).join('')}</details>`:''}</div><div class="show-action">${primary?`<span class="show-time">${clock(primary.duration)}</span><button type="button" data-play="${primary.id}" data-show-audio aria-label="Play ${esc(label(primary))}">${deviceIcon('play')}</button>`:'<span class="audio-needed">Recording to add</span>'}</div>${primary?engagement.markup(primary.id):''}</article>`;}).join('');
+$('showGrid').innerHTML=catalog.showAudio.map(t=>{const primary=trackById.get(t.recordingId),alternates=showCuts(t).filter(c=>c.id!==t.recordingId);return `<article class="show-card"><div class="show-copy">${primary?songThumb(primary):''}<h3>${esc(t.title)}</h3>${primary?.variant?`<p class="show-cut">${esc(primary.variant)}</p>`:''}${alternates.length?`<details class="show-cuts"><summary>${alternates.length} alternate cut</summary>${alternates.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-show-audio aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>${engagement.markup(c.id)}`).join('')}</details>`:''}</div><div class="show-action">${primary?`<span class="show-time">${clock(primary.duration)}</span><button type="button" data-play="${primary.id}" data-show-audio aria-label="Play ${esc(label(primary))}">${deviceIcon('play')}</button>`:'<span class="audio-needed">Recording to add</span>'}</div>${primary?engagement.markup(primary.id):''}</article>`;}).join('');
 const filmsById=new Map(catalog.films.map(f=>[f.id,f]));
 for(const row of catalog.showAudio){const film=filmsById.get(row.filmId);if(!film)continue;const card=[...$('showGrid').children].find(card=>card.querySelector('h3')?.textContent===row.title);card.insertAdjacentHTML('beforeend',`<div class="show-visual"><button type="button" class="watch-film" data-film="${film.id}"><img src="${film.poster}" alt="" loading="lazy"><span>Watch the finished intro</span></button></div>`);}
 const vaultSearch=$('visualSearch'),vaultKind=$('visualKind');
@@ -175,7 +179,7 @@ filmVideo.addEventListener('error',()=>{if(filmDialog.open){filmDialog.dataset.s
 function watchFilm(id){const f=filmsById.get(id);if(!f)return;const load=++filmLoad;session.pause();$('film-title').textContent=f.title;filmVideo.src=f.src;filmVideo.poster=f.poster;filmVideo.loop=!!f.silent;filmDescription=f.silent?'A silent visual loop from the show.':'The original finished visualizer cut, with its own audio.';filmDialog.dataset.state='loading';$('film-status').textContent='Loading '+f.title+'…';filmDialog.showModal();filmVideo.play().catch(()=>{if(load===filmLoad&&filmDialog.open){filmDialog.dataset.state='paused';$('film-status').textContent='Press Play in the video controls to begin.';}});}
 
 const versions=songTracks.filter(t=>t.variant&&normal(t.title)!=='pictureportal');
-$('versionGrid').innerHTML=versions.map(t=>`<div class="version-family"><b>${esc(t.title)}</b><span>${esc(t.variant)}</span><button type="button" data-play="${t.id}" aria-label="Play ${esc(label(t))}">Play cut</button></div>`).join('')+`<p class="version-note">Different cuts are kept separate; no version is silently promoted to a final master.</p>`;
+$('versionGrid').innerHTML=versions.map(t=>`<div class="version-family">${songThumb(t)}<b>${esc(t.title)}</b><span>${esc(t.variant)}</span><button type="button" data-play="${t.id}" aria-label="Play ${esc(label(t))}">Play cut</button></div>`).join('')+`<p class="version-note">Different cuts are kept separate; no version is silently promoted to a final master.</p>`;
 
 document.addEventListener('click',e=>{
  const film=e.target.closest('button[data-film]');if(film)watchFilm(film.dataset.film);
@@ -208,8 +212,8 @@ function update(s){
  const message=s.error?'Tap Play to retry':s.interrupted?'Interrupted · tap Play':s.pendingSeek?'Seeking…':s.waiting?'Loading…':s.playing?'Playing':'Ready when you are';
  const activeEngagement=$('deck-track-engagement');if(activeEngagement.dataset.track!==t.id){activeEngagement.dataset.track=t.id;activeEngagement.innerHTML=engagement.markup(t.id);engagement.mount();}
  $('track-title').textContent=label(t);$('track-counter').textContent=queueLabel==='All songs'?queueLabel+' · '+t.collection:queueLabel;$('audio-state').textContent=message;
- const queueAlbum=albums.find(a=>a.title===queueLabel),cover=queueAlbum?.art||t.cover,coverTitle=queueAlbum?.title||t.collection;
- for(const id of ['track-cover','face-cover']){const image=$(id);if(image.getAttribute('src')!==cover)image.src=cover;image.alt=coverTitle+' artwork';}
+ const cover=songCover(t),coverTitle=t.songArt?t.title:t.collection;
+ for(const id of ['track-cover','face-cover']){const image=$(id);const target=image.dataset.failedArt===cover?t.cover:cover;image.dataset.fallbackSrc=t.cover;if(image.getAttribute('src')!==target)image.src=target;image.alt=coverTitle+' artwork';}
  $('face-title').textContent=label(t);$('face-state').textContent=message;$('face-time').textContent=clock(s.displayTime)+' / '+clock(s.duration);
  if(!scrubbing)seek.value=s.duration?s.displayTime/s.duration*100:0;seek.disabled=!s.seekable;seek.setAttribute('aria-valuetext',clock(s.displayTime)+' of '+clock(s.duration));
  $('elapsed').textContent=clock(s.displayTime);$('duration').textContent=clock(s.duration);$('volume').value=s.volume;$('volume-value').textContent=Math.round(s.volume*100)+'%';

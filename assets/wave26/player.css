@@ -124,3 +124,16 @@ body:has(.wave26-dock:not([hidden])){padding-bottom:90px}.wave26-deck button:foc
 @media(max-width:620px){.visual-grid{grid-template-columns:1fr;gap:20px}.vault-entrance{padding:18px;gap:16px}.vault-entrance>*{flex-basis:100%}.visual-tools{padding:18px;gap:16px}.visual-tools>label{flex:1 1 100%}.visual-intro{padding:18px}}
 
 @media(max-width:380px){.album-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.album-presets button{min-height:104px}}
+
+/* Song artwork is decorative beside the existing, keyboard-accessible title disclosure. */
+.song-thumb{display:block;width:48px;height:48px;object-fit:contain;background:#f7edda;border:1px solid #13395c33;border-radius:6px;flex:none}
+.song-notes>summary{display:grid;grid-template-columns:48px minmax(0,1fr) 12px;align-items:center;gap:10px;list-style:none;padding:8px 0;min-height:64px}
+.song-notes>summary::-webkit-details-marker{display:none}.song-notes>summary::after{content:'';display:block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);color:#526776}.song-notes[open]>summary::after{transform:rotate(225deg)}.song-note-title{min-width:0;overflow-wrap:anywhere}
+#showGrid .show-copy>.song-thumb{float:left;margin:0 12px 8px 0}#showGrid .show-copy>.song-thumb~.show-cuts{clear:both}
+.version-family>.song-thumb{float:left;margin:0 10px 8px 0}.version-family>button{clear:both}.version-family{display:flow-root}
+@media(max-width:620px){.songbook .song-action{flex-direction:column;gap:0}.song-notes>summary{gap:8px;grid-template-columns:44px minmax(0,1fr) 10px}.song-thumb{width:44px;height:44px}.songbook .song:before{padding-top:22px}.playable-tracklist .num{padding-top:24px}.playable-tracklist li>button{margin-top:12px}}
+
+.song-notes .song-thumb,#showGrid .song-thumb,.version-family .song-thumb{width:48px;height:48px;aspect-ratio:auto;object-fit:contain;border:1px solid #13395c33;box-shadow:none}
+@media(max-width:620px){.song-notes .song-thumb,#showGrid .song-thumb,.version-family .song-thumb{width:44px;height:44px}}
+
+.wave26-deck #track-cover,.wave26-deck #face-cover{object-fit:contain;background:#f7edda}
