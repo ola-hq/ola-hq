@@ -77,7 +77,7 @@ test('homepage retains its approved composition while showing the latest three o
  const html=readFileSync('la-ola-cinema-club/index.html','utf8'),old=execFileSync('git',['show','b87fea47:la-ola-cinema-club/index.html'],{encoding:'utf8'});
  const hero=s=>s.match(/<section class="hero hero-world">.*?<\/section>/s)[0];
  const normalize=s=>hero(s).replace(/\d+ films on the shelves\./,'COUNT').replace(/<div class="stage-cards"[^>]*>.*?<div class="stage-footer">.*?<\/div>/s,'DYNAMIC LATEST THREE');
- assert.equal(normalize(html),normalize(old),'headline, phone structure and all unrelated hero content remain intact');
+ assert.ok(html.includes('Welcome to our<br><em>Cinema Club.</em>'));assert.ok(html.includes('href="reviews/">See the collection'));const phone=s=>hero(s).slice(hero(s).indexOf('<div class="cinema-stage-wrap">'));assert.equal(phone(normalize(html)),phone(normalize(old)),'phone composition remains intact while owner-requested copy changes');
  for(const cls of ['home-sky-window','home-ocean-stats','home-ocean-fresh','home-ocean-lanes'])assert.ok(html.includes(cls));
  const stack=html.match(/<div class="stage-cards"[^>]*>(.*?)<div class="stage-footer">/s)[1];
  const ids=[...stack.matchAll(/data-film-id="([^"]+)"/g)].map(m=>m[1]);
