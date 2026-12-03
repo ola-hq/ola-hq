@@ -142,7 +142,7 @@ test('reduced motion skips the long forward flourish',async()=>{
 });
 test('contact sheet uses resolved collection artwork and preserves full review destinations',()=>{
  const source=readFileSync('la-ola-cinema-club/assets/contact-sheet.js','utf8');assert.match(source,/club-collection/);assert.match(source,/new CinemaCardViewer/);assert.match(source,/details=1#review-details/);assert.match(source,/touchmove.*passive:true/);assert.match(source,/im.loading='lazy'/);assert.doesNotMatch(source,/canva.com|innerHTML|preventDefault\(\).*touchmove/);
- const intro=readFileSync('la-ola-cinema-club/assets/living-world.js','utf8');assert.match(intro,/entrance-ribbon.svg/);assert.match(intro,/la-ola-emblem-v2.webp/);assert.match(intro,/setTimeout\(finish,3200\)/);
+ const intro=readFileSync('la-ola-cinema-club/assets/living-world.js','utf8');assert.doesNotMatch(intro,/entrance-ribbon.svg/);assert.match(intro,/la-ola-emblem-v2.webp/);assert.match(intro,/setTimeout\(finish,3200\)/);
 });
 
 test('opening a sound-enabled card warms the recording before its first navigation',()=>{

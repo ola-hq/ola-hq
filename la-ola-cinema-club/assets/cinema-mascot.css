@@ -1,8 +1,8 @@
-.cinema-mascot-launch{position:fixed;z-index:25;bottom:calc(1.2rem + env(safe-area-inset-bottom));display:grid;place-items:center;width:54px;height:67px;padding:0;border:1px solid transparent;border-radius:18px;background:#0b1629de;cursor:pointer;box-shadow:0 5px 22px #0005;touch-action:manipulation}
+.cinema-mascot-launch{position:fixed;z-index:25;bottom:calc(1.2rem + env(safe-area-inset-bottom));display:grid;place-items:center;width:46px;height:50px;padding:0;border:1px solid transparent;border-radius:13px;background:#0b1629bf;cursor:pointer;box-shadow:0 5px 22px #0005;touch-action:manipulation}
 .cinema-mascot-launch[data-dock=left]{left:1rem}
-.cinema-mascot-launch[data-dock=middle]{left:calc(50% - 27px)}
+.cinema-mascot-launch[data-dock=middle]{left:calc(50% - 23px)}
 .cinema-mascot-launch[data-dock=right]{right:1rem}
-.cinema-mascot-launch img{display:block;width:auto;height:51px;object-fit:contain;pointer-events:none}
+.cinema-mascot-launch img{display:block;width:auto;height:37px;object-fit:contain;pointer-events:none}
 .cinema-mascot-launch:hover,.cinema-mascot-launch:focus-visible{border-color:#f0cc87}
 .cinema-mascot-panel{box-sizing:border-box;width:min(440px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;margin:auto;padding:clamp(1rem,4vw,1.65rem);border:1px solid #7d6747;border-radius:20px;background:#101d32;color:#f8eddb;box-shadow:0 14px 70px #000a}
 .cinema-mascot-panel::backdrop{background:#071121a8}
@@ -22,3 +22,6 @@
 /* Keep every dock clear of the ocean control and the existing mobile bar. */
 .cinema-mascot-launch[data-dock=right]{right:calc(96px + env(safe-area-inset-right))}
 @media(max-width:700px){.cinema-mascot-launch{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+.cinema-mascot-launch[data-dock=intro]{top:max(calc(.5rem + env(safe-area-inset-top)),var(--cinema-pip-intro-top,4.75rem));right:calc(.75rem + env(safe-area-inset-right));bottom:auto}
+@media(max-width:700px){.cinema-mascot-launch img{height:42.5px}}
