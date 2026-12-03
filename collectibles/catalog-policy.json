@@ -2,7 +2,7 @@
   "schema": "ola-public-catalog-policy-v1",
   "publication_scope": "Owner requested the collection public and financial details private on2026-11-29.",
   "record_count": 1782,
-  "catalog_sha256": "617d423ae84795cc44143041a9ccf20d1544161f67e42a11e4c15a3813160e8f",
+  "catalog_sha256": "ed649fafa4aaa9e96670945d67c3fc88235d894a8267412e2f6007a26c5f74b7",
   "item_fields": [
     "athlete_portrait",
     "attribute_states",
@@ -68,9 +68,9 @@
   "images": "Existing rights-checked athlete portraits remain separate. Owner-authorized card-design reference display: outside copies, not owned-copy, finish, serial or condition certification. Third-party reuse license is not established; no license claim is made for these card references.",
   "athlete_portrait_assets": 124,
   "card_image_publication": {
-    "batch": "2026-12-02-009",
-    "record_count": 503,
-    "unique_assets": 471,
+    "batch": "2026-12-02-010",
+    "record_count": 603,
+    "unique_assets": 525,
     "source_type": "reviewed_references",
     "third_party_license": "not_established",
     "display_authorization": "Owner requested existing recovered images published in100-record batches on2026-12-01.",
@@ -2858,10 +2858,510 @@
         "url": "assets/cards/1b558873639be4532c764ed2f9368e8f557c6d749bcb2539f94ea2255126e815.jpg",
         "sha256": "1b558873639be4532c764ed2f9368e8f557c6d749bcb2539f94ea2255126e815",
         "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-BCC400E1D2DFA635",
+        "url": "assets/cards/f6666fd2adce326a623f51f928dce7c1f28f3b622f7074231515faab706005b3.jpg",
+        "sha256": "f6666fd2adce326a623f51f928dce7c1f28f3b622f7074231515faab706005b3"
+      },
+      {
+        "public_id": "COL-E0428722EBE82878",
+        "url": "assets/cards/034f7170983836dae6016699234f2a842323b1ba99d484aa9251f8116b44d250.jpg",
+        "sha256": "034f7170983836dae6016699234f2a842323b1ba99d484aa9251f8116b44d250"
+      },
+      {
+        "public_id": "COL-5FBCA7985F348B04",
+        "url": "assets/cards/034f7170983836dae6016699234f2a842323b1ba99d484aa9251f8116b44d250.jpg",
+        "sha256": "034f7170983836dae6016699234f2a842323b1ba99d484aa9251f8116b44d250"
+      },
+      {
+        "public_id": "COL-8D1987F4BC68FC47",
+        "url": "assets/cards/034f7170983836dae6016699234f2a842323b1ba99d484aa9251f8116b44d250.jpg",
+        "sha256": "034f7170983836dae6016699234f2a842323b1ba99d484aa9251f8116b44d250"
+      },
+      {
+        "public_id": "COL-72E5F68F056EDC6F",
+        "url": "assets/cards/db74cc785ad05f05982be08325ed59d28302241a96db5ff9ae44214728fdc2ad.jpg",
+        "sha256": "db74cc785ad05f05982be08325ed59d28302241a96db5ff9ae44214728fdc2ad"
+      },
+      {
+        "public_id": "COL-6C61EBED4C58D34F",
+        "url": "assets/cards/db74cc785ad05f05982be08325ed59d28302241a96db5ff9ae44214728fdc2ad.jpg",
+        "sha256": "db74cc785ad05f05982be08325ed59d28302241a96db5ff9ae44214728fdc2ad"
+      },
+      {
+        "public_id": "COL-3A6DDCEFE5349906",
+        "url": "assets/cards/48a3ef819a2af50e70413ed58bc6dff61c8608d9a822a22fe86388d4f54b926e.jpg",
+        "sha256": "48a3ef819a2af50e70413ed58bc6dff61c8608d9a822a22fe86388d4f54b926e"
+      },
+      {
+        "public_id": "COL-3EC007900014A82B",
+        "url": "assets/cards/48a3ef819a2af50e70413ed58bc6dff61c8608d9a822a22fe86388d4f54b926e.jpg",
+        "sha256": "48a3ef819a2af50e70413ed58bc6dff61c8608d9a822a22fe86388d4f54b926e"
+      },
+      {
+        "public_id": "COL-BFBA2CE56D8EEE6D",
+        "url": "assets/cards/b905dc064ebe2aa32c294fe65e996e773f905ea982064e3a63641e9c52f410a9.jpg",
+        "sha256": "b905dc064ebe2aa32c294fe65e996e773f905ea982064e3a63641e9c52f410a9"
+      },
+      {
+        "public_id": "COL-8B81C983B18C794C",
+        "url": "assets/cards/b905dc064ebe2aa32c294fe65e996e773f905ea982064e3a63641e9c52f410a9.jpg",
+        "sha256": "b905dc064ebe2aa32c294fe65e996e773f905ea982064e3a63641e9c52f410a9"
+      },
+      {
+        "public_id": "COL-5719A8A0802DD265",
+        "url": "assets/cards/b905dc064ebe2aa32c294fe65e996e773f905ea982064e3a63641e9c52f410a9.jpg",
+        "sha256": "b905dc064ebe2aa32c294fe65e996e773f905ea982064e3a63641e9c52f410a9"
+      },
+      {
+        "public_id": "COL-52DD0A0DE71D4796",
+        "url": "assets/cards/5e120e466bed4de3abf171e8ed0196c0c1fbbfb08d77b08865579985c97bf352.jpg",
+        "sha256": "5e120e466bed4de3abf171e8ed0196c0c1fbbfb08d77b08865579985c97bf352"
+      },
+      {
+        "public_id": "COL-14E2606B271156B4",
+        "url": "assets/cards/5d72fa9324d0a81bdc82b127f3bd1361ea8d7a107a5a2795c50f5a43ae01d183.jpg",
+        "sha256": "5d72fa9324d0a81bdc82b127f3bd1361ea8d7a107a5a2795c50f5a43ae01d183"
+      },
+      {
+        "public_id": "COL-D9E2EC46D4927863",
+        "url": "assets/cards/5d72fa9324d0a81bdc82b127f3bd1361ea8d7a107a5a2795c50f5a43ae01d183.jpg",
+        "sha256": "5d72fa9324d0a81bdc82b127f3bd1361ea8d7a107a5a2795c50f5a43ae01d183"
+      },
+      {
+        "public_id": "COL-F153C3DA5DE237D1",
+        "url": "assets/cards/b7a372a04c39711f1c186beb2fda8117604e06018e7c09da788a7de19b34b00f.jpg",
+        "sha256": "b7a372a04c39711f1c186beb2fda8117604e06018e7c09da788a7de19b34b00f"
+      },
+      {
+        "public_id": "COL-85C0DB69FDBA1605",
+        "url": "assets/cards/b7a372a04c39711f1c186beb2fda8117604e06018e7c09da788a7de19b34b00f.jpg",
+        "sha256": "b7a372a04c39711f1c186beb2fda8117604e06018e7c09da788a7de19b34b00f"
+      },
+      {
+        "public_id": "COL-B45FA3262D8A5295",
+        "url": "assets/cards/380e4e4fd363f65c3df4e300c0c881f463348d2e6f208e7956cc9451fcd67d91.jpg",
+        "sha256": "380e4e4fd363f65c3df4e300c0c881f463348d2e6f208e7956cc9451fcd67d91"
+      },
+      {
+        "public_id": "COL-A15603A6769F57BB",
+        "url": "assets/cards/b9c74cd583edec292ebdf133e98682c82f6a4ba4de55980e0e9139c1203e23c6.jpg",
+        "sha256": "b9c74cd583edec292ebdf133e98682c82f6a4ba4de55980e0e9139c1203e23c6"
+      },
+      {
+        "public_id": "COL-EB3DA2EFCD812E0F",
+        "url": "assets/cards/b9c74cd583edec292ebdf133e98682c82f6a4ba4de55980e0e9139c1203e23c6.jpg",
+        "sha256": "b9c74cd583edec292ebdf133e98682c82f6a4ba4de55980e0e9139c1203e23c6"
+      },
+      {
+        "public_id": "COL-8BAC8EC53BF19F32",
+        "url": "assets/cards/13fc5a6d1153bb9cc9b9ed8eb33965c5a2c9ba695bae1ce64281345872ae7ca8.jpg",
+        "sha256": "13fc5a6d1153bb9cc9b9ed8eb33965c5a2c9ba695bae1ce64281345872ae7ca8"
+      },
+      {
+        "public_id": "COL-4E9D898EC4365FF4",
+        "url": "assets/cards/a0796c0be0292a2fbdee6d6aac3e9063a15e04d0340e0e4caeae0b7757c99552.jpg",
+        "sha256": "a0796c0be0292a2fbdee6d6aac3e9063a15e04d0340e0e4caeae0b7757c99552"
+      },
+      {
+        "public_id": "COL-E79810199FACCBA6",
+        "url": "assets/cards/a0796c0be0292a2fbdee6d6aac3e9063a15e04d0340e0e4caeae0b7757c99552.jpg",
+        "sha256": "a0796c0be0292a2fbdee6d6aac3e9063a15e04d0340e0e4caeae0b7757c99552"
+      },
+      {
+        "public_id": "COL-35476073E1B07B58",
+        "url": "assets/cards/43e1cd3f977c5c6b4c216b68db60a458d0737a19a6b9d506bf7a9aad3f376b39.jpg",
+        "sha256": "43e1cd3f977c5c6b4c216b68db60a458d0737a19a6b9d506bf7a9aad3f376b39"
+      },
+      {
+        "public_id": "COL-AFEEFFD606EB2E67",
+        "url": "assets/cards/43e1cd3f977c5c6b4c216b68db60a458d0737a19a6b9d506bf7a9aad3f376b39.jpg",
+        "sha256": "43e1cd3f977c5c6b4c216b68db60a458d0737a19a6b9d506bf7a9aad3f376b39"
+      },
+      {
+        "public_id": "COL-7C78935F525ED1D9",
+        "url": "assets/cards/3bb0430c8148e94cb81badc0016d55f7f728cf1b7cc819de734c0a2a4416ae12.jpg",
+        "sha256": "3bb0430c8148e94cb81badc0016d55f7f728cf1b7cc819de734c0a2a4416ae12"
+      },
+      {
+        "public_id": "COL-0449359D0CAE456F",
+        "url": "assets/cards/866445eeaeaba253b7f9d53065aede60d299ba322305684cdc3db49458aa44a2.jpg",
+        "sha256": "866445eeaeaba253b7f9d53065aede60d299ba322305684cdc3db49458aa44a2"
+      },
+      {
+        "public_id": "COL-CC324311E311853A",
+        "url": "assets/cards/f725ce467e67eb831525cf30369a79f553ac3184286797955edc65aa75257a5c.jpg",
+        "sha256": "f725ce467e67eb831525cf30369a79f553ac3184286797955edc65aa75257a5c"
+      },
+      {
+        "public_id": "COL-E0E691F290BD8840",
+        "url": "assets/cards/5cbe4f62399ebeced4b52bb5ced3fcbd9c32ae5d25c7fac5f41bdc5aa1cad92a.jpg",
+        "sha256": "5cbe4f62399ebeced4b52bb5ced3fcbd9c32ae5d25c7fac5f41bdc5aa1cad92a"
+      },
+      {
+        "public_id": "COL-5E2FCD6D5D8BA335",
+        "url": "assets/cards/36865b568d22a5d29d96846369e21eed4d940f68604b08412710d4391a8e7a70.jpg",
+        "sha256": "36865b568d22a5d29d96846369e21eed4d940f68604b08412710d4391a8e7a70"
+      },
+      {
+        "public_id": "COL-0977EE1937FBB786",
+        "url": "assets/cards/af4f5235a1bd46c63242493e7c324bc77ea4a2ed9be61831216848f7c867952f.jpg",
+        "sha256": "af4f5235a1bd46c63242493e7c324bc77ea4a2ed9be61831216848f7c867952f"
+      },
+      {
+        "public_id": "COL-765193D140538E0D",
+        "url": "assets/cards/49564021f471abc15744b46679d0c7ce34023a29b67197ccf621d09fb7c1c426.jpg",
+        "sha256": "49564021f471abc15744b46679d0c7ce34023a29b67197ccf621d09fb7c1c426"
+      },
+      {
+        "public_id": "COL-69BB5C72F6F65D1A",
+        "url": "assets/cards/4eb58324bb6adf75dc434607ed55a921fe4050def52e90f35ffbe10e86b43200.jpg",
+        "sha256": "4eb58324bb6adf75dc434607ed55a921fe4050def52e90f35ffbe10e86b43200"
+      },
+      {
+        "public_id": "COL-CFC75671B889C455",
+        "url": "assets/cards/5f4b653f754c388fd93ae72aec95779b653dc77c5d57dba303d987182bc78a4f.jpg",
+        "sha256": "5f4b653f754c388fd93ae72aec95779b653dc77c5d57dba303d987182bc78a4f"
+      },
+      {
+        "public_id": "COL-2DD76300F993093A",
+        "url": "assets/cards/52a2ac6be63fc99a951b16185d75d2558597cef8c0389e694e49314c4cd19cbb.jpg",
+        "sha256": "52a2ac6be63fc99a951b16185d75d2558597cef8c0389e694e49314c4cd19cbb"
+      },
+      {
+        "public_id": "COL-4E11FB8139CF094D",
+        "url": "assets/cards/7e863031ad8e38a6308eea7309daf6ef235c4ef07afbf2f5e105edc01c2ce346.jpg",
+        "sha256": "7e863031ad8e38a6308eea7309daf6ef235c4ef07afbf2f5e105edc01c2ce346"
+      },
+      {
+        "public_id": "COL-845C77474CA044C4",
+        "url": "assets/cards/56a88c0f381faa9d8bb13690bcedc3d412ee45d0f018a2c0904f3b77a88bde40.jpg",
+        "sha256": "56a88c0f381faa9d8bb13690bcedc3d412ee45d0f018a2c0904f3b77a88bde40"
+      },
+      {
+        "public_id": "COL-9CE1FA1ADBFF6C16",
+        "url": "assets/cards/fe4579475cddeb6a236c4de12d547b206de623b51680d7724aa95cc7d9c4b44a.jpg",
+        "sha256": "fe4579475cddeb6a236c4de12d547b206de623b51680d7724aa95cc7d9c4b44a"
+      },
+      {
+        "public_id": "COL-2ACAEBDA3F507BDB",
+        "url": "assets/cards/90602492793f144c1298d0d322af6729cc17d35a6f2faceb05a8eac3c61d62a7.jpg",
+        "sha256": "90602492793f144c1298d0d322af6729cc17d35a6f2faceb05a8eac3c61d62a7"
+      },
+      {
+        "public_id": "COL-2A4C955B1F3BBC53",
+        "url": "assets/cards/90602492793f144c1298d0d322af6729cc17d35a6f2faceb05a8eac3c61d62a7.jpg",
+        "sha256": "90602492793f144c1298d0d322af6729cc17d35a6f2faceb05a8eac3c61d62a7"
+      },
+      {
+        "public_id": "COL-F19D206B9DF3A427",
+        "url": "assets/cards/90602492793f144c1298d0d322af6729cc17d35a6f2faceb05a8eac3c61d62a7.jpg",
+        "sha256": "90602492793f144c1298d0d322af6729cc17d35a6f2faceb05a8eac3c61d62a7"
+      },
+      {
+        "public_id": "COL-85DA630C13D42503",
+        "url": "assets/cards/b228221e3eb195d9d60b2a065b125065ec5af9f1fa1b18ecb759a4f89128dd33.jpg",
+        "sha256": "b228221e3eb195d9d60b2a065b125065ec5af9f1fa1b18ecb759a4f89128dd33"
+      },
+      {
+        "public_id": "COL-EE658AA13138BDED",
+        "url": "assets/cards/b228221e3eb195d9d60b2a065b125065ec5af9f1fa1b18ecb759a4f89128dd33.jpg",
+        "sha256": "b228221e3eb195d9d60b2a065b125065ec5af9f1fa1b18ecb759a4f89128dd33"
+      },
+      {
+        "public_id": "COL-AB98115F7CF5335F",
+        "url": "assets/cards/b228221e3eb195d9d60b2a065b125065ec5af9f1fa1b18ecb759a4f89128dd33.jpg",
+        "sha256": "b228221e3eb195d9d60b2a065b125065ec5af9f1fa1b18ecb759a4f89128dd33"
+      },
+      {
+        "public_id": "COL-FD7105C9EDB90B9A",
+        "url": "assets/cards/003443520412cb1a050bdd59012cdffad753aa52f3c8d5dac17fdf65d7aadea2.jpg",
+        "sha256": "003443520412cb1a050bdd59012cdffad753aa52f3c8d5dac17fdf65d7aadea2"
+      },
+      {
+        "public_id": "COL-38FA35C159706216",
+        "url": "assets/cards/003443520412cb1a050bdd59012cdffad753aa52f3c8d5dac17fdf65d7aadea2.jpg",
+        "sha256": "003443520412cb1a050bdd59012cdffad753aa52f3c8d5dac17fdf65d7aadea2"
+      },
+      {
+        "public_id": "COL-7F5DC93D2D6767C3",
+        "url": "assets/cards/003443520412cb1a050bdd59012cdffad753aa52f3c8d5dac17fdf65d7aadea2.jpg",
+        "sha256": "003443520412cb1a050bdd59012cdffad753aa52f3c8d5dac17fdf65d7aadea2"
+      },
+      {
+        "public_id": "COL-D59D0629A7D75286",
+        "url": "assets/cards/19b372afc7d7706ee7b98f736e2074d7c1a5353c4d3ebd7be1cfb0ee08284a98.jpg",
+        "sha256": "19b372afc7d7706ee7b98f736e2074d7c1a5353c4d3ebd7be1cfb0ee08284a98"
+      },
+      {
+        "public_id": "COL-D68C88D4F6D207A2",
+        "url": "assets/cards/7e0699346db65809153d0cc75186087c6b91f403479c0c0b9ab01157adc09fcd.jpg",
+        "sha256": "7e0699346db65809153d0cc75186087c6b91f403479c0c0b9ab01157adc09fcd"
+      },
+      {
+        "public_id": "COL-421E25D2F6DAE173",
+        "url": "assets/cards/7e0699346db65809153d0cc75186087c6b91f403479c0c0b9ab01157adc09fcd.jpg",
+        "sha256": "7e0699346db65809153d0cc75186087c6b91f403479c0c0b9ab01157adc09fcd"
+      },
+      {
+        "public_id": "COL-2E16E0C2A31F2128",
+        "url": "assets/cards/7e0699346db65809153d0cc75186087c6b91f403479c0c0b9ab01157adc09fcd.jpg",
+        "sha256": "7e0699346db65809153d0cc75186087c6b91f403479c0c0b9ab01157adc09fcd"
+      },
+      {
+        "public_id": "COL-6D71A1A59D83513F",
+        "url": "assets/cards/8647d5607ca401f733313638c3026bd535e6104438ba8be8605c44952cc2a6c9.jpg",
+        "sha256": "8647d5607ca401f733313638c3026bd535e6104438ba8be8605c44952cc2a6c9"
+      },
+      {
+        "public_id": "COL-4856A4CCFD301A0B",
+        "url": "assets/cards/8647d5607ca401f733313638c3026bd535e6104438ba8be8605c44952cc2a6c9.jpg",
+        "sha256": "8647d5607ca401f733313638c3026bd535e6104438ba8be8605c44952cc2a6c9"
+      },
+      {
+        "public_id": "COL-CB8AD430507242DF",
+        "url": "assets/cards/8647d5607ca401f733313638c3026bd535e6104438ba8be8605c44952cc2a6c9.jpg",
+        "sha256": "8647d5607ca401f733313638c3026bd535e6104438ba8be8605c44952cc2a6c9"
+      },
+      {
+        "public_id": "COL-7F1E7C6AA2398E67",
+        "url": "assets/cards/8647d5607ca401f733313638c3026bd535e6104438ba8be8605c44952cc2a6c9.jpg",
+        "sha256": "8647d5607ca401f733313638c3026bd535e6104438ba8be8605c44952cc2a6c9"
+      },
+      {
+        "public_id": "COL-C0F257DBCDE7F066",
+        "url": "assets/cards/cfb44fb4ee4f1b1b38788c60ccad12aaddc33c46ba05085ac11728c35afc2d97.jpg",
+        "sha256": "cfb44fb4ee4f1b1b38788c60ccad12aaddc33c46ba05085ac11728c35afc2d97"
+      },
+      {
+        "public_id": "COL-FF3A1DFE9D91EB14",
+        "url": "assets/cards/cfb44fb4ee4f1b1b38788c60ccad12aaddc33c46ba05085ac11728c35afc2d97.jpg",
+        "sha256": "cfb44fb4ee4f1b1b38788c60ccad12aaddc33c46ba05085ac11728c35afc2d97"
+      },
+      {
+        "public_id": "COL-605BD08E1EDAD9D1",
+        "url": "assets/cards/cfb44fb4ee4f1b1b38788c60ccad12aaddc33c46ba05085ac11728c35afc2d97.jpg",
+        "sha256": "cfb44fb4ee4f1b1b38788c60ccad12aaddc33c46ba05085ac11728c35afc2d97"
+      },
+      {
+        "public_id": "COL-07FB344614FEBC3A",
+        "url": "assets/cards/9f8af40e06bc661cb1ed745f7e3bb0016658696086050d1d2e80f5ea1518c02b.jpg",
+        "sha256": "9f8af40e06bc661cb1ed745f7e3bb0016658696086050d1d2e80f5ea1518c02b"
+      },
+      {
+        "public_id": "COL-CBFDBBD53D0B54B5",
+        "url": "assets/cards/15052cca1644304dfc50757dddd31e988e3d118a5efd0035ca293e65d51f6bc4.jpg",
+        "sha256": "15052cca1644304dfc50757dddd31e988e3d118a5efd0035ca293e65d51f6bc4"
+      },
+      {
+        "public_id": "COL-CF30ABA674B835E7",
+        "url": "assets/cards/15052cca1644304dfc50757dddd31e988e3d118a5efd0035ca293e65d51f6bc4.jpg",
+        "sha256": "15052cca1644304dfc50757dddd31e988e3d118a5efd0035ca293e65d51f6bc4"
+      },
+      {
+        "public_id": "COL-FC3B5EA8B6AABCC6",
+        "url": "assets/cards/f5a7222b43aae72043d0260c30fcc4fc8f1cfbd40bd24d9c0176772f6e367ed5.jpg",
+        "sha256": "f5a7222b43aae72043d0260c30fcc4fc8f1cfbd40bd24d9c0176772f6e367ed5"
+      },
+      {
+        "public_id": "COL-1D723571177D28C8",
+        "url": "assets/cards/f5a7222b43aae72043d0260c30fcc4fc8f1cfbd40bd24d9c0176772f6e367ed5.jpg",
+        "sha256": "f5a7222b43aae72043d0260c30fcc4fc8f1cfbd40bd24d9c0176772f6e367ed5"
+      },
+      {
+        "public_id": "COL-C6FAF9350474B4C8",
+        "url": "assets/cards/f5a7222b43aae72043d0260c30fcc4fc8f1cfbd40bd24d9c0176772f6e367ed5.jpg",
+        "sha256": "f5a7222b43aae72043d0260c30fcc4fc8f1cfbd40bd24d9c0176772f6e367ed5"
+      },
+      {
+        "public_id": "COL-591A7D8ABAFFA30D",
+        "url": "assets/cards/f5a7222b43aae72043d0260c30fcc4fc8f1cfbd40bd24d9c0176772f6e367ed5.jpg",
+        "sha256": "f5a7222b43aae72043d0260c30fcc4fc8f1cfbd40bd24d9c0176772f6e367ed5"
+      },
+      {
+        "public_id": "COL-9111CB4EDFC877CB",
+        "url": "assets/cards/d60d345dfa79e899833f23b2d8f4b92fbc2e5ce7bca00b4efa7985f9b8f26f88.jpg",
+        "sha256": "d60d345dfa79e899833f23b2d8f4b92fbc2e5ce7bca00b4efa7985f9b8f26f88"
+      },
+      {
+        "public_id": "COL-52581462EE227512",
+        "url": "assets/cards/d60d345dfa79e899833f23b2d8f4b92fbc2e5ce7bca00b4efa7985f9b8f26f88.jpg",
+        "sha256": "d60d345dfa79e899833f23b2d8f4b92fbc2e5ce7bca00b4efa7985f9b8f26f88"
+      },
+      {
+        "public_id": "COL-8235A3A76E5EE6FD",
+        "url": "assets/cards/d60d345dfa79e899833f23b2d8f4b92fbc2e5ce7bca00b4efa7985f9b8f26f88.jpg",
+        "sha256": "d60d345dfa79e899833f23b2d8f4b92fbc2e5ce7bca00b4efa7985f9b8f26f88"
+      },
+      {
+        "public_id": "COL-1D8877A7DC3442C8",
+        "url": "assets/cards/d60d345dfa79e899833f23b2d8f4b92fbc2e5ce7bca00b4efa7985f9b8f26f88.jpg",
+        "sha256": "d60d345dfa79e899833f23b2d8f4b92fbc2e5ce7bca00b4efa7985f9b8f26f88"
+      },
+      {
+        "public_id": "COL-B5D4C7C293C265B3",
+        "url": "assets/cards/d15a137c0a8faa30fa6a4f28062e5c4ae7ac98e57af9110cf1c96f9f0c061445.jpg",
+        "sha256": "d15a137c0a8faa30fa6a4f28062e5c4ae7ac98e57af9110cf1c96f9f0c061445"
+      },
+      {
+        "public_id": "COL-28740951914D6DC9",
+        "url": "assets/cards/d15a137c0a8faa30fa6a4f28062e5c4ae7ac98e57af9110cf1c96f9f0c061445.jpg",
+        "sha256": "d15a137c0a8faa30fa6a4f28062e5c4ae7ac98e57af9110cf1c96f9f0c061445"
+      },
+      {
+        "public_id": "COL-33BF25AB67FE71F8",
+        "url": "assets/cards/d15a137c0a8faa30fa6a4f28062e5c4ae7ac98e57af9110cf1c96f9f0c061445.jpg",
+        "sha256": "d15a137c0a8faa30fa6a4f28062e5c4ae7ac98e57af9110cf1c96f9f0c061445"
+      },
+      {
+        "public_id": "COL-C367DC4343773D9E",
+        "url": "assets/cards/b9b628862e83a91aabcdaf5158811420f7d6c398c3e0367070c302c93ac83cd8.jpg",
+        "sha256": "b9b628862e83a91aabcdaf5158811420f7d6c398c3e0367070c302c93ac83cd8"
+      },
+      {
+        "public_id": "COL-265CB74674F3D589",
+        "url": "assets/cards/b9b628862e83a91aabcdaf5158811420f7d6c398c3e0367070c302c93ac83cd8.jpg",
+        "sha256": "b9b628862e83a91aabcdaf5158811420f7d6c398c3e0367070c302c93ac83cd8"
+      },
+      {
+        "public_id": "COL-39DFA041DAC56583",
+        "url": "assets/cards/b9b628862e83a91aabcdaf5158811420f7d6c398c3e0367070c302c93ac83cd8.jpg",
+        "sha256": "b9b628862e83a91aabcdaf5158811420f7d6c398c3e0367070c302c93ac83cd8"
+      },
+      {
+        "public_id": "COL-3EC365F772A09A2C",
+        "url": "assets/cards/b9b628862e83a91aabcdaf5158811420f7d6c398c3e0367070c302c93ac83cd8.jpg",
+        "sha256": "b9b628862e83a91aabcdaf5158811420f7d6c398c3e0367070c302c93ac83cd8"
+      },
+      {
+        "public_id": "COL-3C40A062B33D3341",
+        "url": "assets/cards/462ee1482863ae54773c64bd243ce2f15c0cecdc79b284cd333c641861ad18af.jpg",
+        "sha256": "462ee1482863ae54773c64bd243ce2f15c0cecdc79b284cd333c641861ad18af"
+      },
+      {
+        "public_id": "COL-9C1A1510363630A0",
+        "url": "assets/cards/462ee1482863ae54773c64bd243ce2f15c0cecdc79b284cd333c641861ad18af.jpg",
+        "sha256": "462ee1482863ae54773c64bd243ce2f15c0cecdc79b284cd333c641861ad18af"
+      },
+      {
+        "public_id": "COL-532CE9AF3635C844",
+        "url": "assets/cards/462ee1482863ae54773c64bd243ce2f15c0cecdc79b284cd333c641861ad18af.jpg",
+        "sha256": "462ee1482863ae54773c64bd243ce2f15c0cecdc79b284cd333c641861ad18af"
+      },
+      {
+        "public_id": "COL-B76E04D58F805349",
+        "url": "assets/cards/c33747f16df1e77324c405dcd2fb5e4904d70c6b8d55dc0d2329f29a5f94913a.jpg",
+        "sha256": "c33747f16df1e77324c405dcd2fb5e4904d70c6b8d55dc0d2329f29a5f94913a"
+      },
+      {
+        "public_id": "COL-02216FA0A71B6C17",
+        "url": "assets/cards/c33747f16df1e77324c405dcd2fb5e4904d70c6b8d55dc0d2329f29a5f94913a.jpg",
+        "sha256": "c33747f16df1e77324c405dcd2fb5e4904d70c6b8d55dc0d2329f29a5f94913a"
+      },
+      {
+        "public_id": "COL-E81EACE8DA26EFD8",
+        "url": "assets/cards/2a1e982e1a71ca3b5a7452c18f0ee0e21a12bd8d2cd84b74e7f1ac20dbbce2e0.jpg",
+        "sha256": "2a1e982e1a71ca3b5a7452c18f0ee0e21a12bd8d2cd84b74e7f1ac20dbbce2e0"
+      },
+      {
+        "public_id": "COL-1D7221AAA787D5FD",
+        "url": "assets/cards/2a1e982e1a71ca3b5a7452c18f0ee0e21a12bd8d2cd84b74e7f1ac20dbbce2e0.jpg",
+        "sha256": "2a1e982e1a71ca3b5a7452c18f0ee0e21a12bd8d2cd84b74e7f1ac20dbbce2e0"
+      },
+      {
+        "public_id": "COL-0406C615DBE06903",
+        "url": "assets/cards/93773e6b823346ebc0a5760bd43d52162d6c435d327fb6edb7ba38d43dc67449.jpg",
+        "sha256": "93773e6b823346ebc0a5760bd43d52162d6c435d327fb6edb7ba38d43dc67449"
+      },
+      {
+        "public_id": "COL-2155A7AAE0A85625",
+        "url": "assets/cards/93773e6b823346ebc0a5760bd43d52162d6c435d327fb6edb7ba38d43dc67449.jpg",
+        "sha256": "93773e6b823346ebc0a5760bd43d52162d6c435d327fb6edb7ba38d43dc67449"
+      },
+      {
+        "public_id": "COL-A36AD3BC21C548FF",
+        "url": "assets/cards/e7310c356b6ebe5eae165151b4587a28b689706358f8e69d0faf43784c921cf7.jpg",
+        "sha256": "e7310c356b6ebe5eae165151b4587a28b689706358f8e69d0faf43784c921cf7"
+      },
+      {
+        "public_id": "COL-FE61591301903E57",
+        "url": "assets/cards/e7310c356b6ebe5eae165151b4587a28b689706358f8e69d0faf43784c921cf7.jpg",
+        "sha256": "e7310c356b6ebe5eae165151b4587a28b689706358f8e69d0faf43784c921cf7"
+      },
+      {
+        "public_id": "COL-B7C1D2C2121D2F20",
+        "url": "assets/cards/bb363fefc19504b72ca6f4f6817c515a42c0ec9485c47ebd18de785f2b59d7e0.jpg",
+        "sha256": "bb363fefc19504b72ca6f4f6817c515a42c0ec9485c47ebd18de785f2b59d7e0"
+      },
+      {
+        "public_id": "COL-3CDDD159E3CE33FB",
+        "url": "assets/cards/bb363fefc19504b72ca6f4f6817c515a42c0ec9485c47ebd18de785f2b59d7e0.jpg",
+        "sha256": "bb363fefc19504b72ca6f4f6817c515a42c0ec9485c47ebd18de785f2b59d7e0"
+      },
+      {
+        "public_id": "COL-7BC3529237F455B3",
+        "url": "assets/cards/34acf47081cbeda10baaa0c8bd3dc080390e3aad8ab4ea07a07e803771ec1fca.jpg",
+        "sha256": "34acf47081cbeda10baaa0c8bd3dc080390e3aad8ab4ea07a07e803771ec1fca"
+      },
+      {
+        "public_id": "COL-ADBF90D9F05C6F37",
+        "url": "assets/cards/34acf47081cbeda10baaa0c8bd3dc080390e3aad8ab4ea07a07e803771ec1fca.jpg",
+        "sha256": "34acf47081cbeda10baaa0c8bd3dc080390e3aad8ab4ea07a07e803771ec1fca"
+      },
+      {
+        "public_id": "COL-E3B1009E3B72B958",
+        "url": "assets/cards/34acf47081cbeda10baaa0c8bd3dc080390e3aad8ab4ea07a07e803771ec1fca.jpg",
+        "sha256": "34acf47081cbeda10baaa0c8bd3dc080390e3aad8ab4ea07a07e803771ec1fca"
+      },
+      {
+        "public_id": "COL-0DBF148CB454F692",
+        "url": "assets/cards/7cb98cb589672f443572a0676684854e6e8662372f784a7b45e7d64000176f84.jpg",
+        "sha256": "7cb98cb589672f443572a0676684854e6e8662372f784a7b45e7d64000176f84"
+      },
+      {
+        "public_id": "COL-8EC50EF24458B1F2",
+        "url": "assets/cards/18737e7b5344ec3a6b1850c0bef38d5b0a1c09a0b8069a0896b8a2ba0227e0c0.jpg",
+        "sha256": "18737e7b5344ec3a6b1850c0bef38d5b0a1c09a0b8069a0896b8a2ba0227e0c0"
+      },
+      {
+        "public_id": "COL-52D4310491258654",
+        "url": "assets/cards/e6f4bcacd35eb4a7797aa6f42aa3e64ad6695596effe0b2c4ee50928b7c45cb0.jpg",
+        "sha256": "e6f4bcacd35eb4a7797aa6f42aa3e64ad6695596effe0b2c4ee50928b7c45cb0"
+      },
+      {
+        "public_id": "COL-D5CCA78ABE60E635",
+        "url": "assets/cards/a45306babf8eeb3091aa9dd253b95ee76d24ca654f1fb544ec9ddc61f7735a51.jpg",
+        "sha256": "a45306babf8eeb3091aa9dd253b95ee76d24ca654f1fb544ec9ddc61f7735a51"
+      },
+      {
+        "public_id": "COL-F59E8F0DC5290D09",
+        "url": "assets/cards/3ac5141d420840accbb35c6a3abb9b96ea0ef0f6c9dd1b9b7e50bb60a38039de.jpg",
+        "sha256": "3ac5141d420840accbb35c6a3abb9b96ea0ef0f6c9dd1b9b7e50bb60a38039de"
+      },
+      {
+        "public_id": "COL-8A60537B0F7EBF67",
+        "url": "assets/cards/833d4859c0355597a9f55d04ac2b1a56b6c113988c521cec824bb77c46421ad9.jpg",
+        "sha256": "833d4859c0355597a9f55d04ac2b1a56b6c113988c521cec824bb77c46421ad9"
+      },
+      {
+        "public_id": "COL-2AE731049D574DFB",
+        "url": "assets/cards/f081142070864fee23ab6f3788ab9f1aafaf0368cab03a4aafdbfec02bea6978.webp",
+        "sha256": "f081142070864fee23ab6f3788ab9f1aafaf0368cab03a4aafdbfec02bea6978"
+      },
+      {
+        "public_id": "COL-15401F4192ECECA0",
+        "url": "assets/cards/f081142070864fee23ab6f3788ab9f1aafaf0368cab03a4aafdbfec02bea6978.webp",
+        "sha256": "f081142070864fee23ab6f3788ab9f1aafaf0368cab03a4aafdbfec02bea6978"
+      },
+      {
+        "public_id": "COL-66204484350E2D9C",
+        "url": "assets/cards/be7118d8c3332db75612fbe6a98ddaec3ac23e16c7db303fbdbf317ad1ba5f91.webp",
+        "sha256": "be7118d8c3332db75612fbe6a98ddaec3ac23e16c7db303fbdbf317ad1ba5f91"
       }
     ],
-    "previous_published_image_records": 501,
-    "latest_batch_size": 2,
+    "previous_published_image_records": 503,
+    "latest_batch_size": 100,
     "source_types": [
       "design_reference",
       "listing_reference"
