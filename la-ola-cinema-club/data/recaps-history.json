@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-11-27",
-  "updatedOn": "2026-11-29",
-  "sourceFilmSHA256": "f93348c7578d7d8b5632e6402273bf5067a810e75a13749c648a6545d6947758",
+  "asOf": "2026-12-01",
+  "updatedOn": "2026-12-02",
+  "sourceFilmSHA256": "d7f4bf5216a8d1da0c9dada3f036ebbb4455b1fa8871eef13b4d50438f58d236",
   "gradeCurve": [
     {
       "minimumOn5": 4.4,
@@ -13,7 +13,7 @@
     },
     {
       "minimumOn5": 3.7,
-      "grade": "A−"
+      "grade": "A\u2212"
     },
     {
       "minimumOn5": 3.4,
@@ -25,7 +25,7 @@
     },
     {
       "minimumOn5": 2.8,
-      "grade": "B−"
+      "grade": "B\u2212"
     },
     {
       "minimumOn5": 2.5,
@@ -37,7 +37,7 @@
     },
     {
       "minimumOn5": 1.9,
-      "grade": "C−"
+      "grade": "C\u2212"
     },
     {
       "minimumOn5": 1.6,
@@ -49,7 +49,7 @@
     },
     {
       "minimumOn5": 1,
-      "grade": "D−"
+      "grade": "D\u2212"
     },
     {
       "minimumOn5": 0,
@@ -57,9 +57,9 @@
     }
   ],
   "bandPolicy": {
-    "duds": "0–4 inclusive",
+    "duds": "0\u20134 inclusive",
     "mids": "above4, below9",
-    "gems": "9–10 inclusive"
+    "gems": "9\u201310 inclusive"
   },
   "editions": [
     {
@@ -96,7 +96,7 @@
         "mids": 3,
         "gems": 2
       },
-      "grade": "B−",
+      "grade": "B\u2212",
       "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
       "highlights": [
         "cinema2025-56",
@@ -149,7 +149,7 @@
       "quarter": 1,
       "label": "Q1 2025",
       "title": "Finding our rhythm",
-      "period": "January—March 2025",
+      "period": "January\u2014March 2025",
       "count": 25,
       "filmIDs": [
         "cinema2025-68",
@@ -246,7 +246,7 @@
       "quarter": 2,
       "label": "Q2 2025",
       "title": "A little more soul",
-      "period": "April—June 2025",
+      "period": "April\u2014June 2025",
       "count": 31,
       "filmIDs": [
         "cinema2025-126",
@@ -296,7 +296,7 @@
         "mids": 21,
         "gems": 2
       },
-      "grade": "B−",
+      "grade": "B\u2212",
       "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
       "highlights": [
         "cinema2025-135",
@@ -349,7 +349,7 @@
       "quarter": 3,
       "label": "Q3 2025",
       "title": "The human connection",
-      "period": "July—September 2025",
+      "period": "July\u2014September 2025",
       "count": 30,
       "filmIDs": [
         "cinema2025-190",
@@ -451,7 +451,7 @@
       "quarter": 4,
       "label": "Q4 2025",
       "title": "Stories that stayed",
-      "period": "October—December 2025",
+      "period": "October\u2014December 2025",
       "count": 44,
       "filmIDs": [
         "cinema2025-253",
@@ -567,7 +567,7 @@
       "quarter": 1,
       "label": "Q1 2026",
       "title": "The first wave",
-      "period": "January—March 2026",
+      "period": "January\u2014March 2026",
       "count": 38,
       "filmIDs": [
         "cinema2025-298",
@@ -677,7 +677,7 @@
       "quarter": 2,
       "label": "Q2 2026",
       "title": "A full-score night",
-      "period": "April—June 2026",
+      "period": "April\u2014June 2026",
       "count": 23,
       "filmIDs": [
         "cinema2026-49",
@@ -772,7 +772,7 @@
       "quarter": 3,
       "label": "Q3 2026",
       "title": "Different nights",
-      "period": "July—September 2026",
+      "period": "July\u2014September 2026",
       "count": 17,
       "filmIDs": [
         "club-minions-monsters",
@@ -859,11 +859,12 @@
       "id": "2026-q4",
       "year": 2026,
       "quarter": 4,
-      "label": "Q4 2026 · SO FAR",
+      "label": "Q4 2026 \u00b7 SO FAR",
       "title": "The closing chapter",
-      "period": "October—November 27 2026",
-      "count": 18,
+      "period": "October\u2014December 1, 2026",
+      "count": 19,
       "filmIDs": [
+        "cinema2026-30",
         "club-verity",
         "club-primetime",
         "club-resident-evil",
@@ -875,30 +876,30 @@
         "club-godzilla-minus-zero",
         "club-wild-horse-nine",
         "club-wicker",
-        "cinema2026-30",
         "club-how-to-rob-a-bank",
         "club-ebenezer",
         "club-victorian-psycho",
         "club-club-kid",
         "club-the-hunger-games-sunrise-on-the-reaping",
-        "club-focker-in-law"
+        "club-focker-in-law",
+        "club-i-play-rocky"
       ],
       "stats": {
-        "brain": 3.5416666666666665,
-        "heart": 3.8472222222222223,
-        "clubScore": 7.388888888888889
+        "brain": 3.5657894736842106,
+        "heart": 3.9078947368421053,
+        "clubScore": 7.473684210526316
       },
       "agreement": {
         "same": 9,
         "brainHigher": 2,
-        "heartHigher": 7
+        "heartHigher": 8
       },
       "bands": {
         "duds": 1,
         "mids": 14,
-        "gems": 3
+        "gems": 4
       },
-      "grade": "A−",
+      "grade": "A\u2212",
       "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
       "highlights": [
         "club-you-can-see-everything",
@@ -920,7 +921,7 @@
           1,
           1,
           9,
-          4,
+          5,
           3
         ],
         "heart": [
@@ -929,10 +930,10 @@
           0,
           9,
           7,
-          2
+          3
         ]
       },
-      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. This chapter is still open. These are the films with verified viewing dates through November 27, and the final quarter will get its closing take after December.",
+      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. I Play Rocky joins the chapter at 9.0/10 after our December 1 screening: an engaging biopic for the Brain and an inspiring celebration of filmmaking for the Heart.\n\nThis chapter is still open. The live journal now includes viewing dates through December 1; the original visual recap remains the edition published through November 27. The final quarter will get its closing take after December.",
       "gallery": [
         "assets/recaps/journal76/2026-q4/01.jpg",
         "assets/recaps/journal76/2026-q4/02.jpg",
@@ -943,98 +944,100 @@
         "assets/recaps/journal76/2026-q4/07.jpg",
         "assets/recaps/journal76/2026-q4/08.jpg"
       ],
-      "sceneSHA256": "7f771051835acf3c7239d1c6632546a80a33ea3adafc1513f6d237fe323036c9"
+      "sceneSHA256": "7f771051835acf3c7239d1c6632546a80a33ea3adafc1513f6d237fe323036c9",
+      "artworkAsOf": "2026-11-27",
+      "artworkOriginalReviewCount": 18
     }
   ],
   "originalCaptions": [
     {
       "year": 2025,
-      "title": "🎬 September 2025",
-      "caption": "🎬 September 2025\n“Mostly mids, a few stings, one true light.”\n\nSeptember moved like a careful shuffle. The slate leaned modest, with sturdy mid-range entries carrying most of the load. Long Walk rose above, cleanly earning the month’s brightest glow, while titles like Splitsville, Code 3, and The Baltimorons kept the pulse steady without stealing the frame. On the other end, Conjuring: Last Rites and a cluster of small-scale misfires added drag that you could feel across the averages.\n\nIt was a numbers month more than a memories month. You could sense the pattern as it formed in real time: many threes, a pocket of twos, and just one film breaking into true “go see that now” territory. The watch felt worth it as a whole, but the spark was rationed.\n\n🧠 The Brain: 2.9/5 – ideas present, results inconsistent.\n❤️ The Heart: 3.2/5 – a little warmer, lifted by a few honest wins.\n🌊 Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #September2025 #FilmCulture",
+      "title": "\ud83c\udfac September 2025",
+      "caption": "\ud83c\udfac September 2025\n\u201cMostly mids, a few stings, one true light.\u201d\n\nSeptember moved like a careful shuffle. The slate leaned modest, with sturdy mid-range entries carrying most of the load. Long Walk rose above, cleanly earning the month\u2019s brightest glow, while titles like Splitsville, Code 3, and The Baltimorons kept the pulse steady without stealing the frame. On the other end, Conjuring: Last Rites and a cluster of small-scale misfires added drag that you could feel across the averages.\n\nIt was a numbers month more than a memories month. You could sense the pattern as it formed in real time: many threes, a pocket of twos, and just one film breaking into true \u201cgo see that now\u201d territory. The watch felt worth it as a whole, but the spark was rationed.\n\n\ud83e\udde0 The Brain: 2.9/5 \u2013 ideas present, results inconsistent.\n\u2764\ufe0f The Heart: 3.2/5 \u2013 a little warmer, lifted by a few honest wins.\n\ud83c\udf0a Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #September2025 #FilmCulture",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPogfWMkRda/",
       "sha256": "433aa676dc3907d9cd505aeaefe1963f480b48241d8c2bd5f9f2b43cefd5f9ab"
     },
     {
       "year": 2025,
-      "title": "🎬 Summer Wave (2025)",
-      "caption": "🎬 Summer Wave (2025)\n“A season that never soared, but still shimmered.”\n\nSummer 2025 was a study in balance — a cinematic season where emotion reigned just enough to keep reason from ruling alone. The tentpoles came swinging (F1, 28 Years Later, Fantastic Four: First Steps), but it was the emotional sleepers that left the mark. From heartfelt comebacks like Oh Hi and She Rides Shotgun to genre twisters like Freakier Friday and Caught Stealing, the real stories weren’t about spectacle — they were about sincerity.\n\nAt a time when audiences are craving authenticity within formula, The Summer Wave found its rhythm not through perfection, but through pulse. It was a reminder that even an average stretch at the movies can feel alive when the right films find the right moment.\n\nThis wasn’t a season of extremes, but of quiet endurance. The Brain approached it like a critic in calibration mode — analytical, measured, unwilling to be swept away without cause. But the Heart had other plans, surfacing emotion where intellect saw only pattern. Each month felt like a tide rolling in with mid-tier consistency, then breaking into moments of brilliance when empathy took the wheel.\n\nThe lows were undeniable (Mission: Impossible – Final felt more like a postscript than a climax), but the highs cut through with warmth and wit. Caught Stealing was kinetic charm, Oh Hi was sincerity caught on film, She Rides Shotgun and Freakier Friday captured what blockbuster summers should feel like — connection through chaos.\n\nIn the end, The Summer Wave didn’t redefine cinema, but it reminded us why we still go. To feel something, to argue about it later, to ride that shared current between the mind and the heart.\n\n🧠 The Brain: 3.2/5 – “Predictable, but pleasingly consistent under the sun.”\n❤️ The Heart: 3.4/5 – “Warmth wins, even when the waves are small.”\n🌊 Blockbuster Wave Score: 6.6/10\n\n#BlockbusterWave #TheSummerWave #MovieSeason #FilmCommunity #CinemaClub",
+      "title": "\ud83c\udfac Summer Wave (2025)",
+      "caption": "\ud83c\udfac Summer Wave (2025)\n\u201cA season that never soared, but still shimmered.\u201d\n\nSummer 2025 was a study in balance \u2014 a cinematic season where emotion reigned just enough to keep reason from ruling alone. The tentpoles came swinging (F1, 28 Years Later, Fantastic Four: First Steps), but it was the emotional sleepers that left the mark. From heartfelt comebacks like Oh Hi and She Rides Shotgun to genre twisters like Freakier Friday and Caught Stealing, the real stories weren\u2019t about spectacle \u2014 they were about sincerity.\n\nAt a time when audiences are craving authenticity within formula, The Summer Wave found its rhythm not through perfection, but through pulse. It was a reminder that even an average stretch at the movies can feel alive when the right films find the right moment.\n\nThis wasn\u2019t a season of extremes, but of quiet endurance. The Brain approached it like a critic in calibration mode \u2014 analytical, measured, unwilling to be swept away without cause. But the Heart had other plans, surfacing emotion where intellect saw only pattern. Each month felt like a tide rolling in with mid-tier consistency, then breaking into moments of brilliance when empathy took the wheel.\n\nThe lows were undeniable (Mission: Impossible \u2013 Final felt more like a postscript than a climax), but the highs cut through with warmth and wit. Caught Stealing was kinetic charm, Oh Hi was sincerity caught on film, She Rides Shotgun and Freakier Friday captured what blockbuster summers should feel like \u2014 connection through chaos.\n\nIn the end, The Summer Wave didn\u2019t redefine cinema, but it reminded us why we still go. To feel something, to argue about it later, to ride that shared current between the mind and the heart.\n\n\ud83e\udde0 The Brain: 3.2/5 \u2013 \u201cPredictable, but pleasingly consistent under the sun.\u201d\n\u2764\ufe0f The Heart: 3.4/5 \u2013 \u201cWarmth wins, even when the waves are small.\u201d\n\ud83c\udf0a Blockbuster Wave Score: 6.6/10\n\n#BlockbusterWave #TheSummerWave #MovieSeason #FilmCommunity #CinemaClub",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnpv85gAQv/",
       "sha256": "e1ddb95c210763b6f0a1bb7f0965694f69ecb2497c5a805db5813d4101ff21c6"
     },
     {
       "year": 2025,
-      "title": "🎬 August 2025",
-      "caption": "🎬 August 2025\n“Late-summer comfort, sturdy fours, surprise feels, minimal fallout.”\n\nAugust read like a soft rally. The slate leaned on reliable craft, lots of clean 4s that kept the month steady, while the Heart found real sparks in a handful of crowd-pleasers. Oh Hi, She Rides Shotgun, Freakier Friday, and Caught Stealing all punched above their weight emotionally, the kind of feel-good wins that lift the room. The dependable block of Fantastic Four: First Steps, Weapons, The Knife, and The Roses gave the month a solid backbone.\n\nThere was one real dip, The Naked Gun, which landed flat for both sides, and a couple neutral entries like Americana and Honey Don’t that kept things grounded rather than exciting. Net effect, August felt like a heart-led rebound, not a fireworks show, more a steady glow that carried momentum into fall.\n\n🧠 The Brain: 3.5/5 – lots of competent 4s, consistent technical baseline.\n❤️ The Heart: 3.9/5 – five big emotional wins, very little drag.\n🌊 Blockbuster Wave Score: 3.7/5\n\n#BlockbusterWave #August2025 #FilmCulture",
+      "title": "\ud83c\udfac August 2025",
+      "caption": "\ud83c\udfac August 2025\n\u201cLate-summer comfort, sturdy fours, surprise feels, minimal fallout.\u201d\n\nAugust read like a soft rally. The slate leaned on reliable craft, lots of clean 4s that kept the month steady, while the Heart found real sparks in a handful of crowd-pleasers. Oh Hi, She Rides Shotgun, Freakier Friday, and Caught Stealing all punched above their weight emotionally, the kind of feel-good wins that lift the room. The dependable block of Fantastic Four: First Steps, Weapons, The Knife, and The Roses gave the month a solid backbone.\n\nThere was one real dip, The Naked Gun, which landed flat for both sides, and a couple neutral entries like Americana and Honey Don\u2019t that kept things grounded rather than exciting. Net effect, August felt like a heart-led rebound, not a fireworks show, more a steady glow that carried momentum into fall.\n\n\ud83e\udde0 The Brain: 3.5/5 \u2013 lots of competent 4s, consistent technical baseline.\n\u2764\ufe0f The Heart: 3.9/5 \u2013 five big emotional wins, very little drag.\n\ud83c\udf0a Blockbuster Wave Score: 3.7/5\n\n#BlockbusterWave #August2025 #FilmCulture",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnl4HnAN1V/",
       "sha256": "0d6be0923eec7139418e8120e4a2d96757ddf0a9b95f7bff6651f74b42cd3eca"
     },
     {
       "year": 2025,
-      "title": "🎬 July 2025",
-      "caption": "🎬 July 2025\n“Steady craft, muted energy, and one shining cape.”\n\nJuly was oddly restrained for a summer month. There was Superman, the obvious centerpiece, a familiar but effective tentpole that anchored the lineup with the sense of scale and polish expected of the character. Around it, though, the films felt quieter, less urgent: The Phoenician Scheme and Together were steady but unremarkable, while I Know What You Did Last Summer replayed old beats without elevating them.\n\nIt wasn’t a bad month — just a muted one. The average stayed above 3.0, but there were no true gems and no disasters, just a lineup that left you nodding rather than leaping out of your seat. July felt more like maintenance than momentum.\n\n🧠 The Brain: 3.25/5 – competent, steady, nothing groundbreaking.\n❤️ The Heart: 3.0/5 – found value in familiarity, but rarely thrilled.\n🌊 Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #July2025 #Cinema",
+      "title": "\ud83c\udfac July 2025",
+      "caption": "\ud83c\udfac July 2025\n\u201cSteady craft, muted energy, and one shining cape.\u201d\n\nJuly was oddly restrained for a summer month. There was Superman, the obvious centerpiece, a familiar but effective tentpole that anchored the lineup with the sense of scale and polish expected of the character. Around it, though, the films felt quieter, less urgent: The Phoenician Scheme and Together were steady but unremarkable, while I Know What You Did Last Summer replayed old beats without elevating them.\n\nIt wasn\u2019t a bad month \u2014 just a muted one. The average stayed above 3.0, but there were no true gems and no disasters, just a lineup that left you nodding rather than leaping out of your seat. July felt more like maintenance than momentum.\n\n\ud83e\udde0 The Brain: 3.25/5 \u2013 competent, steady, nothing groundbreaking.\n\u2764\ufe0f The Heart: 3.0/5 \u2013 found value in familiarity, but rarely thrilled.\n\ud83c\udf0a Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #July2025 #Cinema",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnct7JDudn/",
       "sha256": "462ec78cd69fead3b6fdcc63673b6ab02a40a1ca130a88df969d89c85e4bbdd4"
     },
     {
       "year": 2025,
-      "title": "🎬 June 2025",
-      "caption": "🎬 June 2025\n“Big names, big sequels, but a flat emotional line.”\n\nJune looked stacked on paper — the kind of summer month lined with familiar IP, sequels, and genre heavy-hitters. Mission Impossible: Final and 28 Years Later delivered exactly what was promised: clean spectacle and fan-service thrills. How to Train Your Dragon and The Life of Chuck also stood tall, proof that the right blend of craft and charm can still work.\n\nBut for every peak, there was a valley. Films like Friendship, Dangerous Animals, The Materialist, and F1 dragged down the middle, hitting as flat, undercooked, or uninspired. The month’s weight leaned toward “serviceable” rather than “surprising,” and even the wins felt expected. June ultimately carried the shape of a summer slate without the spark — all the machinery was there, but the energy plateaued.\n\n🧠 The Brain: 2.9/5 – saw polish in the peaks but too much sameness.\n❤️ The Heart: 3.0/5 – enjoyed the franchises, but never felt transported.\n🌊 Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #June2025 #SummerAtTheMovies",
+      "title": "\ud83c\udfac June 2025",
+      "caption": "\ud83c\udfac June 2025\n\u201cBig names, big sequels, but a flat emotional line.\u201d\n\nJune looked stacked on paper \u2014 the kind of summer month lined with familiar IP, sequels, and genre heavy-hitters. Mission Impossible: Final and 28 Years Later delivered exactly what was promised: clean spectacle and fan-service thrills. How to Train Your Dragon and The Life of Chuck also stood tall, proof that the right blend of craft and charm can still work.\n\nBut for every peak, there was a valley. Films like Friendship, Dangerous Animals, The Materialist, and F1 dragged down the middle, hitting as flat, undercooked, or uninspired. The month\u2019s weight leaned toward \u201cserviceable\u201d rather than \u201csurprising,\u201d and even the wins felt expected. June ultimately carried the shape of a summer slate without the spark \u2014 all the machinery was there, but the energy plateaued.\n\n\ud83e\udde0 The Brain: 2.9/5 \u2013 saw polish in the peaks but too much sameness.\n\u2764\ufe0f The Heart: 3.0/5 \u2013 enjoyed the franchises, but never felt transported.\n\ud83c\udf0a Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #June2025 #SummerAtTheMovies",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnFM-bEkeR/",
       "sha256": "0586211cef352094b65f7e9862306262ea5fddbe5ab160dd0987af7b62ce50b9"
     },
     {
       "year": 2025,
-      "title": "🎬 Spring Wave (2025)",
-      "caption": "🎬 Spring Wave (2025)\n“A season stranded between duds and sparks.\nEmotion kept afloat what logic sank.”\n\nSpring Recap arrives as an anthology stitched from 22 reels — part experiment, part endurance test. It matters because it reflects the state of moviegoing right now: a glut of safe, mid-tier releases weighed down by missed ambition, with only occasional flashes of brilliance to remind us why we still show up. In an era where art often feels engineered, the season itself becomes commentary on how audiences balance fatigue with hope.\n\nThe “plot” of this film is messy, sometimes frustrating, and occasionally rewarding. The first act sinks under the weight of seven outright duds, clunky enough to make you question why you’re still in your seat. The middle is dominated by mediocrity — 64% of the runtime stuck between 2.5–4.0 stars, watchable but rarely memorable. It’s a slog, and the Brain never lets you forget it, handing out no 5s and clustering harshly at the 2★ mark.\n\nBut the Heart refuses to let the whole thing collapse. When Sinners arrives, it feels like a thunderclap — the lone 5-star emotional surge that redeems the viewing experience. Mickey 17 and Drop give the story texture, anchoring the mid-section with enough intrigue to keep you invested. Even the weaker threads flicker with occasional vibe, proof that cinema, even when limping, still carries emotional resonance.\n\nBy the credits, Spring Recap doesn’t masquerade as a triumph. It’s a weary anthology, flawed yet strangely honest: a season of near-disappointment salvaged by the persistence of feeling. Not a masterpiece — but a document of why we keep watching.\n\n🧠 The Brain: 2.7/5 – “A mid-heavy trudge with no peaks of brilliance.”\n❤️ The Heart: 3.2/5 – “Still found warmth where logic saw nothing.”\n🌊 Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #SpringRecap",
+      "title": "\ud83c\udfac Spring Wave (2025)",
+      "caption": "\ud83c\udfac Spring Wave (2025)\n\u201cA season stranded between duds and sparks.\nEmotion kept afloat what logic sank.\u201d\n\nSpring Recap arrives as an anthology stitched from 22 reels \u2014 part experiment, part endurance test. It matters because it reflects the state of moviegoing right now: a glut of safe, mid-tier releases weighed down by missed ambition, with only occasional flashes of brilliance to remind us why we still show up. In an era where art often feels engineered, the season itself becomes commentary on how audiences balance fatigue with hope.\n\nThe \u201cplot\u201d of this film is messy, sometimes frustrating, and occasionally rewarding. The first act sinks under the weight of seven outright duds, clunky enough to make you question why you\u2019re still in your seat. The middle is dominated by mediocrity \u2014 64% of the runtime stuck between 2.5\u20134.0 stars, watchable but rarely memorable. It\u2019s a slog, and the Brain never lets you forget it, handing out no 5s and clustering harshly at the 2\u2605 mark.\n\nBut the Heart refuses to let the whole thing collapse. When Sinners arrives, it feels like a thunderclap \u2014 the lone 5-star emotional surge that redeems the viewing experience. Mickey 17 and Drop give the story texture, anchoring the mid-section with enough intrigue to keep you invested. Even the weaker threads flicker with occasional vibe, proof that cinema, even when limping, still carries emotional resonance.\n\nBy the credits, Spring Recap doesn\u2019t masquerade as a triumph. It\u2019s a weary anthology, flawed yet strangely honest: a season of near-disappointment salvaged by the persistence of feeling. Not a masterpiece \u2014 but a document of why we keep watching.\n\n\ud83e\udde0 The Brain: 2.7/5 \u2013 \u201cA mid-heavy trudge with no peaks of brilliance.\u201d\n\u2764\ufe0f The Heart: 3.2/5 \u2013 \u201cStill found warmth where logic saw nothing.\u201d\n\ud83c\udf0a Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #SpringRecap",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPnZwlaDsYn/",
       "sha256": "2fee96e38da236abfc2edf6263390d54f874174e9d5ebc8f7623332a5092a6f1"
     },
     {
       "year": 2025,
-      "title": "🎬 May 2025",
-      "caption": "🎬 May 2025\n“Franchise thrills, animated comfort, and one sharp drop-off.”\n\nMay was a study in contrasts — a month caught between reliable crowd-pleasers and one glaring misstep. The return of Final Destination proved the franchise still has juice, delivering the blend of terror and spectacle fans came for. Disney’s live-action Lilo and Stitch hit all the familiar notes, safe but warmly nostalgic.\n\nElsewhere, Fight or Flight landed squarely in the middle, competent but forgettable. But Bring Her Back stuck out as the month’s black mark — a weak outing that pulled the averages down and reminded us how quickly momentum can sputter. May worked best when it leaned on established formulas, and worst when it tried to stumble into new territory.\n\n🧠 The Brain: 3.3/5 – recognized competence in the franchises, bored by mediocrity.\n❤️ The Heart: 3.0/5 – found warmth in nostalgia but couldn’t forgive the misfire.\n🌊 Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #May2025 #Cinema #FilmCulture",
+      "title": "\ud83c\udfac May 2025",
+      "caption": "\ud83c\udfac May 2025\n\u201cFranchise thrills, animated comfort, and one sharp drop-off.\u201d\n\nMay was a study in contrasts \u2014 a month caught between reliable crowd-pleasers and one glaring misstep. The return of Final Destination proved the franchise still has juice, delivering the blend of terror and spectacle fans came for. Disney\u2019s live-action Lilo and Stitch hit all the familiar notes, safe but warmly nostalgic.\n\nElsewhere, Fight or Flight landed squarely in the middle, competent but forgettable. But Bring Her Back stuck out as the month\u2019s black mark \u2014 a weak outing that pulled the averages down and reminded us how quickly momentum can sputter. May worked best when it leaned on established formulas, and worst when it tried to stumble into new territory.\n\n\ud83e\udde0 The Brain: 3.3/5 \u2013 recognized competence in the franchises, bored by mediocrity.\n\u2764\ufe0f The Heart: 3.0/5 \u2013 found warmth in nostalgia but couldn\u2019t forgive the misfire.\n\ud83c\udf0a Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #May2025 #Cinema #FilmCulture",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPmvdC2AR-B/",
       "sha256": "d6bc275ce4db98c32a722c266860e4e386122d20bb94518c6fb3b5a2e3568c09"
     },
     {
       "year": 2025,
-      "title": "🎬 April 2025",
-      "caption": "🎬 April 2025\n“A scattershot month of hits, misses, and unlikely charmers.”\n\nApril leaned into contradictions. On one end, Locked and Drop proved slick and competent — the kind of solid mid-budget thrillers that keep the engine running. On the other, disposable sequels (Accountant 2), misfires (Until Dawn), and oddball experiments (Legend of Ochi) dragged down the scorecard.\n\nBut what defined the month were the outliers: Sinners, a high-scoring gem that pushed emotional resonance to the forefront, and The Amateur, which split audiences down the middle — the Brain eye-rolling while the Heart leaned in. The result was a month of tension: consistently pulled between dependable craftsmanship and flatlined duds, with sparks of brilliance in the cracks.\n\n🧠 The Brain: 2.7/5 – weighted down by low-end misfires, only a few true standouts.\n❤️ The Heart: 3.3/5 – elevated the mids with forgiveness, but couldn’t lift the lows.\n🌊 Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #April2025 #Cinema #FilmCulture",
+      "title": "\ud83c\udfac April 2025",
+      "caption": "\ud83c\udfac April 2025\n\u201cA scattershot month of hits, misses, and unlikely charmers.\u201d\n\nApril leaned into contradictions. On one end, Locked and Drop proved slick and competent \u2014 the kind of solid mid-budget thrillers that keep the engine running. On the other, disposable sequels (Accountant 2), misfires (Until Dawn), and oddball experiments (Legend of Ochi) dragged down the scorecard.\n\nBut what defined the month were the outliers: Sinners, a high-scoring gem that pushed emotional resonance to the forefront, and The Amateur, which split audiences down the middle \u2014 the Brain eye-rolling while the Heart leaned in. The result was a month of tension: consistently pulled between dependable craftsmanship and flatlined duds, with sparks of brilliance in the cracks.\n\n\ud83e\udde0 The Brain: 2.7/5 \u2013 weighted down by low-end misfires, only a few true standouts.\n\u2764\ufe0f The Heart: 3.3/5 \u2013 elevated the mids with forgiveness, but couldn\u2019t lift the lows.\n\ud83c\udf0a Blockbuster Wave Score: 3.0/5\n\n#BlockbusterWave #April2025 #Cinema #FilmCulture",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPl6i0kkaMN/",
       "sha256": "59246834a41efb1facbb1e0042260f07df9f69fe9e9fd8e2043605a9aef050b9"
     },
     {
       "year": 2025,
-      "title": "🎬 March 2025",
-      "caption": "🎬 March 2025\n“Big swings, sharp stumbles, and a few rare sparks.”\n\nMarch was restless cinema — a month of dramatic contrasts. On one side, prestige projects like Mickey 17 and Novacaine delivered cleanly, proving there’s still room for vision-driven films that balance artistry and accessibility. On the other, films like Opus and Snow White stumbled hard, feeling more like experiments gone wrong than meaningful entries.\n\nThe true wildcard was Black Bag, where the Brain saw flaws but the Heart was swept up, a reminder that sometimes audience connection outweighs technical precision. And with Magazine Dream punching at the edges of indie drama, March felt like a tug-of-war between potential greatness and clumsy execution.\n\n🧠 The Brain: 2.5/5 – sharp inconsistencies, more failures than triumphs.\n❤️ The Heart: 3.25/5 – emotions found resonance even when craft collapsed.\n🌊 Blockbuster Wave Score: 2.9/5\n\n#BlockbusterWave #March2025 #FilmCulture",
+      "title": "\ud83c\udfac March 2025",
+      "caption": "\ud83c\udfac March 2025\n\u201cBig swings, sharp stumbles, and a few rare sparks.\u201d\n\nMarch was restless cinema \u2014 a month of dramatic contrasts. On one side, prestige projects like Mickey 17 and Novacaine delivered cleanly, proving there\u2019s still room for vision-driven films that balance artistry and accessibility. On the other, films like Opus and Snow White stumbled hard, feeling more like experiments gone wrong than meaningful entries.\n\nThe true wildcard was Black Bag, where the Brain saw flaws but the Heart was swept up, a reminder that sometimes audience connection outweighs technical precision. And with Magazine Dream punching at the edges of indie drama, March felt like a tug-of-war between potential greatness and clumsy execution.\n\n\ud83e\udde0 The Brain: 2.5/5 \u2013 sharp inconsistencies, more failures than triumphs.\n\u2764\ufe0f The Heart: 3.25/5 \u2013 emotions found resonance even when craft collapsed.\n\ud83c\udf0a Blockbuster Wave Score: 2.9/5\n\n#BlockbusterWave #March2025 #FilmCulture",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPky2BOAEKx/",
       "sha256": "7c0422541283c79c3d03afa9a406dfd623eebe95fac44217548e6fcf1d4a5386"
     },
     {
       "year": 2025,
-      "title": "🎬 Winter Wave (2024–25)",
-      "caption": "🎬 Winter Wave (2024–25)\n“The season split down the middle — gems and duds.”\n\nWinter felt like a reel caught between brilliance and burnout — a season of emotion and exhaustion, where the highs hit harder because of the lows. It wasn’t one film, but twenty-six stitched together into a story about resilience: how the Brain kept its standards high, and the Heart kept believing.\n\nThe Brain stayed sharp and skeptical, cutting through hype and hollow spectacle, landing nearly half its ratings at 2★. The Heart, ever the believer, lifted nine films higher, finding meaning where the logic fell short. Together, they built an honest portrait of what it means to love cinema — not just the masterpieces, but the mess.\n\nSix duds. Six gems. A sea of almosts in between. Better Man hit deeper than expected, Wicked soared, and One of Them Days brought that rare emotional catharsis. Others (Cleaner, Red One, Gladiator II) reminded us how far good intentions can fall. But through it all, the stories still reached us — raw, imperfect, human.\n\nBy February’s end, the Brain had learned restraint, the Heart learned patience, and the season earned a B average — proof that meaning still breaks through choppy waves.\n\n🧠 The Brain: 2.8/5 – Skeptical but steady, waiting for real impact.\n❤️ The Heart: 3.5/5 – Still rooting for meaning in the noise.\n🌊 Blockbuster Wave: 3.2/5\n\n#BlockbusterWave #WinterRecap",
+      "title": "\ud83c\udfac Winter Wave (2024\u201325)",
+      "caption": "\ud83c\udfac Winter Wave (2024\u201325)\n\u201cThe season split down the middle \u2014 gems and duds.\u201d\n\nWinter felt like a reel caught between brilliance and burnout \u2014 a season of emotion and exhaustion, where the highs hit harder because of the lows. It wasn\u2019t one film, but twenty-six stitched together into a story about resilience: how the Brain kept its standards high, and the Heart kept believing.\n\nThe Brain stayed sharp and skeptical, cutting through hype and hollow spectacle, landing nearly half its ratings at 2\u2605. The Heart, ever the believer, lifted nine films higher, finding meaning where the logic fell short. Together, they built an honest portrait of what it means to love cinema \u2014 not just the masterpieces, but the mess.\n\nSix duds. Six gems. A sea of almosts in between. Better Man hit deeper than expected, Wicked soared, and One of Them Days brought that rare emotional catharsis. Others (Cleaner, Red One, Gladiator II) reminded us how far good intentions can fall. But through it all, the stories still reached us \u2014 raw, imperfect, human.\n\nBy February\u2019s end, the Brain had learned restraint, the Heart learned patience, and the season earned a B average \u2014 proof that meaning still breaks through choppy waves.\n\n\ud83e\udde0 The Brain: 2.8/5 \u2013 Skeptical but steady, waiting for real impact.\n\u2764\ufe0f The Heart: 3.5/5 \u2013 Still rooting for meaning in the noise.\n\ud83c\udf0a Blockbuster Wave: 3.2/5\n\n#BlockbusterWave #WinterRecap",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPkxHo8gOfJ/",
       "sha256": "99d7b14bac8e78d38907becef27364a84117b929ff3812b86bc9c6e51dbebf26"
     },
     {
       "year": 2025,
-      "title": "🎬 February 2025",
-      "caption": "🎬 February 2025\n“A quieter month of middles, heart pulling harder than mind.”\n\nFebruary coasted in quietly, content to let the noise of January settle. It wasn’t a month of spectacle — it was one of small gestures, the kind of films that live or die on tone, patience, and the right heartbeat. The showstopper was obvious: Paddington in Peru, a gentle sequel that remembered something most blockbusters forget — sincerity. Its warmth didn’t just carry the month; it gave it shape.\n\nElsewhere, stories like Heart Eyes and Las Tres Sisters tried to stir emotion in subtler ways. They weren’t revelations, but they were honest, grounded in feeling rather than flash. The Monkey and Last Breath added texture to the lineup — small-scale, competent, a bit quiet. Even Cleaner, though underwhelming, fit the rhythm: February wasn’t trying to prove itself; it was trying to breathe.\n\nIt’s easy to overlook months like this, where nothing catches fire. But sometimes the value sits in the space between extremes — in the comfort of the mid. The Brain saw a pattern of restraint, of craft without fireworks. The Heart saw a handful of films trying — really trying — to connect. And that tug-of-war became the story of the month.\n\nFebruary was a bridge — from the chaos of January to the bigger swings on the horizon. It didn’t dazzle, but it grounded. It reminded you that not every chapter has to shout. Some just have to hum.\n\n🧠 The Brain: *2.7/5* – middling craft, a few solid showings but little wow factor.\n❤️ The Heart: *3.6/5* – leaned into the warmth, forgiving the absence of fireworks.\n🌊 Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #February2025 #FilmCulture",
+      "title": "\ud83c\udfac February 2025",
+      "caption": "\ud83c\udfac February 2025\n\u201cA quieter month of middles, heart pulling harder than mind.\u201d\n\nFebruary coasted in quietly, content to let the noise of January settle. It wasn\u2019t a month of spectacle \u2014 it was one of small gestures, the kind of films that live or die on tone, patience, and the right heartbeat. The showstopper was obvious: Paddington in Peru, a gentle sequel that remembered something most blockbusters forget \u2014 sincerity. Its warmth didn\u2019t just carry the month; it gave it shape.\n\nElsewhere, stories like Heart Eyes and Las Tres Sisters tried to stir emotion in subtler ways. They weren\u2019t revelations, but they were honest, grounded in feeling rather than flash. The Monkey and Last Breath added texture to the lineup \u2014 small-scale, competent, a bit quiet. Even Cleaner, though underwhelming, fit the rhythm: February wasn\u2019t trying to prove itself; it was trying to breathe.\n\nIt\u2019s easy to overlook months like this, where nothing catches fire. But sometimes the value sits in the space between extremes \u2014 in the comfort of the mid. The Brain saw a pattern of restraint, of craft without fireworks. The Heart saw a handful of films trying \u2014 really trying \u2014 to connect. And that tug-of-war became the story of the month.\n\nFebruary was a bridge \u2014 from the chaos of January to the bigger swings on the horizon. It didn\u2019t dazzle, but it grounded. It reminded you that not every chapter has to shout. Some just have to hum.\n\n\ud83e\udde0 The Brain: *2.7/5* \u2013 middling craft, a few solid showings but little wow factor.\n\u2764\ufe0f The Heart: *3.6/5* \u2013 leaned into the warmth, forgiving the absence of fireworks.\n\ud83c\udf0a Blockbuster Wave Score: 3.1/5\n\n#BlockbusterWave #February2025 #FilmCulture",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPkw1wNgJMo/",
       "sha256": "61118ccecf90f0f1746a2b3280ae514f310b0b0d25c39a2f46dd414e10f916dd"
     },
     {
       "year": 2025,
-      "title": "🎬 January 2025",
-      "caption": "🎬 January 2025\n“An opening act of audacity, uneven yet unforgettable.”\n\nJanuary didn’t arrive quietly — it came swinging, glitter in one hand and chaos in the other. The month carried the pulse of a creative world still catching its breath, daring itself to feel something again. Better Man and The Last Showgirl kicked things off with theatrical bravado, both cut from the same cloth of performance and reinvention. They weren’t perfect, but they meant something — movies about showmanship that practiced what they preached.\n\nThen came the sharper edges: Talk to Me and The Substance pushed into darker corners of body and psyche, blurring the line between spectacle and discomfort. One of Them Days hit like lightning — the month’s clearest heartbeat, a cultural jolt that reminded everyone why the theater still matters. For a moment, it felt like cinema was back in conversation with itself again — messy, alive, and a little dangerous.\n\nBut that same ambition cut both ways. The lows were obvious: Den of Thieves 2 and Flight Risk felt like echoes of older, louder films, chasing formulas instead of sparks. Companion and A Complete Unknown carried ideas without the follow-through to make them land. It was a month of highs and hangovers, equal parts discovery and déjà vu.\n\nStill, January carried a spirit that couldn’t be ignored — not the kind of greatness that announces itself, but the kind that reminds you why you watch at all. It was imperfect, ambitious, human. And maybe that’s the best way to start a year.\n\n🧠 The Brain: 3.4/5 – ambition high, execution slips at the edges.\n❤️ The Heart: 3.7/5 – emotional highs strong enough to forgive missteps.\n🌊 Blockbuster Wave Score: 3.6/5\n\n#BlockbusterWave #January2025 #Cinema #FilmCulture",
+      "title": "\ud83c\udfac January 2025",
+      "caption": "\ud83c\udfac January 2025\n\u201cAn opening act of audacity, uneven yet unforgettable.\u201d\n\nJanuary didn\u2019t arrive quietly \u2014 it came swinging, glitter in one hand and chaos in the other. The month carried the pulse of a creative world still catching its breath, daring itself to feel something again. Better Man and The Last Showgirl kicked things off with theatrical bravado, both cut from the same cloth of performance and reinvention. They weren\u2019t perfect, but they meant something \u2014 movies about showmanship that practiced what they preached.\n\nThen came the sharper edges: Talk to Me and The Substance pushed into darker corners of body and psyche, blurring the line between spectacle and discomfort. One of Them Days hit like lightning \u2014 the month\u2019s clearest heartbeat, a cultural jolt that reminded everyone why the theater still matters. For a moment, it felt like cinema was back in conversation with itself again \u2014 messy, alive, and a little dangerous.\n\nBut that same ambition cut both ways. The lows were obvious: Den of Thieves 2 and Flight Risk felt like echoes of older, louder films, chasing formulas instead of sparks. Companion and A Complete Unknown carried ideas without the follow-through to make them land. It was a month of highs and hangovers, equal parts discovery and d\u00e9j\u00e0 vu.\n\nStill, January carried a spirit that couldn\u2019t be ignored \u2014 not the kind of greatness that announces itself, but the kind that reminds you why you watch at all. It was imperfect, ambitious, human. And maybe that\u2019s the best way to start a year.\n\n\ud83e\udde0 The Brain: 3.4/5 \u2013 ambition high, execution slips at the edges.\n\u2764\ufe0f The Heart: 3.7/5 \u2013 emotional highs strong enough to forgive missteps.\n\ud83c\udf0a Blockbuster Wave Score: 3.6/5\n\n#BlockbusterWave #January2025 #Cinema #FilmCulture",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPkv4-mANPV/",
       "sha256": "010acdf00b170079499c419f03b1dc6be83934e013883f0a1b5cf7e2fd823609"
     },
     {
       "year": 2024,
-      "title": "🎬 December 2024",
-      "caption": "🎬 December 2024\n“A season of spectacle, duds, and sparks of wonder.”\n\nDecember’s lineup felt like a strange holiday mixtape. On one side, you had the loud and messy studio gambles (Red One, Gladiator II, The Fire Inside), trying to anchor audiences with familiar IP but mostly leaving behind sparks that fizzled. On the other, the month carried prestige swings and risky passion projects: Wicked’s technicolor spectacle, Anora’s chaotic romance, and a few under-the-radar gems. It was the kind of month that tested how much blockbuster culture can still carry the weight of tradition while daring us with strange new flavors.\n\nThe experience was uneven but alive. For every crowd-pleaser there was a letdown, for every experimental swing there was a hollow thud. Yet watching them all together gave December its own identity — the push-and-pull of a film culture split between nostalgia and reinvention. The warmth of musicals and holiday colors clashed against darker thrillers and disposable actioners, leaving a fractured but fascinating impression. It wasn’t about one perfect film but about the whole mess of them, the way they mirrored the close of a long year: hopeful, chaotic, imperfect, but undeniably cinematic.\n\n🧠 The Brain: 2.3/5 – uneven craft, flashes of brilliance buried in noise.\n❤️ The Heart: 3.2/5 – moments of wonder carried through a bumpy ride.\n🌊 Blockbuster Wave Score: 2.8/5\n\n#BlockbusterWave #December2024 #FilmCulture #CinematicYearEnd",
+      "title": "\ud83c\udfac December 2024",
+      "caption": "\ud83c\udfac December 2024\n\u201cA season of spectacle, duds, and sparks of wonder.\u201d\n\nDecember\u2019s lineup felt like a strange holiday mixtape. On one side, you had the loud and messy studio gambles (Red One, Gladiator II, The Fire Inside), trying to anchor audiences with familiar IP but mostly leaving behind sparks that fizzled. On the other, the month carried prestige swings and risky passion projects: Wicked\u2019s technicolor spectacle, Anora\u2019s chaotic romance, and a few under-the-radar gems. It was the kind of month that tested how much blockbuster culture can still carry the weight of tradition while daring us with strange new flavors.\n\nThe experience was uneven but alive. For every crowd-pleaser there was a letdown, for every experimental swing there was a hollow thud. Yet watching them all together gave December its own identity \u2014 the push-and-pull of a film culture split between nostalgia and reinvention. The warmth of musicals and holiday colors clashed against darker thrillers and disposable actioners, leaving a fractured but fascinating impression. It wasn\u2019t about one perfect film but about the whole mess of them, the way they mirrored the close of a long year: hopeful, chaotic, imperfect, but undeniably cinematic.\n\n\ud83e\udde0 The Brain: 2.3/5 \u2013 uneven craft, flashes of brilliance buried in noise.\n\u2764\ufe0f The Heart: 3.2/5 \u2013 moments of wonder carried through a bumpy ride.\n\ud83c\udf0a Blockbuster Wave Score: 2.8/5\n\n#BlockbusterWave #December2024 #FilmCulture #CinematicYearEnd",
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DPkfqN4koM7/",
       "sha256": "d076ba161fa95447c95b72a8a62437a2c2985d757f3fc1da8cd20bce8fa660a9"
     }
@@ -1055,9 +1058,9 @@
       ]
     },
     "2026": {
-      "verifiedYearReviews": 96,
+      "verifiedYearReviews": 97,
       "unknownCoverage": false,
-      "note": "96 dated reviews across four quarterly editions. Q4 remains SO FAR through November 27."
+      "note": "97 dated reviews across four quarterly editions. Q4 remains SO FAR through December1; original Q4 visual recap covers through November27."
     }
   },
   "projectStartYear": 2024

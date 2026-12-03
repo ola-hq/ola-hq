@@ -5,14 +5,18 @@
   "mode": "dated-source-snapshots",
   "scorePolicy": "Native scales; no blended outside average. IMDb is a verified title link, not a numeric feed.",
   "coverage": {
-    "collection": 236,
-    "eligibleMovieReviews": 235,
+    "collection": 237,
+    "eligibleMovieReviews": 236,
     "withRatings": 235,
     "liveEventExcluded": 1,
     "letterboxd": 235,
     "rtCritics": 230,
     "metacritic": 218,
-    "rtAudience": 228
+    "rtAudience": 228,
+    "withoutRatings": 1,
+    "withoutRatingsFilmIDs": [
+      "club-i-play-rocky"
+    ]
   },
   "films": {
     "cinema2025-51": {
@@ -1504,7 +1508,7 @@
       "imdbURL": "https://www.imdb.com/title/tt8866456/"
     },
     "cinema2025-134": {
-      "title": "The Accountant²",
+      "title": "The Accountant\u00b2",
       "releaseYear": 2025,
       "directors": [
         "Gavin O'Connor"
@@ -1840,7 +1844,7 @@
       "imdbURL": "https://www.imdb.com/title/tt27623406/"
     },
     "cinema2025-169": {
-      "title": "Mission: Impossible – The Final Reckoning",
+      "title": "Mission: Impossible \u2013 The Final Reckoning",
       "releaseYear": 2025,
       "directors": [
         "Christopher McQuarrie"
@@ -3541,7 +3545,7 @@
       "title": "TRON: Ares",
       "releaseYear": 2025,
       "directors": [
-        "Joachim Rønning"
+        "Joachim R\u00f8nning"
       ],
       "identitySource": "https://letterboxd.com/film/tron-ares/",
       "identityConfirmed": true,
@@ -3907,7 +3911,7 @@
       "title": "Vincent Must Die",
       "releaseYear": 2023,
       "directors": [
-        "Stéphan Castang"
+        "St\u00e9phan Castang"
       ],
       "identitySource": "https://letterboxd.com/film/vincent-must-die/",
       "identityConfirmed": true,
@@ -4777,7 +4781,7 @@
       "title": "Hamnet",
       "releaseYear": 2025,
       "directors": [
-        "Chloé Zhao"
+        "Chlo\u00e9 Zhao"
       ],
       "identitySource": "https://letterboxd.com/film/hamnet/",
       "identityConfirmed": true,
@@ -6037,7 +6041,7 @@
       "title": "The Revenant",
       "releaseYear": 2015,
       "directors": [
-        "Alejandro G. Iñárritu"
+        "Alejandro G. I\u00f1\u00e1rritu"
       ],
       "identitySource": "https://letterboxd.com/film/the-revenant-2015/",
       "identityConfirmed": true,
@@ -6654,7 +6658,7 @@
       "imdbURL": "https://www.imdb.com/title/tt27200708/"
     },
     "club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d": {
-      "title": "Billie Eilish — Hit Me Hard and Soft: The Tour (Live in 3D)",
+      "title": "Billie Eilish \u2014 Hit Me Hard and Soft: The Tour (Live in 3D)",
       "releaseYear": 2026,
       "directors": [
         "James Cameron",
@@ -6867,7 +6871,7 @@
       "title": "Passenger",
       "releaseYear": 2026,
       "directors": [
-        "André Øvredal"
+        "Andr\u00e9 \u00d8vredal"
       ],
       "identitySource": "https://letterboxd.com/film/passenger-2026/",
       "identityConfirmed": true,

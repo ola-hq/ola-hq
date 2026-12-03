@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "authorizedOn": "2026-11-27",
-  "totalFilms": 236,
-  "fullReviews": 236,
+  "totalFilms": 237,
+  "fullReviews": 237,
   "archiveReviewsToRecover": 0,
   "reviews": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "filmId": "cinema2026-15",
-      "title": "Dead Man’s Wire",
+      "title": "Dead Man\u2019s Wire",
       "slug": "dead-mans-wire-cinema2026-15",
       "reviewSha256": "1be04f7a6b4c484d599f74b8fa9e53af106f9909e27593b6a34bcfe3d08a27a8",
       "captionSha256": "dd8a455690e31ae3cd4e0e51eccbfcc253dbb3985143313f728ec473f93773e5",
@@ -79,7 +79,7 @@
     },
     {
       "filmId": "cinema2026-23",
-      "title": "Good Luck, Have Fun, Don’t Die",
+      "title": "Good Luck, Have Fun, Don\u2019t Die",
       "slug": "good-luck-have-fun-dont-die-cinema2026-23",
       "reviewSha256": "05c615ced4f0a52460f1a942cecbad521a194aa5faac45a05ce9ea28a81ed514",
       "captionSha256": "9c21d94e6993b167b3fda53ab658e967610d99afba5b96732f748f7401e9ca59",
@@ -383,7 +383,7 @@
     },
     {
       "filmId": "club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d",
-      "title": "Billie Eilish: Hit Me Hard and Soft — The Tour (Live in 3D)",
+      "title": "Billie Eilish: Hit Me Hard and Soft \u2014 The Tour (Live in 3D)",
       "slug": "billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d-club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d",
       "reviewSha256": "c10a4d3b0fee80b465d2db92d1cf8808db545ca2d46b32cdfb16a5eaf899eafe",
       "captionSha256": "ccba76183e4bd5d38a3ed422995069747f293f311a7a9ad4962831c8446142d6",
@@ -463,7 +463,7 @@
     },
     {
       "filmId": "club-maddies-secret",
-      "title": "Maddie’s Secret",
+      "title": "Maddie\u2019s Secret",
       "slug": "maddies-secret-club-maddies-secret",
       "reviewSha256": "a6c1cadfadb622c272b4ecd5812fdbf71d8cf9d4b2499be2de727ab73c4ca6cd",
       "captionSha256": "70d8b31294fe4227c1479e2c7390df3890fba41a1f57e9258e3ec9e7ca9d1dec",
@@ -1186,7 +1186,7 @@
     },
     {
       "filmId": "cinema2025-168",
-      "title": "I Don’t Understand You",
+      "title": "I Don\u2019t Understand You",
       "slug": "i-dont-understand-you-cinema2025-168",
       "reviewSha256": "fb1f10381181aba38d97feae5084df37d740800efeceabd89191906ea6fd790a",
       "captionSha256": "78602f990632ae9d090262a32d6647114dcc9cd0185b4cef9bc0c217fe849e3c",
@@ -1195,7 +1195,7 @@
     },
     {
       "filmId": "cinema2025-169",
-      "title": "Mission: Impossible – The Final Reckoning",
+      "title": "Mission: Impossible \u2013 The Final Reckoning",
       "slug": "mission-impossible-the-final-reckoning-cinema2025-169",
       "reviewSha256": "7fea66d8bf90a0248a73dca2d9d15b3c6b19de71e279f33b7c6cebeb2a9edb84",
       "captionSha256": "5cba1b151d075faf7a0a8833fa484ad2122e6ac09e863db506cd79ebf3362172",
@@ -1429,7 +1429,7 @@
     },
     {
       "filmId": "cinema2025-211",
-      "title": "Honey Don’t!",
+      "title": "Honey Don\u2019t!",
       "slug": "honey-dont-cinema2025-211",
       "reviewSha256": "1f33cd2042c35438408dd7b1ce1ff0154d584bcb8063ab10107ec7bac6b0b90a",
       "captionSha256": "4670eaf5015c0f817cfb1df64897d9d7e9de96b5b9070aa90f18dec80be462e0",
@@ -1753,7 +1753,7 @@
     },
     {
       "filmId": "cinema2025-272",
-      "title": "If I Had Legs I’d Kick You",
+      "title": "If I Had Legs I\u2019d Kick You",
       "slug": "if-i-had-legs-id-kick-you-cinema2025-272",
       "reviewSha256": "525719213908a1d79cf3a7b7ecfc77aad63832e6d7b2c1a357b33d565b96dafe",
       "captionSha256": "ce1c1b33737b2356079d0bceeb56d53b19f408dc1dd4f17773ac0d0ef1e448ed",
@@ -1771,7 +1771,7 @@
     },
     {
       "filmId": "cinema2025-274",
-      "title": "Now You See Me: Now You Don’t",
+      "title": "Now You See Me: Now You Don\u2019t",
       "slug": "now-you-see-me-now-you-dont-cinema2025-274",
       "reviewSha256": "4c2c5c157d961b843b477e729fb830cf8f212c0412d730136bf8db92197fae3c",
       "captionSha256": "5f0c9a80d3e02336a123bf247d0f9fe61588b9fddf672b1625a59b6c469b6bdc",
@@ -1852,7 +1852,7 @@
     },
     {
       "filmId": "cinema2025-283",
-      "title": "Five Nights at Freddy’s 2",
+      "title": "Five Nights at Freddy\u2019s 2",
       "slug": "five-nights-at-freddys-2-cinema2025-283",
       "reviewSha256": "a9d9cb8d4aef1dad7494b7725f1f409aa5a838469938b4b7c41c12bd517dde47",
       "captionSha256": "78c373471d5a26a4a26af1fd19026fc8faa14ecbe9d1bbdef7dbdfc4345bf438",
@@ -2038,6 +2038,16 @@
       "captionSha256": "b69472e631424c06dd2c1cf619e68cb0adc00f9b7a2c935d14ceb612b21b4a52",
       "paragraphs": 6,
       "sourceURL": "https://www.instagram.com/laolacinemaclub/p/DT5q_OtDiDr/"
+    },
+    {
+      "filmId": "club-i-play-rocky",
+      "title": "I Play Rocky",
+      "slug": "i-play-rocky-club-i-play-rocky",
+      "reviewSha256": "862f3382096556a0f6785eb6afe9b39354c97463ebe18e7b7da7c8c213113168",
+      "captionSha256": "91b755106dd1869ed1b6e0b3b8aa5c7d04db59001888ee6f25bc3b39e100327c",
+      "paragraphs": 5,
+      "authorizedOn": "2026-12-02"
     }
-  ]
+  ],
+  "updatedOn": "2026-12-02"
 }
