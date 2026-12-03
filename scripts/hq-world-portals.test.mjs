@@ -8,7 +8,7 @@ function runtime({key='cinema',portalKeys=null,saved=null,reduced=false,target='
  const ctx=new Proxy({}, {get:(_,key)=>key==='createRadialGradient'?()=>({addColorStop(){}}):()=>{}});
  const node=()=>{const listeners={};const n={children:[],style:{},dataset:{},listeners,classList:{add(){},remove(){}},setAttribute(k,v){this[k]=v},addEventListener(k,fn){listeners[k]=fn},append(...items){this.children.push(...items)},remove(){removed++},getContext:()=>ctx,getAnimations:()=>[],animate(keys,options){let resolve;const a={owner:this,keys,options,finished:new Promise(r=>{resolve=r}),resolve:()=>resolve(),cancel(){}};animations.push(a);return a}};nodes.push(n);return n};
  const selected=portalKeys||[key],region={getBoundingClientRect:()=>({x:80,y:120,width:540,height:selected.length*360})};
- const entries=selected.map((key,i)=>{const rect={x:100,y:150+i*360,width:500,height:280};const art={...node(),getBoundingClientRect:()=>rect};const img={src:'https://example.test/ola-hq/assets/portals-20261124/'+key+'.jpg'+suffix,currentSrc:'',getAttribute:()=>'/ola-hq/assets/portals-20261124/'+key+'.jpg'+suffix,closest:()=>art,getBoundingClientRect:()=>rect};const card={...node(),target,getAttribute:name=>name==='data-hq-portal'&&key==='deeper'?'deeper':null,querySelector:()=>img,closest:selector=>selector==='.room'?null:region};return {art,card,rect}});
+ const entries=selected.map((key,i)=>{const rect={x:100,y:150+i*360,width:500,height:280};const art={...node(),getBoundingClientRect:()=>rect};const img={src:'https://example.test/ola-hq/assets/portals-20261124/'+key+'.jpg'+suffix,currentSrc:'',getAttribute:()=>'/ola-hq/assets/portals-20261124/'+key+'.jpg'+suffix,closest:()=>art,getBoundingClientRect:()=>rect};const card={...node(),target,getAttribute:name=>name==='data-hq-portal'&&['deeper','worlds'].includes(key)?key:null,querySelector:()=>img,closest:selector=>selector==='.room'?null:region};return {art,card,rect}});
  const document={currentScript:{src:'https://example.test/ola-hq/hq-world-portals.js'},hidden:false,body:{append(n){if(n.className==='ola-world-entry')overlays.push(n)}},createElement:()=>node(),querySelectorAll(selector){return selector.includes('a.room')?entries.map(e=>e.card):[]},querySelector:()=>null,addEventListener(k,fn){events[k]=fn}};
  const window={OLAPressPeek:{attach(a,b,cb){callbacks.push(cb);return {cancel(){}}}},addEventListener(k,fn){events[k]=fn}};
  const context={document,window,location:new URL('https://example.test/ola-hq/'+(preview?'?olaPortalPreview=1':'')),URL,Image:class{complete=loaded;naturalWidth=loaded?100:0},matchMedia:q=>({matches:q.includes('pointer: fine')?true:reduced,addEventListener(){}}),localStorage:{getItem:()=>saved,setItem(){}},WeakMap,Map,Math,performance:{now:()=>0},innerWidth:width,innerHeight:844,devicePixelRatio:2,requestAnimationFrame(fn){frames.push(fn);return frames.length},cancelAnimationFrame(){},setTimeout(fn){tasks.push(fn);return tasks.length},clearTimeout(){},addEventListener(k,fn){events[k]=fn}};
@@ -130,4 +130,25 @@ test('keyboard focus opens the same portal after focus scrolling and blur closes
  const r=runtime();r.card.matches=()=>true;r.card.scrollIntoView=()=>{};r.document.activeElement=r.card;
  r.card.listeners.focus();assert.equal(r.pages.length,0);r.tasks[0]();assert.equal(r.pages.length,1);assert.equal(r.stage.hidden,false);
  r.card.listeners.blur();assert.equal(r.stage.hidden,true);
+});
+
+
+test('WORLDS beta doorway uses the real Village art, page preview and normal guarded entry',()=>{
+ const r=runtime({key:'worlds',width:1200});r.callbacks[0].start({clientX:250,clientY:300});r.frames[0](350);
+ assert.ok(r.lens.style.backgroundImage.includes('/worlds-beta/assets/village-cinematic.webp'));
+ assert.ok(r.pages[0].src.includes('/worlds-beta/?olaPortalPreview=1'));
+ const [w,h]=r.lens.style.backgroundSize.split(' ').map(parseFloat);assert.ok(Math.abs(w/h-1.5)<.00001);
+ let entered=0;r.api.enter(r.card,()=>entered++);r.tasks[0]();assert.equal(entered,1);
+ const gentle=runtime({key:'worlds',reduced:true});gentle.api.enter(gentle.card,()=>{});assert.equal(gentle.animations[0].options.duration,180);
+});
+
+test('public WORLDS package keeps its reviewed runtime boundary and excludes development archives',()=>{
+ const root=new URL('../worlds-beta/',import.meta.url);
+ const files=['index.html','sound.js','club006.js','club006.css','world-scenes.js','world-scenes.css','treehouse-retreat.js','treehouse-retreat.css','treehouse-presentation.js','treehouse-presentation.css','dialog-keyboard.js','village-experience.js','village-experience.css','welcome-experience.js','welcome-experience.css'];
+ for(const file of files){const body=readFileSync(new URL(file,root),'utf8');assert.doesNotMatch(body,/drive\.google\.com|libfile_|\/Users\/|localhost|127\.0\.0\.1/)}
+ const html=readFileSync(new URL('index.html',root),'utf8');assert.match(html,/PUBLIC BETA/);assert.match(html,/href="https:\/\/ola-hq\.github\.io\/ola-hq\/"/);
+ const club=readFileSync(new URL('club006.js',root),'utf8');assert.equal((club.match(/sources:\[\]/g)||[]).length,5);assert.match(club,/OLA HQ · Beta/);
+ for(const file of ['SOURCE_ASSETS.md','.git/config','docs/WORK_NEXT_ACTION.md'])assert.equal(existsSync(new URL(file,root)),false);
+ for(const path of ['more-waves.html','app/index.html']){const text=readFileSync(new URL('../'+path,import.meta.url),'utf8');assert.match(text,/data-hq-portal="worlds"/);assert.match(text,/OLA WORLDS · Beta/)}
+ assert.match(readFileSync(new URL('../app/app.js',import.meta.url),'utf8'),/name: 'OLA WORLDS · Beta', path: 'worlds-beta\/'/);
 });
