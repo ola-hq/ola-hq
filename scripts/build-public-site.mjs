@@ -55,6 +55,9 @@ protectedPaths.push('assets/wave26/engagement.js','assets/wave26/play-meter.js',
 protectedPaths.push('wave-26.html','assets/wave26/catalog.js','assets/wave26/player.js','assets/wave26/audio-session.js','assets/wave26/player.css');
 protectedPaths.push('assets/wave26/library.js',...['purple-wings','too-much-lore','lore-runs-deep','la-ola-archive','singles-side-roads'].map(name=>'assets/wave26/covers/'+name+'-20261201.webp'));
 protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg','assets/shared/la-ola-reel-cursor-20261201.png');
+// The public beta has a fixed, reviewed runtime boundary; bind every file to this release.
+const worldsFiles=["assets/chill-gardens.webp", "assets/club-hq.webp", "assets/homeroom-hq.webp", "assets/light-lab-ui.webp", "assets/light-reference.webp", "assets/ola-hq-campus.webp", "assets/ola-village-map.webp", "assets/treehouse-room02-20261029-1000.webp", "assets/treehouse-room02-20261029-1672.webp", "assets/village-cinematic.webp", "club006.css", "club006.js", "dialog-keyboard.js", "index.html", "sound.js", "treehouse-presentation.css", "treehouse-presentation.js", "treehouse-retreat.css", "treehouse-retreat.js", "village-experience.css", "village-experience.js", "welcome-experience.css", "welcome-experience.js", "world-scenes.css", "world-scenes.js"];
+protectedPaths.push(...worldsFiles.map(path=>'worlds-beta/'+path));
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
 const release = {schema:'ola-hq-release-v1', source_sha:source, workflow_run_id:process.env.GITHUB_RUN_ID || null, football_refresh_mode:footballPolicy.mode, built_at:new Date().toISOString(), fpl_fetched_at:fpl.meta.fetched_at, protected_sha256:hashes};
