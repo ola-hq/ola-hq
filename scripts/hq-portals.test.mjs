@@ -4,16 +4,18 @@ import {readFileSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
 const read = p => readFileSync(new URL('../'+p, import.meta.url),'utf8');
 
-test('all 15 worlds have matching artwork in website and app without losing community', () => {
+test('all 16 worlds have matching artwork in website and app without losing community', () => {
   const home=read('index.html'), deeper=read('more-waves.html'), app=read('app/index.html');
   assert.equal((home.match(/<section class="rooms world-entrances home-six-waves"[\s\S]*?<\/section>/)[0].match(/<div class="room-copy"><h2>/g)||[]).length,6);
-  assert.equal((deeper.match(/<h2(?: id="academy-card-title")?>/g)||[]).length,9);
-  assert.equal((app.match(/class="world-card portal-card"/g)||[]).length,15);
+  assert.equal((deeper.match(/<h2(?: id="academy-card-title")?>/g)||[]).length,10);
+  assert.equal((app.match(/class="world-card portal-card"/g)||[]).length,16);
   for(const key of ['la-ola','cinema','polaroid','wave26','fpl','collectibles','simulation','gdb','arsenal','offbrand','willpwr','wu-wei','homebase','capybara']) {
     const path='assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
     assert.ok((home+deeper).includes(path),key+' website art'); assert.ok(app.includes('../'+path),key+' app art');
     assert.ok(existsSync(new URL('../'+path,import.meta.url)),key+' local asset');
   }
+  assert.ok(deeper.includes('worlds-beta/assets/village-cinematic.webp'));
+  assert.ok(app.includes('../worlds-beta/assets/village-cinematic.webp'));
   assert.ok(deeper.includes('assets/entrances/arsenal-academy-clubhouse.jpg'));
   assert.ok(app.includes('../assets/entrances/arsenal-academy-clubhouse.jpg'));
   const firstHome=[...home.matchAll(/<a class="room" href="([^"]+)"/g)].slice(0,3).map(x=>x[1]);assert.deepEqual(firstHome,['la-ola-cinema-club/','our-polaroid-project/','la-ola-de-amor/']);
@@ -50,6 +52,8 @@ test('Collectibles app routes and nested navigation remain same-origin public ro
   assert.equal(api.matchWorld('https://example.test/ola-hq/collectibles/'),'collectibles');
   assert.equal(api.matchWorld('https://example.test/ola-hq/collectibles/future-public-page'),'collectibles');
   assert.equal(api.matchWorld('https://example.test/ola-hq/simulation-wave/'),'simulation');
+  assert.equal(api.urlFor('worlds').pathname,'/ola-hq/worlds-beta/');
+  assert.equal(api.matchWorld('https://example.test/ola-hq/worlds-beta/index.html'),'worlds');
   assert.equal(api.isAllowed('https://private.example/'),false);
 });
 test('public Collectibles retains the full original Archive design and separate public data adapter', () => {

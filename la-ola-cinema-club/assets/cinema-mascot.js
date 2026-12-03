@@ -4,6 +4,7 @@ const base = new URL('../', import.meta.url);
 const review = slug => new URL('films/'+slug+'/?details=1', base);
 const elf = review('elf-cinema2025-284');
 const kid = review('club-kid-club-club-kid');
+export const mascotTiming = Object.freeze({first:5000, visible:5000, interval:60000});
 const elfTitle = 'Elf 35mm matinee';
 const elfLine = 'One of our Christmas picks is back on the big screen.';
 const shows = [
@@ -69,6 +70,7 @@ function watchShowtimes(render) {
 function initHome() {
   const launch=button('',open);
   launch.className='cinema-mascot-launch';
+  launch.hidden=true;
   launch.setAttribute('aria-label','Ask Pip');
   launch.setAttribute('aria-haspopup','dialog');
   const mascot=node('img');
@@ -79,9 +81,31 @@ function initHome() {
   launch.append(mascot);
   let last;
   try {last=sessionStorage.getItem('cinema-mascot-dock');} catch {}
-  const spots=['left','middle','right'].filter(x=>x!==last);
-  launch.dataset.dock=spots[Math.floor(Math.random()*spots.length)];
-  try {sessionStorage.setItem('cinema-mascot-dock',launch.dataset.dock);} catch {}
+  let appearTimer, hideTimer, pastWindow=false;
+  function hideMascot(force=false) {
+    if (!force && document.activeElement===launch) {pastWindow=true;return;}
+    pastWindow=false;
+    launch.hidden=true;
+  }
+  function takeSpot() {
+    const spots=['left','middle','right'].filter(x=>x!==last);
+    last=spots[Math.floor(Math.random()*spots.length)];
+    launch.dataset.dock=last;
+    try {sessionStorage.setItem('cinema-mascot-dock',last);} catch {}
+  }
+  function appear() {
+    appearTimer=setTimeout(appear,mascotTiming.interval);
+    if (document.hidden || panel.open || !launch.hidden) return;
+    takeSpot();
+    launch.hidden=false;
+    hideTimer=setTimeout(hideMascot,mascotTiming.visible);
+  }
+  function refreshPresence() {
+    clearTimeout(appearTimer);
+    clearTimeout(hideTimer);
+    hideMascot(true);
+    if (!document.hidden) appearTimer=setTimeout(appear,mascotTiming.first);
+  }
   const panel=node('dialog');
   panel.id='cinema-pip';
   panel.className='cinema-mascot-panel';
@@ -97,13 +121,26 @@ function initHome() {
   footer.append(back,button('Close',()=>panel.close()));
   panel.append(kicker,title,copy,choices,footer);
   document.body.append(launch,panel);
-  panel.addEventListener('close',()=>launch.focus());
+  launch.addEventListener('blur',()=>{if (pastWindow) hideMascot(true);});
+  panel.addEventListener('close',()=>{
+    const heading=document.querySelector('main h1');
+    if (!heading) return;
+    if (!heading.hasAttribute('tabindex')) {
+      heading.tabIndex=-1;
+      heading.addEventListener('blur',()=>heading.removeAttribute('tabindex'),{once:true});
+    }
+    heading.focus({preventScroll:true});
+  });
+  document.addEventListener('visibilitychange',refreshPresence);
+  window.addEventListener('pageshow',e=>{if(e.persisted)refreshPresence();});
+  refreshPresence();
   let step='home', reels=null, selected=0, pending;
   function open() {
     step='home';
     render();
     panel.showModal();
     title.focus();
+    hideMascot(true);
   }
   function go(next) {
     step=next;

@@ -13,6 +13,7 @@ const worlds = {
   blockbuster: { name: 'La Ola Cinema Club', path: 'la-ola-cinema-club/', parent: null },
   fpl: { name: 'FPL Wave', path: 'fpl-wave.html', parent: null },
   collectibles: { name: 'OLA Collectibles', path: 'collectibles/', parent: null },
+  worlds: { name: 'OLA WORLDS · Beta', path: 'worlds-beta/', parent: null },
   simulation: { name: 'Simulation Wave', path: 'simulation-wave/', parent: null },
   gdb: { name: 'GDB Wave', path: 'gdb-university/', parent: null },
   arsenal: { name: 'Arsenal Wave', path: 'arsenal-wave.html', parent: 'fpl' },
@@ -54,6 +55,7 @@ function matchWorld(url) {
   if (/^blockbuster-wave\//.test(path)) return 'blockbuster';
   if (/^our-polaroid-project\//.test(path)) return 'polaroid';
   if (/^collectibles\//.test(path)) return 'collectibles';
+  if (/^worlds-beta\//.test(path)) return 'worlds';
   if (/^simulation-wave\//.test(path) || path === 'simulation-wave.html') return 'simulation';
   if (/^gdb-university\//.test(path) || path === 'gdb-wave.html') return 'gdb';
   if (path.startsWith('arsenal')) return 'arsenal';
