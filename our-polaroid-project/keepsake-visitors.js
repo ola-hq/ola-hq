@@ -1,7 +1,7 @@
 // Quiet, decorative visits. No interaction, tracking, or extra requests until a visit fits.
 const ROOT=new URL('./',import.meta.url),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const subjects=[['ocean-collection-two','ola-sailboat'],['ocean65','rave-duck-trio'],['ocean-collection-two','ola-party-orb'],['ocean65','instant-camera'],['ocean-collection-two','ola-collectibles-hobby-box'],['ocean65','capybara'],['ocean-collection-two','raver-raft'],['ocean65','cinema-ticket'],['ocean-collection-two','wedding-fugglers'],['ocean65','ola-explorer-ship'],['ocean-collection-two','festival-wristband'],['ocean65','cinema-film-strip'],['ocean-collection-two','ola-soccer-ball'],['ocean-collection-two','ola-card-pack'],['ocean65','wave-record'],['ocean-collection-two','wave-parasol']];
-const protectedContent='a,button,input,select,textarea,summary,label,img,video,canvas,p,h1,h2,h3,h4,h5,h6,li,[contenteditable="true"],[role="button"]';
+const protectedContent='a,button,input,select,textarea,summary,label,img,video,canvas,.polaroid-inline-film,p,h1,h2,h3,h4,h5,h6,li,[contenteditable="true"],[role="button"]';
 let timer=0,active=null,animation=null,expiry=0,disposed=false,lastInput=0,bag=[];
 function preview(){try{if(new URL(location.href).searchParams.get('olaPortalPreview')==='1')return true;}catch{}try{return window.frameElement?.dataset.olaPortalPreview==='true';}catch{return false;}}
 function blocked(){return disposed||preview()||document.hidden||reduced.matches||navigator.connection?.saveData||document.fullscreenElement||document.querySelector('dialog[open],[aria-modal="true"]')||[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)||document.activeElement?.matches('input,select,textarea,[contenteditable="true"]');}
@@ -12,7 +12,7 @@ function schedule(delay=65000+Math.random()*40000){clearTimeout(timer);timer=0;i
 function roomForVisit(){
  const width=innerWidth<600?104:144,height=innerWidth<600?96:120,margin=12;
  if(innerWidth<300||innerHeight<360)return null;
- const occupied=[...document.querySelectorAll(protectedContent)].filter(el=>el!==active).flatMap(el=>{if(el.matches('p,h1,h2,h3,h4,h5,h6,label')){const range=document.createRange();range.selectNodeContents(el);return [...range.getClientRects()];}return [...el.getClientRects()];}).filter(r=>r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth);
+ const occupied=[...document.querySelectorAll(protectedContent)].filter(el=>el!==active&&!el.closest('[aria-hidden="true"],[inert]')).flatMap(el=>{if(el.matches('p,h1,h2,h3,h4,h5,h6,label')){const range=document.createRange();range.selectNodeContents(el);return [...range.getClientRects()];}return [...el.getClientRects()];}).filter(r=>r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth);
  const candidates=[];for(const y of [.78,.58,.38])for(const x of [margin,innerWidth-width-margin])candidates.push({left:x,top:Math.min(innerHeight-height-32,Math.max(100,innerHeight*y-height/2)),width,height});
  for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
  return candidates.find(b=>!occupied.some(r=>r.left<b.left+b.width+8&&r.right>b.left-8&&r.top<b.top+b.height+8&&r.bottom>b.top-8));
