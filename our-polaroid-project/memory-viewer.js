@@ -1,4 +1,4 @@
-import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=experience63';
+import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=living64';
 import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physical45';
 import {PaperSound} from './paper-sound.js?v=20261125-polaroid45';
 import {PolaroidTrackpad} from './trackpad.js?v=20261127-trackpad52';
@@ -125,7 +125,7 @@ function renderPublicMemory(target, item) {
   }
 }
 
-function stylesheetReady(link) {
+export function stylesheetReady(link) {
   if (link.sheet) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const done = (error) => {
@@ -176,15 +176,7 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
     onActivate:item => { pendingMemory = item; }
   });
   // A separate, non-interactive room surrounds the card without changing its gesture plane.
-  const room = element('div', 'polaroid-cosmic-room');
-  room.setAttribute('aria-hidden', 'true'); room.inert = true;
-  const scene = element('div', 'polaroid-cosmic-room-scene');
-  for (const face of ['back', 'left', 'right', 'floor', 'ceiling']) {
-    scene.append(element('div', `polaroid-cosmic-wall polaroid-cosmic-wall--${face}`));
-  }
-  room.append(scene); viewer.dialog.append(room);
-  const roomVisibility = () => room.style.setProperty('--room-motion-state', document.hidden ? 'paused' : 'running');
-  roomVisibility(); document.addEventListener('visibilitychange', roomVisibility);
+  const {room,roomVisibility}=mountPolaroidRoom(viewer);
   // The owner requested front-only browsing until a meaningful paper back is available.
   viewer.flipButton.hidden = true;
   viewer.flipButton.disabled = true;
@@ -274,7 +266,7 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
   let css = document.querySelector('link[data-polaroid-memory]');
   if (!css) {
     css = element('link'); css.rel = 'stylesheet';
-    css.href = new URL('./memory-viewer.css?v=experience63', import.meta.url);
+    css.href = new URL('./memory-viewer.css?v=living64', import.meta.url);
     css.dataset.polaroidMemory = ''; document.head.append(css);
   }
   try { await Promise.all([stylesheetReady(css), stylesheetReady(document.querySelector('link[data-ola-viewer]'))]); }
@@ -295,4 +287,17 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
     destroy() { destroyed = true; pendingMemory = null; reopen = false;
       document.removeEventListener('visibilitychange', roomVisibility); controlsObserver.disconnect(); viewer.soundButton.removeEventListener('click', audioLabel); viewer.destroy(); details.remove(); }
   };
+}
+
+export function mountPolaroidRoom(viewer){
+  const room = element('div', 'polaroid-cosmic-room');
+  room.setAttribute('aria-hidden', 'true'); room.inert = true;
+  const scene = element('div', 'polaroid-cosmic-room-scene');
+  for (const face of ['back', 'left', 'right', 'floor', 'ceiling']) {
+    scene.append(element('div', `polaroid-cosmic-wall polaroid-cosmic-wall--${face}`));
+  }
+  room.append(scene); viewer.dialog.append(room);
+  const roomVisibility = () => room.style.setProperty('--room-motion-state', document.hidden ? 'paused' : 'running');
+  roomVisibility(); document.addEventListener('visibilitychange', roomVisibility);
+  return {room,roomVisibility};
 }

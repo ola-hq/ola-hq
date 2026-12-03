@@ -1,5 +1,5 @@
-import {favorites,saveFavorite,syncFavorites,watchFavorites} from '../favorites.js?v=experience63';
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=experience63';
+import {favorites,saveFavorite,syncFavorites,watchFavorites} from '../favorites.js?v=living64';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=living64';
 const $=id=>document.getElementById(id);let shown=96,viewer,viewerPromise,sequence=0,disposed=false,unwatch;
 const message=text=>$('favorite-error').textContent=text;
 function draw(){try{
