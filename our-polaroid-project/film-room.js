@@ -3,7 +3,7 @@ import {PolaroidCardViewer,mountPolaroidRoom,stylesheetReady} from './memory-vie
 import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physical45';
 import {prepareFilmSource,releaseFilmSource,pauseFilmSource,resumeFilmSource} from './film-source.js?v=living64';
 import {FilmPlayback} from './film-playback.js?v=living64';
-import {attachVoyage} from './living-ocean.js?v=living64';
+import {attachVoyage} from './living-ocean.js?v=ocean65';
 const ROOT=new URL('./',import.meta.url),LIBRARY=new URL('films/',ROOT);
 const element=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const identity=src=>new URL(src,location.href).origin+new URL(src,location.href).pathname;
