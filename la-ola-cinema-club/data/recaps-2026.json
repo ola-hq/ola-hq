@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "asOf": "2026-11-27",
-  "sourceFilmSHA256": "f93348c7578d7d8b5632e6402273bf5067a810e75a13749c648a6545d6947758",
+  "asOf": "2026-12-01",
+  "sourceFilmSHA256": "d7f4bf5216a8d1da0c9dada3f036ebbb4455b1fa8871eef13b4d50438f58d236",
   "quarters": [
     {
       "id": "2026-q1",
@@ -9,7 +9,7 @@
       "quarter": 1,
       "label": "Q1 2026",
       "title": "The first wave",
-      "period": "January—March 2026",
+      "period": "January\u2014March 2026",
       "count": 38,
       "filmIDs": [
         "cinema2025-298",
@@ -120,7 +120,7 @@
       "quarter": 2,
       "label": "Q2 2026",
       "title": "A full-score night",
-      "period": "April—June 2026",
+      "period": "April\u2014June 2026",
       "count": 23,
       "filmIDs": [
         "cinema2026-49",
@@ -216,7 +216,7 @@
       "quarter": 3,
       "label": "Q3 2026",
       "title": "Different nights",
-      "period": "July—September 2026",
+      "period": "July\u2014September 2026",
       "count": 17,
       "filmIDs": [
         "club-minions-monsters",
@@ -304,11 +304,12 @@
       "id": "2026-q4",
       "year": 2026,
       "quarter": 4,
-      "label": "Q4 2026 · SO FAR",
+      "label": "Q4 2026 \u00b7 SO FAR",
       "title": "The closing chapter",
-      "period": "October—November 27 2026",
-      "count": 18,
+      "period": "October\u2014December 1, 2026",
+      "count": 19,
       "filmIDs": [
+        "cinema2026-30",
         "club-verity",
         "club-primetime",
         "club-resident-evil",
@@ -320,30 +321,30 @@
         "club-godzilla-minus-zero",
         "club-wild-horse-nine",
         "club-wicker",
-        "cinema2026-30",
         "club-how-to-rob-a-bank",
         "club-ebenezer",
         "club-victorian-psycho",
         "club-club-kid",
         "club-the-hunger-games-sunrise-on-the-reaping",
-        "club-focker-in-law"
+        "club-focker-in-law",
+        "club-i-play-rocky"
       ],
       "stats": {
-        "brain": 3.5416666666666665,
-        "heart": 3.8472222222222223,
-        "clubScore": 7.388888888888889
+        "brain": 3.5657894736842106,
+        "heart": 3.9078947368421053,
+        "clubScore": 7.473684210526316
       },
       "agreement": {
         "same": 9,
         "brainHigher": 2,
-        "heartHigher": 7
+        "heartHigher": 8
       },
       "bands": {
         "duds": 1,
         "mids": 14,
-        "gems": 3
+        "gems": 4
       },
-      "grade": "A−",
+      "grade": "A\u2212",
       "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
       "highlights": [
         "club-you-can-see-everything",
@@ -365,7 +366,7 @@
           1,
           1,
           9,
-          4,
+          5,
           3
         ],
         "heart": [
@@ -374,10 +375,10 @@
           0,
           9,
           7,
-          2
+          3
         ]
       },
-      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. This chapter is still open. These are the films with verified viewing dates through November 27, and the final quarter will get its closing take after December.",
+      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. I Play Rocky joins the chapter at 9.0/10 after our December 1 screening: an engaging biopic for the Brain and an inspiring celebration of filmmaking for the Heart.\n\nThis chapter is still open. The live journal now includes viewing dates through December 1; the original visual recap remains the edition published through November 27. The final quarter will get its closing take after December.",
       "gallery": [
         "assets/recaps/journal76/2026-q4/01.jpg",
         "assets/recaps/journal76/2026-q4/02.jpg",
@@ -389,7 +390,10 @@
         "assets/recaps/journal76/2026-q4/08.jpg"
       ],
       "sceneSHA256": "7f771051835acf3c7239d1c6632546a80a33ea3adafc1513f6d237fe323036c9",
-      "status": "so-far"
+      "status": "so-far",
+      "artworkAsOf": "2026-11-27",
+      "artworkOriginalReviewCount": 18,
+      "previousSnapshot": "data/recaps-snapshots/2026-11-27.json"
     }
   ]
 }

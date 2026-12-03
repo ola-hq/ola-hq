@@ -23,7 +23,7 @@ test('historical means expose real equality versus display rounding without losi
  const h=historicalTrends(pairs);assert.equal(h.total,2);assert.equal(h.dated,1);assert.equal(h.unknown,1);assert.equal(h.groups[0].equal,false);assert.equal(scoreText(h.groups[0].brain,2),scoreText(h.groups[0].heart,2));assert.equal(scoreText(0),'0');assert.equal(scoreText(null),'—');assert.equal(scoreText(7.25),'7.25');assert.equal(scoreText(10,2),'10');
 });
 test('distribution counts and linked shelf filters use the same paired perspective scope',()=>{
- for(const key of ['clubScore','brain','heart']){const d=distribution(films,key);assert.equal(d.count,236);for(const bin of d.bins){const result=filterFilms(films,{score:bin.score,perspective:key});assert.deepEqual(new Set(result.map(f=>f.id)),new Set(bin.films.map(f=>f.id)));}}
+ for(const key of ['clubScore','brain','heart']){const d=distribution(films,key);assert.equal(d.count,237);for(const bin of d.bins){const result=filterFilms(films,{score:bin.score,perspective:key});assert.deepEqual(new Set(result.map(f=>f.id)),new Set(bin.films.map(f=>f.id)));}}
  const f=films.find(f=>f.title==='Heart of the Beast');assert.equal(f.brain,1);assert.equal(f.heart,3);assert.equal(f.clubScore,4);assert.equal(manifest.films[f.id].status,'approved');assert.equal(manifest.films[f.id].sourcePage,90);
 });
 test('one registry replacement propagates through the shared resolver and static film page with cache revision',()=>{
@@ -261,7 +261,7 @@ test('Polaroid Portfolio loops while Event cards stop at both album boundaries',
  }finally{delete globalThis.document;delete globalThis.matchMedia;}
 });
 
-test('all 236 recorded Brain and Heart scores survive artwork-edition filtering in stats and shelf links',async()=>{const {collectionStats,perspectiveStats}=await import('../la-ola-cinema-club/assets/stats-data.js');const s=collectionStats(films);assert.equal(s.pairs,236);assert.equal(distribution(films,'brain').count,236);assert.equal(distribution(films,'heart').count,236);assert.ok(Math.abs(s.brainMean-3.1536016949152543)<1e-12);assert.ok(Math.abs(s.heartMean-3.48728813559322)<1e-12);assert.equal(perspectiveStats(films,'brain').count,236);assert.equal(historicalTrends(films).unknown,1);const bad=films.filter(f=>Math.abs(f.brain+f.heart-f.clubScore)>1e-8);assert.deepEqual(bad.map(f=>f.title),['The Dutchman']);assert.match(bad[0].ratingAuthority,/printed review card is authoritative/);});
+test('all 237 recorded Brain and Heart scores survive artwork-edition filtering in stats and shelf links',async()=>{const {collectionStats,perspectiveStats}=await import('../la-ola-cinema-club/assets/stats-data.js');const s=collectionStats(films);assert.equal(s.pairs,237);assert.equal(distribution(films,'brain').count,237);assert.equal(distribution(films,'heart').count,237);assert.ok(Math.abs(s.brainMean-((3.1536016949152543*236+4)/237))<1e-12);assert.ok(Math.abs(s.heartMean-((3.48728813559322*236+5)/237))<1e-12);assert.equal(perspectiveStats(films,'brain').count,237);assert.equal(historicalTrends(films).unknown,1);const bad=films.filter(f=>Math.abs(f.brain+f.heart-f.clubScore)>1e-8);assert.deepEqual(bad.map(f=>f.title),['The Dutchman']);assert.match(bad[0].ratingAuthority,/printed review card is authoritative/);});
 test('reading position follows the visible section rather than resetting every swipe to artwork',async()=>{const {readingPosition}=await import('../la-ola-cinema-club/assets/review-navigation.js');const anchors=[{id:'review-card',top:100,height:600},{id:'review-overview',top:740,height:1100},{id:'review-reactions',top:1200,height:400},{id:'community-feedback',top:1660,height:600}];assert.equal(readingPosition(anchors,80).section,'review-card');assert.equal(readingPosition(anchors,900).section,'review-overview');const p=readingPosition(anchors,1400);assert.equal(p.section,'review-reactions');assert.equal(p.fraction,.5);assert.equal(readingPosition(anchors,1900).section,'community-feedback');});
 // Owner's live iPhone refinements: opt-in, one shared gesture engine, no media edits.
 test('physical paper flip is an opt-in true reverse, keeping Cinema activation unchanged',()=>{
@@ -457,7 +457,7 @@ test('year/month scopes use watched dates independently of edition/release year'
 });
 test('review-backed AMC reconciliation populates viewing years without changing the November sample',()=>{
  const source=JSON.parse(readFileSync('la-ola-cinema-club/data/films.json'));const year=watchedRecords(source,{year:'2026'}),nov=watchedRecords(source,{year:'2026',month:'11'});
- assert.equal(source.length,236);assert.equal(year.length,96);assert.equal(source.length-watchedRecords(source).length,0);assert.equal(nov.length,10);assert.equal(collectionStats(source).pairs,236);assert.ok(Math.abs(collectionStats(nov).average-7.65)<1e-10);
+ assert.equal(source.length,237);assert.equal(year.length,97);assert.equal(source.length-watchedRecords(source).length,0);assert.equal(nov.length,10);assert.equal(collectionStats(source).pairs,237);assert.ok(Math.abs(collectionStats(nov).average-7.65)<1e-10);
 });
 
 
@@ -504,7 +504,7 @@ test('shared reviewer distribution aligns exact grades and keeps zero counts on 
  const data=comparisonDistribution([{brain:3.25,heart:4},{brain:4,heart:4},{brain:3.25,heart:5},{brain:5,heart:null}]);
  assert.deepEqual(data.rows.map(r=>r.score),[3.25,4,5]);assert.equal(data.brainCount,3);assert.equal(data.heartCount,3);assert.equal(data.maxCount,2);
  assert.deepEqual(data.rows.map(r=>[r.brain.length,r.heart.length]),[[2,0],[1,2],[0,1]]);
- const full=comparisonDistribution(films);assert.equal(full.brainCount,236);assert.equal(full.heartCount,236);assert.equal(full.rows.reduce((n,r)=>n+r.brain.length,0),236);assert.equal(full.rows.reduce((n,r)=>n+r.heart.length,0),236);
+ const full=comparisonDistribution(films);assert.equal(full.brainCount,237);assert.equal(full.heartCount,237);assert.equal(full.rows.reduce((n,r)=>n+r.brain.length,0),237);assert.equal(full.rows.reduce((n,r)=>n+r.heart.length,0),237);
 });
 
 
@@ -700,8 +700,8 @@ test('physical flip has safe missing-animation and decode fallbacks; navigation 
 test('review-backed dates retain ambiguous days and partial-viewing exclusions',()=>{
  const source=JSON.parse(readFileSync('la-ola-cinema-club/data/films.json'));
  const f=title=>source.find(x=>x.title===title);
- assert.equal(watchedRecords(source).length,236);
- assert.deepEqual(['2024','2025','2026'].map(year=>watchedRecords(source,{year}).length),[9,131,96]);
+ assert.equal(watchedRecords(source).length,237);
+ assert.deepEqual(['2024','2025','2026'].map(year=>watchedRecords(source,{year}).length),[9,131,97]);
  assert.equal(filmDate(f('Opus')).value,'2025-03-23');
  assert.equal(filmDate(f('F1')).value,'2025-06-26');
  assert.equal(filmDate(f('The Devil Wears Prada 2')).value,'2026-05-04');
@@ -751,7 +751,7 @@ test('two new approved reviews retain exact owner ratings, watched days, art app
  const f=films.find(f=>f.id===id),a=manifest.films[id];assert.equal(f.brain,b);assert.equal(f.heart,h);assert.equal(f.clubScore,b+h);assert.equal(filmDate(f).value,date);assert.equal(a.status,'approved');assert.equal(a.pendingRefresh,false);assert.deepEqual(a.dimensions,[1000,1500]);assert.equal(a.sourceDesign,'DAHAZmy7qts');assert.equal(a.sourcePage,id==='club-focker-in-law'?103:98);assert.equal(a.masterTransferVerified,true);assert.equal(createHash('sha256').update(readFileSync('la-ola-cinema-club/'+a.image)).digest('hex'),a.sha256);
  const page=readFileSync('la-ola-cinema-club/films/'+f.slug+'/index.html','utf8');assert.ok(page.includes(f.title));assert.ok(page.includes(date));assert.ok(!page.includes('Brain 5/5, Heart 5/5, Club 10/10.'));
  }
- const bank=films.find(f=>f.id==='club-how-to-rob-a-bank');assert.ok(bank.order>films.find(f=>f.id==='club-wicker').order);assert.ok(bank.order<films.find(f=>f.id==='club-ebenezer').order);assert.equal(filterFilms(films)[0].id,'club-focker-in-law');
+ const bank=films.find(f=>f.id==='club-how-to-rob-a-bank');assert.ok(bank.order>films.find(f=>f.id==='club-wicker').order);assert.ok(bank.order<films.find(f=>f.id==='club-ebenezer').order);assert.equal(filterFilms(films)[0].id,'club-i-play-rocky');
  const original=JSON.parse(execFileSync('git',['show','b87fea47:la-ola-cinema-club/data/films.json'],{encoding:'utf8'}));for(const f of original){const current=beforeDateRefinement(films.find(x=>x.id===f.id));for(const key of ['id','title','order','dates','genre','secondaryGenre','sourceRefs','sourceConflict'])assert.deepEqual(current[key],f[key],'original identity/diary preserved: '+f.id+' '+key);}
 });
 

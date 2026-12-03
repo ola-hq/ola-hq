@@ -18505,5 +18505,98 @@
       "captionSha256": "5411aa85ceeeb34879600aabb33473a5ec0cc3c715973bf88148a99c5431a26f",
       "originalEditorialStatus": "Preserved; website publication authorized separately from social posting"
     }
+  },
+  {
+    "id": "club-i-play-rocky",
+    "title": "I Play Rocky",
+    "order": 236,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHAZmy7qts",
+        "page": 104
+      },
+      {
+        "design": "DAHcpONap_I",
+        "page": 1
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "sourceNotes": "Viewing date and final scores reported directly by Jonathan and Brianna on December2,2026. Initial3.5/4.75 scores were superseded before publication. Primary Drama mapped from the official MGM/Prime source; neutral white border, no second genre assigned.",
+    "sourceConflict": null,
+    "brain": 4,
+    "heart": 5,
+    "score": 4.5,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 9,
+    "clubScoreScale": 10,
+    "genre": "Drama",
+    "secondaryGenre": null,
+    "genreConfirmed": true,
+    "primaryColor": "#1e3a8a",
+    "secondaryColor": "#ffffff",
+    "stamp": "Hits Home",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Peter Farrelly",
+    "quote": "Before the icon, there was the belief.",
+    "brainReaction": "For a biopic, this was an engaging and interesting story. I did not know much of the history, so I did not know exactly what would happen. The lead had enough of Stallone’s likeness to feel convincing rather than distracting, and the film found its good moments without becoming cheesy.",
+    "heartReaction": "I loved the layers of watching a film about the making of another film. Discovering that Stallone wrote Rocky, and seeing how much he risked for the chance to make it, made the story deeply inspiring. The cinematography, music, acting and period atmosphere were beautifully crafted. Seeing familiar scenes recreated gave me a new appreciation for the original film and for the work behind it.",
+    "sourcePage": 104,
+    "review": "A movie about making a movie can sound like a story you already know. I Play Rocky made us realize how much of it we didn’t.\n\nFor Brianna, the surprise was how engaging the biopic became. The story held her attention, the lead felt believable as Stallone, and the film found its moments without turning the whole thing into something cheesy.\n\nJonathan came away thinking about the belief behind the original Rocky: someone loving film enough to keep fighting for the chance to make it—and to be part of it on his own terms. Watching that story unfold inside another carefully made film gave the whole experience another layer.\n\nThe cinematography, music, performances and period atmosphere made it feel like stepping into that time. Seeing familiar moments recreated also brought a new appreciation for the craft behind them. It wasn’t only the story of an iconic movie; it was a reminder of how much somebody had to believe in it before it became one.\n\nInteresting from the Brain. Inspiring from the Heart. A film that left us with more appreciation for Rocky—and for the people who refuse to let a creative dream go.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-i-play-rocky.webp",
+    "thumbnail": "assets/cards/club-i-play-rocky.webp",
+    "slug": "i-play-rocky-club-i-play-rocky",
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "https://www.primevideo.com/detail/0KW2GZNR1KYOWUNE10V5YX45YU"
+      },
+      "watched": {
+        "value": "2026-12-01",
+        "precision": "day",
+        "verified": true,
+        "source": "Owner-reported in chat December2,2026: watched yesterday,12-1",
+        "capturedAt": "2026-12-02"
+      }
+    },
+    "sourceDesign": "DAHAZmy7qts",
+    "cardBrainReaction": "Engaging, believable, without the cheese.",
+    "cardHeartReaction": "Beautifully crafted. Deeply inspiring. A love letter to film.",
+    "ratingHistory": [
+      {
+        "recordedAt": "2026-12-02",
+        "brain": 3.5,
+        "heart": 4.75,
+        "clubScore": 8.25,
+        "status": "superseded-before-publication"
+      },
+      {
+        "recordedAt": "2026-12-02",
+        "brain": 4,
+        "heart": 5,
+        "clubScore": 9,
+        "status": "final-owner-confirmed"
+      }
+    ],
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-02",
+      "source": "Current direct owner review notes and requested new-card publication workflow",
+      "sourceChat": "01a20990-836a-7c11-ac3f-0efab147af31",
+      "captionSha256": "91b755106dd1869ed1b6e0b3b8aa5c7d04db59001888ee6f25bc3b39e100327c",
+      "originalEditorialStatus": "Editorial synthesis of authentic current notes; not a verbatim transcript; no social publication"
+    }
   }
 ]
