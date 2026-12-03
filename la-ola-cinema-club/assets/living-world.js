@@ -43,13 +43,13 @@ function entrance({manual=false}={}){
  scene.muted=true;scene.defaultMuted=true;scene.playsInline=true;scene.autoplay=true;
  for(const name of ['muted','playsinline','webkit-playsinline','autoplay'])scene.setAttribute(name,'');
  scene.className='entrance-ocean';scene.poster=new URL('assets/living-world/ocean-'+(innerWidth<=700?'mobile':'desktop')+'.jpg',base).href;scene.preload='auto';scene.dataset.analyticsIgnore='';scene.src=source;
- const strip=document.createElement('img');strip.src=new URL('assets/entrance-ribbon.svg',base);strip.alt='';strip.className='entrance-filmstrip';strip.setAttribute('aria-hidden','true');const logo=document.createElement('img');logo.src=new URL('assets/brand/la-ola-wordmark-official-v2.webp',base);logo.alt='';logo.className='entrance-logo';
+ const logo=document.createElement('img');logo.src=new URL('assets/brand/la-ola-wordmark-official-v2.webp',base);logo.alt='';logo.className='entrance-logo';
  const skip=document.createElement('button');skip.type='button';skip.dataset.world='cinema-entrance-skip';skip.className='entrance-skip';skip.textContent='Skip entrance';
  const retry=document.createElement('button');retry.type='button';retry.className='entrance-play';retry.textContent='Play entrance';retry.hidden=true;
  const status=document.createElement('p');status.className='entrance-status';status.setAttribute('role','status');status.textContent='Opening the Club…';
- const emblem=document.createElement('img');emblem.src=new URL('assets/brand/la-ola-emblem-v2.webp',base);emblem.alt='';emblem.className='entrance-emblem';const light=document.createElement('div');light.className='entrance-light';const lockup=document.createElement('div');lockup.className='entrance-lockup';lockup.append(emblem,logo);intro.append(scene,light,strip,lockup,status,retry,skip);document.body.append(intro);
- let done=false,timer;
- const finish=()=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(fallback);scene.pause();intro.remove();document.removeEventListener('keydown',escape);if(manual)replay.focus({preventScroll:true});};
+ const emblem=document.createElement('img');emblem.src=new URL('assets/brand/la-ola-emblem-v2.webp',base);emblem.alt='';emblem.className='entrance-emblem';const lockup=document.createElement('div');lockup.className='entrance-lockup';lockup.append(emblem,logo);intro.append(scene,lockup,status,retry,skip);document.body.append(intro);
+ const portrait=innerWidth<=700;const frame=()=>{const ratio=portrait?9/16:16/9,w=Math.max(innerWidth*1.06,innerHeight*ratio*1.06),h=w/ratio;Object.assign(scene.style,{width:w+'px',height:h+'px',left:(innerWidth*.5-w*(portrait?.433:.476))+'px',top:(innerHeight*.27-h*(portrait?.28:.262))+'px'});};frame();addEventListener('resize',frame);let done=false,timer;
+ const finish=()=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(fallback);scene.pause();removeEventListener('resize',frame);intro.remove();document.removeEventListener('keydown',escape);if(manual)replay.focus({preventScroll:true});};
  const escape=e=>{if(e.key==='Escape'){e.preventDefault();finish();}};document.addEventListener('keydown',escape);
  const blocked=()=>{if(done||timer)return;clearTimeout(fallback);intro.dataset.blocked='true';status.textContent=scene.error?'The entrance video could not load. You can retry or enter the Club.':'Tap to play the entrance.';retry.hidden=false;skip.textContent='Enter the Club';};
  const fallback=setTimeout(blocked,5000);
