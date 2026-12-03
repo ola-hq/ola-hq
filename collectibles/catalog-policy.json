@@ -2,7 +2,7 @@
   "schema": "ola-public-catalog-policy-v1",
   "publication_scope": "Owner requested the collection public and financial details private on2026-11-29.",
   "record_count": 1782,
-  "catalog_sha256": "ba8c524bbc8f577b30a9daa5287db1e54a4c8989fe11773634fa342ed22ccb29",
+  "catalog_sha256": "617d423ae84795cc44143041a9ccf20d1544161f67e42a11e4c15a3813160e8f",
   "item_fields": [
     "athlete_portrait",
     "attribute_states",
@@ -68,9 +68,9 @@
   "images": "Existing rights-checked athlete portraits remain separate. Owner-authorized card-design reference display: outside copies, not owned-copy, finish, serial or condition certification. Third-party reuse license is not established; no license claim is made for these card references.",
   "athlete_portrait_assets": 124,
   "card_image_publication": {
-    "batch": "2026-12-02-008",
-    "record_count": 501,
-    "unique_assets": 469,
+    "batch": "2026-12-02-009",
+    "record_count": 503,
+    "unique_assets": 471,
     "source_type": "reviewed_references",
     "third_party_license": "not_established",
     "display_authorization": "Owner requested existing recovered images published in100-record batches on2026-12-01.",
@@ -2847,10 +2847,21 @@
         "url": "assets/cards/4f1a96d29a03e20e171cc26821367dc3929720a8b0dfc01a87a0e73905af6f12.webp",
         "sha256": "4f1a96d29a03e20e171cc26821367dc3929720a8b0dfc01a87a0e73905af6f12",
         "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-642C4346F1B4B96E",
+        "url": "assets/cards/c4917db807ea7f125f1f67410e12e55d96a4dbc52f2bb6ecc74c67be084c7194.jpg",
+        "sha256": "c4917db807ea7f125f1f67410e12e55d96a4dbc52f2bb6ecc74c67be084c7194"
+      },
+      {
+        "public_id": "COL-E0A76EA3C1B7F7FC",
+        "url": "assets/cards/1b558873639be4532c764ed2f9368e8f557c6d749bcb2539f94ea2255126e815.jpg",
+        "sha256": "1b558873639be4532c764ed2f9368e8f557c6d749bcb2539f94ea2255126e815",
+        "source_type": "listing_reference"
       }
     ],
-    "previous_published_image_records": 490,
-    "latest_batch_size": 11,
+    "previous_published_image_records": 501,
+    "latest_batch_size": 2,
     "source_types": [
       "design_reference",
       "listing_reference"
