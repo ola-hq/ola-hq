@@ -10,21 +10,20 @@
    catch(){if(began===null)return false;began=null;next=time+wait();return true}};
  }
  function courierPose(width,height,progress,variant=0,arrival=0){
-  const direction=variant%2?-1:1,a=-Math.PI+clamp(arrival)*TAU+direction*clamp(progress)*TAU*2,rx=Math.max(20,width*.5-48),ry=Math.max(20,height*.5-65);
+  const direction=variant%2?-1:1,rx=Math.max(20,width*.5-48),ry=Math.max(20,height*.5-65),arc=Math.min(Math.PI,1440/Math.max(rx,ry)),a=-Math.PI+clamp(arrival)*TAU+direction*clamp(progress)*arc;
   return {x:width/2+Math.cos(a)*rx,y:height/2+Math.sin(a)*ry,angle:Math.atan2(direction*ry*Math.cos(a),-direction*rx*Math.sin(a))*180/Math.PI,scale:.87+Math.sin(a)*.13};
  }
- // Only actual globe travel advances the decorative clock. The short energy
- // envelope settles smoothly, while idle, hidden and reduced-motion stay calm.
+ // Real travel supplies energy, but elapsed frame time bounds decorative speed.
+ // The clock holds its last position after the short coast instead of snapping home.
  function createSpinScene(){
   let energy=0,phase=0,age=1000,x=0,y=0;
-  return {travel(angle,dx=0,dy=0){if(!Number.isFinite(angle)||angle<=0)return;phase+=Math.min(Math.PI,angle);energy=Math.min(1,Math.max(.38+angle*2,energy+angle*3));age=0;x=Math.max(-42,Math.min(42,x+dx*30));y=Math.max(-30,Math.min(30,y+dy*24))},
-   step(ms,reduced=false){const dt=Math.max(0,Math.min(100,Number(ms)||0));age+=dt;if(age>120)energy*=Math.exp(-dt/180);if(energy<.002)energy=0;return {energy:reduced?0:energy,phase,x:reduced?0:x*energy,y:reduced?0:y*energy}},
+  return {travel(angle,dx=0,dy=0){if(!Number.isFinite(angle)||angle<=0)return;energy=Math.min(1,Math.max(.38+angle*2,energy+angle*3));age=0;x=Math.max(-6,Math.min(6,x+dx*6));y=Math.max(-4,Math.min(4,y+dy*4))},
+   step(ms,reduced=false){const dt=Math.max(0,Math.min(100,Number(ms)||0));age+=dt;if(age>120)energy*=Math.exp(-dt/180);if(energy<.002)energy=0;if(!reduced)phase+=dt*.00022*energy;return {energy:reduced?0:energy,phase,x:reduced?0:x*energy,y:reduced?0:y*energy}},
    snapshot(){return {energy,phase,x:x*energy,y:y*energy}},stop(){energy=0;age=1000;x=y=0}};
  }
  function spinVesselPose(width,height,phase=0,energy=0,landing=.5){
   const margin=Math.min(width*.42,width<600?118:142),homeX=Math.max(margin,Math.min(width-margin,width*(.23+clamp(landing)*.54))),homeY=height*(.10+clamp(1-landing)*.07);
-  if(!energy)return {x:homeX,y:homeY,angle:0};
-  return {x:clamp(homeX+Math.sin(phase*.8)*Math.min(width*.22,220)*energy,margin,width-margin),y:homeY+Math.sin(phase*.65)*Math.min(height*.075,65)*energy,angle:Math.sin(phase*.6)*12*energy};
+  return {x:clamp(homeX+Math.sin(phase)*Math.min(width*.22,220),margin,width-margin),y:homeY,angle:0};
  }
  function vesselPose(width,height,time,reduced=false){
   const t=Math.max(0,Number(time)||0)/1000,entry=ease(t/6),loop=smooth(((t-18)%42)/8),wandering=t>18&&((t-18)%42)<8;
