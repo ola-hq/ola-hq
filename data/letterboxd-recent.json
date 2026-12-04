@@ -2,9 +2,17 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-02T04:36:21.728950Z",
+  "checkedAt": "2026-12-03T09:08:43.879869Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "I Play Rocky",
+      "year": "2026",
+      "score": 3.5,
+      "watchedDate": "2026-12-01",
+      "activityDate": "2026-12-03",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/i-play-rocky/"
+    },
     {
       "title": "A Very Harold & Kumar Christmas",
       "year": "2011",
@@ -364,14 +372,6 @@
       "watchedDate": "2026-08-08",
       "activityDate": "2026-08-10",
       "url": "https://letterboxd.com/ourpolaroidproj/film/masters-of-the-universe-2026/"
-    },
-    {
-      "title": "Spider-Man: Brand New Day",
-      "year": "2026",
-      "score": 4.0,
-      "watchedDate": "2026-08-05",
-      "activityDate": "2026-08-06",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/spider-man-brand-new-day/"
     }
   ],
   "totalEntries": 46
