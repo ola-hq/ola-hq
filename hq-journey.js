@@ -37,7 +37,7 @@
  function curve(ctx,points,path,x,y,scale){const coords=path.map(i=>[x+points[i][0]*scale,y+points[i][1]*scale]);ctx.beginPath();ctx.moveTo(...coords[0]);for(let i=0;i<coords.length-1;i++){const p0=coords[Math.max(0,i-1)],p1=coords[i],p2=coords[i+1],p3=coords[Math.min(coords.length-1,i+2)];ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,...p2)}ctx.stroke()}
  const revealedAt=new Map();
  function layout(width,height){const mobile=width<650;return {size:Math.min(width*(mobile?.4:.25),mobile?185:310,height*.32),poses:[[width*.24,height*.24],[width*.76,height*.24],[width*.24,height*.76],[width*.76,height*.76]]}}
- function motionState(now,index,energy=0,reduced=false){if(reduced)return {scale:1,tilt:0,orbit:0,breath:.5,energy:0};const e=Math.max(0,Math.min(1,Number.isFinite(energy)?energy:0)),t=(Number.isFinite(now)?now:0)/1000;const breath=(Math.sin(t*.68+index*1.8)+1)/2;return {scale:.975+breath*.045+e*.025,tilt:Math.sin(t*.25+index)*(.025+e*.035),orbit:t*(index%2?-.055:.055)+index*1.2,breath,energy:e}}
+ function motionState(now,index,energy=0,reduced=false){if(reduced)return {scale:1,tilt:0,orbit:0,breath:.5,energy:0};const e=Math.max(0,Math.min(1,Number.isFinite(energy)?energy:0)),t=(Number.isFinite(now)?now:0)/1000;const breath=(Math.sin(t*.4+index*1.8)+1)/2;return {scale:.994+breath*.012,tilt:0,orbit:0,breath,energy:e}}
  function sky(ctx,{width,height,level=0,now=0,reduced=false,energy=0}){
   if(!width||!height||!level)return;
   const {size,poses}=layout(width,height);
@@ -47,15 +47,7 @@
    const art=j===3?homeward:atlas;
    if(art?.complete&&art.naturalWidth){const col=j===3?art.naturalWidth:art.naturalWidth/3;ctx.globalAlpha=reveal*Math.min(1,(.58+m.breath*.18+m.energy*.18)*(j===3?1.25:1));ctx.drawImage(art,j===3?0:col*j,0,col,art.naturalHeight,-size/2,-size/2,size,size)}
    else{ctx.strokeStyle=f.color;ctx.globalAlpha=reveal*.3;ctx.lineWidth=.7;for(const path of f.paths)curve(ctx,f.points,path,0,0,s)}
-   // Rotating celestial apertures: independent of the symbol, and quiet at rest.
-   if(!reduced){
-    ctx.save();ctx.rotate(m.orbit);ctx.scale(1,.9+Math.sin(now/3300+j)*(.05+m.energy*.12));ctx.shadowColor='#a6e5d7';ctx.shadowBlur=5;ctx.lineWidth=.8+m.energy*.7;ctx.globalAlpha=reveal*(.08+m.breath*.06+m.energy*.5);ctx.strokeStyle=f.color;
-    for(let band=0;band<2;band++){const r=size*(.43+band*.075);for(let part=0;part<4;part++){const a=part*Math.PI/2+band*.32;ctx.beginPath();ctx.arc(0,0,r,a,a+Math.PI*.34);ctx.stroke()}}
-    // Nested four-direction geometry blooms as spin energy rises.
-    ctx.rotate(-m.orbit*1.7);ctx.globalAlpha=reveal*(.06+m.breath*.04+m.energy*.42);for(let layer=0;layer<2;layer++){const r=size*(.35-layer*.07);ctx.beginPath();for(let k=0;k<=4;k++){const a=k*Math.PI/2+layer*Math.PI/4;(k?ctx.lineTo:ctx.moveTo).call(ctx,Math.cos(a)*r,Math.sin(a)*r)}ctx.stroke()}ctx.restore();
-    // A pair of light tracers travels around the outer star paths.
-    for(let k=0;k<2;k++){const a=m.orbit*(2+k*.2)+k*Math.PI,r=size*.45,px=Math.cos(a)*r,py=Math.sin(a)*r;ctx.globalAlpha=reveal*(.4+m.energy*.4);ctx.fillStyle=k?'#9ce9dd':'#f9e2ad';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(px,py,1.3+m.energy*.6,0,Math.PI*2);ctx.fill()}
-   }
+   // Keep the original constellation artwork clear; its light supplies the breath.
    for(let i=0;i<18;i++){const a=i*2.399963+(reduced?0:m.orbit*.15),r=(.24+(i%7)*.1)*s,px=Math.cos(a)*r,py=Math.sin(a)*r,pulse=reduced?.55:.35+Math.pow((Math.sin(now/1700+i)+1)/2,5)*.65;ctx.globalAlpha=reveal*pulse;ctx.fillStyle=i%4?'#e6cca0':'#a8f3ed';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;ctx.beginPath();ctx.arc(px,py,i%5?.55:1.4,0,Math.PI*2);ctx.fill()}
    ctx.restore();
   }

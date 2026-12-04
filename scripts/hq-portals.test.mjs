@@ -112,13 +112,13 @@ test('denser desktop stars retain bounded mobile and retina rendering budgets',(
  const desktop=starScene();assert.equal(desktop.arcs.length,1400);assert.equal(desktop.canvas.width,2880);
  const mobile=starScene({fine:false,width:390,height:844});assert.equal(mobile.arcs.length,274);assert.ok(mobile.arcs.length<=320);
 });
-test('homepage spin moves the starfield without pointer hover and settles after energy ends',()=>{
+test('homepage spin brightens stars with only a bounded tiny drift and no field rotation',()=>{
  let i=0;const values=[.75,.3,.5,.5,.9],s=starScene({width:1200,height:800,home:true,random:()=>values[i++%values.length]}),initial={...s.arcs[0]};
  s.spin.energy=1;s.spin.phase=.5;s.frame(40);const moved={...s.arcs[0]};
- assert.ok(Math.hypot(moved.x-initial.x,moved.y-initial.y)>20);
+ assert.ok(Math.hypot(moved.x-initial.x,moved.y-initial.y)<3);
  assert.ok(moved.r>initial.r);
  s.spin.energy=0;for(let frame=2;frame<80;frame++)s.frame(frame*40);
- assert.ok(Math.hypot(s.arcs[0].x-initial.x,s.arcs[0].y-initial.y)<1);
+ assert.ok(Math.hypot(s.arcs[0].x-initial.x,s.arcs[0].y-initial.y)<3);
 });
 test('cursor moves nearby stars away and leaving allows them to settle back',()=>{
  const s=starScene({width:1200,height:800}),initial=s.arcs[0].x;
@@ -155,9 +155,9 @@ test('WORLDS is the last doorway in both deeper groups and uses the approved ded
  assert.equal(banner.subarray(0,4).toString(),'RIFF');assert.equal(banner.subarray(8,12).toString(),'WEBP');assert.ok(banner.length<1024*1024);
 });
 
-test('homepage stars stay still for idle pointer movement, then respond during actual globe spin',()=>{
+test('homepage pointer movement cannot push stars away even during globe spin',()=>{
  const s=starScene({width:1200,height:800,home:true}),initial={...s.arcs[0]};
  s.listeners.pointermove({clientX:620,clientY:400,pointerType:'mouse'});
  for(let i=1;i<=20;i++)s.frame(i*33);assert.equal(s.arcs[0].x,initial.x);assert.equal(s.arcs[0].y,initial.y);
- s.spin.energy=1;s.spin.phase=.3;s.spin.x=12;for(let i=21;i<=40;i++)s.frame(i*33);assert.ok(Math.abs(s.arcs[0].x-initial.x)>20);
+ s.spin.energy=1;s.spin.phase=.3;s.spin.x=12;for(let i=21;i<=40;i++)s.frame(i*33);assert.ok(Math.abs(s.arcs[0].x-initial.x)<3);assert.equal(s.arcs[0].y,initial.y);assert.ok(s.arcs[0].r>initial.r);
 });
