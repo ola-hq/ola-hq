@@ -49,7 +49,8 @@
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
     const spin=window.OLACosmos?.scene?.(),home=!!document.querySelector('.portal-globe-door,#hero-world-jump'),skyClock=home?(spin?.phase||0)*1600:now;
-    const active = pointer.active && !motion.matches && fine.matches && (!home || (spin?.energy||0)>.002);
+    const flow = home && !motion.matches ? (spin?.energy||0) : 0;
+    const active = pointer.active && !motion.matches && fine.matches && (!home || flow>.002);
     const parallaxX = active ? (pointer.x / width - .5) * 30 : 0;
     const parallaxY = active ? (pointer.y / height - .5) * 24 : 0;
     for (const star of stars) {
@@ -62,11 +63,13 @@
       star.dx = motion.matches ? 0 : star.dx + (targetX - star.dx) * .085;
       star.dy = motion.matches ? 0 : star.dy + (targetY - star.dy) * .085;
       const drift = motion.matches ? 0 : Math.sin(skyClock / 18000 + star.phase) * 7 * star.depth;
-      const twinkle = motion.matches ? .65 : .53 + Math.sin(skyClock / 1800 + star.phase) * .23;
-      const x = star.x + star.dx + drift, y = star.y + star.dy;
+      const twinkle = motion.matches ? .65 : Math.min(1,.53 + Math.sin(skyClock / 1800 + star.phase) * .23 + flow*.35);
+      const angle=Math.sin((spin?.phase||0)*.8)*.22*flow*star.depth,dx=star.x-width/2,dy=star.y-height/2;
+      const x = width/2+dx*Math.cos(angle)-dy*Math.sin(angle)+star.dx+drift, y = height/2+dx*Math.sin(angle)+dy*Math.cos(angle)+star.dy;
       const color = star.depth > .7 ? '245,216,159' : '198,222,249';
       ctx.fillStyle = `rgba(${color},${twinkle})`;
-      ctx.beginPath(); ctx.arc(x, y, star.r, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, star.r+flow*star.depth*.8, 0, Math.PI * 2); ctx.fill();
+      if(flow>.12 && star.depth>.65){ctx.strokeStyle=`rgba(${color},${flow*.48})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dy*.055*flow,y-dx*.055*flow);ctx.stroke()}
       // Bright nearby stars leave a small wake while the cursor moves through them.
       const speed = Math.hypot(pointer.vx, pointer.vy);
       if (influence > .15 && speed > .8 && star.depth > .5) {

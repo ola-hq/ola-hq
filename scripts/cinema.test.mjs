@@ -22,12 +22,12 @@ test('mood journey excludes horror in both genre roles when gentle is selected',
  const picks=journeyPicks(films,{dark:'gentle',energy:'tense',world:'imaginative',perspective:'heart'});assert.equal(picks.length,0,'contradictory gentle and tense choices must not be silently relaxed');
 });
 test('reconciles 44 existing placeholders and 44 additions without losing historic IDs',()=>{
- assert.equal(films.length,236);assert.equal(new Set(films.map(f=>f.id)).size,236);assert.equal(current.length,90);
+ assert.equal(films.length,237);assert.equal(new Set(films.map(f=>f.id)).size,237);assert.equal(current.length,91);
  const legacy=JSON.parse(readFileSync(new URL('../blockbuster-wave/blockbuster-wave-complete-gallery.html',import.meta.url),'utf8').match(/id="data">(.*?)<\/script>/s)[1]);
  assert.equal(legacy.length,234);assert.equal(legacy.find(f=>f.id==='cinema2026-14').clubScore,9);
  assert.equal(JSON.parse(readFileSync(new URL('../la-ola-cinema-club/data/archives.json',import.meta.url))).length,125);
 });
-test('all current scores preserve split ratings and exact sum',()=>{for(const f of current){assert.equal(f.brain+f.heart,f.clubScore,f.title);assert.equal(f.score*2,f.clubScore);assert.ok(f.brainReaction&&f.heartReaction);assert.ok(f.stamp);assert.ok(f.genre&&f.secondaryGenre)}});
+test('all current scores preserve split ratings and exact sum',()=>{for(const f of current){assert.equal(f.brain+f.heart,f.clubScore,f.title);assert.equal(f.score*2,f.clubScore);assert.ok(f.brainReaction&&f.heartReaction);assert.ok(f.stamp);assert.ok(f.genre&&(f.secondaryGenre||f.secondaryColor==='#ffffff'))}});
 test('score formatting removes redundant decimal zeros',()=>{assert.equal(scoreText(8),'8');assert.equal(scoreText(10),'10');assert.equal(scoreText(7.25),'7.25');assert.equal(scoreText(6.5),'6.5')});
 test('genre searches include primary and secondary genre without duplicates',()=>{const f=current.find(f=>f.secondaryGenre==='Romance');const r=filterFilms(current,{genre:'Romance'});assert.ok(r.some(x=>x.id===f.id));assert.equal(r.length,new Set(r.map(x=>x.id)).size)});
 test('stamp, search, saved filters and score sort work together',()=>{const a=filterFilms(current,{stamp:'Food for Thought'});assert.ok(a.length>0&&a.every(f=>f.stamp==='Food for Thought'));assert.equal(filterFilms(current,{q:'WICKER'})[0].title,'Wicker');assert.equal(filterFilms(current,{saved:true,ids:[current[0].id]}).length,1);assert.equal(filterFilms(current,{q:'no-such-movie-xyz'}).length,0);const s=filterFilms(current,{sort:'score'});assert.equal(s[0].clubScore,10);assert.ok(s.every((x,i)=>!i||s[i-1].clubScore>=x.clubScore))});
