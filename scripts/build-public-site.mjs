@@ -67,6 +67,8 @@ const worldsFiles=["assets/chill-gardens.webp", "assets/club-hq.webp", "assets/h
 protectedPaths.push(...worldsFiles.map(path=>'worlds-beta/'+path));
 // Bind reviewed GDB project derivatives and their media page to the same release.
 protectedPaths.push("gdb-university/assets/gdb-population-02/4-ya-mind-artwork.mp4","gdb-university/assets/gdb-population-02/4-ya-mind-film.mp4","gdb-university/assets/gdb-population-02/4-ya-mind-poster.jpg","gdb-university/assets/gdb-population-02/diva-artwork.mp4","gdb-university/assets/gdb-population-02/diva-film.mp4","gdb-university/assets/gdb-population-02/diva-poster.jpg","gdb-university/media.html");
+// Bind the recovered short visual studies without replacing any full-song film.
+protectedPaths.push("assets/wave26/clips/i-accept-psychedelic-drop-f9abacf6.mp4","assets/wave26/clips/i-accept-psychedelic-drop-f9abacf6.jpg","assets/wave26/clips/i-accept-wedding-festival-0b45cf66.mp4","assets/wave26/clips/i-accept-wedding-festival-0b45cf66.jpg","assets/wave26/clips/i-accept-the-fine-print-cb753e72.mp4","assets/wave26/clips/i-accept-the-fine-print-cb753e72.jpg");
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
 const release = {schema:'ola-hq-release-v1', source_sha:source, workflow_run_id:process.env.GITHUB_RUN_ID || null, football_refresh_mode:footballPolicy.mode, built_at:new Date().toISOString(), fpl_fetched_at:fpl.meta.fetched_at, protected_sha256:hashes};

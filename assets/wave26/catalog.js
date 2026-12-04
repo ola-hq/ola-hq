@@ -3345,6 +3345,47 @@ export const catalog = {
       "id": "take-your-seats-63f96d18",
       "order": 2
     }
+  ],
+  "relatedClips": [
+    {
+      "id": "i-accept-psychedelic-drop-f9abacf6",
+      "title": "I Accept — Psychedelic Drop",
+      "recordingId": "i-accept-443d97e9",
+      "src": "assets/wave26/clips/i-accept-psychedelic-drop-f9abacf6.mp4",
+      "poster": "assets/wave26/clips/i-accept-psychedelic-drop-f9abacf6.jpg",
+      "duration": 10,
+      "width": 512,
+      "height": 910,
+      "silent": false,
+      "kind": "source",
+      "description": "Red lips, neon lettering and a spiralling gold heart."
+    },
+    {
+      "id": "i-accept-wedding-festival-0b45cf66",
+      "title": "I Accept — Wedding Festival Transformation",
+      "recordingId": "i-accept-443d97e9",
+      "src": "assets/wave26/clips/i-accept-wedding-festival-0b45cf66.mp4",
+      "poster": "assets/wave26/clips/i-accept-wedding-festival-0b45cf66.jpg",
+      "duration": 10,
+      "width": 512,
+      "height": 910,
+      "silent": false,
+      "kind": "source",
+      "description": "A wedding stamp opens into a festival celebration."
+    },
+    {
+      "id": "i-accept-the-fine-print-cb753e72",
+      "title": "I Accept — The Fine Print / Contract",
+      "recordingId": "i-accept-443d97e9",
+      "src": "assets/wave26/clips/i-accept-the-fine-print-cb753e72.mp4",
+      "poster": "assets/wave26/clips/i-accept-the-fine-print-cb753e72.jpg",
+      "duration": 10,
+      "width": 512,
+      "height": 910,
+      "silent": false,
+      "kind": "source",
+      "description": "An impossibly long contract at the signing table."
+    }
   ]
 };
 export const approvedTracks = catalog.tracks;
