@@ -1,4 +1,4 @@
-import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=living64';
+import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=favorites68';
 import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physical45';
 import {PaperSound} from './paper-sound.js?v=20261125-polaroid45';
 import {PolaroidTrackpad} from './trackpad.js?v=20261127-trackpad52';
@@ -266,7 +266,7 @@ export async function createPolaroidMemoryViewer({mountFeedback, onNavigate, onC
   let css = document.querySelector('link[data-polaroid-memory]');
   if (!css) {
     css = element('link'); css.rel = 'stylesheet';
-    css.href = new URL('./memory-viewer.css?v=living64', import.meta.url);
+    css.href = new URL('./memory-viewer.css?v=favorites68', import.meta.url);
     css.dataset.polaroidMemory = ''; document.head.append(css);
   }
   try { await Promise.all([stylesheetReady(css), stylesheetReady(document.querySelector('link[data-ola-viewer]'))]); }

@@ -1,3 +1,4 @@
+import './polaroid-intro.test.mjs';
 import './polaroid-ocean.test.mjs';
 import './polaroid-visitors.test.mjs';
 import './polaroid-evo.test.mjs';
