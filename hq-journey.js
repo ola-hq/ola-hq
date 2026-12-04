@@ -35,14 +35,14 @@
   return {show(item){if(active){if(queue.length<6)queue.push(item)}else present(item)},dismiss,get active(){return !!active}};
  }
  function curve(ctx,points,path,x,y,scale){const coords=path.map(i=>[x+points[i][0]*scale,y+points[i][1]*scale]);ctx.beginPath();ctx.moveTo(...coords[0]);for(let i=0;i<coords.length-1;i++){const p0=coords[Math.max(0,i-1)],p1=coords[i],p2=coords[i+1],p3=coords[Math.min(coords.length-1,i+2)];ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,...p2)}ctx.stroke()}
- const revealedAt=new Map();
  function layout(width,height){const mobile=width<650;return {size:Math.min(width*(mobile?.4:.25),mobile?185:310,height*.32),poses:[[width*.24,height*.24],[width*.76,height*.24],[width*.24,height*.76],[width*.76,height*.76]]}}
  function motionState(now,index,energy=0,reduced=false){if(reduced)return {scale:1,tilt:0,orbit:0,breath:.5,energy:0};const e=Math.max(0,Math.min(1,Number.isFinite(energy)?energy:0)),t=(Number.isFinite(now)?now:0)/1000;const breath=(Math.sin(t*.4+index*1.8)+1)/2;return {scale:.994+breath*.012,tilt:0,orbit:0,breath,energy:e}}
  function sky(ctx,{width,height,level=0,now=0,reduced=false,energy=0}){
   if(!width||!height||!level)return;
   const {size,poses}=layout(width,height);
   for(let j=0;j<Math.min(level,4);j++){
-   if(!revealedAt.has(j))revealedAt.set(j,now);const reveal=reduced?1:Math.min(1,Math.max(0,(now-revealedAt.get(j))/2600)),f=formations[j],[x,y]=poses[j],m=motionState(now,j,energy,reduced),s=size*.44;
+   // The saved milestone decides visibility; a stopped decorative clock must not hide it.
+   const reveal=1,f=formations[j],[x,y]=poses[j],m=motionState(now,j,energy,reduced),s=size*.44;
    ctx.save();ctx.translate(x,y);ctx.rotate(m.tilt);ctx.scale(m.scale,m.scale);ctx.globalCompositeOperation='screen';ctx.shadowBlur=0;
    const art=j===3?homeward:atlas;
    if(art?.complete&&art.naturalWidth){const col=j===3?art.naturalWidth:art.naturalWidth/3;ctx.globalAlpha=reveal*Math.min(1,(.58+m.breath*.18+m.energy*.18)*(j===3?1.25:1));ctx.drawImage(art,j===3?0:col*j,0,col,art.naturalHeight,-size/2,-size/2,size,size)}
