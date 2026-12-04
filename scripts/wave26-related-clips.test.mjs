@@ -3,6 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalog} from '../assets/wave26/catalog.js';
 import {relatedClipsFor,filmKindLabel,filmPlaybackDescription,filterFilms} from '../assets/wave26/library.js';
+test('updated player and audio session resolve the same current catalog without a stale parent import',()=>{
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+ const player=read('assets/wave26/player.js'),session=read('assets/wave26/audio-session.js');
+ const imported=(s,file)=>new URL(s.match(new RegExp("from './"+file.replaceAll('.','\\.')+"(\\?[^']*)'"))[0].slice(6,-1),'https://example.test/assets/wave26/');
+ const current=imported(player,'catalog.js');assert.equal(current.href,imported(session,'catalog.js').href);assert.equal(imported(player,'audio-session.js').search,current.search);
+});
 test('I Accept retains its full film and gains three separately identified source studies',()=>{
  const recording=catalog.tracks.find(t=>t.id==='i-accept-443d97e9');
  assert.equal(recording.filmId,'i-accept-3c0f93f6');assert.equal(catalog.tracks.length,118);assert.equal(catalog.films.length,37);

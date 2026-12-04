@@ -1,7 +1,7 @@
 import {chooseAlbum,filterFilms,filmKindLabel,relatedClipsFor,filmPlaybackDescription} from './library.js?v=wave26-source-clips-20261203';
 import {initTrackEngagement} from './engagement.js?v=wave26-refinement-20261201';
 import {catalog} from './catalog.js?v=wave26-source-clips-20261203';
-import {soundtrack as session} from './audio-session.js?v=wave26-song-art-20261202';
+import {soundtrack as session} from './audio-session.js?v=wave26-source-clips-20261203';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
