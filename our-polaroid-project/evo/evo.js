@@ -1,4 +1,4 @@
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=living64';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=favorites68';
 import {filterPhotos,mediaURL} from './evo-model.js?v=curation59';
 const $=id=>document.getElementById(id),base=new URL('./',import.meta.url);
 let catalog,filtered=[],shown=96,viewer,viewerPromise,request=0,disposed=false;
