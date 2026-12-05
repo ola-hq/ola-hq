@@ -1,6 +1,6 @@
 const ROOT=new URL('./',import.meta.url),KEY='our-polaroid-wave:intro:approved80:v1',reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const FRAME={width:3840,height:1800,coreWidth:720,coreHeight:1280};
-let dialog,video,skip,play,pause,fallback,opener,automatic=false,attempted=false,disposed=false,turn=0;
+let dialog,video,skip,play,pause,fallback,exitTimer,opener,automatic=false,attempted=false,disposed=false,exiting=false,turn=0;
 function decorativePreview(){try{if(new URL(location.href).searchParams.get('olaPortalPreview')==='1')return true;}catch{}try{return window.frameElement?.dataset.olaPortalPreview==='true';}catch{return false;}}
 function homePage(){const p=new URL(location.href).pathname;return p===ROOT.pathname||p===ROOT.pathname+'index.html';}
 function home(){return homePage()&&(!location.hash||location.hash==='#home');}
@@ -13,13 +13,22 @@ function fit(){
  video.style.width=FRAME.width*scale+'px';video.style.height=FRAME.height*scale+'px';
 }
 function finish(){
- ++turn;clearTimeout(fallback);fallback=null;
+ ++turn;clearTimeout(fallback);clearTimeout(exitTimer);fallback=exitTimer=null;exiting=false;
+ dialog?.classList.remove('is-leaving');
  if(!dialog?.open)return;
  video.pause();pause.hidden=true;video.removeAttribute('src');video.load();dialog.close();
  if(homePage()&&location.hash==='#opening')history.replaceState(history.state,'','#home');
  if(opener?.isConnected)opener.focus({preventScroll:true});
 }
+function fadeOut(){
+ if(!dialog?.open||exiting)return;
+ if(reduced.matches){finish();return;}
+ exiting=true;const token=++turn;clearTimeout(fallback);fallback=null;
+ video.pause();pause.hidden=true;play.hidden=true;dialog.classList.add('is-leaving');
+ exitTimer=setTimeout(()=>{if(token===turn)finish();},300);
+}
 function startPlay(){
+ if(exiting)return;
  const token=turn;play.hidden=true;
  void video.play().catch(()=>{if(token!==turn||!dialog.open)return;pause.hidden=true;play.hidden=false;play.textContent='Try play again, or skip';});
 }
@@ -40,7 +49,7 @@ function show(manual=false,button){
   video.addEventListener('playing',()=>{clearTimeout(fallback);play.hidden=true;pause.hidden=false;pause.textContent='Pause intro';});
   video.addEventListener('pause',()=>{if(dialog.open)pause.textContent='Resume intro';});
   video.addEventListener('timeupdate',()=>{if(dialog.open&&video.currentTime>=1)mark();});
-  video.addEventListener('ended',()=>{mark();finish();});
+  video.addEventListener('ended',()=>{mark();fadeOut();});
   video.addEventListener('error',()=>{clearTimeout(fallback);pause.hidden=true;play.hidden=false;play.textContent='The opening couldn’t load. Skip to the photographs.';});
   dialog.addEventListener('cancel',e=>{e.preventDefault();mark();finish();});
  }
@@ -64,5 +73,5 @@ window.visualViewport?.addEventListener('resize',fit);
 window.addEventListener('pagehide',()=>{disposed=true;finish();});
 window.addEventListener('pageshow',()=>{disposed=false;mount();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog?.open)finish();});
-reduced.addEventListener?.('change',()=>{if(reduced.matches&&automatic&&dialog?.open)finish();});
+reduced.addEventListener?.('change',()=>{if(reduced.matches&&(automatic||exiting)&&dialog?.open)finish();});
 mount();
