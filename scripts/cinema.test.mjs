@@ -69,3 +69,5 @@ import "./cinema-rating-comparison.test.mjs";
 import "./cinema-review-header.test.mjs";
 
 import "./cinema-gestures.test.mjs";
+
+import "./cinema-journal-comparison.test.mjs";
