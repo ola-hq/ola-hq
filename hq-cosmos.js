@@ -68,7 +68,7 @@
  let w=0,h=0,stars=[];
  function resize(){const r=stage.getBoundingClientRect();w=r.width;h=r.height;const d=Math.min(root.devicePixelRatio||1,1.5);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx?.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(240,Math.round(w*h/4500))},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.1,p:Math.random()*TAU}));if(ctx)draw(root.performance.now())}
  function draw(now){if(!ctx||!w||!h)return;ctx.clearRect(0,0,w,h);const dt=lastSkyFrame?Math.max(0,Math.min(250,now-lastSkyFrame)):0;lastSkyFrame=now;const scene=space.step(dt,motion.matches),liveEnergy=scene.energy,cx=w/2,cy=h/2;skyTime+=dt*liveEnergy;stage.style.setProperty('--cosmic-energy',liveEnergy.toFixed(3));stage.style.setProperty('--cosmic-breath',(liveEnergy*(.5+.5*Math.sin(skyTime/1600))).toFixed(3));
-  const orbitalReady=orbital?.render({width:w,height:h,phase:scene.phase,energy:liveEnergy,reduced:motion.matches});
+  const orbitalReady=orbital?.render({width:w,height:h,phase:scene.phase,energy:liveEnergy,reduced:motion.matches,interactionPhase:fieldTurn*.25});
   if(!orbitalReady&&!motion.matches){ctx.save();ctx.globalCompositeOperation='screen';for(let lane=0;lane<3;lane++){const a=skyTime/13000+lane*2.1,r=Math.min(w*.38,280)+lane*24;ctx.strokeStyle=['#74e8dc','#dcc08c','#8eb8d4'][lane];ctx.globalAlpha=.012+liveEnergy*.24;ctx.lineWidth=1+liveEnergy*2;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(cx+Math.sin(a)*15,cy,r,r*.35,a*.2,0,Math.PI*1.7);ctx.stroke()}ctx.restore()}
   for(const s of stars){ctx.fillStyle='rgba(207,229,246,'+(motion.matches?.45:.38+Math.sin(skyTime/3200+s.p)*.09+liveEnergy*.12)+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill()}
   root.OLAJourney?.sky(ctx,{width:w,height:h,level:Number(stage.dataset.skyCount||0),now:skyTime,reduced:motion.matches,energy:liveEnergy});
@@ -87,7 +87,7 @@
  function supernova(){if(novaOpen)return;if(!eventQueue.includes('big-bang'))eventQueue.push('big-bang');playNextEvent()}
  function homeCurrent(){if(novaOpen)return;if(!eventQueue.includes('convergence'))eventQueue.push('convergence');playNextEvent()}
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nova.active&&!convergence.active)moments?.dismiss()});
- function tick(now){raf=0;if(!visible||doc.hidden||passageOpen||novaOpen||stage.closest('[hidden]'))return;if(now-lastFrame>=(motion.matches?200:40)){lastFrame=now;draw(now)}raf=root.requestAnimationFrame(tick)}
+ function tick(now){raf=0;if(!visible||doc.hidden||passageOpen||novaOpen||stage.closest('[hidden]'))return;if(now-lastFrame>=(motion.matches&&(!lastTravel||now-lastTravel>=120)?200:40)){lastFrame=now;draw(now)}raf=root.requestAnimationFrame(tick)}
  function start(){if(!raf&&visible&&!doc.hidden&&!passageOpen&&!novaOpen&&!stage.closest('[hidden]'))raf=root.requestAnimationFrame(tick)}
  function pause(){moments?.dismiss();root.cancelAnimationFrame(raf);raf=0;energy=0;space.stop();stage.style.setProperty('--cosmic-energy','0');stage.style.setProperty('--cosmic-breath','0');meteor=null;lastSkyFrame=0;flush()}
  if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){start();paint()}else pause()}).observe(stage);
