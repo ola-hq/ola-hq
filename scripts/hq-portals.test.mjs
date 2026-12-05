@@ -18,8 +18,8 @@ test('all 16 worlds have matching artwork in website and app without losing comm
   assert.ok(app.includes('../assets/portals-20261124/worlds-doorway-20261202.webp'));
   assert.ok(deeper.includes('assets/entrances/arsenal-academy-clubhouse.jpg'));
   assert.ok(app.includes('../assets/entrances/arsenal-academy-clubhouse.jpg'));
-  const firstHome=[...home.matchAll(/<a class="room" href="([^"]+)"/g)].slice(0,3).map(x=>x[1]);assert.deepEqual(firstHome,['la-ola-cinema-club/','our-polaroid-project/','la-ola-de-amor/']);
-  const firstApp=[...app.matchAll(/class="world-card portal-card" data-world="([^"]+)"/g)].slice(0,3).map(x=>x[1]);assert.deepEqual(firstApp,['blockbuster','polaroid','la-ola']);
+  const firstHome=[...home.matchAll(/<a class="room" href="([^"]+)"/g)].slice(0,3).map(x=>x[1]);assert.deepEqual(firstHome,['la-ola-cinema-club/','our-polaroid-project/','wave-26.html']);
+  const firstApp=[...app.matchAll(/class="world-card portal-card" data-world="([^"]+)"/g)].slice(0,3).map(x=>x[1]);assert.deepEqual(firstApp,['blockbuster','polaroid','wave26']);
   assert.ok(app.includes('data-world="what-wave"'));
   assert.ok(app.includes('Private beta · Pass required · Unofficial'));
 });
@@ -32,12 +32,12 @@ test('app routes Cinema to the current Club and keeps gated worlds as direct ext
   assert.ok(read('index.html').includes('class="portal-globe-door" href="#waves"'));
   assert.match(read('index.html').match(/<header[\s\S]*?<\/header>/)[0], /href="app\/"/);
 });
-test('Collectibles replaces only the sixth main world and Simulation remains in Deeper Waves', () => {
+test('main entrances follow the selected world order and Simulation remains in Deeper Waves', () => {
   const home=read('index.html'), deeper=read('more-waves.html'), app=read('app/index.html');
   const main=home.match(/<section class="rooms world-entrances home-six-waves"[\s\S]*?<\/section>/)[0];
   const mainApp=[...app.matchAll(/data-world="([^"]+)" data-tier="main"/g)].map(m=>m[1]);
-  assert.deepEqual(mainApp,['blockbuster','polaroid','la-ola','wave26','fpl','collectibles']);
-  assert.ok(main.includes('href="collectibles/"'));
+  assert.deepEqual(mainApp,['blockbuster','polaroid','wave26','la-ola','collectibles','fpl']);
+  assert.deepEqual([...main.matchAll(/<a class="room[^"]*" href="([^"]+)"/g)].map(m=>m[1]),['la-ola-cinema-club/','our-polaroid-project/','wave-26.html','la-ola-de-amor/','collectibles/','fpl-wave.html']);
   assert.ok(!main.includes('simulation-wave/'));
   assert.equal((deeper.match(/href="simulation-wave\/"/g)||[]).length,1);
   assert.ok(app.indexOf('data-world="simulation"')>app.indexOf('app-deeper-heading'));

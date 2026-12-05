@@ -63,6 +63,8 @@ for(const path of new Set(waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbna
 protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg','assets/shared/la-ola-reel-cursor-20261201.png');
 // Bind every approved native charm and its family router without weakening prior guards.
 protectedPaths.push('assets/shared/world-cursor.js',...cursorCharmAssets);
+// Keep the four selected GDB section images bound to this publication.
+protectedPaths.push('gdb-university/assets/gdb-selected-20261205/faculty-gdb-campus.webp','gdb-university/assets/gdb-selected-20261205/campus-life-ayybo-knockdown-original.webp','gdb-university/assets/gdb-selected-20261205/campus-media-bulletin-board.webp','gdb-university/assets/gdb-selected-20261205/academics-ayybo-ola-mural.webp');
 // Keep the previous version verified for already-open and cached pages.
 protectedPaths.push(...legacyCursorCharmAssets);
 protectedPaths.push('hq-globe.js','hq-globe-motion.js','hq-cosmos.js','hq-cosmos.css','hq-sky-events.js','hq-portals.js','assets/models/ola-hq-fictional-globe-v8.glb');
