@@ -61,6 +61,8 @@ for(const path of new Set(waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbna
 protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg','assets/shared/la-ola-reel-cursor-20261201.png');
 protectedPaths.push('hq-globe.js','hq-globe-motion.js','hq-cosmos.js','hq-cosmos.css','hq-sky-events.js','hq-portals.js','assets/models/ola-hq-fictional-globe-v8.glb');
 protectedPaths.push('assets/models/ola-hq-sculpted-globe-v7.glb');
+// Keep the orbital scene paired with its two home entrances.
+protectedPaths.push('hq-orbital-scene.js');
 protectedPaths.push('assets/portals-20261124/worlds-doorway-20261202.webp');
 // The public beta has a fixed, reviewed runtime boundary; bind every file to this release.
 const worldsFiles=["assets/chill-gardens.webp", "assets/club-hq.webp", "assets/homeroom-hq.webp", "assets/light-lab-ui.webp", "assets/light-reference.webp", "assets/ola-hq-campus.webp", "assets/ola-village-map.webp", "assets/treehouse-room02-20261029-1000.webp", "assets/treehouse-room02-20261029-1672.webp", "assets/village-cinematic.webp", "club006.css", "club006.js", "dialog-keyboard.js", "index.html", "sound.js", "treehouse-presentation.css", "treehouse-presentation.js", "treehouse-retreat.css", "treehouse-retreat.js", "village-experience.css", "village-experience.js", "welcome-experience.css", "welcome-experience.js", "world-scenes.css", "world-scenes.js"];
