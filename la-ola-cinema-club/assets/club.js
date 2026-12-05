@@ -5,7 +5,7 @@ import {initMobileNavigation} from './mobile-navigation.js?v=20261202-105';
 import {initCollectionControls} from './collection-controls.js?v=20261201-104';
 import {readSaved,setSaved,watchSaved} from './favorites-store.js?v=20261201-101';
 import {initReviewHeaders} from './review-header.js?v=20261201-104';
-import {initRatingComparison,openRatingComparison} from './rating-comparison.js?v=20261204-112';
+import {initRatingComparison,openRatingComparison} from './rating-comparison.js?v=20261205-115';
 import {initHomeDeck} from './home-deck.js?v=20261201-104';
 import {initScreenings} from './screenings.js?v=20261202-106';
 import {matchesFilmSearch} from './film-search.js?v=20261129-77';
@@ -13,7 +13,7 @@ import {initClubNavigation} from './club-navigation.js?v=20261129-77';
 import {initFilmFeedback} from './film-feedback.js?v=20261201-98';
 import {initReviewNavigation} from './review-navigation.js?v=20261127-conversation67';
 import {initCinemaEvents} from './cinema-events.js?v=20261201-101';
-import {initContactSheet} from './contact-sheet.js?v=20261202-106';
+import {initContactSheet} from './contact-sheet.js?v=20261205-115';
 import {scoreText, matchesDate, applyArtwork, artworkURL} from './collection-data.js?v=20261125-worlds35';
 export {scoreText} from './collection-data.js?v=20261125-worlds35';
 import {initArtViewer} from './art-viewer.js?v=20261204-114';
@@ -46,6 +46,8 @@ function setupJourney(films){const root=$('[data-mood-journey]');if(!root)return
  root.replaceChildren();const progress=el('p','eyebrow',({mood:'A feeling to follow',energy:'Set the pace',world:'Choose a world',dark:'Set the lights',perspective:'Pick your seat'})[key]),h=el('h2',null,title);h.tabIndex=-1;const group=el('div','journey-options');for(const {value,label,count}of available){const b=el('button','button secondary',label);b.type='button';b.dataset.journeyValue=value;b.append(el('small',null,count+' possible film'+(count===1?'':'s')));b.addEventListener('click',()=>{window.dispatchEvent(new CustomEvent('ola:cinema',{detail:{action:'quiz_answer',value:key+'-'+value}}));for(const [k]of questions.slice(step+1))delete answers[k];answers[key]=value;path.push(step);step++;render();root.querySelector('h2')?.focus();});group.append(b);}root.append(progress,h,group,hubBack());if(path.length){const back=el('button','journey-back','Previous choice');back.type='button';back.onclick=()=>{step=path.pop();for(const [k]of questions.slice(step))delete answers[k];render();root.querySelector('h2')?.focus();};root.append(back);}};
  const show=()=>{window.dispatchEvent(new CustomEvent('ola:cinema',{detail:{action:'quiz_complete',value:'journey'}}));root.replaceChildren(el('p','eyebrow','Your mood, your next film'),el('h2',null,'Your possibilities for tonight.'));const grid=el('div','film-grid journey-results'),picks=journeyPicks(films,{...answers,previous});previous=picks.map(p=>p.film.id);for(const {film,reasons}of picks){const n=card(film);n.append(el('p','recommendation-reason',reasons.join(' · ')));grid.append(n);}const poolCount=qualifiedPool(films,answers).length;const note=el('p','discovery-note',poolCount<=3?'These are all '+poolCount+' matching films. Change a choice for a wider shelf.':'Drawn from '+poolCount+' matching films. Another round favors films you have not just seen.');const reroll=el('button','button','Another three, same mood');reroll.hidden=poolCount<=3;reroll.onclick=show;const restart=el('button','button secondary','Take the journey again');restart.onclick=()=>{step=0;answers={};path=[];render();};root.append(note,grid,reroll,restart,hubBack());root.querySelector('h2').tabIndex=-1;root.querySelector('h2').focus();};
  for(const b of document.querySelectorAll('[data-quiz-mode]'))b.addEventListener('click',()=>{const mode=b.dataset.quizMode;document.querySelectorAll('[data-quiz-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('[data-quick-picks]').hidden=mode!=='quick';root.hidden=mode!=='journey';$('[data-discovery-wheel]').hidden=mode!=='wheel';const panel=mode==='quick'?$('[data-quick-picks]'):mode==='wheel'?$('[data-discovery-wheel]'):root;panel.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});});render();
+ const selected=new URLSearchParams(location.search).get('activity');
+ if(['quick','wheel','journey'].includes(selected))requestAnimationFrame(()=>document.querySelector('[data-quiz-mode="'+selected+'"]').click());
 }
 
 function genreChip(name,color,role){const n=el('a','genre-chip');n.href=new URL('reviews/?genre='+encodeURIComponent(name),base);n.title='Explore '+name+' in either genre role';n.setAttribute('aria-label','Browse all '+name+' films');const dot=el('i','genre-dot');dot.style.setProperty('--genre',color||'#6c7c92');dot.setAttribute('aria-hidden','true');n.append(dot,el('span',null,name));return n;}
@@ -78,7 +80,7 @@ async function run(){
   const insights=$('[data-collection-insights]');if(insights){if(location.hash==='#insights')insights.closest('details').open=true;const rated=films.filter(f=>Number.isFinite(f.clubScore));for(const [label,value] of [['Films rated',String(rated.length)],['Average La Ola score',scoreText(rated.length?rated.reduce((sum,f)=>sum+f.clubScore,0)/rated.length:null,2)+'/10'],['Current Club cards',String(films.filter(f=>f.currentClubCard).length)]]){const box=el('div','stat');box.append(el('strong',null,value),el('span',null,label));insights.append(box)}}
   if(latest){latest.replaceChildren(...filterFilms(films.filter(f=>f.currentClubCard)).slice(0,8).map(card));$('[data-review-count]')?.replaceChildren(document.createTextNode(String(films.length)));}
   if(genres){const guide=await load('data/guide.json');for(const [name,color]of Object.entries(guide.genres)){
-   const panel=el('article','genre-panel');panel.style.setProperty('--genre',color);panel.dataset.genre=name;
+   const panel=el('article','genre-panel');panel.style.setProperty('--genre',color);panel.dataset.genre=name;panel.id='genre-'+stampSlug(name);
    const swatch=el('div','swatch');swatch.setAttribute('aria-hidden','true');const content=el('div');content.append(el('h3',null,name),el('p',null,genreDescriptions[name]));
    const toggles=el('div','genre-toggles');toggles.setAttribute('role','group');toggles.setAttribute('aria-label',name+' examples');const picks=el('div','genre-picks');const note=el('p','genre-example-note');note.id='genre-note-'+name.toLowerCase().replace(/[^a-z]/g,'');note.setAttribute('aria-live','polite');picks.setAttribute('aria-describedby',note.id);
    const buttons=[];for(const [role,label]of [['primary','Primary genre'],['secondary','Secondary genre']]){const button=el('button',null,label);button.type='button';button.dataset.genreRole=role;button.addEventListener('click',()=>{window.dispatchEvent(new CustomEvent('ola:cinema',{detail:{action:'genre_role',value:name+'-'+role}}));render(role)});buttons.push(button);toggles.append(button);}
