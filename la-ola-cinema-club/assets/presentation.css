@@ -138,3 +138,45 @@ body.cinema-home .hero-world::before { display: none; }
 .comparison-modal-body { min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .rating-comparison-dialog .rating-comparison-content { max-width: none; padding: 24px 26px; margin: 0; border: 0; border-radius: 0; background: none; }
 @media(max-width:420px) { .card-compare { padding-inline: 8px; } .film-card:has(>.film-summary)>.card-bottom { gap: 4px; } .comparison-modal-header { padding: 18px 18px 16px; gap: 12px; } .rating-comparison-dialog .rating-comparison-content { padding: 22px 18px; } }
+
+/* Cinema114 — the existing collection, with a compact card and one action footer. */
+.film-card:has(>.film-summary){display:flex;flex-direction:column;gap:0;grid-row:auto;border-radius:14px;padding:10px;min-width:0}
+.film-card:has(>.film-summary)>.film-art-frame{padding:0;border:0;background:transparent;border-radius:8px;overflow:hidden}
+.film-card:has(>.film-summary) .film-art{display:block;aspect-ratio:2/3;width:100%}
+.film-card:has(>.film-summary) .film-art img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
+.film-card>.film-summary{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px 9px;align-content:start;flex:1;margin:15px 2px 14px;padding:0}
+.film-card>.film-summary>h3{grid-column:1;grid-row:1;font:1.45rem/1.14 Club,Georgia,serif;margin:0;overflow-wrap:anywhere;align-self:start}
+.film-card>.film-summary>.film-meta{grid-column:2;grid-row:1;margin:0;text-align:right;align-self:start}
+.film-summary .score-chip{position:relative;display:inline-block;white-space:nowrap;font:1.65rem/1 Club,Georgia,serif;color:var(--cream);padding:0;border:0;background:none}
+.film-summary .score-chip small{font:400 .7rem/1 system-ui,sans-serif;color:var(--muted)}
+.film-card>.film-summary>.film-genres{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;margin:2px 0 0}
+.film-card>.film-summary>.stamp-label,.film-card>.film-summary>.muted{grid-column:1/-1;justify-self:start;margin:0;font-size:.8rem}
+.film-card>.film-summary .genre-chip{display:inline-flex;gap:5px;font-size:.75rem;white-space:nowrap}
+.film-card>.film-summary .genre-dot{width:7px;height:7px;box-shadow:0 0 0 1px #cbd5e16b;flex:none}
+.film-card:has(>.film-summary)>.card-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;padding-top:11px;border-top:1px solid #9db5c329;margin:0}
+.film-card>.card-bottom>.card-compare,.film-card>.card-bottom>.save-button{min-width:0;min-height:44px;border:1px solid #f4e9ce26;border-radius:6px;background:#c9c4b5;color:#112638;font:600 .8rem/1.2 system-ui,sans-serif;padding:8px 6px;margin:0}
+.film-card>.card-bottom>.card-compare:hover,.film-card>.card-bottom>.save-button:hover{background:#d8d1bf;border-color:#eed6a6}
+.film-card>.card-bottom>.save-button[aria-pressed=true]{background:#a8bdb2;border-color:#d5e2cb;color:#0c2830}
+.film-card:has(>.film-summary)>.view-card-button{width:100%;margin:8px 0 0;min-height:44px;border:1px solid #8da7b34d;border-radius:6px;padding:9px 10px;font-size:.85rem;background:#ffffff03;color:var(--cream)}
+.film-card:has(>.film-summary)>.view-card-button:hover{background:#e9bf6d0c;border-color:#cbb179}
+.film-card.perfect-score .film-summary .score-chip{font-size:1.82rem;color:#ffe1a2;isolation:isolate}
+.film-card.perfect-score .film-summary .score-chip::after{content:'✦';position:absolute;right:-5px;top:-9px;font:12px/1 Georgia,serif;color:#ffe9ba;pointer-events:none;text-shadow:0 0 6px #f8d67977;animation:cinema-score-glint 6s ease-in-out infinite}
+@keyframes cinema-score-glint{0%,65%,100%{opacity:.45;transform:scale(.9)}78%{opacity:1;transform:scale(1.08);text-shadow:0 0 9px #ffe1a2aa}}
+/* Original favorites remain the complete, uncropped entry point. Native details handles click and keyboard. */
+#our-taste .taste-card[data-favorite-genre]{display:block;border:0;border-radius:12px;overflow:visible;background:none;box-shadow:none;align-self:start}
+#our-taste .taste-card-toggle{display:block;position:relative;list-style:none;cursor:pointer;border-radius:12px}
+#our-taste .taste-card-toggle::-webkit-details-marker{display:none}
+#our-taste .taste-card-toggle::after{content:'+';position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cream);color:var(--ink);border:3px solid #0b1629;font:24px/1 system-ui,sans-serif;box-shadow:0 3px 12px #0005}
+#our-taste .taste-card[open]>.taste-card-toggle::after{content:'−'}
+#our-taste .taste-card-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+#our-taste .taste-card-toggle .favorite-world{padding:0;background:transparent;aspect-ratio:auto;border-radius:12px;overflow:hidden}
+#our-taste .taste-card-toggle .favorite-world img{position:static;width:100%;height:auto;max-width:100%;display:block;object-fit:contain;border-radius:12px}
+#our-taste .taste-reading{margin-top:8px;border:1px solid #a7b9c13d;border-top:2px solid var(--taste);border-radius:12px;background:linear-gradient(145deg,#162b3de8,#081725f2);overflow:hidden}
+#our-taste .taste-reading .taste-heading{padding:20px 16px 12px;border:0}
+#our-taste .taste-reading .taste-hook{padding-top:5px;font-size:1.12rem}
+#our-taste .taste-reading .taste-picks{padding:12px 18px 20px;gap:10px}
+#our-taste .taste-reading .taste-picks>section{padding:18px 0 8px;border:0;border-top:1px solid #c7bb9233;border-radius:0;background:none}
+#our-taste .taste-reading .taste-picks h4{font-size:1.35rem;margin-bottom:10px}
+#our-taste .taste-reading .taste-picks li{font:1rem/1.45 system-ui,sans-serif;border:0;padding:7px 0}
+@media(max-width:700px){.film-card:has(>.film-summary){padding:8px;border-radius:12px}.film-card>.film-summary{gap:10px 5px;margin:13px 1px}.film-card>.film-summary>h3{font-size:1.1rem}.film-summary .score-chip{font-size:1.4rem}.film-card.perfect-score .film-summary .score-chip{font-size:1.54rem}.film-summary .score-chip small{font-size:.6rem}.film-card>.film-summary .genre-chip{font-size:.7rem}.film-card>.card-bottom>.card-compare,.film-card>.card-bottom>.save-button{font-size:.72rem;padding-inline:3px}.film-card:has(>.film-summary)>.view-card-button{font-size:.78rem}.film-card:has(>.film-summary)>.card-bottom{gap:5px}#our-taste .taste-card-toggle::after{width:36px;height:36px} }
+@media(prefers-reduced-motion:reduce){.film-card.perfect-score .film-summary .score-chip::after{animation:none;opacity:.7;transform:none}}
