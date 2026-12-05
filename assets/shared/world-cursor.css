@@ -1,25 +1,62 @@
-/* Native cursor affordances only. The owner retired the image cursor.
-   No html/body override: the browser chooses the normal arrow and text cues.
-   Zero-specificity control rules also yield to the world's own cursor rules. */
+/* Approved v10 native cursor charms. Pointer rendering remains browser-native.
+   Touch, coarse pointers and forced colors retain their existing controls. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  :where(a[href], area[href], button, summary, label[for],
-    [role="button"], [role="link"], [role="tab"], [role="menuitem"],
-    input[type="button"], input[type="submit"], input[type="reset"],
-    input[type="checkbox"], input[type="radio"], input[type="color"], input[type="file"]) {
-    cursor: pointer;
+  :root {
+    --ola-cursor-explorer: url("cursor-charms-v10/hq.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v10/hq-active.png") 3 3, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v10/key.png") 3 3, pointer;
   }
-  :where(input:not([type]), input[type="text"], input[type="search"],
-    input[type="email"], input[type="url"], input[type="tel"],
-    input[type="password"], input[type="number"], textarea,
-    [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) {
-    cursor: text;
+  :root[data-ola-cursor-family="heart"] {
+    --ola-cursor-explorer: url("cursor-charms-v10/heart.png") 3 5, auto;
+    --ola-cursor-clickable: url("cursor-charms-v10/heart-active.png") 3 5, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v10/heart-key.png") 3 5, pointer;
   }
-  /* Let the browser choose media, range/date/select, embedded-page and drag cues.
-     Native resize and drag feedback are not replaced by an overlay. */
-  :where(audio, video, iframe, object, embed, select, input[type="range"],
-    input[type="date"], input[type="datetime-local"], input[type="month"],
-    input[type="time"], input[type="week"], [draggable="true"],
-    :disabled, [aria-disabled="true"], [inert]) {
-    cursor: auto;
+  :root[data-ola-cursor-family="polaroid"] {
+    --ola-cursor-explorer: url("cursor-charms-v10/polaroid.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v10/polaroid-active.png") 3 3, pointer;
   }
+  :root[data-ola-cursor-family="cinema"] {
+    --ola-cursor-explorer: url("cursor-charms-v10/cinema.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v10/cinema-active.png") 3 3, pointer;
+  }
+  :root[data-ola-cursor-family="music"] {
+    --ola-cursor-explorer: url("cursor-charms-v10/note.png") 14 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v10/note-active.png") 14 3, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v10/note-key.png") 14 3, pointer;
+  }
+  :root[data-ola-cursor-family="football"] {
+    --ola-cursor-explorer: url("cursor-charms-v10/trophy.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v10/trophy-active.png") 3 3, pointer;
+  }
+  :root[data-ola-cursor-family="calm"] {
+    --ola-cursor-explorer: url("cursor-charms-v10/wave.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v10/wave-active.png") 3 3, pointer;
+  }
+  :where(html) { cursor: var(--ola-cursor-explorer); }
+  :where(a[href], area[href], button, summary, label[for], [role="button"],
+    [role="link"], [role="tab"], [role="menuitem"]):not(:where(.has-3d-globe,
+    .portal-globe-door, .cabin-view, .stage-cards[data-deck-ready],
+    .stage-cards[data-deck-ready] *, [style*="cursor:"],
+    [draggable="true"], [draggable="true"] *)):is(:hover, :active) {
+    cursor: var(--ola-cursor-clickable) !important;
+  }
+  /* Existing real cabin discoveries are native buttons with keyboard/touch actions. */
+  :where(button.scene-region[data-secret="chair"], button.scene-region[data-secret="bar"],
+    button.scene-region[data-secret="window"]):is(:hover, :active) {
+    cursor: var(--ola-cursor-seeker) !important;
+  }
+  /* Native controls and their descendants never inherit a charm from a parent. */
+  :root :is(input, textarea, select, audio, video, iframe, object, embed),
+  :root :is(input, textarea, select, audio, video, iframe, object, embed) * {
+    cursor: auto !important;
+  }
+  :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]),
+  :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) * {
+    cursor: text !important;
+  }
+  :root :is(:disabled, [aria-disabled="true"], [inert]),
+  :root :is(:disabled, [aria-disabled="true"], [inert]) * { cursor: auto !important; }
+  /* Zero specificity preserves authored grab/grabbing/resize feedback. */
+  :where([draggable="true"]) { cursor: auto; }
+  :where([draggable="true"] *) { cursor: inherit; }
 }

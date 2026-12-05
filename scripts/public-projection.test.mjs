@@ -38,7 +38,7 @@ test('cursor projection skips redirects/admin/fragments and does not change sour
   'redirect.html':'<html><head><meta http-equiv = "refresh" content="0;url=./"></head></html>',
   'fragment.html':'<div>Fragment</div>',
   'analytics/index.html':source,
-  'private-tools/index.html':source,
+  'private-tools/admin.html':source,
   'app/app.js':'const keep="original";'
  };
  try {
