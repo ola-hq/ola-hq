@@ -72,11 +72,11 @@ test('changed public runtimes and catalog have exact current byte pins for earli
 
 test('reviewed image batches are discoverable and preserve the public1782record archive',async()=>{
  const items=JSON.parse(read('catalog.json')).items;
- const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,716);
- assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,616);
- const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 716 card-image references/);
+ const pictured=items.filter(x=>x.images.length);assert.equal(pictured.length,778);
+ assert.equal(new Set(pictured.flatMap(x=>x.images.map(im=>im.sha256))).size,678);
+ const r=await runtime(items);assert.match(r.main.innerHTML,/Browse 778 card-image references/);
  const html=await r.route('#explore?view=cards&has_image=1');
- assert.match(html,/716 card records/);
+ assert.match(html,/778 card records/);
  const design=await r.route('#explore?view=cards&image_verification=design_reference_not_owned_copy');assert.match(design,/Card design reference · different copy/);
  assert.doesNotMatch(html,/Licensed exact-card reference|Reviewed owner photograph/);
 });
@@ -168,6 +168,23 @@ test('Harbour design credit permits only its exact public homepage and never a p
   assert.throws(()=>validatePublicCatalog(copy,policy));
  }
  const fixture=listingReferenceFixture();Object.assign(fixture.item.images[0],{source_name:'Harbour Collectables card reference',source_url:'https://harbourcollectables.com.au/'});
+ assert.throws(()=>validatePublicCatalog(fixture.catalog,fixture.policy));
+});
+
+test('Euro Soccer Cards sticker credit is exact-homepage design-only and preserves scan uncertainty',async()=>{
+ const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json'));
+ const item=catalog.items.find(x=>x.images[0]?.source_name==='Euro Soccer Cards sticker reference');
+ assert.ok(item);assert.equal(item.images[0].source_type,'design_reference');
+ assert.equal(validatePublicCatalog(catalog,policy),true);
+ const r=await runtime([item],'#card/'+item.public_id);
+ assert.match(r.main.innerHTML,/Euro Soccer Cards sticker reference/);
+ assert.match(r.main.innerHTML,/Card design reference · different copy/);
+ assert.match(r.main.innerHTML,/finish and condition unverified/);
+ for(const url of ['https://www.euro-soccer-cards.com/gb/private-order/123','https://www.euro-soccer-cards.com/?email=private','https://euro-soccer-cards.com/','https://www.euro-soccer-cards.com:443/','http://www.euro-soccer-cards.com/','https://www.euro-soccer-cards.com.evil.test/','https://name@www.euro-soccer-cards.com/','https://example.test/']){
+  const copy=structuredClone(catalog);copy.items.find(x=>x.public_id===item.public_id).images[0].source_url=url;
+  assert.throws(()=>validatePublicCatalog(copy,policy));
+ }
+ const fixture=listingReferenceFixture();Object.assign(fixture.item.images[0],{source_name:'Euro Soccer Cards sticker reference',source_url:'https://www.euro-soccer-cards.com/'});
  assert.throws(()=>validatePublicCatalog(fixture.catalog,fixture.policy));
 });
 
@@ -271,10 +288,15 @@ test('SVG bitmap errors restore the same safe archive placeholder',()=>{
 
 test('the prior precautionary withdrawal remains held through the next image-only batch',()=>{
  const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json')),batch=policy.card_image_publication;
- assert.equal(batch.latest_batch_size,11);assert.equal(batch.previous_published_image_records,705);assert.equal(batch.record_count,716);assert.equal(batch.latest_batch_withdrawn_public_ids,undefined);
+ assert.equal(batch.latest_batch_size,62);assert.equal(batch.previous_published_image_records,716);assert.equal(batch.record_count,778);assert.equal(batch.latest_batch_withdrawn_public_ids,undefined);
  const saliba=catalog.items.find(x=>x.public_id==='COL-22F122F634E79F1D');assert.equal(saliba.season,'2025-26');assert.equal(saliba.card_number,'113');assert.deepEqual(saliba.images,[]);
  assert.equal(existsSync('collectibles/assets/cards/46622c8344658b9076c3460707f3f681d18c31a46fee3852dc76c4c625a5917a.jpg'),false);
  for(const ids of [['COL-22F122F634E79F1D','COL-22F122F634E79F1D'],['PRIVATE-OWNER-ID'],[catalog.items.find(x=>x.images.length).public_id]]){
   const copy=structuredClone(policy);copy.card_image_publication.latest_batch_withdrawn_public_ids=ids;assert.throws(()=>validatePublicCatalog(catalog,copy));
  }
+});
+
+test('unresolved reportedBlue and originalGordon correction records receive no automatic source image',()=>{
+ const catalog=JSON.parse(read('catalog.json'));
+ for(const id of ["COL-F61F96EEA89EEE3C", "COL-FD51C8D77DDDAC84", "COL-FA1F337D525E2C8E"])assert.deepEqual(catalog.items.find(x=>x.public_id===id).images,[]);
 });
