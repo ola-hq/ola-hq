@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "authorizedOn": "2026-11-27",
-  "totalFilms": 237,
-  "fullReviews": 237,
+  "totalFilms": 238,
+  "fullReviews": 238,
   "archiveReviewsToRecover": 0,
   "reviews": [
     {
@@ -2047,6 +2047,14 @@
       "captionSha256": "91b755106dd1869ed1b6e0b3b8aa5c7d04db59001888ee6f25bc3b39e100327c",
       "paragraphs": 5,
       "authorizedOn": "2026-12-02"
+    },
+    {
+      "filmId": "club-behemoth",
+      "title": "Behemoth!",
+      "slug": "behemoth-club-behemoth",
+      "reviewSha256": "7fcdb6e9dc627a86fa712bf87c24aa55b8727917b35b278661ceb0b784ef712c",
+      "captionSha256": "05c7eef59c3f31917f9432cf320ac4adb0a3e597a22043b905cb678a50cc257e",
+      "paragraphs": 4
     }
   ],
   "updatedOn": "2026-12-02"

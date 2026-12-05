@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "asOf": "2026-12-01",
-  "sourceFilmSHA256": "5987f410debdb0774bc8a5ec342c7a991b81d619a42692897feaedc62afb430a",
+  "asOf": "2026-12-03",
+  "sourceFilmSHA256": "a4ec6bb526eb320ad1ab043d564c5dc61599366df76b965a8966fc173c714f2e",
   "quarters": [
     {
       "id": "2026-q1",
@@ -306,8 +306,8 @@
       "quarter": 4,
       "label": "Q4 2026 \u00b7 SO FAR",
       "title": "The closing chapter",
-      "period": "October\u2014December 1, 2026",
-      "count": 19,
+      "period": "October\u2014December 3, 2026",
+      "count": 20,
       "filmIDs": [
         "cinema2026-30",
         "club-verity",
@@ -327,21 +327,22 @@
         "club-club-kid",
         "club-the-hunger-games-sunrise-on-the-reaping",
         "club-focker-in-law",
-        "club-i-play-rocky"
+        "club-i-play-rocky",
+        "club-behemoth"
       ],
       "stats": {
-        "brain": 3.5657894736842106,
-        "heart": 3.9078947368421053,
-        "clubScore": 7.473684210526316
+        "brain": 3.5875,
+        "heart": 3.925,
+        "clubScore": 7.5125
       },
       "agreement": {
         "same": 9,
         "brainHigher": 2,
-        "heartHigher": 8
+        "heartHigher": 9
       },
       "bands": {
         "duds": 1,
-        "mids": 14,
+        "mids": 15,
         "gems": 4
       },
       "grade": "A\u2212",
@@ -366,7 +367,7 @@
           1,
           1,
           9,
-          5,
+          6,
           3
         ],
         "heart": [
@@ -374,11 +375,11 @@
           0,
           0,
           9,
-          7,
+          8,
           3
         ]
       },
-      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. I Play Rocky joins the chapter at 9.0/10 after our December 1 screening: an engaging biopic for the Brain and an inspiring celebration of filmmaking for the Heart.\n\nThis chapter is still open. The live journal now includes viewing dates through December 1; the original visual recap remains the edition published through November 27. The final quarter will get its closing take after December.",
+      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. I Play Rocky joins the chapter at 9.0/10 after our December 1 screening: an engaging biopic for the Brain and an inspiring celebration of filmmaking for the Heart.\n\nThis chapter is still open. The live journal now includes viewing dates through December 3; the original visual recap remains the edition published through November 27. The final quarter will get its closing take after December.",
       "gallery": [
         "assets/recaps/journal76/2026-q4/01.jpg",
         "assets/recaps/journal76/2026-q4/02.jpg",

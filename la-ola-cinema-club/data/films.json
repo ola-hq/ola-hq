@@ -18598,5 +18598,81 @@
       "captionSha256": "91b755106dd1869ed1b6e0b3b8aa5c7d04db59001888ee6f25bc3b39e100327c",
       "originalEditorialStatus": "Editorial synthesis of authentic current notes; not a verbatim transcript; no social publication"
     }
+  },
+  {
+    "id": "club-behemoth",
+    "title": "Behemoth!",
+    "order": 237,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHAZmy7qts",
+        "page": 108
+      },
+      {
+        "design": "DAHc0Q9Qca4",
+        "page": 1
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 4,
+    "heart": 4.25,
+    "score": 4.125,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 8.25,
+    "clubScoreScale": 10,
+    "genre": "Drama",
+    "genreConfirmed": true,
+    "primaryColor": "#1e3a8a",
+    "stamp": "Food for Thought",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Tony Gilroy",
+    "quote": "A lot to unravel. More to talk about.",
+    "brainReaction": "Brianna found it beautifully made, captivating, and built around a cool, interesting story. Missing the opening made it harder to settle in and know what to assume. She would love to revisit it from the beginning; four is where her score stands for now.",
+    "heartReaction": "For Jonathan, it took until the closing stretch for everything to click. Before that, the performances held his attention, but some moments were difficult to place. Once the story came together, the craft and the way the ending tied it all up became much more rewarding. It left him wanting to unpack the characters’ decisions, different perspectives, and what might happen beyond the ending.",
+    "cardBrainReaction": "Beautifully made. Captivating. Worth revisiting from the start.",
+    "cardHeartReaction": "A rewarding ending. Plenty to unpack. Worth another watch.",
+    "sourcePage": 108,
+    "sourceDesign": "DAHAZmy7qts",
+    "review": "One thing to put up front: we arrived about ten minutes late. That shaped this watch. The audience was already reacting strongly, and we spent much of the film trying to work out what we had missed, what we were meant to know, and what was still being revealed.\n\nTHE BRAIN — 4/5\nBrianna found it beautifully made, captivating, and built around a cool, interesting story. Missing the opening made it harder to settle in and know what to assume. She would love to revisit it from the beginning; four is where her score stands for now.\n\nTHE HEART — 4.25/5\nFor Jonathan, it took until the closing stretch for everything to click. Before that, the performances held his attention, but some moments were difficult to place. Once the story came together, the craft and the way the ending tied it all up became much more rewarding. It left him wanting to unpack the characters’ decisions, different perspectives, and what might happen beyond the ending.\n\nA film we want to talk through—and watch again, this time from the start.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-behemoth.webp",
+    "thumbnail": "assets/cards/club-behemoth.webp",
+    "slug": "behemoth-club-behemoth",
+    "sourceNotes": "Authentic owner notes and December3 viewing confirmed in Cinema110 on December4. Arrived about ten minutes late; missed-opening limitation retained. Saved native master108 uses original Drama card and Food for Thought stamp; no secondary genre inferred. Brain4/5 is current pending a full rewatch.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "Saved native masterDAHAZmy7qts page108 and Cinema110 official Searchlight source record"
+      },
+      "watched": {
+        "value": "2026-12-03",
+        "precision": "day",
+        "verified": true,
+        "source": "Owner-reported December4: confirmed December3 viewing in Cinema110",
+        "capturedAt": "2026-12-04"
+      }
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-05",
+      "source": "Existing Cinema110 authentic caption; direct owner December5 request to get the completed review and Canva artwork updated and live",
+      "sourceChat": "01a20990-836a-7c11-ac3f-0efab147af31",
+      "captionSha256": "05c7eef59c3f31917f9432cf320ac4adb0a3e597a22043b905cb678a50cc257e",
+      "originalEditorialStatus": "Editorial synthesis of authentic owner notes; highlights are not presented as verbatim quotations."
+    },
+    "secondaryColor": "#ffffff"
   }
 ]
