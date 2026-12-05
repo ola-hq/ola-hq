@@ -1,36 +1,37 @@
-/* Approved v10 native cursor charms. Pointer rendering remains browser-native.
+/* Approved v12 native cursor charms. Pointer rendering remains browser-native.
    Touch, coarse pointers and forced colors retain their existing controls. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   :root {
-    --ola-cursor-explorer: url("cursor-charms-v10/hq.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v10/hq-active.png") 3 3, pointer;
-    --ola-cursor-seeker: url("cursor-charms-v10/key.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v12/hq.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v12/hq-active.png") 3 3, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v12/key.png") 3 3, pointer;
   }
   :root[data-ola-cursor-family="heart"] {
-    --ola-cursor-explorer: url("cursor-charms-v10/heart.png") 3 5, auto;
-    --ola-cursor-clickable: url("cursor-charms-v10/heart-active.png") 3 5, pointer;
-    --ola-cursor-seeker: url("cursor-charms-v10/heart-key.png") 3 5, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v12/heart.png") 3 5, auto;
+    --ola-cursor-clickable: url("cursor-charms-v12/heart-active.png") 3 5, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v12/heart-key.png") 3 5, pointer;
   }
   :root[data-ola-cursor-family="polaroid"] {
-    --ola-cursor-explorer: url("cursor-charms-v10/polaroid.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v10/polaroid-active.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v12/polaroid.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v12/polaroid-active.png") 3 3, pointer;
   }
   :root[data-ola-cursor-family="cinema"] {
-    --ola-cursor-explorer: url("cursor-charms-v10/cinema.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v10/cinema-active.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v12/cinema.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v12/cinema-active.png") 3 3, pointer;
   }
   :root[data-ola-cursor-family="music"] {
-    --ola-cursor-explorer: url("cursor-charms-v10/note.png") 14 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v10/note-active.png") 14 3, pointer;
-    --ola-cursor-seeker: url("cursor-charms-v10/note-key.png") 14 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v12/note.png") 14 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v12/note-active.png") 14 3, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v12/note-key.png") 14 3, pointer;
   }
   :root[data-ola-cursor-family="football"] {
-    --ola-cursor-explorer: url("cursor-charms-v10/trophy.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v10/trophy-active.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v12/trophy.png") 6 4, auto;
+    --ola-cursor-clickable: url("cursor-charms-v12/trophy-active.png") 6 4, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v12/trophy-key.png") 6 4, pointer;
   }
   :root[data-ola-cursor-family="calm"] {
-    --ola-cursor-explorer: url("cursor-charms-v10/wave.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v10/wave-active.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v12/wave.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v12/wave-active.png") 3 3, pointer;
   }
   :where(html) { cursor: var(--ola-cursor-explorer); }
   :where(a[href], area[href], button, summary, label[for], [role="button"],
