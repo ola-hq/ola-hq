@@ -189,3 +189,65 @@ test('conflicting download filenames retain the shared object locally and preser
  const same=compileMediaProjection(new Map([['index.html',source.replace('original-two.jpg','original-one.jpg')]]),[entry]);
  assert.equal(same.excluded.length,1);assert.equal(same.downloads.get(entry.path),'original-one.jpg');assert.deepEqual(same.unresolvedLocal,[]);
 });
+function favoritePipeline(){
+ const detail='data/events/aliyah-martin-wedding.json',original=JSON.parse(read(detail)),entries=JSON.parse(read('data/media-delivery-manifest.json')).files;
+ const photo=original.events[0].photos.find(p=>entries.some(row=>row.path===p.display));assert.ok(photo);
+ const plan=compileMediaProjection(new Map([[detail,read(detail)]]),entries,{revision:'favorite-fixture'});
+ assert.ok(plan.excluded.some(row=>row.path===photo.display));
+ const runtime=plan.writes.get('assets/shared/media-delivery.js').replace(/^import .*;\n/gm,'').replaceAll('export ','').replaceAll('import.meta.url',JSON.stringify(SITE+'assets/shared/media-delivery.js'));
+ const delivery=new Function('createMediaDelivery',runtime+';return mediaDelivery;')(createMediaDelivery);
+ const gallery=read('shared/gallery/gallery.js'),resolve=new Function('ROOT',gallery.slice(gallery.indexOf('const url = value =>'),gallery.indexOf('const registries='))+';return url;')(new URL(SITE));
+ const event=read('our-polaroid-project/events/memory-gallery.js'),eventMemoryPhotos=new Function(event.slice(event.indexOf('export function eventMemoryPhotos'),event.indexOf('export async function createEventMemoryViewer')).replace('export ','')+';return eventMemoryPhotos;')();
+ const memory=read('our-polaroid-project/memory-viewer.js'),publicMemoryItems=new Function('mediaDelivery','PHOTO_ROOT',memory.slice(memory.indexOf('export function publicMemoryTitle'),memory.indexOf('const element =')).replaceAll('export ','')+';return publicMemoryItems;')(delivery,new URL(SITE+'our-polaroid-project/'));
+ const model=read('our-polaroid-project/favorites-model.js').replace(/^import .*;\n/gm,'').replaceAll('export ','');
+ const api=new Function('mediaDelivery',model+';return {favoriteKey,createFavoriteStore,FAVORITES_KEY,PROFILE_KEY};')(delivery);
+ const projectedPhoto=JSON.parse(plan.writes.get(detail)).events[0].photos.find(p=>p.id===photo.id);
+ const item=publicMemoryItems(eventMemoryPhotos([projectedPhoto],resolve),{collection:'Reviewed public fixture'})[0];
+ const values=new Map(),storage={getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value)};
+ const base=SITE+'our-polaroid-project/',store=api.createFavoriteStore({base,storage,uuid:()=> '00000000-0000-4000-8000-000000000000'});
+ return {api,delivery,store,storage,values,item,photo,projectedPhoto,base,publicMemoryItems};
+}
+test('actual approved-event projection flows into Favorites with canonical keys, unchanged IDs/fields and no duplicate or consent rewrite',()=>{
+ const f=favoritePipeline(),key=new URL(f.photo.display,SITE).pathname;
+ assert.equal(f.item.src,MEDIA_ORIGIN+f.photo.display);assert.equal(f.item.id,f.photo.id);assert.equal(f.api.favoriteKey(f.item.src,f.base),key);
+ f.values.set(f.api.PROFILE_KEY,JSON.stringify({visitor:'00000000-0000-4000-8000-000000000000',name:'Local fixture',consentVersion:1}));const profile=f.values.get(f.api.PROFILE_KEY);
+ assert.equal(f.store.set({...f.item,src:new URL(f.photo.display,SITE).href},true),true);const before=f.values.get(f.api.FAVORITES_KEY),old=f.store.list()[0];
+ assert.equal(old.key,key);assert.equal(old.src,key);assert.equal(old.id,f.photo.id);assert.deepEqual(old.fields,f.item.fields);
+ assert.equal(f.store.has(f.item),true);assert.equal(f.store.set(f.item,true),false);assert.equal(f.values.get(f.api.FAVORITES_KEY),before);assert.equal(f.values.get(f.api.PROFILE_KEY),profile);
+ const shown=f.publicMemoryItems([{...old,download:old.src}],{collection:'My favorites'})[0];assert.equal(shown.src,f.item.src);assert.equal(shown.download,f.item.src);assert.equal(shown.id,key,'saved-row fallback identity remains its original logical key');
+ assert.equal(f.store.set(f.item,false),true);assert.equal(f.store.list().length,0);assert.equal(f.store.pending()[0].photo,key);assert.equal(f.values.get(f.api.PROFILE_KEY),profile);
+});
+test('Favorites exact-alias normalization preserves strict owned path/image rules and rejects unapproved foreign URLs',()=>{
+ const f=favoritePipeline();
+ for(const value of ['https://evil.invalid/'+f.photo.display,MEDIA_ORIGIN+'our-polaroid-project/private/unknown.jpg',MEDIA_ORIGIN+f.photo.display.replace('/photos/','/%2e%2e/'),MEDIA_ORIGIN.replace('https://','http://')+f.photo.display,'https://user@media.ola-hq.com/site-media/v1/'+f.photo.display,MEDIA_ORIGIN+'assets/wave26/audio/13-years-6dee29b5.mp3'])assert.equal(f.api.favoriteKey(value,f.base),null,value);
+ const other=createMediaDelivery({root:SITE,enabled:true,entries:[row('assets/wave26/cover.jpg')]});
+ const source=read('our-polaroid-project/favorites-model.js').replace(/^import .*;\n/gm,'').replaceAll('export ','');const key=new Function('mediaDelivery',source+';return favoriteKey;')(other);
+ assert.equal(key(MEDIA_ORIGIN+'assets/wave26/cover.jpg',f.base),null,'approved media outside Polaroid is still outside Favorites');
+});
+test('inactive Favorites keep original local rows/profile/pending state byte-for-byte and reject even a proposed remote alias',()=>{
+ const f=favoritePipeline(),disabled=createMediaDelivery({root:SITE,enabled:false,entries:JSON.parse(read('data/media-delivery-manifest.json')).files});
+ const source=read('our-polaroid-project/favorites-model.js').replace(/^import .*;\n/gm,'').replaceAll('export ','');const api=new Function('mediaDelivery',source+';return {favoriteKey,createFavoriteStore,FAVORITES_KEY};')(disabled);
+ const key=new URL(f.photo.display,SITE).pathname,old={photos:[{key,src:key,id:f.photo.id,title:'Saved title',alt:'Saved title',collection:'Saved collection',fields:{date:'Recorded collection date'},savedAt:'2026-12-01T00:00:00.000Z'}],pending:[{photo:key,favorite:true,requestId:'old-request'}]};
+ f.values.set(api.FAVORITES_KEY,JSON.stringify(old));const before=f.values.get(api.FAVORITES_KEY),store=api.createFavoriteStore({base:f.base,storage:f.storage});
+ assert.equal(store.list()[0].key,key);assert.equal(store.list()[0].src,key);assert.equal(store.list()[0].id,f.photo.id);assert.equal(store.list()[0].savedAt,old.photos[0].savedAt);assert.deepEqual(store.pending(),old.pending);assert.equal(f.values.get(api.FAVORITES_KEY),before);
+ assert.equal(api.favoriteKey(f.item.src,f.base),null);assert.equal(api.favoriteKey(key,f.base),key);
+});
+test('actual Favorites page maps old saved thumbnails and copied links to reviewed delivery without changing stored rows',async()=>{
+ const f=favoritePipeline();f.store.set(f.item,true);const before=f.values.get(f.api.FAVORITES_KEY),controls=new Map(),copied=[];
+ const node=()=>({children:[],hidden:false,setAttribute(k,v){this[k]=v;},append(...children){this.children.push(...children);},replaceChildren(fragment){this.children=fragment.children||[];},focus(){},select(){}});
+ for(const name of ['favorite-wall','favorite-error','total','empty','more','copy','copy-status','copy-fallback-label','copy-fallback'])controls.set(name,node());
+ const document={getElementById:id=>controls.get(id),createElement:()=>node(),createDocumentFragment:()=>node()};
+ const source=read('our-polaroid-project/favorites/favorites-page.js').replace(/^import .*;\n/gm,'').replaceAll('import.meta.url',JSON.stringify(SITE+'our-polaroid-project/favorites/favorites-page.js'));
+ vm.runInNewContext(source,{mediaDelivery:f.delivery,document,URL,location:new URL(SITE+'our-polaroid-project/favorites/'),window:{addEventListener(){}},favorites:()=>f.store,watchFavorites:()=>()=>{},syncFavorites:async()=>false,saveFavorite(){throw Error('No favorite mutation expected');},createPolaroidMemoryViewer(){throw Error('No viewer open expected');},navigator:{clipboard:{async writeText(value){copied.push(value);}}}});
+ const image=controls.get('favorite-wall').children[0].children[0].children[0];assert.equal(image.src,f.item.src);assert.equal(image.crossOrigin,'anonymous');
+ await controls.get('copy').onclick();assert.ok(copied[0].includes(f.item.src));assert.ok(!copied[0].includes(SITE+f.photo.display));assert.equal(f.values.get(f.api.FAVORITES_KEY),before);
+});
+test('actual Polaroid entry/parent/module pins resolve one active Favorites graph, including its ROOT-based classic-gallery import',()=>{
+ const paths=['our-polaroid-project/index.html','our-polaroid-project/events/index.html','our-polaroid-project/evo/index.html','our-polaroid-project/favorites/index.html','our-polaroid-project/portfolio.js','our-polaroid-project/site-navigation.js','our-polaroid-project/events/memory-gallery.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/favorites.js','our-polaroid-project/favorites-model.js','our-polaroid-project/favorites/favorites-page.js','shared/gallery/gallery.js'];
+ const files=new Map(paths.map(path=>[path,read(path)])),plan=compileMediaProjection(files,[],{revision:'same-active-revision'});
+ const projected=path=>plan.writes.get(path)||files.get(path);
+ for(const [parent,child] of [['our-polaroid-project/portfolio.js','memory-viewer.js'],['our-polaroid-project/events/memory-gallery.js','memory-viewer.js'],['our-polaroid-project/memory-viewer.js','favorites.js'],['our-polaroid-project/favorites.js','favorites-model.js'],['our-polaroid-project/favorites-model.js','media-delivery.js'],['our-polaroid-project/favorites/favorites-page.js','favorites.js'],['our-polaroid-project/site-navigation.js','film-room.js']])assert.ok(projected(parent).includes(child+'?v=same-active-revision'),parent+' -> '+child);
+ assert.ok(projected('shared/gallery/gallery.js').includes("import(new URL('our-polaroid-project/events/memory-gallery.js?v=same-active-revision',ROOT))"));
+ for(const [page,entry] of [['our-polaroid-project/index.html','portfolio.js'],['our-polaroid-project/events/index.html','gallery.js'],['our-polaroid-project/evo/index.html','evo.js'],['our-polaroid-project/favorites/index.html','favorites-page.js']])assert.ok(projected(page).includes(entry+'?v=same-active-revision'),page);
+ assert.ok(projected('shared/gallery/gallery.js').includes('event.publicationStatus===\'approved\'&& p.publicationStatus===\'approved\'')||projected('shared/gallery/gallery.js').includes("this.event.publicationStatus==='approved' && p.publicationStatus==='approved'"));
+});

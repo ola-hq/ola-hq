@@ -7,7 +7,7 @@ import {createMediaDelivery,MEDIA_ORIGIN} from '../assets/shared/media-delivery-
 
 export const SITE='https://ola-hq.github.io/ola-hq/';
 export const MEDIA_REQUEST_ORIGIN=new URL(SITE).origin;
-const runtimeFiles=new Set(['assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js']);
+const runtimeFiles=new Set(['assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js','our-polaroid-project/favorites-model.js','our-polaroid-project/favorites.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/favorites/favorites-page.js','our-polaroid-project/events/memory-gallery.js','our-polaroid-project/portfolio.js','our-polaroid-project/site-navigation.js','shared/gallery/gallery.js']);
 const immutableLocal=path=>path.startsWith('collectibles/')||path.startsWith('assets/shared/cursor-charms-')||path.startsWith('assets/models/')||path.startsWith('assets/living-sky-')||path.startsWith('labs/lore-preview/')||path.startsWith('worlds-beta/');
 export function validateConfig(config){
  if(config?.schema!=='ola-public-media-delivery-v1'||typeof config.enabled!=='boolean'||config.origin!==MEDIA_ORIGIN)throw Error('Invalid media delivery configuration');
@@ -101,7 +101,9 @@ export function compileMediaProjection(files,entries,{revision='local',protected
    for(const list of ['films','relatedClips','rawVersions'])for(const row of catalog[list]||[])for(const field of ['src','poster'])if(typeof row[field]==='string')row[field]=map(row[field],SITE);
    result=text.slice(0,start)+JSON.stringify(catalog,null,2)+text.slice(end+1);
   }
-  if(path.endsWith('.js'))result=result.replace(/\b(from\s*|import\s*\(\s*)(["'])([^"']+)\2/g,(whole,prefix,quote,value)=>prefix+quote+pin(value,base)+quote);
+  if(path.endsWith('.js'))result=result.replace(/\b(from\s*|import\s*\(\s*|import\s+)(["'])([^"']+)\2/g,(whole,prefix,quote,value)=>prefix+quote+pin(value,base)+quote);
+  // This actual classic-gallery call resolves from ROOT (the site), not its JS folder.
+  if(path==='shared/gallery/gallery.js')result=result.replace(/(import\(new URL\()(['"])(our-polaroid-project\/events\/memory-gallery\.js(?:\?[^'"]*)?)\2(?=,ROOT\)\))/,(_whole,prefix,quote,value)=>prefix+quote+pin(value,SITE)+quote);
   if(result!==text)writes.set(path,result);
  }
  // Known runtime fetch adapter, retaining the recorded SHA verification.
