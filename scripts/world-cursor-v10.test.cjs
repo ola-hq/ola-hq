@@ -190,7 +190,7 @@ const expectedLegacyAssets={
     "sha256": "cda7aab77ea017d593772565c925747f6053f82445039af8ee6f6bbe82f1acc5"
   }
 };
-const expectedAssets={
+const expectedV12Assets={
   "cinema-active.png": {
     "size": [
       36,
@@ -391,15 +391,229 @@ const expectedAssets={
   }
 };
 
+const expectedAssets={
+  "cinema-active.png": {
+    "size": [
+      36,
+      46
+    ],
+    "hotspot": [
+      5,
+      3
+    ],
+    "sha256": "a788a30ec8a85f57853851780d4c65d0d8c12da47b561e1fc9143054ec656f1a"
+  },
+  "cinema-key.png": {
+    "size": [
+      38,
+      40
+    ],
+    "hotspot": [
+      5,
+      3
+    ],
+    "sha256": "7b55a0430761d9a5a6442baa37b000782ca8d05dfb0643d58eec8446d744f910"
+  },
+  "cinema.png": {
+    "size": [
+      36,
+      46
+    ],
+    "hotspot": [
+      5,
+      3
+    ],
+    "sha256": "9cd41676bcf95a76472756ed2a3e6c311ad7c6f91e2d02f8d62de62faf2a3bb1"
+  },
+  "heart-active.png": {
+    "size": [
+      40,
+      40
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "f62b5a45ed6006f77169d8a50f7c2cc8284555f4cc3fb4235e7de9358a0fbc27"
+  },
+  "heart-key.png": {
+    "size": [
+      36,
+      42
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "cda7aab77ea017d593772565c925747f6053f82445039af8ee6f6bbe82f1acc5"
+  },
+  "heart.png": {
+    "size": [
+      40,
+      40
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "2de52a6b95499185d7793d189a3d0ea02c848ada1c4fa989426b84a4ca7a51d1"
+  },
+  "hq-active.png": {
+    "size": [
+      38,
+      49
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "866541476b1a52ad2c697bc5abb7ed268e5d25eee2b2c5f05c204024f31ff17e"
+  },
+  "hq.png": {
+    "size": [
+      38,
+      49
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "bacbfeb3e47ba11d4609a3c5ae6bb51822e57e82d92e14fe8fca9b0196868904"
+  },
+  "key.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "67712de873be16ccbf5c4f5d2901a1950b6ff7122f20281cc62a1f1b87ad7d8b"
+  },
+  "note-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "0f88630a85485502c76bf6bb2692c7203cbc8eebfc70e0f05967323187d20a45"
+  },
+  "note-key.png": {
+    "size": [
+      48,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "a246665073c7694a66a8b75f5c2fa1f1575b6d19a0cb351d08b2d12b110cdd5e"
+  },
+  "note.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "f7ebff06511954d8a169a3cb6db0bbf12c96f74a71fb6dd99d5e46159d9de914"
+  },
+  "polaroid-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "ddccf16628f11f916cead8639db806832ac82012e7ff4aea42c6a3275c761c88"
+  },
+  "polaroid.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "9250fb2fffa61a0aae6c89bd798374e6d6f918554542773eff0dc433b0e3be6f"
+  },
+  "trophy-active.png": {
+    "size": [
+      39,
+      38
+    ],
+    "hotspot": [
+      6,
+      4
+    ],
+    "sha256": "1be84e287040b887096d8a5a7217022066e0e3c8e2a427e51344e85056998195"
+  },
+  "trophy-key.png": {
+    "size": [
+      39,
+      41
+    ],
+    "hotspot": [
+      6,
+      4
+    ],
+    "sha256": "6a52ce237bc917ede116046daa26dc3e62fc3ccd2aefb0aa5def3ee442b8f79c"
+  },
+  "trophy.png": {
+    "size": [
+      39,
+      38
+    ],
+    "hotspot": [
+      6,
+      4
+    ],
+    "sha256": "3ad4b009b89651bc254722279f573e226de8512847d7d120554f20f4b83d536d"
+  },
+  "wave-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "a91001ebd9f121218f0041db1de68e0e20bcdf925d823f23eade16a25c4304a7"
+  },
+  "wave.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "1151adf7977de96d7cd5d83eccde0401fdf3f8d31c4b025ccd1bcbd3666870c8"
+  }
+};
+
 test('every declared native asset is approved exact bytes with a valid matching CSS hotspot',()=>{
  const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
- const actual=[...css.matchAll(/url\("cursor-charms-v12\/([^"]+)"\) (\d+) (\d+), (auto|pointer)/g)];
- assert.equal(actual.length,18);assert.equal(new Set(actual.map(m=>m[1])).size,18);
- assert.deepEqual([...cursor.legacyAssets].sort(),Object.keys(expectedLegacyAssets).map(n=>'assets/shared/cursor-charms-v10/'+n).sort());
+ const actual=[...css.matchAll(/url\("cursor-charms-v13\/([^"]+)"\) (\d+) (\d+), (auto|pointer)/g)];
+ assert.equal(actual.length,19);assert.equal(new Set(actual.map(m=>m[1])).size,19);
+ assert.deepEqual([...cursor.legacyAssets].sort(),Object.keys(expectedLegacyAssets).map(n=>'assets/shared/cursor-charms-v10/'+n).concat(Object.keys(expectedV12Assets).map(n=>'assets/shared/cursor-charms-v12/'+n)).sort());
  for(const [name,e]of Object.entries(expectedLegacyAssets)){const b=fs.readFileSync(path.join(__dirname,'../assets/shared/cursor-charms-v10',name));assert.equal(createHash('sha256').update(b).digest('hex'),e.sha256,'legacy '+name)}
- assert.deepEqual([...cursor.assets].sort(),Object.keys(expectedAssets).map(n=>'assets/shared/cursor-charms-v12/'+n).sort());
+ for(const [name,e]of Object.entries(expectedV12Assets)){const b=fs.readFileSync(path.join(__dirname,'../assets/shared/cursor-charms-v12',name));assert.equal(createHash('sha256').update(b).digest('hex'),e.sha256,'legacy v12 '+name)}
+ assert.equal(cursor.legacyAssets.length,35);
+ assert.deepEqual([...cursor.assets].sort(),Object.keys(expectedAssets).map(n=>'assets/shared/cursor-charms-v13/'+n).sort());
  for(const [,name,x,y]of actual){
-  const expected=expectedAssets[name],data=fs.readFileSync(path.join(__dirname,'../assets/shared/cursor-charms-v12',name));
+  const expected=expectedAssets[name],data=fs.readFileSync(path.join(__dirname,'../assets/shared/cursor-charms-v13',name));
   assert.equal(createHash('sha256').update(data).digest('hex'),expected.sha256,name);
   assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],expected.size);
   assert.deepEqual([Number(x),Number(y)],expected.hotspot,name);
@@ -468,7 +682,7 @@ test('all cursor declarations are inside the fine-hover and forced-colors safety
  assert.match(css,/contenteditable="plaintext-only"\]\) \*\s*\{\s*cursor: text !important/);
  assert.match(css,/:where\(:disabled, \[aria-disabled="true"\], \[inert\]\) \{ cursor: auto; \}/);
  assert.match(css,/:where\(:disabled, \[aria-disabled="true"\], \[inert\]\) \* \{ cursor: inherit; \}/);
- assert.equal((css.match(/:disabled \*,/g)||[]).length,2,"clickable and Seeker both exclude disabled ancestors");
+ assert.equal((css.match(/:disabled \*,/g)||[]).length,4,"generic Clickable, Cinema deck hover/held, and Seeker exclude disabled ancestors");
  const authored=fs.readFileSync(path.join(__dirname,"../arsenal-scores.css"),"utf8");
  assert.match(authored,/\.ars-scores-date button:disabled\{[^}]*cursor:not-allowed/);
  assert.doesNotMatch(css,/cursor: auto !important;[^}]*\}\s*\/\* Exclude disabled/);
@@ -500,7 +714,7 @@ test('unavailable Polaroid photographs retain Explorer without changing real con
  assert.equal(unavailable.length,1);assert.ok(unavailable[0][1].trim().startsWith(':root[data-ola-cursor-family="polaroid"] :where(div.photo:not([data-photo])):not(:where('));
  for(const guard of ['[style*="cursor:"] *','[draggable="true"] *','[contenteditable] *','[aria-disabled="true"] *','[inert] *'])assert.ok(unavailable[0][1].includes(guard),guard);
  assert.equal(unavailable[0][2].trim(),'cursor: var(--ola-cursor-explorer);');
- assert.doesNotMatch(css,/cursor:\s*inherit\s*!important/,'no descendant override of authored grab or resize feedback');
+ assert.equal((css.match(/cursor:\s*inherit\s*!important/g)||[]).length,1,'only the bounded Cinema deck A inherits held-stage feedback');
  const portfolio=fs.readFileSync(path.join(__dirname,'../our-polaroid-project/portfolio.js'),'utf8'),portfolioCSS=fs.readFileSync(path.join(__dirname,'../our-polaroid-project/portfolio.css'),'utf8');
  assert.match(portfolio,/<button class="photo" data-photo=/);assert.match(portfolio,/<img loading="lazy" decoding="async"/);assert.match(portfolio,/<span>FRAME /);
  assert.match(portfolio,/<div class="photo"><div class="unavailable">Photograph not available yet/);assert.match(portfolio,/querySelectorAll\('\[data-photo\]'\)/);
@@ -514,6 +728,43 @@ test('unavailable Polaroid photographs retain Explorer without changing real con
 test('refined trophy keeps the same click point for Explorer, Clickable and genuine Seeker',()=>{
  const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
  const block=css.match(/:root\[data-ola-cursor-family="football"\]\s*\{([^}]+)\}/)[1];
- for(const name of ['trophy.png','trophy-active.png','trophy-key.png'])assert.ok(block.includes('url("cursor-charms-v12/'+name+'") 6 4, '),name);
+ for(const name of ['trophy.png','trophy-active.png','trophy-key.png'])assert.ok(block.includes('url("cursor-charms-v13/'+name+'") 6 4, '),name);
  const build=fs.readFileSync(path.join(__dirname,'build-public-site.mjs'),'utf8');assert.ok(build.includes('protectedPaths.push(...legacyCursorCharmAssets)'));
+});
+
+
+test('Cinema Explorer, Clickable and genuine Seeker share the rotated art click point',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
+ const block=css.match(/:root\[data-ola-cursor-family="cinema"\]\s*\{([^}]+)\}/)[1];
+ for(const name of ['cinema.png','cinema-active.png','cinema-key.png'])assert.ok(block.includes('url("cursor-charms-v13/'+name+'") 5 3, '),name);
+ assert.equal(new Set([...cursor.assets,...cursor.legacyAssets]).size,54,'all current and cached version paths stay protected');
+ const build=fs.readFileSync(path.join(__dirname,'build-public-site.mjs'),'utf8');
+ assert.ok(build.includes("protectedPaths.push('assets/shared/world-cursor.js',...cursorCharmAssets)"));
+ assert.ok(build.includes('protectedPaths.push(...legacyCursorCharmAssets)'));
+});
+
+
+test('Cinema Home real deck links use Clickable on hover and inherit native grabbing while held',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
+ const rules=[...css.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+ const deck=rules.filter(r=>r[1].includes('> a[href]'));assert.equal(deck.length,2);
+ const [hover,held]=deck;
+ assert.ok(hover[1].trim().startsWith(':root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:not(:active) > a[href]):not(:where('));
+ assert.ok(hover[1].trim().endsWith(')):hover'));assert.equal(hover[2].trim(),'cursor: var(--ola-cursor-clickable) !important;');
+ assert.ok(held[1].trim().startsWith(':root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:active > a[href]):not(:where('));
+ assert.equal(held[2].trim(),'cursor: inherit !important;');
+ for(const r of deck){
+  for(const guard of ['[style*="cursor:"] *','[draggable="true"] *','[contenteditable] *',':disabled *','[aria-disabled="true"] *','[inert] *'])assert.ok(r[1].includes(guard),guard);
+  assert.doesNotMatch(r[1],/a\[href\]\s+\*|\bimg\b|\bspan\b/,'no descendant blanket override');
+ }
+ assert.ok(hover[1].includes('.stage-cards[data-deck-ready]:not(:active) > a[href]'),'hover charm cannot match a held deck regardless of selector specificity');
+ assert.ok(held[1].includes('.stage-cards[data-deck-ready]:active > a[href]'),'held deck has its exclusive native inheritance rule');
+ assert.ok(!hover[1].includes('.stage-cards[data-deck-ready] > a[href]'),'no ungated deck hover fallback remains');
+ const authored=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/recaps.css'),'utf8');
+ assert.match(authored,/\.stage-cards\[data-deck-ready\]\{cursor:grab\}/);
+ assert.match(authored,/\.stage-cards\[data-deck-ready\]:active\{cursor:grabbing\}/);
+ const deckJS=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/home-deck.js'),'utf8');
+ assert.match(deckJS,/a=document.createElement\('a'\);const img=document.createElement\('img'\)/);
+ assert.match(deckJS,/a.append\(img\)/);assert.match(deckJS,/phone.replaceChildren\(\.\.\.cards\)/);
+ assert.doesNotMatch(deckJS,/style\.cursor|cursor:/,'gesture code does not supply a competing inline cursor');
 });

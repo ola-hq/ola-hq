@@ -1,37 +1,38 @@
-/* Approved v12 native cursor charms. Pointer rendering remains browser-native.
+/* Approved v13 native cursor charms. Pointer rendering remains browser-native.
    Touch, coarse pointers and forced colors retain their existing controls. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   :root {
-    --ola-cursor-explorer: url("cursor-charms-v12/hq.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v12/hq-active.png") 3 3, pointer;
-    --ola-cursor-seeker: url("cursor-charms-v12/key.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v13/hq.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v13/hq-active.png") 3 3, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v13/key.png") 3 3, pointer;
   }
   :root[data-ola-cursor-family="heart"] {
-    --ola-cursor-explorer: url("cursor-charms-v12/heart.png") 3 5, auto;
-    --ola-cursor-clickable: url("cursor-charms-v12/heart-active.png") 3 5, pointer;
-    --ola-cursor-seeker: url("cursor-charms-v12/heart-key.png") 3 5, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v13/heart.png") 3 5, auto;
+    --ola-cursor-clickable: url("cursor-charms-v13/heart-active.png") 3 5, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v13/heart-key.png") 3 5, pointer;
   }
   :root[data-ola-cursor-family="polaroid"] {
-    --ola-cursor-explorer: url("cursor-charms-v12/polaroid.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v12/polaroid-active.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v13/polaroid.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v13/polaroid-active.png") 3 3, pointer;
   }
   :root[data-ola-cursor-family="cinema"] {
-    --ola-cursor-explorer: url("cursor-charms-v12/cinema.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v12/cinema-active.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v13/cinema.png") 5 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v13/cinema-active.png") 5 3, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v13/cinema-key.png") 5 3, pointer;
   }
   :root[data-ola-cursor-family="music"] {
-    --ola-cursor-explorer: url("cursor-charms-v12/note.png") 14 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v12/note-active.png") 14 3, pointer;
-    --ola-cursor-seeker: url("cursor-charms-v12/note-key.png") 14 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v13/note.png") 14 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v13/note-active.png") 14 3, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v13/note-key.png") 14 3, pointer;
   }
   :root[data-ola-cursor-family="football"] {
-    --ola-cursor-explorer: url("cursor-charms-v12/trophy.png") 6 4, auto;
-    --ola-cursor-clickable: url("cursor-charms-v12/trophy-active.png") 6 4, pointer;
-    --ola-cursor-seeker: url("cursor-charms-v12/trophy-key.png") 6 4, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v13/trophy.png") 6 4, auto;
+    --ola-cursor-clickable: url("cursor-charms-v13/trophy-active.png") 6 4, pointer;
+    --ola-cursor-seeker: url("cursor-charms-v13/trophy-key.png") 6 4, pointer;
   }
   :root[data-ola-cursor-family="calm"] {
-    --ola-cursor-explorer: url("cursor-charms-v12/wave.png") 3 3, auto;
-    --ola-cursor-clickable: url("cursor-charms-v12/wave-active.png") 3 3, pointer;
+    --ola-cursor-explorer: url("cursor-charms-v13/wave.png") 3 3, auto;
+    --ola-cursor-clickable: url("cursor-charms-v13/wave-active.png") 3 3, pointer;
   }
   :where(html) { cursor: var(--ola-cursor-explorer); }
   :where(a[href], area[href], button, summary, label[for], [role="button"],
@@ -41,6 +42,20 @@
     [draggable="true"], [draggable="true"] *, :disabled, :disabled *,
     [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)):is(:hover, :active) {
     cursor: var(--ola-cursor-clickable) !important;
+  }
+  /* Home deck links use the Cinema charm; a held deck retains native grabbing.
+     Direct-child links inherit that stage cue without overriding image/text cursors. */
+  :root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:not(:active) > a[href]):not(:where(
+    [style*="cursor:"], [style*="cursor:"] *, [draggable="true"], [draggable="true"] *,
+    [contenteditable], [contenteditable] *, :disabled, :disabled *,
+    [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)):hover {
+    cursor: var(--ola-cursor-clickable) !important;
+  }
+  :root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:active > a[href]):not(:where(
+    [style*="cursor:"], [style*="cursor:"] *, [draggable="true"], [draggable="true"] *,
+    [contenteditable], [contenteditable] *, :disabled, :disabled *,
+    [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)) {
+    cursor: inherit !important;
   }
   /* Missing photographs have no data-photo action; their shared .photo styling
      must not advertise a clickable hand. They stay noninteractive Explorer tiles. */
