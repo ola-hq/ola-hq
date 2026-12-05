@@ -147,8 +147,9 @@ export function compileMediaProjection(files,entries,{revision='local',protected
 
 export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map()}={}){
  createMediaDelivery({root:SITE,enabled:true,entries:rows}); // Validate before any request.
- for(const row of rows){
-  const url=MEDIA_ORIGIN+row.path,response=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN},signal:AbortSignal.timeout(120000)});
+ async function verifyRow(row){
+  let response,range;try{
+  const url=MEDIA_ORIGIN+row.path;response=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN},signal:AbortSignal.timeout(120000)});
   if(!response.ok||response.url&&response.url!==url)throw Error('Remote media response: '+row.path);
   if(response.headers.get('content-type')?.split(';')[0].trim()!==row.mime||!['*',MEDIA_REQUEST_ORIGIN].includes(response.headers.get('access-control-allow-origin')))throw Error('Remote media MIME/CORS: '+row.path);
   if(downloads.has(row.path)){
@@ -162,10 +163,22 @@ export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map
   for await(const bytes of response.body){size+=bytes.length;if(size>row.bytes)throw Error('Remote media length: '+row.path);if(first.length<2)first=Buffer.concat([first,Buffer.from(bytes)]).subarray(0,2);hash.update(bytes);}
   if(size!==row.bytes||hash.digest('hex')!==row.sha256)throw Error('Remote media bytes: '+row.path);
   if(/^audio\//.test(row.mime)||row.mime==='video/mp4'){
-   const range=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN,Range:'bytes=0-1'},signal:AbortSignal.timeout(30000)});
+   range=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN,Range:'bytes=0-1'},signal:AbortSignal.timeout(30000)});
    if(range.status!==206||range.url&&range.url!==url||!['*',MEDIA_REQUEST_ORIGIN].includes(range.headers.get('access-control-allow-origin'))||range.headers.get('content-range')!==`bytes 0-1/${row.bytes}`||!Buffer.from(await range.arrayBuffer()).equals(first))throw Error('Remote media Range: '+row.path);
   }
+  }finally{
+   // Release responses rejected before their body was consumed (including bad Range headers).
+   await Promise.all([response,range].map(async result=>{try{await result?.body?.cancel?.();}catch{}}));
+  }
  }
+ let next=0,failed=false,failure;
+ await Promise.all(Array.from({length:Math.min(4,rows.length)},async()=>{
+  while(!failed&&next<rows.length){
+   const row=rows[next++];try{await verifyRow(row);}catch(error){if(!failed){failed=true;failure=error;}}
+  }
+ }));
+ // Finish already active reads before returning the first failure; no orphan worker promises.
+ if(failed)throw failure;
  return rows.length;
 }
 function textFiles(folder){const files=new Map();function visit(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){const file=join(dir,entry.name),path=relative(folder,file).split('\\').join('/');if(entry.isDirectory())visit(file);else if(/\.(?:html|css|js|json|m3u8)$/.test(path))files.set(path,readFileSync(file,'utf8'));}}visit(folder);return files;}

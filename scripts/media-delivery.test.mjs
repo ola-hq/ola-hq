@@ -133,6 +133,31 @@ test('actual screening viewer assigns anonymous CORS before approved video deliv
  for(const value of ['https://media.ola-hq.com.evil.invalid/site-media/v1/'+original.src,MEDIA_ORIGIN+'la-ola-cinema-club/assets/screenings/not-approved.mp4']){const bad=fixture(true,value);assert.throws(()=>bad.viewer.show(),/Unapproved media source/);assert.ok(!bad.log.some(([key])=>key==='src'));}
 });
 function response(body,headers={},url='',status=200){return {ok:true,url,status,headers:new Headers({'content-type':'image/jpeg','access-control-allow-origin':'*',...headers}),body:(async function*(){yield Buffer.from(body);})(),arrayBuffer:async()=>Buffer.from(body)};}
+const verifierTick=()=>new Promise(resolve=>setImmediate(resolve));
+async function verifierUntil(condition){for(let i=0;i<100;i++){if(condition())return;await verifierTick();}assert.fail('Verifier did not reach its bounded fixture checkpoint');}
+function heldVerifierResponse(url,headers,onFinish){
+ let release,finished=false;const gate=new Promise(resolve=>{release=resolve;}),finish=()=>{if(!finished){finished=true;onFinish();}};
+ return {release,response:{ok:true,url,headers:new Headers({'content-type':'image/jpeg',...headers}),body:{async *[Symbol.asyncIterator](){try{await gate;yield Buffer.from('abc');}finally{finish();}},async cancel(){finish();}}}};
+}
+test('remote body verification runs no more than four requests at once and fills available slots',async()=>{
+ const entries=Array.from({length:11},(_,i)=>row('parallel-'+i+'.jpg')),held=[],requests=[];let active=0,peak=0;
+ const pending=verifyRemoteBindings(entries,{fetcher:async(url,options)=>{
+  assert.equal(options.headers.Origin,MEDIA_REQUEST_ORIGIN);assert.equal(options.credentials,'omit');assert.equal(options.redirect,'error');assert.ok(options.signal instanceof AbortSignal);
+  requests.push(url);active++;peak=Math.max(peak,active);const current=heldVerifierResponse(url,{'access-control-allow-origin':options.headers.Origin},()=>active--);held.push(current);return current.response;
+ }});
+ await verifierUntil(()=>requests.length===4);assert.equal(active,4);assert.equal(peak,4);
+ held[0].release();await verifierUntil(()=>requests.length===5);assert.equal(active,4,'one completed body frees exactly one request slot');
+ while(requests.length<entries.length){for(const current of held)current.release();await verifierTick();}
+ for(const current of held)current.release();assert.equal(await pending,entries.length);assert.equal(active,0);assert.equal(peak,4);assert.equal(new Set(requests).size,entries.length);
+});
+test('first verification failure stops new assignments and waits for all active bodies before rejecting',async()=>{
+ const entries=Array.from({length:10},(_,i)=>row('failure-'+i+'.jpg')),held=[];let requests=0,active=0,settled=false,cancelledBadBody=false;
+ const pending=verifyRemoteBindings(entries,{fetcher:async(url,options)=>{
+  const first=requests++===0;active++;const current=heldVerifierResponse(url,{'content-type':first?'image/png':'image/jpeg',...(options.headers.Origin?{'access-control-allow-origin':options.headers.Origin}:{})},()=>{active--;if(first)cancelledBadBody=true;});held.push(current);return current.response;
+ }});const observed=pending.then(()=>{settled=true;return null;},error=>{settled=true;return error;});
+ await verifierUntil(()=>requests===4&&cancelledBadBody);await verifierTick();assert.equal(requests,4);assert.equal(active,3);assert.equal(settled,false,'already-active bodies remain awaited after the first header failure');
+ for(const current of held)current.release();const error=await observed;assert.match(error.message,/Remote media MIME\/CORS/);assert.equal(requests,4);assert.equal(active,0);assert.equal(settled,true);
+});
 test('build verifier checks remote body SHA, MIME, CORS, redirects and attachment filenames without network',async()=>{
  const entry=row('photo.jpg'),requests=[];
  await verifyRemoteBindings([entry],{fetcher:async(url,options)=>{requests.push({url,options});return response('abc',{},url);}});assert.equal(requests[0].url,MEDIA_ORIGIN+'photo.jpg');assert.equal(requests[0].options.credentials,'omit');assert.equal(requests[0].options.redirect,'error');
