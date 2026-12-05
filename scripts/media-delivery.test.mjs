@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {createMediaDelivery,MEDIA_ORIGIN} from '../assets/shared/media-delivery-core.js';
-import {compileMediaProjection,verifyRemoteBindings,validateConfig,prepareMediaProjection,assertProjectionBudget,SITE} from './media-delivery-projection.mjs';
+import {compileMediaProjection,verifyRemoteBindings,validateConfig,prepareMediaProjection,assertProjectionBudget,SITE,MEDIA_REQUEST_ORIGIN} from './media-delivery-projection.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const row=(path,body='abc',mime='image/jpeg')=>({path,key:'site-media/v1/'+path,bytes:Buffer.byteLength(body),sha256:createHash('sha256').update(body).digest('hex'),mime,gitBlob:'0'.repeat(40)});
 const config=JSON.parse(read('data/media-delivery-config.json'));
@@ -89,9 +89,9 @@ test('build verifier checks remote body SHA, MIME, CORS, redirects and attachmen
 });
 test('remote audio/video also require a real matching 206 Range response',async()=>{
  const entry=row('audio.mp3','abc','audio/mpeg'),calls=[];
- const fetcher=async(url,options)=>{calls.push(options);return options.headers?response('ab',{'content-range':'bytes 0-1/3'},url,206):response('abc',{'content-type':'audio/mpeg'},url);};
+ const fetcher=async(url,options)=>{calls.push(options);return options.headers?.Range?response('ab',{'content-range':'bytes 0-1/3'},url,206):response('abc',{'content-type':'audio/mpeg'},url);};
  await verifyRemoteBindings([entry],{fetcher});assert.equal(calls[1].headers.Range,'bytes=0-1');
- await assert.rejects(verifyRemoteBindings([entry],{fetcher:async(url,options)=>options.headers?response('abc',{},url):response('abc',{'content-type':'audio/mpeg'},url)}),/Range/);
+ await assert.rejects(verifyRemoteBindings([entry],{fetcher:async(url,options)=>options.headers?.Range?response('abc',{},url):response('abc',{'content-type':'audio/mpeg'},url)}),/Range/);
 });
 test('public mapping contains only source-bound public fields and no private wrappers',()=>{
  const manifest=JSON.parse(read('data/media-delivery-manifest.json'));assert.equal(manifest.schema,'ola-public-media-bindings-v1');assert.ok(manifest.files.length>3900);
@@ -133,4 +133,52 @@ test('actual soundtrack remote load sets anonymous CORS before src, permits boun
  const session=vm.runInContext('soundtrack',context);assert.deepEqual(calls.slice(0,2),[['cors','anonymous'],['src',MEDIA_ORIGIN+path]]);
  session.seek(.5);timers.at(-1)();await Promise.resolve();assert.equal(fetchOptions.credentials,'omit');assert.equal(calls.find(([kind])=>kind==='fetch')[1],MEDIA_ORIGIN+path);
  assert.equal(fetchOptions.signal.aborted,false);session.dispose();assert.equal(fetchOptions.signal.aborted,true);
+});
+test('remote full GET and Range explicitly send browser Origin; R2-style conditional CORS responses are checked',async()=>{
+ const entry=row('audio.mp3','abc','audio/mpeg'),requests=[];
+ const conditional=async(url,options)=>{
+  requests.push(options);const partial=!!options.headers?.Range,origin=options.headers?.Origin;
+  const result=response(partial?'ab':'abc',{'content-type':'audio/mpeg','content-range':'bytes 0-1/3'},url,partial?206:200);
+  result.headers.delete('access-control-allow-origin');if(origin)result.headers.set('access-control-allow-origin',origin);
+  return result;
+ };
+ await verifyRemoteBindings([entry],{fetcher:conditional});
+ assert.equal(requests.length,2);for(const options of requests)assert.equal(options.headers.Origin,MEDIA_REQUEST_ORIGIN);
+ await assert.rejects(verifyRemoteBindings([entry],{fetcher:async(url,options)=>{
+  const result=await conditional(url,options);if(options.headers.Range)result.headers.delete('access-control-allow-origin');return result;
+ }}),/Range/);
+});
+const staticVideos=[
+ ['assets/deeper/fpl-club-drop.mp4','fpl-wave.html'],
+ ['assets/deeper/fpl-salah-study.mp4','fpl-wave.html'],
+ ['assets/deeper/offbrand-drifting.mp4','offbrand-wave.html'],
+ ['assets/deeper/offbrand-lotus-groove.mp4','offbrand-wave.html'],
+ ['assets/deeper/wu-wei-tank-thread-trust.mp4','wu-wei-wave.html'],
+ ['assets/job2/capybri.mp4','capybara-wave.html'],
+ ['assets/job2/indy-capy-eurotrip.mp4','capybara-wave.html']
+];
+test('seven source-bound native videos move only exact SOURCE/Open-film URLs; controls, posters, IDs and page content stay exact',()=>{
+ const manifest=JSON.parse(read('data/media-delivery-manifest.json')).files,entries=staticVideos.map(([path])=>manifest.find(row=>row.path===path));
+ assert.ok(entries.every(Boolean));assert.equal(entries.reduce((n,row)=>n+row.bytes,0),47_151_059);
+ const pages=[...new Set(staticVideos.map(([,page])=>page))],files=new Map(pages.map(page=>[page,read(page)]));
+ for(const [path,page] of staticVideos){
+  const videos=read(page).match(/<video\b[\s\S]*?<\/video>/g)||[];
+  const target=videos.filter(html=>html.includes('src="'+path+'"'));assert.equal(target.length,1,path);
+  assert.match(target[0],/\bcontrols\b/);assert.match(target[0],/\bplaysinline\b/);assert.match(target[0],/preload="none"/);assert.match(target[0],/type="video\/mp4"/);assert.match(target[0],/poster="assets\//);
+ }
+ files.set('world-depth.js',read('world-depth.js'));files.set('fpl-home.js',read('fpl-home.js'));
+ const plan=compileMediaProjection(files,entries);assert.equal(plan.excluded.length,7);assert.deepEqual(plan.unresolvedLocal,[]);
+ for(const page of pages){let result=plan.writes.get(page);assert.ok(result);
+  for(const [path] of staticVideos)result=result.replaceAll(MEDIA_ORIGIN+path,path);
+  result=result.replaceAll(' crossorigin="anonymous"','');assert.equal(result,files.get(page),'all non-delivery HTML remains exact: '+page);
+ }
+ assert.equal(plan.writes.has('world-depth.js'),false);assert.equal(plan.writes.has('fpl-home.js'),false);
+});
+test('actual world-depth button controller plays remote native videos without reading or changing their URLs',async()=>{
+ const events={},calls=[],video={paused:true,getAttribute:()=> 'Approved film',addEventListener(name,fn){events[name]=fn;},pause(){this.paused=true;events.pause?.();calls.push('pause');},async play(){this.paused=false;events.play?.();calls.push('play');}};
+ Object.defineProperty(video,'src',{get(){throw Error('Controller must not reinterpret source URLs');},set(){throw Error('Controller must not rewrite source URLs');}});
+ const other={pause(){calls.push('other-pause');}},button={dataset:{play:'actual-native-video'},addEventListener(name,fn){this[name]=fn;}};
+ const document={querySelectorAll(selector){if(selector==='[data-play]')return [button];if(selector==='video')return [video,other];throw Error('Unexpected selector '+selector);},getElementById(id){assert.equal(id,'actual-native-video');return video;}};
+ vm.runInNewContext(read('world-depth.js'),{document});await button.click();assert.deepEqual(calls,['other-pause','play']);assert.equal(button.textContent,'Pause Approved film');
+ await button.click();assert.equal(calls.at(-1),'pause');assert.equal(button.textContent,'Play Approved film');
 });

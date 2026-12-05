@@ -80,15 +80,19 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(len(self.calls),2);self.assertEqual(self.sleeps,[])
 
 class RemoteBindingTests(unittest.TestCase):
-    def execute(self,*,url=None,body=BODY,mime='image/jpeg',cors='*',final_url=None,path='gdb-university/photo.jpg'):
+    def execute(self,*,url=None,body=BODY,mime='image/jpeg',cors=None,final_url=None,path='gdb-university/photo.jpg'):
         endpoint='https://media.ola-hq.com/site-media/v1/'+path
         binding={'url':url or endpoint,'sha256':hashlib.sha256(BODY).hexdigest(),'bytes':len(BODY),'mime':'image/jpeg'}
         release={'source_sha':'verified-source','protected_sha256':{path:binding['sha256'],'index.html':hashlib.sha256(BODY).hexdigest()},'media_delivery':{path:binding},'fpl_fetched_at':STAMP,'football_refresh_mode':'manual'}
-        self.calls=[]
+        self.calls=[];self.origins=[]
         def request(target,timeout):
-            self.calls.append(target)
+            origin=target.get_header('Origin') if isinstance(target,urllib.request.Request) else None
+            target=target.full_url if isinstance(target,urllib.request.Request) else target
+            self.calls.append(target);self.origins.append(origin)
             value=io.BytesIO(body if target==endpoint else FPL if 'data/fpl/' in target else BODY)
-            value.headers={'Content-Type':mime,'Access-Control-Allow-Origin':cors}
+            value.headers={'Content-Type':mime}
+            # Match R2 behavior: CORS headers do not exist without a request Origin.
+            if origin: value.headers['Access-Control-Allow-Origin']=origin if cors is None else cors
             value.geturl=lambda:final_url or target
             return value
         namespace={'open':lambda path:io.StringIO(json.dumps(release))}
@@ -98,6 +102,13 @@ class RemoteBindingTests(unittest.TestCase):
     def test_exact_remote_and_local_protected_bodies_both_remain_required(self):
         self.execute()
         self.assertEqual(self.calls,['https://media.ola-hq.com/site-media/v1/gdb-university/photo.jpg',BASE+'index.html?run=123',BASE+'data/fpl/league-18767.json?run=123'])
+        self.assertEqual(self.origins,['https://ola-hq.github.io',None,None])
+
+    def test_wildcard_and_corresponding_origin_both_pass_with_explicit_request_origin(self):
+        for cors in ['*','https://ola-hq.github.io']:
+            with self.subTest(cors=cors):
+                self.execute(cors=cors)
+                self.assertEqual(self.origins[0],'https://ola-hq.github.io')
 
     def test_origin_path_and_retained_local_bindings_fail_before_fetch(self):
         for args in [{'url':'https://evil.invalid/gdb-university/photo.jpg'},{'path':'collectibles/assets/cards/hash.png'},{'path':'assets/shared/cursor-charms-v12/heart.png'},{'path':'assets/models/ship.glb'},{'path':'../private.jpg'}]:

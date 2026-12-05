@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {createMediaDelivery,MEDIA_ORIGIN} from '../assets/shared/media-delivery-core.js';
 
 export const SITE='https://ola-hq.github.io/ola-hq/';
+export const MEDIA_REQUEST_ORIGIN=new URL(SITE).origin;
 const runtimeFiles=new Set(['assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js']);
 const immutableLocal=path=>path.startsWith('collectibles/')||path.startsWith('assets/shared/cursor-charms-')||path.startsWith('assets/models/')||path.startsWith('assets/living-sky-')||path.startsWith('labs/lore-preview/')||path.startsWith('worlds-beta/');
 export function validateConfig(config){
@@ -137,9 +138,9 @@ export function compileMediaProjection(files,entries,{revision='local',protected
 export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map()}={}){
  createMediaDelivery({root:SITE,enabled:true,entries:rows}); // Validate before any request.
  for(const row of rows){
-  const url=MEDIA_ORIGIN+row.path,response=await fetcher(url,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(120000)});
+  const url=MEDIA_ORIGIN+row.path,response=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN},signal:AbortSignal.timeout(120000)});
   if(!response.ok||response.url&&response.url!==url)throw Error('Remote media response: '+row.path);
-  if(response.headers.get('content-type')?.split(';')[0].trim()!==row.mime||response.headers.get('access-control-allow-origin')!=='*')throw Error('Remote media MIME/CORS: '+row.path);
+  if(response.headers.get('content-type')?.split(';')[0].trim()!==row.mime||!['*',MEDIA_REQUEST_ORIGIN].includes(response.headers.get('access-control-allow-origin')))throw Error('Remote media MIME/CORS: '+row.path);
   if(downloads.has(row.path)){
    const disposition=response.headers.get('content-disposition')||'';
    if(!/^attachment(?:;|$)/i.test(disposition))throw Error('Remote download disposition: '+row.path);
@@ -151,8 +152,8 @@ export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map
   for await(const bytes of response.body){size+=bytes.length;if(size>row.bytes)throw Error('Remote media length: '+row.path);if(first.length<2)first=Buffer.concat([first,Buffer.from(bytes)]).subarray(0,2);hash.update(bytes);}
   if(size!==row.bytes||hash.digest('hex')!==row.sha256)throw Error('Remote media bytes: '+row.path);
   if(/^audio\//.test(row.mime)||row.mime==='video/mp4'){
-   const range=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Range:'bytes=0-1'},signal:AbortSignal.timeout(30000)});
-   if(range.status!==206||range.url&&range.url!==url||range.headers.get('content-range')!==`bytes 0-1/${row.bytes}`||!Buffer.from(await range.arrayBuffer()).equals(first))throw Error('Remote media Range: '+row.path);
+   const range=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN,Range:'bytes=0-1'},signal:AbortSignal.timeout(30000)});
+   if(range.status!==206||range.url&&range.url!==url||!['*',MEDIA_REQUEST_ORIGIN].includes(range.headers.get('access-control-allow-origin'))||range.headers.get('content-range')!==`bytes 0-1/${row.bytes}`||!Buffer.from(await range.arrayBuffer()).equals(first))throw Error('Remote media Range: '+row.path);
   }
  }
  return rows.length;

@@ -32184,6 +32184,62 @@
       "sha256": "696586db93f803acd8de5a04269237bf0136b9f2017ec8acde82e6c3bb514fc6",
       "mime": "video/mp4",
       "gitBlob": "cd345deec0e703ab68cb93910c7ebf859869d14e"
+    },
+    {
+      "path": "assets/deeper/fpl-club-drop.mp4",
+      "key": "site-media/v1/assets/deeper/fpl-club-drop.mp4",
+      "bytes": 12882011,
+      "sha256": "48f02c176764076debffe8e67cfe26f82b6e1f97c5be5ef48cae07bdd82ab6c1",
+      "mime": "video/mp4",
+      "gitBlob": "c47980c9b12c0b0bd340b0f409818b0959b4661f"
+    },
+    {
+      "path": "assets/deeper/fpl-salah-study.mp4",
+      "key": "site-media/v1/assets/deeper/fpl-salah-study.mp4",
+      "bytes": 2522845,
+      "sha256": "d04f419a29c34373c148c0733a64bd82b1c540c16e78cceceff21b87c3d9ac61",
+      "mime": "video/mp4",
+      "gitBlob": "4d34c1ef3e9f02e49ce3d1db030bcb56a20ef659"
+    },
+    {
+      "path": "assets/deeper/offbrand-drifting.mp4",
+      "key": "site-media/v1/assets/deeper/offbrand-drifting.mp4",
+      "bytes": 4708513,
+      "sha256": "a149445065d4821791e9f94297eec30944ce3ec42068195afc8f205b1f04ae58",
+      "mime": "video/mp4",
+      "gitBlob": "da7df1479d3e76c666a0310a50437eae90b01b4e"
+    },
+    {
+      "path": "assets/deeper/offbrand-lotus-groove.mp4",
+      "key": "site-media/v1/assets/deeper/offbrand-lotus-groove.mp4",
+      "bytes": 2475693,
+      "sha256": "3c4bc3d90a7a1f9d61ee2fb54bbbfb2ac31e0a688a1c3234b723fb8afb64f1a7",
+      "mime": "video/mp4",
+      "gitBlob": "b3b49ad46687ec7161fbbeda27eb8bd78cd52424"
+    },
+    {
+      "path": "assets/deeper/wu-wei-tank-thread-trust.mp4",
+      "key": "site-media/v1/assets/deeper/wu-wei-tank-thread-trust.mp4",
+      "bytes": 3605904,
+      "sha256": "82bb58c322a4ec2960bd21237f710e0d62639d0f872f7540ae58dc899cee9658",
+      "mime": "video/mp4",
+      "gitBlob": "18cf00ffbeb6179dbd5c17134dcdd3531dee822d"
+    },
+    {
+      "path": "assets/job2/capybri.mp4",
+      "key": "site-media/v1/assets/job2/capybri.mp4",
+      "bytes": 7295791,
+      "sha256": "ecc0a8a254ea3e42bc0f695335ad1473d985d76f85701d27eaec8743ed612891",
+      "mime": "video/mp4",
+      "gitBlob": "67a4efe89ea2af70621cfc3cff7ef16cea0a4c0a"
+    },
+    {
+      "path": "assets/job2/indy-capy-eurotrip.mp4",
+      "key": "site-media/v1/assets/job2/indy-capy-eurotrip.mp4",
+      "bytes": 13660302,
+      "sha256": "45901a444fe5204a140205bd368589b9272021f768640ebe7194aafb1bb27581",
+      "mime": "video/mp4",
+      "gitBlob": "af990fc4e492443286bbad631003e2d481072e49"
     }
   ]
 }
