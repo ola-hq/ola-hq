@@ -1,7 +1,10 @@
+import {mediaDelivery} from '../assets/shared/media-delivery.js?v=r2-inactive1';
 import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=favorites68';
 import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physical45';
 import {PaperSound} from './paper-sound.js?v=20261125-polaroid45';
 import {PolaroidTrackpad} from './trackpad.js?v=20261127-trackpad52';
+
+const PHOTO_ROOT=new URL('./',import.meta.url);
 
 // Reuse every shared gesture; only Polaroid's sound backend differs from Cinema.
 export class PolaroidCardViewer extends CardViewer {
@@ -89,12 +92,12 @@ export function publicMemoryItems(photos, context = {}) {
       if (typeof photo[key] === 'string' && photo[key].trim()) fields[key] = photo[key];
     }
     const title = publicMemoryTitle(photo, position, context.collection);
-    return [{id:photo.sourceId || photo.src, src:photo.src, title, alt:title,
+    return [{id:photo.sourceId || photo.src, src:mediaDelivery.url(photo.src,PHOTO_ROOT), title, alt:title,
       position, collection:context.collection || photo.collection || '',
       description:context.description || '', fields,
-      download:photo.download || photo.src, filename:photo.filename || '',
+      download:mediaDelivery.url(photo.download || photo.src,PHOTO_ROOT), filename:photo.filename || '',
       downloadLabel:photo.downloadLabel || 'Open image to save',
-      inline:photo.inline || '', inlineLabel:photo.inlineLabel || 'Open original to save',
+      inline:photo.inline ? mediaDelivery.url(photo.inline,PHOTO_ROOT) : '', inlineLabel:photo.inlineLabel || 'Open original to save',
       downloadNote:photo.downloadNote || '', downloadAvailable:photo.downloadAvailable !== false}];
   });
 }
