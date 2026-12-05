@@ -318,3 +318,35 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 
 /* Long department names and course titles must fit small phones. */
 @media(max-width:600px){.headinner .brand{flex:1 1 200px;min-width:0;max-width:100%}.brand>span{min-width:0}.brand small{white-space:normal;overflow-wrap:anywhere}.labgrid{grid-template-columns:minmax(0,1fr)}.labpanel{min-width:0}.labpanel h2,.labpanel h3{overflow-wrap:anywhere}}
+
+/* Selected middle comparison: campus colors only, existing layout and art intact.
+   The three deliberately themed departments retain their own complete palettes. */
+:root[data-gdb-palette="campus-night"]{
+  --bg:#171114;--paper:#291a20;--ink:#f4ead8;--muted:#c7b8b0;
+  --accent:#731220;--accent2:#dfbb7e;--line:#684651;
+}
+:root[data-gdb-palette="campus-night"] body .parentbar{background:#0e0b0e;color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body :is(.brand strong,.brand small,.nav a,.hero-card h2,.hero-card,.hero-card p,.hero-card .stamp){color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .hero-card{background:#291a20;border-color:#684651}
+:root[data-gdb-palette="campus-night"] body :is(.nav a:hover,.nav a.active){color:#dfbb7e;border-color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body .apply{background:#4b202a!important;color:#f4ead8!important}
+:root[data-gdb-palette="campus-night"] body .ticker{background:#291a20}
+:root[data-gdb-palette="campus-night"] body .ticker span{color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body :is(.hero,.hero h1,.hero .lead,.hero .lead strong,.hero .eyebrow){color:#f4ead8!important}
+:root[data-gdb-palette="campus-night"] body .btn.light{background:#f4ead8;color:#731220;border-color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .btn.ghost{color:#f4ead8;border-color:#f4ead8}
+
+/* Maroon remains the brand/hero tint. Gold keeps existing labels and links
+   readable on the newly dark campus surfaces, without moving any content. */
+:root[data-gdb-palette="campus-night"] body :is(.sectionhead h2,.num,.card h3,.cardlink,.faculty h3,.faculty .dept,.course-table th,.course-table td:first-child,.mockup-note strong,.ethics-heading h2,.ethics-section .labpanel h3,.patch-card h3,.packet-shelf h3,.campus-id-layout h2,.campus-place h3,.fieldwork-section .labpanel h3,.gdb-community-photo figcaption,.gdb-record-prompt,.gdb-record-expanded .eyebrow,.gdb-record-expanded h4,.gdb-meter-label,.gdb-honors dt,.gdb-passport-field>label,.gdb-passport-fieldset legend,.gdb-passport-clear){color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body :is(.campusband,.campusband .sectionhead h2,.campusband .sectionhead p){color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .faculty.dean{background:#4b202a;color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .faculty.dean h3{color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .faculty .links .listen-primary{background:#4b202a;color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body :is(.hero .stamp,.hero-card .stamp,.notice,.menu,.gdb-passport-clear){border-color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body .nav .parent-return:hover{background:#291a20;color:#dfbb7e}
+
+/* Existing paper artifacts and form fields stay light and legible. */
+:root[data-gdb-palette="campus-night"] body :is(.gdb-passport-field input,.gdb-passport-field select){color:#171313}
+:root[data-gdb-palette="campus-night"] body .gdb-passport-stamp-buttons button:not([aria-pressed="true"]){color:#171313}
+:root[data-gdb-palette="campus-night"] body .gdb-passport-stamp-buttons button:not([aria-pressed="true"]) small{color:#71625a}
