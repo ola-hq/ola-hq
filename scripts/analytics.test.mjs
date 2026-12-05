@@ -63,3 +63,18 @@ test('Cinema custom actions use bounded labels without typed searches and respec
 test('decorative portal previews do not create visits, sessions, storage or collector requests',()=>{for(const options of [{preview:true},{framePreview:true}]){const b=browser(options);assert.equal(b.requests.length,0);assert.equal(b.storage.size,0);assert.deepEqual(Object.keys(b.events),[])}});
 
 test('a historical cached duplicate stays silent after either preview guard, while normal visits still track',async()=>{const historical=readFileSync('scripts/fixtures/analytics-before-portal-preview.js','utf8');for(const options of [{preview:true},{framePreview:true}]){const b=browser(options);assert.equal(b.context.__olaAnalyticsLoaded,true);runInNewContext(historical,b.context);await tick();assert.equal(b.requests.length,0);assert.equal(b.storage.size,0);assert.deepEqual(Object.keys(b.events),[])}const normal=browser();await tick();const requests=normal.requests.length;runInNewContext(historical,normal.context);await tick();assert.equal(normal.requests.length,requests);assert.equal(requests,1)});
+
+
+test('new report runtime renders legacy cached markup without optional project containers',()=>{
+ class Node{constructor(){this.children=[];this.listeners={};this.value='';this.textContent='';this.attrs={}}append(...items){this.children.push(...items)}replaceChildren(...items){this.children=items}setAttribute(key,value){this.attrs[key]=value}addEventListener(key,fn){this.listeners[key]=fn}}
+ const ids=[...readFileSync('analytics/index.html','utf8').matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
+ const code=readFileSync('analytics/report.js','utf8').replace(/\}\)\(\);\s*$/,'globalThis.__testRender=render;})();');
+ for(const absent of [['focus-tabs','data-limit'],['focus-tabs'],['data-limit'],[]]){
+  const nodes=new Map(ids.filter(id=>!absent.includes(id)).map(id=>[id,new Node()]));nodes.get('scope').value='all';
+  let requests=0;const context={document:{getElementById:id=>nodes.get(id)||null,createElement:()=>new Node(),querySelectorAll:()=>[]},localStorage:{getItem:()=>null},fetch:()=>{requests++;throw Error('No account request expected')}};
+  runInNewContext(code,context);context.__testRender({summary:{visitors:2,visits:3,page_views:4,clicks:1},pages:[],clicks:[],surfaces:[],days:[],sources:[],worlds:[],extended:{sampled:true}});
+  assert.equal(nodes.get('cards').children.length,7);assert.equal(nodes.get('site-tabs').children.length,6);assert.equal(nodes.get('world-breakdown').children.length,16);assert.equal(requests,0);
+  if(nodes.has('focus-tabs'))assert.equal(nodes.get('focus-tabs').children.length,4);
+  if(nodes.has('data-limit'))assert.equal(nodes.get('data-limit').hidden,false);
+ }
+});
