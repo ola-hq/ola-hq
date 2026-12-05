@@ -21,14 +21,14 @@ requireThat(count(worldSection, /<span class="portal-label">[^<]+<\/span>/g) ===
 const approvedLabels = [
   'CINEMA · REVIEWS · COLLECTION',
   'INSTANT FILM · REAL MOMENTS',
-  'LOVE · PLACES · MEMORIES',
   'MUSIC · ALBUMS · EXPERIMENTS',
-  'FANTASY FOOTBALL · THE CLUB',
+  'LOVE · PLACES · MEMORIES',
   'CARDS · FINDS · COLLECTION',
+  'FANTASY FOOTBALL · THE CLUB',
 ];
 const visibleLabels = [...worldSection.matchAll(/<span class="portal-label">([^<]+)<\/span>/g)].map(m => m[1]);
 requireThat(JSON.stringify(visibleLabels) === JSON.stringify(approvedLabels), 'Homepage banner label content or order changed');
-requireThat(worldSection.includes('<h2>FPL Wave</h2>'), 'The fifth homepage source label must be FPL Wave (La Ola FC is the destination)');
+requireThat(worldSection.includes('<h2>FPL Wave</h2>'), 'The sixth homepage source label must be FPL Wave (La Ola FC is the destination)');
 requireThat(styles.includes('home-six-waves') && styles.includes('aspect-ratio:16/9'), 'Homepage six-card image treatment is missing');
 
 requireThat(worldSection.includes('href="collectibles/"') && worldSection.includes('<h2>OLA Collectibles</h2>'), 'OLA Collectibles must occupy its approved main-wave entrance');
