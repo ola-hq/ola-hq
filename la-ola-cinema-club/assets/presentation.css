@@ -121,3 +121,20 @@ body.cinema-home .hero-world::before { display: none; }
   #our-taste .taste-picks { padding: 14px 14px 20px; }
   #our-taste .taste-picks h4 { font-size: 1.55rem; }
 }
+
+/* Cinema112 — a deliberate comparison action beside Save. */
+.film-card:has(>.film-summary)>.card-bottom { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.card-compare { min-height: 44px; padding: 6px 10px; border: 1px solid #c7aa6a66; border-radius: 24px; color: var(--gold); background: transparent; font: inherit; font-size: .8125rem; line-height: 1.3; }
+.card-compare:hover { border-color: var(--gold); background: #e9bf6d0c; }
+.card-compare:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.rating-comparison-dialog { width: min(700px, calc(100vw - 28px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #d1af6b66; border-radius: 24px; background: #0b192b; color: var(--cream); overflow: hidden; box-shadow: 0 24px 100px #0009; }
+.rating-comparison-dialog[open] { display: flex; flex-direction: column; }
+.rating-comparison-dialog::backdrop { background: #020911cc; backdrop-filter: blur(8px); }
+.comparison-modal-header { display: flex; align-items: flex-start; gap: 20px; padding: 24px 26px 20px; border-bottom: 1px solid #d1af6b44; }
+.comparison-modal-header>div { min-width: 0; flex: 1; }
+.comparison-modal-header .eyebrow { font-size: .75rem; margin-bottom: 8px; }
+.comparison-modal-header h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0; overflow-wrap: anywhere; }
+.comparison-modal-close { min-height: 44px; padding: 8px 14px; flex: none; color: var(--cream); background: #ffffff06; border: 1px solid var(--line); border-radius: 24px; font: inherit; font-size: .875rem; }
+.comparison-modal-body { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.rating-comparison-dialog .rating-comparison-content { max-width: none; padding: 24px 26px; margin: 0; border: 0; border-radius: 0; background: none; }
+@media(max-width:420px) { .card-compare { padding-inline: 8px; } .film-card:has(>.film-summary)>.card-bottom { gap: 4px; } .comparison-modal-header { padding: 18px 18px 16px; gap: 12px; } .rating-comparison-dialog .rating-comparison-content { padding: 22px 18px; } }
