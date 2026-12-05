@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { join, relative, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { finishPublicProjection } from './public-projection.mjs';
+import {prepareMediaProjection} from './media-delivery-projection.mjs';
 import { syncAnnouncements } from './festival-updates.mjs';
 import { validateEventsPublicExclusions } from './events-public-exclusions.mjs';
 import { addSharedWorldStyle } from './shared-world-style.mjs';
@@ -43,6 +44,8 @@ function addAnalytics(folder) {
   }
 }
 addAnalytics(output);
+const mediaProjection=await prepareMediaProjection(output,source);
+mediaProjection.apply();
 
 const footballPolicy=JSON.parse(readFileSync(join(output,'data/football-refresh-policy.json'),'utf8'));
 if(footballPolicy.mode!=='manual')throw new Error('Expected manual football refresh policy');
@@ -83,8 +86,11 @@ protectedPaths.push("gdb-university/assets/gdb-population-02/4-ya-mind-artwork.m
 protectedPaths.push("assets/wave26/clips/i-accept-psychedelic-drop-f9abacf6.mp4","assets/wave26/clips/i-accept-psychedelic-drop-f9abacf6.jpg","assets/wave26/clips/i-accept-wedding-festival-0b45cf66.mp4","assets/wave26/clips/i-accept-wedding-festival-0b45cf66.jpg","assets/wave26/clips/i-accept-the-fine-print-cb753e72.mp4","assets/wave26/clips/i-accept-the-fine-print-cb753e72.jpg");
 // Bind the reviewed NEW DANCE and Play Some Records science media.
 protectedPaths.push("gdb-university/assets/gdb-population-03/new-dance-artwork.mp4","gdb-university/assets/gdb-population-03/new-dance-film.mp4","gdb-university/assets/gdb-population-03/new-dance-poster.jpg","gdb-university/assets/gdb-population-03/play-some-records-science-artwork.mp4","gdb-university/assets/gdb-population-03/play-some-records-science-film.mp4","gdb-university/assets/gdb-population-03/play-some-records-science-poster.jpg");
-const hashes = Object.fromEntries(protectedPaths.map(path => [path, createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
+// Existing logical protected paths retain exact expected bytes on either delivery origin.
+protectedPaths.push('assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','data/media-delivery-config.json','data/media-delivery-manifest.json');
+const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
+Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
-const release = {schema:'ola-hq-release-v1', source_sha:source, workflow_run_id:process.env.GITHUB_RUN_ID || null, football_refresh_mode:footballPolicy.mode, built_at:new Date().toISOString(), fpl_fetched_at:fpl.meta.fetched_at, protected_sha256:hashes};
+const release = {schema:'ola-hq-release-v1', source_sha:source, workflow_run_id:process.env.GITHUB_RUN_ID || null, football_refresh_mode:footballPolicy.mode, built_at:new Date().toISOString(), fpl_fetched_at:fpl.meta.fetched_at, protected_sha256:hashes,...(mediaProjection.enabled?{media_delivery:mediaProjection.bindings}:{})};
 writeFileSync(join(output,'release.json'), JSON.stringify(release,null,2)+'\n');
 console.log('Public projection built from', source, 'with', protectedPaths.length, 'protected file hashes');
