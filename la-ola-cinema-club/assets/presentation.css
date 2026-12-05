@@ -224,3 +224,20 @@ body.cinema-home .site-header{padding-block:24px;min-height:156px}
 .genre-panel{scroll-margin-top:24px}.genre-toggles{display:flex;flex-wrap:wrap;gap:8px}.genre-panel .genre-picks{gap:18px}
 #genres>h2,#stamps>h2{max-width:720px}#genres>p,#stamps>p{max-width:760px}
 .guide-wayfinding{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 28px}.guide-wayfinding a{padding:10px 14px;min-height:44px;background:#14304499;border:1px solid #bac4d044;border-radius:10px;text-decoration:none;font-size:.9rem}.guide-wayfinding a:hover{border-color:var(--gold)}
+
+/* Cinema116 — the emblem belongs to the moon; the title has its own centered line. */
+.cinema-entrance .entrance-ocean{opacity:1}
+.cinema-entrance::after{background:linear-gradient(180deg,#020b1400 25%,#020b1412 75%,#020b1433)}
+.cinema-entrance .entrance-lockup{inset:0;max-width:none;transform:none;display:block;filter:drop-shadow(0 4px 12px #0005)}
+.cinema-entrance .entrance-emblem{position:absolute;left:50%;top:var(--entrance-moon-y,27%);transform:translate(-50%,-50%)}
+.cinema-entrance .entrance-logo{position:absolute;left:50%;top:var(--entrance-wordmark-y,48%);transform:translate(-50%,-50%)}
+body.cinema-home .site-header{display:block;position:relative;height:calc(var(--home-brand-y,280px) + 115px);min-height:0;padding:0}
+body.cinema-home .site-header .brand{display:block;position:static}
+body.cinema-home .site-header .brand-emblem{position:absolute;left:var(--home-moon-x,50%);top:var(--home-moon-y,180px);width:clamp(100px,14vw,150px);height:auto;transform:translate(-50%,-50%)}
+body.cinema-home .site-header .brand-lockup{position:absolute;left:50%;top:var(--home-brand-y,280px);transform:translateX(-50%);width:300px;text-align:center}
+body.cinema-home .site-header .site-nav{position:absolute;right:0;top:20px}
+body.cinema-home .home-sky-window{height:0}
+@media(max-width:1000px) and (min-width:701px){body.cinema-home .site-header .site-nav{right:50%;top:6px;transform:translateX(50%)}}
+@media(max-width:360px){body.cinema-home .site-header .brand-lockup{width:260px}}
+body.cinema-home .site-header .brand-emblem{margin:0}
+@media(max-width:1000px) and (min-width:701px){body.cinema-home .site-header{height:calc(var(--home-brand-y,280px) + 165px)}body.cinema-home .site-header .site-nav{top:calc(var(--home-brand-y,280px) + 98px)}}
