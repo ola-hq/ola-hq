@@ -41,6 +41,14 @@
     [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)):is(:hover, :active) {
     cursor: var(--ola-cursor-clickable) !important;
   }
+  /* Missing photographs have no data-photo action; their shared .photo styling
+     must not advertise a clickable hand. They stay noninteractive Explorer tiles. */
+  :root[data-ola-cursor-family="polaroid"] :where(div.photo:not([data-photo])):not(:where(
+    [style*="cursor:"], [style*="cursor:"] *, [draggable="true"], [draggable="true"] *,
+    [contenteditable], [contenteditable] *, [aria-disabled="true"], [aria-disabled="true"] *,
+    [inert], [inert] *)) {
+    cursor: var(--ola-cursor-explorer);
+  }
   /* Existing real cabin discoveries are native buttons with keyboard/touch actions. */
   :where(button.scene-region[data-secret="chair"], button.scene-region[data-secret="bar"],
     button.scene-region[data-secret="window"]):not(:where(:disabled, :disabled *,

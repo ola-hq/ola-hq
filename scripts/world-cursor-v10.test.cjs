@@ -290,3 +290,20 @@ test('projection opts in only the My Tools shell and preserves body/private embe
  assert.equal(withWorldCursor(result,'private-tools/index.html','another'),result);
  assert.equal(withWorldCursor(source,'private-tools/admin.html','123'),source);assert.equal(withWorldCursor(source,'analytics/index.html','123'),source);
 });
+
+test('unavailable Polaroid photographs retain Explorer without changing real controls or native cursors',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
+ const rules=[...css.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+ const unavailable=rules.filter(r=>r[1].includes('div.photo:not([data-photo])'));
+ assert.equal(unavailable.length,1);assert.ok(unavailable[0][1].trim().startsWith(':root[data-ola-cursor-family="polaroid"] :where(div.photo:not([data-photo])):not(:where('));
+ for(const guard of ['[style*="cursor:"] *','[draggable="true"] *','[contenteditable] *','[aria-disabled="true"] *','[inert] *'])assert.ok(unavailable[0][1].includes(guard),guard);
+ assert.equal(unavailable[0][2].trim(),'cursor: var(--ola-cursor-explorer);');
+ assert.doesNotMatch(css,/cursor:\s*inherit\s*!important/,'no descendant override of authored grab or resize feedback');
+ const portfolio=fs.readFileSync(path.join(__dirname,'../our-polaroid-project/portfolio.js'),'utf8'),portfolioCSS=fs.readFileSync(path.join(__dirname,'../our-polaroid-project/portfolio.css'),'utf8');
+ assert.match(portfolio,/<button class="photo" data-photo=/);assert.match(portfolio,/<img loading="lazy" decoding="async"/);assert.match(portfolio,/<span>FRAME /);
+ assert.match(portfolio,/<div class="photo"><div class="unavailable">Photograph not available yet/);assert.match(portfolio,/querySelectorAll\('\[data-photo\]'\)/);
+ assert.match(portfolioCSS,/\.photo\{[^}]*cursor:pointer/);
+ const gallery=fs.readFileSync(path.join(__dirname,'../shared/gallery/gallery.js'),'utf8');assert.match(gallery,/<button type="button" class="og-frame" data-photo=/);
+ const cinema=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/contact-sheet.js'),'utf8');assert.match(cinema,/node\('button','contact-card'\)/);
+ const deckCSS=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/recaps.css'),'utf8');assert.match(deckCSS,/\.stage-cards\[data-deck-ready\]\{[^}]*cursor:grab/);assert.match(deckCSS,/\.stage-cards\[data-deck-ready\]:active\{[^}]*cursor:grabbing/);
+});
