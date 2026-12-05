@@ -7,6 +7,8 @@ import { finishPublicProjection } from './public-projection.mjs';
 import { syncAnnouncements } from './festival-updates.mjs';
 import { validateEventsPublicExclusions } from './events-public-exclusions.mjs';
 import { addSharedWorldStyle } from './shared-world-style.mjs';
+import { createRequire } from 'node:module';
+const {assets:cursorCharmAssets}=createRequire(import.meta.url)('../assets/shared/world-cursor.js');
 
 if (execFileSync('git', ['status','--porcelain','--untracked-files=no'], {encoding:'utf8'}).trim()) throw new Error('Refusing a projection from uncommitted tracked changes');
 syncAnnouncements('.', {check:true});
@@ -59,6 +61,8 @@ const waveCatalogSource=readFileSync(join(output,'assets/wave26/catalog.js'),'ut
 const waveCatalog=JSON.parse(waveCatalogSource.slice(waveCatalogSource.indexOf('{'),waveCatalogSource.lastIndexOf('};')+1));
 for(const path of new Set(waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail].filter(Boolean)))) if(!protectedPaths.includes(path)) protectedPaths.push(path);
 protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg','assets/shared/la-ola-reel-cursor-20261201.png');
+// Bind every approved native charm and its family router without weakening prior guards.
+protectedPaths.push('assets/shared/world-cursor.js',...cursorCharmAssets);
 protectedPaths.push('hq-globe.js','hq-globe-motion.js','hq-cosmos.js','hq-cosmos.css','hq-sky-events.js','hq-portals.js','assets/models/ola-hq-fictional-globe-v8.glb');
 protectedPaths.push('assets/models/ola-hq-sculpted-globe-v7.glb');
 // Keep the orbital scene paired with its two home entrances.

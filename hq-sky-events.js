@@ -16,11 +16,12 @@
  // Real travel supplies energy, but elapsed frame time bounds decorative speed.
  // The clock holds its last position after the short coast instead of snapping home.
  function createSpinScene(){
-  let energy=0,phase=0,age=1000,x=0,y=0;
+  let energy=0,phase=0,interactionPhase=0,age=1000,x=0,y=0;
   return {travel(angle,dx=0,dy=0){if(!Number.isFinite(angle)||angle<=0)return;energy=Math.min(1,Math.max(.38+angle*2,energy+angle*3));age=0;x=Math.max(-6,Math.min(6,x+dx*6));y=Math.max(-4,Math.min(4,y+dy*4))},
-   step(ms,reduced=false){const dt=Math.max(0,Math.min(100,Number(ms)||0));age+=dt;if(age>120)energy*=Math.exp(-dt/180);if(energy<.002)energy=0;if(!reduced)phase+=dt*.00022*energy;return {energy:reduced?0:energy,phase,x:reduced?0:x*energy,y:reduced?0:y*energy}},
-   snapshot(){return {energy,phase,x:x*energy,y:y*energy}},stop(){energy=0;age=1000;x=y=0}};
+   step(ms,reduced=false){const dt=Math.max(0,Math.min(100,Number(ms)||0));age+=dt;if(age>120)energy*=Math.exp(-dt/180);if(energy<.002)energy=0;if(!reduced)phase+=dt*.00022*energy;if(age<=120)interactionPhase+=dt*.00022*energy;return {energy:reduced?0:energy,phase,x:reduced?0:x*energy,y:reduced?0:y*energy}},
+   snapshot(){return {energy,phase,x:x*energy,y:y*energy}},get interactionPhase(){return interactionPhase},stop(){energy=0;age=1000;x=y=0}};
  }
+ const orbitalTempo=coarse=>coarse?0.65:1.2;
  function spinVesselPose(width,height,phase=0,energy=0,landing=.5){
   const margin=Math.min(width*.42,width<600?118:142),homeX=Math.max(margin,Math.min(width-margin,width*(.23+clamp(landing)*.54))),homeY=height*(.10+clamp(1-landing)*.07);
   return {x:clamp(homeX+Math.sin(phase)*Math.min(width*.22,220),margin,width-margin),y:homeY,angle:0};
@@ -123,5 +124,5 @@
   win.addEventListener('pagehide',close);doc.addEventListener('visibilitychange',()=>{if(doc.hidden)close()});win.addEventListener('resize',()=>{if(scene){const canvas=scene.querySelector('canvas'),d=Math.min(win.devicePixelRatio||1,1.5),ctx=canvas.getContext('2d');canvas.width=win.innerWidth*d;canvas.height=win.innerHeight*d;ctx?.setTransform(d,0,0,d,0,0);draw(ctx,{width:win.innerWidth,height:win.innerHeight,elapsed:win.performance.now()-began,reduced:reduced(),atlas,homeward})}});
   return {open,close,get active(){return !!scene}};
  }
- const api={createCourier,courierPose,vesselPose,createSpinScene,spinVesselPose,novaState,drawNova,convergenceState,drawConvergence,createNova,NOVA_DURATION,CONVERGENCE_DURATION};root.OLASkyEvents=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
+ const api={createCourier,courierPose,vesselPose,createSpinScene,orbitalTempo,spinVesselPose,novaState,drawNova,convergenceState,drawConvergence,createNova,NOVA_DURATION,CONVERGENCE_DURATION};root.OLASkyEvents=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
