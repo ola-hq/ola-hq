@@ -84,11 +84,14 @@ class RemoteBindingTests(unittest.TestCase):
         endpoint='https://media.ola-hq.com/site-media/v1/'+path
         binding={'url':url or endpoint,'sha256':hashlib.sha256(BODY).hexdigest(),'bytes':len(BODY),'mime':'image/jpeg'}
         release={'source_sha':'verified-source','protected_sha256':{path:binding['sha256'],'index.html':hashlib.sha256(BODY).hexdigest()},'media_delivery':{path:binding},'fpl_fetched_at':STAMP,'football_refresh_mode':'manual'}
-        self.calls=[];self.origins=[]
+        self.calls=[];self.origins=[];self.agents=[]
         def request(target,timeout):
             origin=target.get_header('Origin') if isinstance(target,urllib.request.Request) else None
+            agent=target.get_header('User-agent') if isinstance(target,urllib.request.Request) else None
             target=target.full_url if isinstance(target,urllib.request.Request) else target
-            self.calls.append(target);self.origins.append(origin)
+            self.calls.append(target);self.origins.append(origin);self.agents.append(agent)
+            if target==endpoint and agent!='OLA-HQ-ReleaseVerifier/1.0':
+                raise urllib.error.HTTPError(target,403,'Application identification is required by this public-response fixture',{},None)
             value=io.BytesIO(body if target==endpoint else FPL if 'data/fpl/' in target else BODY)
             value.headers={'Content-Type':mime}
             # Match R2 behavior: CORS headers do not exist without a request Origin.
@@ -102,6 +105,11 @@ class RemoteBindingTests(unittest.TestCase):
     def test_exact_remote_and_local_protected_bodies_both_remain_required(self):
         self.execute()
         self.assertEqual(self.calls,['https://media.ola-hq.com/site-media/v1/gdb-university/photo.jpg',BASE+'index.html?run=123',BASE+'data/fpl/league-18767.json?run=123'])
+        self.assertEqual(self.origins,['https://ola-hq.github.io',None,None])
+
+    def test_remote_request_identifies_the_application_and_preserves_origin_without_changing_local_requests(self):
+        self.execute()
+        self.assertEqual(self.agents,['OLA-HQ-ReleaseVerifier/1.0',None,None])
         self.assertEqual(self.origins,['https://ola-hq.github.io',None,None])
 
     def test_wildcard_and_corresponding_origin_both_pass_with_explicit_request_origin(self):
