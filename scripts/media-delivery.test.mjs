@@ -182,3 +182,10 @@ test('actual world-depth button controller plays remote native videos without re
  vm.runInNewContext(read('world-depth.js'),{document});await button.click();assert.deepEqual(calls,['other-pause','play']);assert.equal(button.textContent,'Pause Approved film');
  await button.click();assert.equal(calls.at(-1),'pause');assert.equal(button.textContent,'Play Approved film');
 });
+test('conflicting download filenames retain the shared object locally and preserve both anchors',()=>{
+ const entry=row('shared-photo.jpg'),source='<a href="shared-photo.jpg" download="original-one.jpg">One</a><a href="shared-photo.jpg" download="original-two.jpg">Two</a>';
+ const files=new Map([['index.html',source]]),plan=compileMediaProjection(files,[entry]);
+ assert.equal(plan.excluded.length,0);assert.deepEqual(plan.unresolvedLocal,[entry.path]);assert.equal(plan.writes.has('index.html'),false);assert.equal(files.get('index.html'),source);assert.equal(plan.downloads.size,0);
+ const same=compileMediaProjection(new Map([['index.html',source.replace('original-two.jpg','original-one.jpg')]]),[entry]);
+ assert.equal(same.excluded.length,1);assert.equal(same.downloads.get(entry.path),'original-one.jpg');assert.deepEqual(same.unresolvedLocal,[]);
+});

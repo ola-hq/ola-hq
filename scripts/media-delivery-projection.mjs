@@ -22,12 +22,16 @@ export function compileMediaProjection(files,entries,{revision='local',protected
  const protectedSet=new Set([...protectedLocal,...unresolvedLocal]);
  const usable=entries.filter(row=>!immutableLocal(row.path)&&!protectedSet.has(row.path));
  const delivery=createMediaDelivery({enabled:true,root:SITE,entries:usable});
- const used=new Set(),downloads=new Map(),writes=new Map();
+ const used=new Set(),downloads=new Map(),downloadConflicts=new Set(),writes=new Map();
  const map=(value,base,download)=>{
   if(typeof value!=='string')return value;
   let binding;try{binding=delivery.resolve(decode(value),base);}catch{return value;}
   if(!binding)return value;
-  used.add(binding.row.path);if(download!==undefined)downloads.set(binding.row.path,download||binding.row.path.split('/').at(-1));
+  used.add(binding.row.path);if(download!==undefined){
+   const filename=download||binding.row.path.split('/').at(-1);
+   if(downloads.has(binding.row.path)&&downloads.get(binding.row.path)!==filename)downloadConflicts.add(binding.row.path);
+   else downloads.set(binding.row.path,filename);
+  }
   return delivery.url(decode(value),base);
  };
  const pin=(value,base)=>{
@@ -115,7 +119,7 @@ export function compileMediaProjection(files,entries,{revision='local',protected
  }
  // A remaining literal reference is a reason to RETAIN, never a reason to do a
  // wider replacement. Dynamic folder assembly is separately retained upstream.
- const unresolved=new Set(unresolvedLocal);
+ const unresolved=new Set([...unresolvedLocal,...downloadConflicts]);
  for(const [path,original] of files){
   if(path==='data/media-delivery-manifest.json')continue; // Binding metadata is not a delivery consumer.
   if(!/\.(?:js|json|css|html)$/.test(path))continue;
