@@ -95,6 +95,43 @@ test('actual HLS playlist and all 200 relative siblings map as one complete bund
  assert.throws(()=>compileMediaProjection(new Map([...files].filter(([p])=>p!==playlist)),entries),/Missing reviewed HLS/);
  assert.throws(()=>compileMediaProjection(files,entries.filter(r=>!r.path.endsWith('part_0000.ts'))),/Unbound HLS/);
 });
+test('actual Cinema screening catalogue offloads only twenty bound videos, preserving poster art, programme and companion identities',async()=>{
+ const path='la-ola-cinema-club/data/screenings.json',original=JSON.parse(read(path)),entries=JSON.parse(read('data/media-delivery-manifest.json')).files.filter(row=>row.path.startsWith('la-ola-cinema-club/assets/screenings/')&&row.path.endsWith('.mp4'));
+ assert.equal(entries.length,20);assert.equal(entries.reduce((n,row)=>n+row.bytes,0),107_339_579);
+ const paths=[path,'la-ola-cinema-club/index.html','la-ola-cinema-club/screenings/index.html','la-ola-cinema-club/assets/club.js','la-ola-cinema-club/assets/screenings.js','la-ola-cinema-club/assets/cinema-screening-viewer.js'];
+ const files=new Map(paths.map(p=>[p,read(p)])),plan=compileMediaProjection(files,entries,{revision:'screening-contract'}),projected=JSON.parse(plan.writes.get(path));
+ assert.deepEqual(plan.excluded,entries);assert.deepEqual(plan.unresolvedLocal,[]);assert.equal(plan.downloads.size,0);const remoteCatalog=structuredClone(projected);
+ for(const item of projected.items){const old=original.items.find(row=>row.id===item.id);assert.equal(item.src,MEDIA_ORIGIN+'la-ola-cinema-club/'+old.src);item.src=old.src;}
+ assert.deepEqual(projected,original,'all descriptions, local posters, IDs, programme order and review destinations remain exact');
+ for(const p of paths.slice(1))assert.ok(plan.writes.get(p),p+' participates in the same active cache revision');
+ assert.match(plan.writes.get(paths[1]),/assets\/club\.js\?v=screening-contract/);
+ assert.match(plan.writes.get(paths[3]),/screenings\.js\?v=screening-contract/);
+ assert.match(plan.writes.get(paths[4]),/data\/screenings\.json\?v=screening-contract/);
+ assert.match(plan.writes.get(paths[4]),/cinema-screening-viewer\.js\?v=screening-contract/);
+ assert.match(plan.writes.get(paths[5]),/media-delivery\.js\?v=screening-contract/);
+ let opened,requested,failed=false;const trigger={},sandbox={URL,document:{querySelector:()=>({})},location:{assign(){failed=true;}},fetch:async url=>{requested=url.href;return {ok:true,json:async()=>remoteCatalog};},CinemaScreeningViewer:class{openArchive(items,index,opener){opened={items,index,opener};}}};
+ const consumer=plan.writes.get(paths[4]).replace(/^import .*;\n/gm,'').replaceAll('export ','').replaceAll('import.meta.url',JSON.stringify(SITE+paths[4])).replace(/import\('\.\/cinema-screening-viewer\.js\?[^']+'\)/,"Promise.resolve({CinemaScreeningViewer})");
+ vm.runInNewContext(consumer+';globalThis.openActual=openScreening;',sandbox);await sandbox.openActual(original.items[0].id,trigger);
+ assert.equal(failed,false);assert.equal(requested,SITE+'la-ola-cinema-club/data/screenings.json?v=screening-contract');assert.equal(opened.opener,trigger);
+ const expected=Object.values(original.programme).flat();assert.deepEqual(Array.from(opened.items,item=>item.id),expected);
+ for(const item of opened.items){const old=original.items.find(row=>row.id===item.id);assert.equal(item.mediaSrc,MEDIA_ORIGIN+'la-ola-cinema-club/'+old.src);assert.equal(item.src,new URL(old.poster,SITE+'la-ola-cinema-club/').href);assert.equal(item.companionURL,new URL(old.companion,SITE+'la-ola-cinema-club/').href);}
+});
+test('actual screening viewer assigns anonymous CORS before approved video delivery, preserves controls, and releases on close',()=>{
+ const entries=JSON.parse(read('data/media-delivery-manifest.json')).files.filter(row=>row.path.startsWith('la-ola-cinema-club/assets/screenings/')&&row.path.endsWith('.mp4'));
+ const original=JSON.parse(read('la-ola-cinema-club/data/screenings.json')).items[0],base=SITE+'la-ola-cinema-club/';
+ const source=read('la-ola-cinema-club/assets/cinema-screening-viewer.js').replace(/^import .*;\n/gm,'').replaceAll('export ','');
+ function fixture(enabled,value=new URL(original.src,base).href){
+  const delivery=createMediaDelivery({root:SITE,enabled,entries}),context={CinemaCardViewer:class{show(){}},mediaDelivery:delivery};vm.runInNewContext(source+';globalThis.Viewer= CinemaScreeningViewer;',context);
+  const log=[],video={cors:null,currentTime:13,paused:true,pause(){log.push(['pause']);},load(){log.push(['load']);},setAttribute(){},get crossOrigin(){return this.cors;},set crossOrigin(value){this.cors=value;log.push(['cors',value]);},set src(value){this.source=value;log.push(['src',value]);},get src(){return this.source;},removeAttribute(key){if(key==='src')delete this.source;if(key==='crossorigin')this.cors=null;log.push(['remove',key]);}};
+  const viewer=Object.create(context.Viewer.prototype);Object.assign(viewer,{video,index:0,items:[{...original,src:new URL(original.poster,base).href,mediaSrc:value,companionURL:new URL(original.companion,base).href}],dialog:{dataset:{},open:true},title:{},meta:{},position:{},status:{},companion:{},seek:{},syncPlayback(){log.push(['sync']);},startPlayback(){log.push(['play']);}});
+  return {viewer,video,log};
+ }
+ const active=fixture(true);active.viewer.show();const writes=active.log.filter(([key])=>['cors','src'].includes(key));assert.deepEqual(writes,[['cors','anonymous'],['src',MEDIA_ORIGIN+'la-ola-cinema-club/'+original.src]]);
+ assert.equal(active.video.poster,SITE+'la-ola-cinema-club/'+original.poster);assert.equal(active.video.currentTime,13);assert.equal(active.viewer.items[0].id,original.id);assert.equal(active.viewer.companion.href,new URL(original.companion,base).href);assert.equal(active.log.at(-1)[0],'play');
+ active.viewer.releaseMedia();assert.equal(active.video.src,undefined);assert.deepEqual(active.log.slice(-3),[['pause'],['remove','src'],['load']]);
+ const local=fixture(false);local.viewer.show();assert.deepEqual(local.log.filter(([key])=>['cors','src'].includes(key)),[['src',new URL(original.src,base).href]]);
+ for(const value of ['https://media.ola-hq.com.evil.invalid/site-media/v1/'+original.src,MEDIA_ORIGIN+'la-ola-cinema-club/assets/screenings/not-approved.mp4']){const bad=fixture(true,value);assert.throws(()=>bad.viewer.show(),/Unapproved media source/);assert.ok(!bad.log.some(([key])=>key==='src'));}
+});
 function response(body,headers={},url='',status=200){return {ok:true,url,status,headers:new Headers({'content-type':'image/jpeg','access-control-allow-origin':'*',...headers}),body:(async function*(){yield Buffer.from(body);})(),arrayBuffer:async()=>Buffer.from(body)};}
 test('build verifier checks remote body SHA, MIME, CORS, redirects and attachment filenames without network',async()=>{
  const entry=row('photo.jpg'),requests=[];
