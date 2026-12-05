@@ -749,7 +749,7 @@ test('Cinema Home real deck links use Clickable on hover and inherit native grab
  const rules=[...css.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
  const deck=rules.filter(r=>r[1].includes('> a[href]'));assert.equal(deck.length,2);
  const [hover,held]=deck;
- assert.ok(hover[1].trim().startsWith(':root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready] > a[href]):not(:where('));
+ assert.ok(hover[1].trim().startsWith(':root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:not(:active) > a[href]):not(:where('));
  assert.ok(hover[1].trim().endsWith(')):hover'));assert.equal(hover[2].trim(),'cursor: var(--ola-cursor-clickable) !important;');
  assert.ok(held[1].trim().startsWith(':root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:active > a[href]):not(:where('));
  assert.equal(held[2].trim(),'cursor: inherit !important;');
@@ -757,7 +757,9 @@ test('Cinema Home real deck links use Clickable on hover and inherit native grab
   for(const guard of ['[style*="cursor:"] *','[draggable="true"] *','[contenteditable] *',':disabled *','[aria-disabled="true"] *','[inert] *'])assert.ok(r[1].includes(guard),guard);
   assert.doesNotMatch(r[1],/a\[href\]\s+\*|\bimg\b|\bspan\b/,'no descendant blanket override');
  }
- assert.ok(css.indexOf(held[0])>css.indexOf(hover[0]),'same-specificity held rule wins while the stage is active');
+ assert.ok(hover[1].includes('.stage-cards[data-deck-ready]:not(:active) > a[href]'),'hover charm cannot match a held deck regardless of selector specificity');
+ assert.ok(held[1].includes('.stage-cards[data-deck-ready]:active > a[href]'),'held deck has its exclusive native inheritance rule');
+ assert.ok(!hover[1].includes('.stage-cards[data-deck-ready] > a[href]'),'no ungated deck hover fallback remains');
  const authored=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/recaps.css'),'utf8');
  assert.match(authored,/\.stage-cards\[data-deck-ready\]\{cursor:grab\}/);
  assert.match(authored,/\.stage-cards\[data-deck-ready\]:active\{cursor:grabbing\}/);

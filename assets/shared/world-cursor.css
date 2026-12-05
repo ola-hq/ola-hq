@@ -45,7 +45,7 @@
   }
   /* Home deck links use the Cinema charm; a held deck retains native grabbing.
      Direct-child links inherit that stage cue without overriding image/text cursors. */
-  :root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready] > a[href]):not(:where(
+  :root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:not(:active) > a[href]):not(:where(
     [style*="cursor:"], [style*="cursor:"] *, [draggable="true"], [draggable="true"] *,
     [contenteditable], [contenteditable] *, :disabled, :disabled *,
     [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)):hover {
