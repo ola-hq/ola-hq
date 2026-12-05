@@ -37,16 +37,37 @@
  function curve(ctx,points,path,x,y,scale){const coords=path.map(i=>[x+points[i][0]*scale,y+points[i][1]*scale]);ctx.beginPath();ctx.moveTo(...coords[0]);for(let i=0;i<coords.length-1;i++){const p0=coords[Math.max(0,i-1)],p1=coords[i],p2=coords[i+1],p3=coords[Math.min(coords.length-1,i+2)];ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,...p2)}ctx.stroke()}
  function layout(width,height){const mobile=width<650;return {size:Math.min(width*(mobile?.4:.25),mobile?185:310,height*.32),poses:[[width*.24,height*.24],[width*.76,height*.24],[width*.24,height*.76],[width*.76,height*.76]]}}
  function motionState(now,index,energy=0,reduced=false){if(reduced)return {scale:1,tilt:0,orbit:0,breath:.5,energy:0};const e=Math.max(0,Math.min(1,Number.isFinite(energy)?energy:0)),t=(Number.isFinite(now)?now:0)/1000;const breath=(Math.sin(t*.4+index*1.8)+1)/2;return {scale:.994+breath*.012,tilt:0,orbit:0,breath,energy:e}}
- function sky(ctx,{width,height,level=0,now=0,reduced=false,energy=0}){
-  if(!width||!height||!level)return;
+ const dissolves=new WeakMap();
+ function dissolveTarget(now,index){
+  const smooth=n=>{const p=Math.max(0,Math.min(1,n));return p*p*(3-2*p)},t=(Number.isFinite(now)?now:0)/1000;
+  const phase=((t-index*9)%36+36)%36;
+  return 1-smooth(phase/5)*(1-smooth((phase-7)/5));
+ }
+ function earnedVisibility(ctx,level,now,energy,reduced,frameMs){
+  const count=Math.max(0,Math.min(level,4)),dt=Math.max(0,Math.min(100,Number.isFinite(frameMs)?frameMs:0));
+  let state=dissolves.get(ctx);
+  // New/saved first frames and reduced motion begin complete, regardless of clock phase.
+  if(!state||reduced){state={level:count,alpha:[1,1,1,1]};dissolves.set(ctx,state);return state.alpha;}
+  const moving=Number.isFinite(energy)&&energy>.015,step=dt*(moving?.0002:.00028);
+  for(let j=0;j<count;j++){
+   if(j>=state.level){state.alpha[j]=1;continue;}
+   const target=moving?dissolveTarget(now,j):1;
+   state.alpha[j]=Math.max(0,Math.min(1,state.alpha[j]+Math.max(-step,Math.min(step,target-state.alpha[j]))));
+  }
+  state.level=count;return state.alpha;
+ }
+ function sky(ctx,{width,height,level=0,now=0,reduced=false,energy=0,frameMs=0}){
+  if(!width||!height)return;if(!level){dissolves.delete(ctx);return;}
   const {size,poses}=layout(width,height);
+  const visibility=earnedVisibility(ctx,level,now,energy,reduced,frameMs);
   for(let j=0;j<Math.min(level,4);j++){
    // The saved milestone decides visibility; a stopped decorative clock must not hide it.
    const reveal=1,f=formations[j],[x,y]=poses[j],m=motionState(now,j,energy,reduced),s=size*.44;
    ctx.save();ctx.translate(x,y);ctx.rotate(m.tilt);ctx.scale(m.scale,m.scale);ctx.globalCompositeOperation='screen';ctx.shadowBlur=0;
    const art=j===3?homeward:atlas;
-   if(art?.complete&&art.naturalWidth){const col=j===3?art.naturalWidth:art.naturalWidth/3;ctx.globalAlpha=reveal*Math.min(1,(.58+m.breath*.18+m.energy*.18)*(j===3?1.25:1));ctx.drawImage(art,j===3?0:col*j,0,col,art.naturalHeight,-size/2,-size/2,size,size)}
-   else{ctx.strokeStyle=f.color;ctx.globalAlpha=reveal*.3;ctx.lineWidth=.7;for(const path of f.paths)curve(ctx,f.points,path,0,0,s)}
+   if(art?.complete&&art.naturalWidth){const col=j===3?art.naturalWidth:art.naturalWidth/3;ctx.globalAlpha=reveal*visibility[j]*Math.min(1,(.58+m.breath*.18+m.energy*.18)*(j===3?1.25:1));ctx.drawImage(art,j===3?0:col*j,0,col,art.naturalHeight,-size/2,-size/2,size,size)}
+   else{ctx.strokeStyle=f.color;ctx.globalAlpha=reveal*visibility[j]*.3;ctx.lineWidth=.7;for(const path of f.paths)curve(ctx,f.points,path,0,0,s)}
+   // Existing star points remain when the broad galaxy artwork dissolves into the sky.
    // Keep the original constellation artwork clear; its light supplies the breath.
    for(let i=0;i<18;i++){const a=i*2.399963+(reduced?0:m.orbit*.15),r=(.24+(i%7)*.1)*s,px=Math.cos(a)*r,py=Math.sin(a)*r,pulse=reduced?.55:.35+Math.pow((Math.sin(now/1700+i)+1)/2,5)*.65;ctx.globalAlpha=reveal*pulse;ctx.fillStyle=i%4?'#e6cca0':'#a8f3ed';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;ctx.beginPath();ctx.arc(px,py,i%5?.55:1.4,0,Math.PI*2);ctx.fill()}
    ctx.restore();
