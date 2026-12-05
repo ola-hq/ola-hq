@@ -1,7 +1,9 @@
 /* Native cursor family selection only. No pointer overlay, animation or storage. */
 (function(root){'use strict';
- const legacyAssets=['hq','hq-active','heart','heart-active','heart-key','polaroid','polaroid-active','cinema','cinema-active','note','note-active','note-key','trophy','trophy-active','wave','wave-active','key'].map(n=>'assets/shared/cursor-charms-v10/'+n+'.png');
- const assets=legacyAssets.map(p=>p.replace('cursor-charms-v10/','cursor-charms-v12/')).concat('assets/shared/cursor-charms-v12/trophy-key.png');
+ const v10Assets=['hq','hq-active','heart','heart-active','heart-key','polaroid','polaroid-active','cinema','cinema-active','note','note-active','note-key','trophy','trophy-active','wave','wave-active','key'].map(n=>'assets/shared/cursor-charms-v10/'+n+'.png');
+ const v12Assets=v10Assets.map(p=>p.replace('cursor-charms-v10/','cursor-charms-v12/')).concat('assets/shared/cursor-charms-v12/trophy-key.png');
+ const legacyAssets=v10Assets.concat(v12Assets);
+ const assets=v12Assets.map(p=>p.replace('cursor-charms-v12/','cursor-charms-v13/')).concat('assets/shared/cursor-charms-v13/cinema-key.png');
  function familyForPath(path=''){
   const p=String(path).replace(/\\/g,'/').replace(/^(?:\.\/|\/)+/,'').split(/[?#]/)[0];
   if(/^la-ola-de-amor(?:\/|$)/.test(p))return 'heart';
