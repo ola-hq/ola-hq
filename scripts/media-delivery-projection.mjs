@@ -1,0 +1,185 @@
+// Inactive-by-default public media projection. Source media remains tracked in Git.
+import {readFileSync,readdirSync,writeFileSync,rmSync,statSync} from 'node:fs';
+import {join,relative} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {createMediaDelivery,MEDIA_ORIGIN} from '../assets/shared/media-delivery-core.js';
+
+export const SITE='https://ola-hq.github.io/ola-hq/';
+const runtimeFiles=new Set(['assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js']);
+const immutableLocal=path=>path.startsWith('collectibles/')||path.startsWith('assets/shared/cursor-charms-')||path.startsWith('assets/models/')||path.startsWith('assets/living-sky-')||path.startsWith('labs/lore-preview/')||path.startsWith('worlds-beta/');
+export function validateConfig(config){
+ if(config?.schema!=='ola-public-media-delivery-v1'||typeof config.enabled!=='boolean'||config.origin!==MEDIA_ORIGIN)throw Error('Invalid media delivery configuration');
+ if(config.enabled&&(config.access!=='APPROVED_PRODUCTION_ORIGIN'||config.legacyBinaryURLs!=='EXPLICIT_BREAKING_BINARY_URL_CUTOVER'))throw Error('Media origin/access and legacy binary URL cutover are not approved');
+}
+const decode=value=>value.replaceAll('&amp;','&');
+const encode=value=>value.replaceAll('&','&amp;');
+
+// Compile only known URL-bearing syntax and explicit registry fields. IDs, credit
+// URLs, strings in scripts, privacy decisions and unknown formats are not rewritten.
+export function compileMediaProjection(files,entries,{revision='local',protectedLocal=[],unresolvedLocal=[]}={}){
+ const protectedSet=new Set([...protectedLocal,...unresolvedLocal]);
+ const usable=entries.filter(row=>!immutableLocal(row.path)&&!protectedSet.has(row.path));
+ const delivery=createMediaDelivery({enabled:true,root:SITE,entries:usable});
+ const used=new Set(),downloads=new Map(),writes=new Map();
+ const map=(value,base,download)=>{
+  if(typeof value!=='string')return value;
+  let binding;try{binding=delivery.resolve(decode(value),base);}catch{return value;}
+  if(!binding)return value;
+  used.add(binding.row.path);if(download!==undefined)downloads.set(binding.row.path,download||binding.row.path.split('/').at(-1));
+  return delivery.url(decode(value),base);
+ };
+ const pin=(value,base)=>{
+  let url;try{url=new URL(value,base);}catch{return value;}
+  if(url.origin!==new URL(SITE).origin||!url.pathname.startsWith(new URL(SITE).pathname))return value;
+  const path=url.pathname.slice(new URL(SITE).pathname.length);
+  if(!runtimeFiles.has(path))return value;
+  const hash=value.indexOf('#'),fragment=hash>=0?value.slice(hash):'',raw=hash>=0?value.slice(0,hash):value;
+  const q=raw.indexOf('?'),params=new URLSearchParams(q>=0?raw.slice(q+1):'');params.set('v',revision);
+  return (q>=0?raw.slice(0,q):raw)+'?'+params+fragment;
+ };
+ const css=(text,base)=>text.replace(/\/\*[\s\S]*?\*\/|url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)'";]+))\s*\)/gi,(whole,a,b,c)=>{
+  if(whole.startsWith('/*'))return whole;
+  const value=a??b??c,next=map(value,base);return next===value?whole:whole.replace(value,next);
+ });
+ function html(text,base){
+  let documentBase=base;const baseTag=text.match(/<base\b[^>]*\bhref=["']([^"']+)["']/i);
+  if(baseTag){try{documentBase=new URL(decode(baseTag[1]),base).href;}catch{return text;}}
+  const result=text.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script\s*>|<style\b[^>]*>[\s\S]*?<\/style\s*>|<[a-z][^>]*>/gi,whole=>{
+   if(whole.startsWith('<!--'))return whole;
+   const tag=whole.match(/^<([a-z][\w-]*)/i)?.[1]?.toLowerCase();if(!tag)return whole;
+   if(tag==='style')return whole.replace(/(>)([\s\S]*)(<\/style\s*>)/i,(all,a,b,c)=>a+css(b,documentBase)+c);
+   const attrs=[...whole.slice(0,whole.indexOf('>')+1).matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g)];
+   const values=Object.fromEntries(attrs.map(m=>[m[1].toLowerCase(),m[2]??m[3]??m[4]]));let remote=false;
+   let next=whole.replace(/^<[^>]+>/,open=>open.replace(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g,(attribute,name,a,b,c)=>{
+    const key=name.toLowerCase(),value=a??b??c;let result=value;
+    if(key==='style')result=css(value,documentBase);
+    else if(key==='src'&&tag==='script')result=pin(value,documentBase);
+    else if(key==='src'&&['img','source','video','audio','track','input'].includes(tag)||key==='poster'&&tag==='video'||key==='href'&&tag==='a'||key==='href'&&tag==='link'&&/icon|preload/i.test(values.rel||'')||key==='content'&&tag==='meta'&&/^(?:og:image|og:video|twitter:image)$/.test(values.property||values.name||''))result=map(value,documentBase,tag==='a'&&(/\bdownload(?:\s|=|>)/i.test(whole)||/\.zip(?:[?#]|$)/i.test(value))?(values.download||''):undefined);
+    else if(key==='srcset'&&['img','source'].includes(tag)&&!value.includes('data:'))result=value.split(',').map(candidate=>candidate.replace(/^(\s*)(\S+)/,(all,space,url)=>space+map(url,documentBase))).join(',');
+    if(result!==value&&result.includes(MEDIA_ORIGIN))remote=true;
+    return result===value?attribute:attribute.replace(value,encode(decode(result)));
+   }));
+   if(remote&&['img','audio','video'].includes(tag)&&!Object.hasOwn(values,'crossorigin'))next=next.replace('>',' crossorigin="anonymous">');
+   return next;
+  });
+  // A nested SOURCE belongs to the VIDEO/AUDIO fetch mode from initial parsing.
+  return result.replace(/<(video|audio)\b([^>]*)>([\s\S]*?)<\/\1\s*>/gi,(whole,tag,attrs,body)=>body.includes(MEDIA_ORIGIN)&&!/\bcrossorigin\s*=/i.test(attrs)?`<${tag}${attrs} crossorigin="anonymous">${body}</${tag}>`:whole);
+ }
+ function jsonFields(path,data){
+  const base=new URL(path,SITE),root=new URL(SITE);
+  const fields=(record,names,baseURL=root)=>{for(const name of names)if(typeof record?.[name]==='string')record[name]=map(record[name],baseURL);};
+  if(path==='our-polaroid-project/evo/collection.json'){
+   for(const row of data.photos||[]){fields(row,['thumbnail'],base);if(typeof row.src==='string')row.src=map(row.src,base,row.filename);}
+   for(const row of data.moments||[])fields(row,['cover'],base);
+  }else if(path==='our-polaroid-project/events/event-films.json'){
+   const filmBase=new URL('our-polaroid-project/films/',SITE);for(const row of Object.values(data.events||{}))fields(row,['src','poster'],filmBase);
+  }else if(path==='data/events/portrait-covers.json'){
+   for(const row of Object.values(data.covers||{}))fields(row,['thumbnail']);
+  }else if(/^data\/events\/[^/]+\.json$/.test(path)&&Array.isArray(data.events)){
+   for(const event of data.events){if(event.publicationStatus!=='approved')continue;
+    for(const photo of event.photos||[])if(photo.publicationStatus==='approved'){
+     fields(photo,['thumbnail','display']);if(typeof photo.download==='string')photo.download=map(photo.download,root,photo.originalFilename);
+    }
+    for(const pack of event.packages||[])if(pack.publicationStatus==='approved'&&typeof pack.url==='string')pack.url=map(pack.url,root,pack.filename);
+   }
+  }
+  return data;
+ }
+ for(const [path,text] of files){let result=text;const base=new URL(path,SITE);
+  if(path.endsWith('.html'))result=html(text,base);
+  else if(path.endsWith('.css'))result=css(text,base);
+  else if(path.endsWith('.json')){const data=JSON.parse(text);jsonFields(path,data);const original=JSON.parse(text);if(JSON.stringify(data)!==JSON.stringify(original))result=JSON.stringify(data,null,2)+'\n';}
+  else if(path==='assets/wave26/catalog.js'){
+   const start=text.indexOf('{'),end=text.lastIndexOf('};');const catalog=JSON.parse(text.slice(start,end+1));
+   for(const row of catalog.tracks||[])if(typeof row.src==='string')row.src=map(row.src,SITE);
+   for(const list of ['films','relatedClips','rawVersions'])for(const row of catalog[list]||[])for(const field of ['src','poster'])if(typeof row[field]==='string')row[field]=map(row[field],SITE);
+   result=text.slice(0,start)+JSON.stringify(catalog,null,2)+text.slice(end+1);
+  }
+  if(path.endsWith('.js'))result=result.replace(/\b(from\s*|import\s*\(\s*)(["'])([^"']+)\2/g,(whole,prefix,quote,value)=>prefix+quote+pin(value,base)+quote);
+  if(result!==text)writes.set(path,result);
+ }
+ // Known runtime fetch adapter, retaining the recorded SHA verification.
+ const sounds=files.get('assets/wave26/sound-pads.js')?.match(/export const recordedSounds=(\{[^\n]+\});/);
+ if(sounds)for(const row of Object.values(JSON.parse(sounds[1])))map(row.src,SITE);
+ // One existing HLS contract: all relative segment siblings move together.
+ const long='our-polaroid-project/films/media/the-long-show-clean.mp4',playlist='our-polaroid-project/films/media/long-hd/index.m3u8';
+ if(used.has(long)){
+  map(playlist,SITE);
+  const source=files.get(playlist);if(!source)throw Error('Missing reviewed HLS playlist');
+  for(const line of source.split(/\r?\n/)){if(!line.trim()||line.startsWith('#'))continue;
+   if(!/^part_\d+\.ts$/.test(line.trim()))throw Error('Unexpected HLS dependency');
+   const child=new URL(line.trim(),new URL(playlist,SITE));if(!delivery.resolve(child.href))throw Error('Unbound HLS dependency');map(child.href,SITE);
+  }
+ }
+ // A remaining literal reference is a reason to RETAIN, never a reason to do a
+ // wider replacement. Dynamic folder assembly is separately retained upstream.
+ const unresolved=new Set(unresolvedLocal);
+ for(const [path,original] of files){
+  if(path==='data/media-delivery-manifest.json')continue; // Binding metadata is not a delivery consumer.
+  if(!/\.(?:js|json|css|html)$/.test(path))continue;
+  const text=writes.get(path)||original;
+  for(const token of text.matchAll(/(["'])([^"'\n]+)\1/g))for(const base of [SITE,new URL(path,SITE)]){
+   let binding;try{binding=delivery.resolve(decode(token[2]),base);}catch{continue;}
+   if(!binding||binding.remote||!used.has(binding.row.path))continue;
+   if(path==='our-polaroid-project/film-source.js'&&binding.row.path===playlist||path==='assets/wave26/sound-pads.js'&&binding.row.path.startsWith('assets/wave26/sounds/'))continue;
+   unresolved.add(binding.row.path);
+  }
+ }
+ if(unresolved.size>unresolvedLocal.length)return compileMediaProjection(files,entries,{revision,protectedLocal,unresolvedLocal:[...unresolved]});
+ const excluded=usable.filter(row=>used.has(row.path));
+ // Runtime aliases are exact members of the actual excluded set, never every file.
+ const runtime=`import {createMediaDelivery} from './media-delivery-core.js?v=${revision}';\nexport const mediaDelivery=createMediaDelivery({root:new URL('../../',import.meta.url),enabled:true,entries:${JSON.stringify(excluded)}});\n`;
+ writes.set('assets/shared/media-delivery.js',runtime);
+ return {writes,excluded,downloads,unresolvedLocal,retained:entries.filter(row=>!used.has(row.path))};
+}
+
+export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map()}={}){
+ createMediaDelivery({root:SITE,enabled:true,entries:rows}); // Validate before any request.
+ for(const row of rows){
+  const url=MEDIA_ORIGIN+row.path,response=await fetcher(url,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(120000)});
+  if(!response.ok||response.url&&response.url!==url)throw Error('Remote media response: '+row.path);
+  if(response.headers.get('content-type')?.split(';')[0].trim()!==row.mime||response.headers.get('access-control-allow-origin')!=='*')throw Error('Remote media MIME/CORS: '+row.path);
+  if(downloads.has(row.path)){
+   const disposition=response.headers.get('content-disposition')||'';
+   if(!/^attachment(?:;|$)/i.test(disposition))throw Error('Remote download disposition: '+row.path);
+   const encoded=disposition.match(/filename\*=UTF-8''([^;\s]+)/i)?.[1];
+   const filename=encoded?decodeURIComponent(encoded):disposition.match(/filename="([^"]+)"/i)?.[1]||disposition.match(/filename=([^;\s]+)/i)?.[1]||row.path.split('/').at(-1);
+   if(filename!==downloads.get(row.path))throw Error('Remote download filename: '+row.path);
+  }
+  const hash=createHash('sha256');let size=0,first=Buffer.alloc(0);
+  for await(const bytes of response.body){size+=bytes.length;if(size>row.bytes)throw Error('Remote media length: '+row.path);if(first.length<2)first=Buffer.concat([first,Buffer.from(bytes)]).subarray(0,2);hash.update(bytes);}
+  if(size!==row.bytes||hash.digest('hex')!==row.sha256)throw Error('Remote media bytes: '+row.path);
+  if(/^audio\//.test(row.mime)||row.mime==='video/mp4'){
+   const range=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Range:'bytes=0-1'},signal:AbortSignal.timeout(30000)});
+   if(range.status!==206||range.url&&range.url!==url||range.headers.get('content-range')!==`bytes 0-1/${row.bytes}`||!Buffer.from(await range.arrayBuffer()).equals(first))throw Error('Remote media Range: '+row.path);
+  }
+ }
+ return rows.length;
+}
+function textFiles(folder){const files=new Map();function visit(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){const file=join(dir,entry.name),path=relative(folder,file).split('\\').join('/');if(entry.isDirectory())visit(file);else if(/\.(?:html|css|js|json|m3u8)$/.test(path))files.set(path,readFileSync(file,'utf8'));}}visit(folder);return files;}
+export function assertProjectionBudget(currentBytes,plan,currentFiles,{reserve=5_000_000,limit=1_000_000_000}={}){
+ let projected=currentBytes-plan.excluded.reduce((n,row)=>n+row.bytes,0);
+ for(const [path,text] of plan.writes)projected+=Buffer.byteLength(text)-Buffer.byteLength(currentFiles.get(path)||'');
+ if(projected+reserve>limit)throw Error(`Media projection still exceeds conservative 1 GB budget: ${projected} + ${reserve} release reserve`);
+ return projected;
+}
+function totalBytes(folder){let bytes=0;for(const entry of readdirSync(folder,{withFileTypes:true})){const file=join(folder,entry.name);bytes+=entry.isDirectory()?totalBytes(file):statSync(file).size;}return bytes;}
+export async function prepareMediaProjection(output,source){
+ const config=JSON.parse(readFileSync(join(output,'data/media-delivery-config.json'),'utf8'));validateConfig(config);
+ if(!config.enabled)return {enabled:false,apply(){},bindings:{},hashes:{}};
+ const entries=JSON.parse(readFileSync(join(output,'data/media-delivery-manifest.json'),'utf8')).files;
+ const tree=new Map(execFileSync('git',['ls-tree','-r',source],{encoding:'utf8'}).trim().split('\n').map(line=>{const [meta,path]=line.split('\t');return [path,meta.split(' ')[2]];}));
+ for(const row of entries)if(tree.get(row.path)!==row.gitBlob)throw Error('Media source advanced outside reviewed binding: '+row.path);
+ const policy=JSON.parse(readFileSync('scripts/events-public-exclusions.json','utf8'));
+ const protectedLocal=(policy.albums||[]).flatMap(album=>[album.packagePath,...album.retainedPhotos.map(photo=>`our-polaroid-project/events/${album.eventId}/photos/${photo.filename}`),album.directoryCover?.thumbnail].filter(Boolean));
+ const files=textFiles(output),plan=compileMediaProjection(files,entries,{revision:source,protectedLocal});
+ // A default-OFF preparation is not allowed to activate a still-oversized build.
+ const projectedBytes=assertProjectionBudget(totalBytes(output),plan,files);
+ await verifyRemoteBindings(plan.excluded,{downloads:plan.downloads});
+ const bindings=Object.fromEntries(plan.excluded.map(row=>[row.path,{url:MEDIA_ORIGIN+row.path,sha256:row.sha256,bytes:row.bytes,mime:row.mime,...(plan.downloads.has(row.path)?{downloadFilename:plan.downloads.get(row.path)}:{})}]));
+ return {enabled:true,bindings,projectedBytes,hashes:Object.fromEntries(plan.excluded.map(row=>[row.path,row.sha256])),plan,apply(){
+  for(const [path,text] of plan.writes)writeFileSync(join(output,path),text);
+  for(const row of plan.excluded)rmSync(join(output,row.path));
+ }};
+}

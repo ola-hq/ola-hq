@@ -114,18 +114,42 @@ jobs:
         run: |
           curl --fail --retry 3 --max-time 30 -sS "${SITE_URL}release.json?run=${GITHUB_RUN_ID}" -o /tmp/ola-release.json
           python3 - <<'PY'
-          import hashlib,json,os,time,urllib.request,urllib.error
+          import hashlib,json,os,re,time,urllib.request,urllib.error,urllib.parse
           from datetime import datetime
           from email.utils import parsedate_to_datetime
           retry_wait_seconds=0
+          class NoRemoteRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
           def read_live_bytes(path):
               # Only temporary503 responses may retry the exact original URL.
               # Three attempts per read; at most15seconds total retry sleep for this verification.
               global retry_wait_seconds
-              url=os.environ['SITE_URL']+path+'?run='+os.environ['GITHUB_RUN_ID']
+              binding=release.get('media_delivery',{}).get(path)
+              if binding:
+                  assert re.fullmatch(r'(?:[-A-Za-z0-9_.]+/)*[-A-Za-z0-9_.]+\.(?:jpe?g|png|webp|mp3|mp4|m3u8|ts|zip)',path), 'Invalid remote media path'
+                  assert all(part not in ('.','..') for part in path.split('/')), 'Invalid remote media traversal'
+                  assert not path.startswith(('collectibles/','assets/shared/cursor-charms-','assets/models/','assets/living-sky-','labs/lore-preview/','worlds-beta/')), 'Retained local media cannot move'
+                  assert binding['url']=='https://media.ola-hq.com/site-media/v1/'+path, 'Unapproved remote delivery URL'
+                  assert binding['sha256']==release['protected_sha256'][path] and binding['bytes']>0, 'Unbound remote media hash'
+              url=binding['url'] if binding else os.environ['SITE_URL']+path+'?run='+os.environ['GITHUB_RUN_ID']
               for attempt in range(1,4):
                   try:
-                      with urllib.request.urlopen(url,timeout=30) as response: return response.read()
+                      request=urllib.request.build_opener(NoRemoteRedirect()).open if binding else urllib.request.urlopen
+                      with request(url,timeout=30) as response:
+                          if not binding: return response.read()
+                          assert response.geturl()==url, 'Remote media redirect'
+                          assert response.headers.get('Content-Type','').split(';')[0].strip()==binding['mime'], 'Remote media MIME'
+                          assert response.headers.get('Access-Control-Allow-Origin')=='*', 'Remote media CORS'
+                          if 'downloadFilename' in binding:
+                              disposition=response.headers.get('Content-Disposition','')
+                              assert re.match(r'attachment(?:;|$)',disposition,re.I), 'Remote download disposition'
+                              encoded=re.search(r"filename\*=UTF-8''([^;\s]+)",disposition,re.I)
+                              plain=re.search(r'filename="([^"]+)"|filename=([^;\s]+)',disposition,re.I)
+                              filename=urllib.parse.unquote(encoded.group(1)) if encoded else next((x for x in plain.groups() if x),None) if plain else path.rsplit('/',1)[-1]
+                              assert filename==binding['downloadFilename'], 'Remote download filename'
+                          body=response.read(binding['bytes']+1)
+                          assert len(body)==binding['bytes'], 'Remote media length'
+                          return body
                   except urllib.error.HTTPError as error:
                       print(f'Live read HTTP{error.code}: {path}, attempt{attempt}/3',flush=True)
                       if error.code!=503 or attempt==3: raise

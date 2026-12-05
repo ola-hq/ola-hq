@@ -1,6 +1,7 @@
 """Exercise the actual inline publisher verification with no network or real sleeps."""
 import contextlib,hashlib,io,json,os,textwrap,unittest,urllib.error
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 workflow=Path('.github/workflows/publish-site.yml').read_text()
@@ -77,5 +78,37 @@ class RetryTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError,'Live FPL snapshot mismatch'):
             self.execute([BODY,FPL],fpl_stamp='2026-11-30T00:00:00Z')
         self.assertEqual(len(self.calls),2);self.assertEqual(self.sleeps,[])
+
+class RemoteBindingTests(unittest.TestCase):
+    def execute(self,*,url=None,body=BODY,mime='image/jpeg',cors='*',final_url=None,path='gdb-university/photo.jpg'):
+        endpoint='https://media.ola-hq.com/site-media/v1/'+path
+        binding={'url':url or endpoint,'sha256':hashlib.sha256(BODY).hexdigest(),'bytes':len(BODY),'mime':'image/jpeg'}
+        release={'source_sha':'verified-source','protected_sha256':{path:binding['sha256'],'index.html':hashlib.sha256(BODY).hexdigest()},'media_delivery':{path:binding},'fpl_fetched_at':STAMP,'football_refresh_mode':'manual'}
+        self.calls=[]
+        def request(target,timeout):
+            self.calls.append(target)
+            value=io.BytesIO(body if target==endpoint else FPL if 'data/fpl/' in target else BODY)
+            value.headers={'Content-Type':mime,'Access-Control-Allow-Origin':cors}
+            value.geturl=lambda:final_url or target
+            return value
+        namespace={'open':lambda path:io.StringIO(json.dumps(release))}
+        with patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry for a bad binding')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123'}),contextlib.redirect_stdout(io.StringIO()):
+            exec(compile(code,'actual-publisher-inline-verification','exec'),namespace)
+
+    def test_exact_remote_and_local_protected_bodies_both_remain_required(self):
+        self.execute()
+        self.assertEqual(self.calls,['https://media.ola-hq.com/site-media/v1/gdb-university/photo.jpg',BASE+'index.html?run=123',BASE+'data/fpl/league-18767.json?run=123'])
+
+    def test_origin_path_and_retained_local_bindings_fail_before_fetch(self):
+        for args in [{'url':'https://evil.invalid/gdb-university/photo.jpg'},{'path':'collectibles/assets/cards/hash.png'},{'path':'assets/shared/cursor-charms-v12/heart.png'},{'path':'assets/models/ship.glb'},{'path':'../private.jpg'}]:
+            with self.subTest(args=args):
+                with self.assertRaises(AssertionError):self.execute(**args)
+                self.assertEqual(self.calls,[])
+
+    def test_remote_hash_length_mime_cors_and_redirect_fail_without_retry(self):
+        for args in [{'body':b'wrong'},{'body':BODY+b'overflow'},{'mime':'text/html'},{'cors':'https://evil.invalid'},{'final_url':'https://evil.invalid/photo.jpg'}]:
+            with self.subTest(args=args):
+                with self.assertRaises(AssertionError):self.execute(**args)
+                self.assertEqual(len(self.calls),1)
 
 if __name__=='__main__':unittest.main()

@@ -1,3 +1,4 @@
+import {mediaDelivery} from '../shared/media-delivery.js?v=r2-inactive1';
 import {effectDefaults,effectLimits,effectiveEffects,anyEffect,createEffectsRack} from './audio-effects.js?v=wave26-show-20261126';
 import {approvedTracks,bonusTrack} from './catalog.js?v=wave26-source-clips-20261203';
 import {createSoundPads,soundPadNames,recordedHorn,recordedSounds,sampleVersion} from './sound-pads.js?v=wave26-show-20261126';
@@ -77,7 +78,7 @@ export function createSoundtrackSession(){
    soundRack ||= createSoundPads(context,gain,()=>{emit();suspendIfIdle()});
    if(!soundBuffers.has(name)){
     loadingSounds.add(name);soundLoading=true;soundError='';emit();const controller=new AbortController();soundControllers.set(name,controller);loadTimer=setTimeout(()=>controller.abort(),15000);
-    const response=await fetch(recordedSounds[name].src,{credentials:'same-origin',cache:'no-store',signal:controller.signal});
+    const response=await fetch(mediaDelivery.url(recordedSounds[name].src,location.href),{credentials:mediaDelivery.isRemote(mediaDelivery.url(recordedSounds[name].src,location.href),location.href)?'omit':'same-origin',cache:'no-store',signal:controller.signal});
     if(disposed||ticket!==soundRequest)return false;
     if(!response.ok||!response.headers.get('content-type')?.startsWith('audio/')||Number(response.headers.get('content-length'))>1048576)throw Error('Horn request failed');
     const bytes=await response.arrayBuffer();if(bytes.byteLength>1048576)throw Error('Horn too large');
@@ -135,7 +136,7 @@ export function createSoundtrackSession(){
   loop={a:null,b:null,enabled:false};
   generation++;request++;cancelSeek();revokeURL();blobReady=false;manualEndGuard=false;lastProgressTime=0;playIntent=continuePlaying;
   audio.pause();waiting=false;error='';url=current().local?URL.createObjectURL(current().file):null;
-  audio.src=url||current().src;audio.load();setRate(rate);emit();if(continuePlaying)return play();
+  mediaDelivery.setSource(audio,url||current().src,location.href);audio.load();setRate(rate);emit();if(continuePlaying)return play();
  }
  function select(n,continuePlaying=false){
   if(disposed||!tracks.length||!Number.isFinite(n))return;
@@ -160,8 +161,8 @@ export function createSoundtrackSession(){
   // Same-origin cookies remain with that host; nothing is uploaded or persisted.
   const gen=generation,controller=new AbortController();fetchController=controller;
   try{
-   const endpoint=new URL(current().src,location.href);if(endpoint.origin!==location.origin)throw Error('origin');
-   const response=await fetch(endpoint.href,{credentials:'same-origin',cache:'no-store',signal:controller.signal});
+   const endpoint=new URL(current().src,location.href);if(!mediaDelivery.allowed(endpoint.href,location.href))throw Error('origin');
+   const response=await fetch(endpoint.href,{credentials:mediaDelivery.isRemote(endpoint.href,location.href)?'omit':'same-origin',cache:'no-store',signal:controller.signal});
    const max=32*1024*1024,type=response.headers.get('content-type')||'';
    if(!response.ok||(!type.startsWith('audio/')&&!type.startsWith('application/octet-stream'))||Number(response.headers.get('content-length'))>max)throw Error('response');
    const reader=response.body?.getReader();let parts=[],size=0;
