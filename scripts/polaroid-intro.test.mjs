@@ -3,30 +3,56 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const source=readFileSync('our-polaroid-project/intro.js','utf8').replace("new URL('./',import.meta.url)","new URL('https://example.test/our-polaroid-project/')");
-function fixture({hash='',seen=false,path='',reduced=false,saveData=false,denied=false,pending=false}={}){
- const created=[],storage=new Map(seen?[['our-polaroid-wave:intro:v1','seen']]:[]),events=new Map(),timers=new Map();let tid=0,plays=0,reject;
+const KEY='our-polaroid-wave:intro:approved80:v1',LEGACY='our-polaroid-wave:intro:v1';
+function fixture({hash='',seen=false,legacySeen=false,path='',reduced=false,saveData=false,denied=false,pending=false,width=1280,height=720}={}){
+ const created=[],storage=new Map(),events=new Map(),timers=new Map();let tid=0,plays=0,reject;
+ if(seen)storage.set(KEY,'seen');if(legacySeen)storage.set(LEGACY,'seen');
  const listen=(target,type,fn)=>{const k=target+':'+type;events.set(k,[...(events.get(k)||[]),fn]);};
- class Element{constructor(tag){this.tagName=tag;this.open=false;this.hidden=false;this.children=[];this.isConnected=true;this.currentTime=0;this.readyState=0;this.paused=true;this.events=new Map();}append(...n){this.children.push(...n);}querySelector(){return this.children.find(n=>n.className==='opw-replay-intro')||null;}setAttribute(){}removeAttribute(n){delete this[n];}addEventListener(t,f){this.events.set(t,[...(this.events.get(t)||[]),f]);}emit(t){for(const f of this.events.get(t)||[])f({preventDefault(){}});}showModal(){this.open=true;}close(){this.open=false;}focus(){}pause(){this.paused=true;}load(){}play(){plays++;if(pending)return new Promise((_,r)=>reject=r);if(denied)return Promise.reject(Error('denied'));this.paused=false;return Promise.resolve();}}
+ class Element{
+  constructor(tag){this.tagName=tag;this.open=false;this.hidden=false;this.children=[];this.isConnected=true;this.currentTime=0;this.readyState=0;this.paused=true;this.events=new Map();this.style={};this.clientWidth=width;this.clientHeight=height;}
+  append(...n){this.children.push(...n);}querySelector(){return this.children.find(n=>n.className==='opw-replay-intro')||null;}setAttribute(){}removeAttribute(n){delete this[n];}
+  addEventListener(t,f){this.events.set(t,[...(this.events.get(t)||[]),f]);}emit(t){for(const f of this.events.get(t)||[])f({preventDefault(){}});}
+  showModal(){this.open=true;}close(){this.open=false;}focus(){}pause(){this.paused=true;this.emit('pause');}load(){}
+  play(){plays++;if(pending)return new Promise((_,r)=>reject=r);if(denied)return Promise.reject(Error('denied'));this.paused=false;return Promise.resolve();}
+ }
  const main=new Element('main'),hero=new Element('div'),location={href:'https://example.test/our-polaroid-project/'+path+hash,hash};
  const document={body:new Element('body'),activeElement:new Element('a'),hidden:false,querySelector(s){if(s==='main')return main;if(s==='.hero>div')return hero;if(s==='dialog[open]')return created.find(n=>n.tagName==='dialog'&&n.open)||null;return null;},createElement(tag){const n=new Element(tag);created.push(n);return n;},addEventListener(t,f){listen('document',t,f);}};
- const context={URL,document,location,history:{state:null,replaceState(_,__,h){location.hash=h;}},window:{frameElement:null,addEventListener(t,f){listen('window',t,f);}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},navigator:{connection:{saveData}},matchMedia:q=>({matches:q.includes('reduced')?reduced:false,addEventListener(){}}),MutationObserver:class{observe(){}},setTimeout(f){timers.set(++tid,f);return tid;},clearTimeout:id=>timers.delete(id)};
+ const context={URL,document,location,history:{state:null,replaceState(_,__,h){location.hash=h;}},window:{innerWidth:width,innerHeight:height,frameElement:null,addEventListener(t,f){listen('window',t,f);}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},navigator:{connection:{saveData}},matchMedia:q=>({matches:q.includes('reduced')?reduced:q.includes('max-width')?width<=700:false,addEventListener(){}}),MutationObserver:class{observe(){}},setTimeout(f){timers.set(++tid,f);return tid;},clearTimeout:id=>timers.delete(id)};
  vm.runInNewContext(source,context);
- return {created,storage,location,hero,get dialog(){return created.find(n=>n.tagName==='dialog');},get video(){return created.find(n=>n.tagName==='video');},get plays(){return plays;},reject:()=>reject?.(Error('late denial')),emit:(target,type)=>{for(const f of events.get(target+':'+type)||[])f();}};
+ const result={created,storage,location,hero,get dialog(){return created.find(n=>n.tagName==='dialog');},get video(){return created.find(n=>n.tagName==='video');},get plays(){return plays;},button:name=>created.find(n=>n.className===name),reject:()=>reject?.(Error('late denial')),emit:(target,type)=>{for(const f of events.get(target+':'+type)||[])f();},resize(w,h){width=w;height=h;result.dialog.clientWidth=w;result.dialog.clientHeight=h;result.emit('window','resize');}};
+ return result;
 }
 const flush=async()=>{await Promise.resolve();await Promise.resolve();};
 test('seen home visits stay quiet, while explicit opening links replay with motion/data-saving preferences',()=>{
  const ordinary=fixture({seen:true});assert.equal(ordinary.dialog,undefined);
- const replay=fixture({seen:true,hash:'#opening',reduced:true,saveData:true});assert.equal(replay.dialog.open,true);assert.equal(replay.plays,1);assert.equal(replay.video.controls,true);
- replay.created.find(n=>n.className==='opw-intro-skip').onclick();assert.equal(replay.dialog.open,false);assert.equal(replay.location.hash,'#home');assert.equal(replay.video.src,undefined);
+ const replay=fixture({seen:true,hash:'#opening',reduced:true,saveData:true});assert.equal(replay.dialog.open,true);assert.equal(replay.plays,1);assert.equal(replay.video.controls,false);assert.ok(replay.button('opw-intro-pause'));
+ replay.button('opw-intro-skip').onclick();assert.equal(replay.dialog.open,false);assert.equal(replay.location.hash,'#home');assert.equal(replay.video.src,undefined);
 });
 test('an opening is remembered after visible progress, not merely a playing event',()=>{
- const f=fixture();f.video.emit('playing');assert.equal(f.storage.size,0);f.video.currentTime=.5;f.video.emit('timeupdate');assert.equal(f.storage.size,0);f.video.currentTime=1;f.video.emit('timeupdate');assert.equal(f.storage.get('our-polaroid-wave:intro:v1'),'seen');
+ const f=fixture();f.video.emit('playing');assert.equal(f.storage.size,0);f.video.currentTime=.5;f.video.emit('timeupdate');assert.equal(f.storage.size,0);f.video.currentTime=1;f.video.emit('timeupdate');assert.equal(f.storage.get(KEY),'seen');
+});
+test('the old opening seen marker does not suppress the newly approved opening or get erased',()=>{
+ const f=fixture({legacySeen:true,width:390,height:844});assert.equal(f.dialog.open,true);assert.match(f.video.src,/approved-opening80-2560\.mp4$/);assert.equal(f.storage.get(LEGACY),'seen');assert.equal(f.storage.has(KEY),false);
+ f.video.currentTime=1.1;f.video.emit('timeupdate');assert.equal(f.storage.get(KEY),'seen');assert.equal(f.storage.get(LEGACY),'seen');
 });
 test('autoplay denial exposes a manual play button and stale denials cannot alter a closed opening',async()=>{
- const f=fixture({denied:true});await flush();assert.equal(f.created.find(n=>n.className==='opw-intro-play').hidden,false);
+ const f=fixture({denied:true});await flush();assert.equal(f.button('opw-intro-play').hidden,false);assert.equal(f.button('opw-intro-pause').hidden,true);
  const pending=fixture({pending:true});pending.emit('window','pagehide');pending.reject();await flush();assert.equal(pending.dialog.open,false);assert.equal(pending.video.src,undefined);
 });
 test('automatic opening stays on the actual home route and respects reduced motion and data saving',()=>{
  for(const options of [{path:'events/'},{hash:'#portfolio'},{reduced:true},{saveData:true}])assert.equal(fixture(options).dialog,undefined);
  const f=fixture({seen:true});f.hero.children[0].onclick();assert.equal(f.dialog.open,true);
+});
+test('full-bleed layout keeps the approved center in frame across phones, tablets and wide screens',()=>{
+ for(const [width,height]of [[320,693],[390,844],[720,1280],[960,540],[1024,768],[1440,900],[2560,1080],[844,390]]){
+  const f=fixture({width,height});const vw=parseFloat(f.video.style.width),vh=parseFloat(f.video.style.height),scale=vw/3840;
+  assert.ok(vw>=width-0.001&&vh>=height-0.001);const left=(width-vw)/2+1560*scale,top=(height-vh)/2+260*scale;
+  assert.ok(left>=-.001&&top>=-.001);assert.ok(left+720*scale<=width+.001&&top+1280*scale<=height+.001);
+  assert.match(f.video.src,width<=700?/2560\.mp4$/:/3072\.mp4$/);
+ }
+ const f=fixture({width:390,height:844});f.video.currentTime=2;const src=f.video.src;f.resize(844,390);assert.equal(f.video.currentTime,2);assert.equal(f.video.src,src);assert.ok(parseFloat(f.video.style.width)>=844);
+});
+test('pause and resume remain reachable while the oversize video is clipped; leaving unloads it',async()=>{
+ const f=fixture();f.video.emit('playing');const pause=f.button('opw-intro-pause');assert.equal(pause.hidden,false);assert.equal(pause.textContent,'Pause intro');pause.onclick();assert.equal(f.video.paused,true);assert.equal(pause.textContent,'Resume intro');pause.onclick();await flush();f.video.emit('playing');assert.equal(f.video.paused,false);assert.equal(pause.textContent,'Pause intro');
+ f.emit('window','pagehide');assert.equal(f.dialog.open,false);assert.equal(f.video.src,undefined);assert.equal(pause.hidden,true);
 });
