@@ -1,7 +1,7 @@
 {
   "schema": "ola-public-media-delivery-v1",
-  "enabled": false,
+  "enabled": true,
   "origin": "https://media.ola-hq.com/site-media/v1/",
-  "access": "NOT_AUTHORIZED_NOT_REMOTE_VERIFIED",
-  "legacyBinaryURLs": "UNRESOLVED_RETAIN_LOCAL_UNTIL_EXPLICIT_CUTOVER"
+  "access": "APPROVED_PRODUCTION_ORIGIN",
+  "legacyBinaryURLs": "EXPLICIT_BREAKING_BINARY_URL_CUTOVER"
 }

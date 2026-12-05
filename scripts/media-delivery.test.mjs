@@ -11,16 +11,18 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const row=(path,body='abc',mime='image/jpeg')=>({path,key:'site-media/v1/'+path,bytes:Buffer.byteLength(body),sha256:createHash('sha256').update(body).digest('hex'),mime,gitBlob:'0'.repeat(40)});
 const config=JSON.parse(read('data/media-delivery-config.json'));
 test('inactive configuration preserves local URL spellings and performs no remote preparation',async()=>{
- assert.equal(config.enabled,false);validateConfig(config);
+ const inactiveConfig={...config,enabled:false};validateConfig(inactiveConfig);
  const delivery=createMediaDelivery({root:SITE,enabled:false,entries:[row('photo.jpg')]});
  for(const value of ['photo.jpg?x=1&y=2#view','../photo.jpg','blob:https://ola-hq.github.io/local'])assert.equal(delivery.url(value),value);
  const calls=[],media={set src(value){calls.push(['src',value]);},set crossOrigin(value){calls.push(['cors',value]);}};
  delivery.setSource(media,'photo.jpg');assert.deepEqual(calls,[['src','photo.jpg']]);
  const root=mkdtempSync(join(tmpdir(),'ola-media-off-'));
- try{mkdirSync(join(root,'data'));writeFileSync(join(root,'data/media-delivery-config.json'),JSON.stringify(config));const plan=await prepareMediaProjection(root,'unused');assert.equal(plan.enabled,false);assert.deepEqual(plan.bindings,{});plan.apply();}finally{rmSync(root,{recursive:true,force:true});}
+ try{mkdirSync(join(root,'data'));writeFileSync(join(root,'data/media-delivery-config.json'),JSON.stringify(inactiveConfig));const plan=await prepareMediaProjection(root,'unused');assert.equal(plan.enabled,false);assert.deepEqual(plan.bindings,{});plan.apply();}finally{rmSync(root,{recursive:true,force:true});}
 });
 test('production origin and explicit legacy cutover are required before activation',()=>{
- assert.throws(()=>validateConfig({...config,enabled:true}),/not approved/);
+ assert.equal(config.enabled,true);validateConfig(config);
+ assert.throws(()=>validateConfig({...config,enabled:true,access:'NOT_AUTHORIZED_NOT_REMOTE_VERIFIED'}),/not approved/);
+ assert.throws(()=>validateConfig({...config,enabled:true,legacyBinaryURLs:'UNRESOLVED_RETAIN_LOCAL_UNTIL_EXPLICIT_CUTOVER'}),/not approved/);
  assert.throws(()=>validateConfig({...config,origin:'https://elsewhere.invalid/'}),/configuration/);
  validateConfig({...config,enabled:true,access:'APPROVED_PRODUCTION_ORIGIN',legacyBinaryURLs:'EXPLICIT_BREAKING_BINARY_URL_CUTOVER'});
 });
