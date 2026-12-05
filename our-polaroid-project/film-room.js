@@ -1,3 +1,4 @@
+import {mediaDelivery} from '../assets/shared/media-delivery.js?v=r2-inactive1';
 import {requestFilmPlay,cancelFilmPlay} from './film-play-request.js?v=living64';
 import {PolaroidCardViewer,mountPolaroidRoom,stylesheetReady} from './memory-viewer.js?v=favorites68';
 import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physical45';
@@ -6,7 +7,7 @@ import {FilmPlayback} from './film-playback.js?v=living64';
 import {attachVoyage} from './living-ocean.js?v=keepsakes16';
 const ROOT=new URL('./',import.meta.url),LIBRARY=new URL('films/',ROOT);
 const element=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
-const identity=src=>new URL(src,location.href).origin+new URL(src,location.href).pathname;
+const identity=src=>{const canonical=new URL(mediaDelivery.canonical(src,location.href));return canonical.origin+canonical.pathname;};
 let libraryPromise,room,roomReady,opening=0,disposed=false;
 function library(){return libraryPromise??=fetch(new URL('index.html?v=living64',LIBRARY)).then(r=>{if(!r.ok)throw Error('Films unavailable');return r.text();}).then(html=>[...new DOMParser().parseFromString(html,'text/html').querySelectorAll('.film')].flatMap(a=>{const v=a.querySelector('video'),src=v?.querySelector('source')?.getAttribute('src');return src?[{src:new URL(v.getAttribute('poster'),LIBRARY).href,video:new URL(src,LIBRARY).href,title:a.querySelector('h2')?.textContent||'Our Polaroid Wave film'}]:[];})).catch(e=>{libraryPromise=null;throw e;});}
 class FilmCardRoom extends PolaroidCardViewer{

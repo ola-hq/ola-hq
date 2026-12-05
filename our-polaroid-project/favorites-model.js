@@ -1,8 +1,9 @@
+import {mediaDelivery} from '../assets/shared/media-delivery.js?v=r2-inactive1';
 export const FAVORITES_KEY='our-polaroid-wave:favorites:v1';
 export const PROFILE_KEY='our-polaroid-wave:favorite-profile:v1';
 export const CONSENT_VERSION=1;
 export function favoriteKey(value,base){
- try{const root=new URL('./',base),url=new URL(value,base);if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname)||!/^https?:$/.test(url.protocol)||! /\.(?:jpe?g|png|webp)$/i.test(url.pathname))return null;return url.pathname;}catch{return null;}
+ try{const root=new URL('./',base),url=new URL(mediaDelivery.canonical(value,base));if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname)||!/^https?:$/.test(url.protocol)||! /\.(?:jpe?g|png|webp)$/i.test(url.pathname))return null;return url.pathname;}catch{return null;}
 }
 const text=(value,max)=>typeof value==='string'?value.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,max):'';
 export function cleanFavorite(item,base,now=new Date().toISOString()){
