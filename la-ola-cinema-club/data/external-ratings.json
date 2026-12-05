@@ -5,17 +5,18 @@
   "mode": "dated-source-snapshots",
   "scorePolicy": "Native scales; no blended outside average. IMDb is a verified title link, not a numeric feed.",
   "coverage": {
-    "collection": 237,
-    "eligibleMovieReviews": 236,
+    "collection": 238,
+    "eligibleMovieReviews": 237,
     "withRatings": 235,
     "liveEventExcluded": 1,
     "letterboxd": 235,
     "rtCritics": 230,
     "metacritic": 218,
     "rtAudience": 228,
-    "withoutRatings": 1,
+    "withoutRatings": 2,
     "withoutRatingsFilmIDs": [
-      "club-i-play-rocky"
+      "club-i-play-rocky",
+      "club-behemoth"
     ]
   },
   "films": {
