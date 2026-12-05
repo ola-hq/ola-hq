@@ -18666,9 +18666,9 @@
       }
     },
     "reviewPublication": {
-      "status": "prepared-not-released",
+      "status": "owner-authorized-website",
       "authorizedOn": "2026-12-05",
-      "source": "Existing Cinema110 authentic caption and requested website-matching preparation; release decision pending",
+      "source": "Existing Cinema110 authentic caption; direct owner December5 request to get the completed review and Canva artwork updated and live",
       "sourceChat": "01a20990-836a-7c11-ac3f-0efab147af31",
       "captionSha256": "05c7eef59c3f31917f9432cf320ac4adb0a3e597a22043b905cb678a50cc257e",
       "originalEditorialStatus": "Editorial synthesis of authentic owner notes; highlights are not presented as verbatim quotations."
