@@ -2,9 +2,25 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-05T01:53:55.131186Z",
+  "checkedAt": "2026-12-05T16:29:42.435248Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+      "year": "2023",
+      "score": 4.0,
+      "watchedDate": "2026-12-04",
+      "activityDate": "2026-12-05",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/the-hunger-games-the-ballad-of-songbirds-snakes/"
+    },
+    {
+      "title": "Behemoth!",
+      "year": "2026",
+      "score": 4.0,
+      "watchedDate": "2026-12-03",
+      "activityDate": "2026-12-05",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/behemoth-2026/"
+    },
     {
       "title": "I Play Rocky",
       "year": "2026",
@@ -356,22 +372,6 @@
       "watchedDate": "2026-08-11",
       "activityDate": "2026-08-12",
       "url": "https://letterboxd.com/ourpolaroidproj/film/nimrods/"
-    },
-    {
-      "title": "Tony",
-      "year": "2026",
-      "score": 4.0,
-      "watchedDate": "2026-08-10",
-      "activityDate": "2026-08-12",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/tony-2026/"
-    },
-    {
-      "title": "Masters of the Universe",
-      "year": "2026",
-      "score": 1.5,
-      "watchedDate": "2026-08-08",
-      "activityDate": "2026-08-10",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/masters-of-the-universe-2026/"
     }
   ],
   "totalEntries": 46
