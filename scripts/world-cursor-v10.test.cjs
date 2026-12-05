@@ -264,7 +264,12 @@ test('all cursor declarations are inside the fine-hover and forced-colors safety
  assert.doesNotMatch(css,/animation\s*:|transition\s*:/);
  assert.match(css,/:is\(input, textarea, select, audio, video, iframe, object, embed\) \*\s*\{\s*cursor: auto !important/);
  assert.match(css,/contenteditable="plaintext-only"\]\) \*\s*\{\s*cursor: text !important/);
- assert.match(css,/:is\(:disabled, \[aria-disabled="true"\], \[inert\]\) \* \{ cursor: auto !important/);
+ assert.match(css,/:where\(:disabled, \[aria-disabled="true"\], \[inert\]\) \{ cursor: auto; \}/);
+ assert.match(css,/:where\(:disabled, \[aria-disabled="true"\], \[inert\]\) \* \{ cursor: inherit; \}/);
+ assert.equal((css.match(/:disabled \*,/g)||[]).length,2,"clickable and Seeker both exclude disabled ancestors");
+ const authored=fs.readFileSync(path.join(__dirname,"../arsenal-scores.css"),"utf8");
+ assert.match(authored,/\.ars-scores-date button:disabled\{[^}]*cursor:not-allowed/);
+ assert.doesNotMatch(css,/cursor: auto !important;[^}]*\}\s*\/\* Exclude disabled/);
  assert.match(css,/:where\(\[draggable="true"\]\) \{ cursor: auto; \}/);
  assert.match(css,/\.has-3d-globe,[\s\S]*\.cabin-view,[\s\S]*\.stage-cards\[data-deck-ready\]/);
  assert.ok(css.includes('.stage-cards[data-deck-ready] *, [style*="cursor:"]'));

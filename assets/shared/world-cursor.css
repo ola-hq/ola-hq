@@ -37,12 +37,14 @@
     [role="link"], [role="tab"], [role="menuitem"]):not(:where(.has-3d-globe,
     .portal-globe-door, .cabin-view, .stage-cards[data-deck-ready],
     .stage-cards[data-deck-ready] *, [style*="cursor:"],
-    [draggable="true"], [draggable="true"] *)):is(:hover, :active) {
+    [draggable="true"], [draggable="true"] *, :disabled, :disabled *,
+    [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)):is(:hover, :active) {
     cursor: var(--ola-cursor-clickable) !important;
   }
   /* Existing real cabin discoveries are native buttons with keyboard/touch actions. */
   :where(button.scene-region[data-secret="chair"], button.scene-region[data-secret="bar"],
-    button.scene-region[data-secret="window"]):is(:hover, :active) {
+    button.scene-region[data-secret="window"]):not(:where(:disabled, :disabled *,
+    [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)):is(:hover, :active) {
     cursor: var(--ola-cursor-seeker) !important;
   }
   /* Native controls and their descendants never inherit a charm from a parent. */
@@ -54,8 +56,9 @@
   :is([contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) * {
     cursor: text !important;
   }
-  :root :is(:disabled, [aria-disabled="true"], [inert]),
-  :root :is(:disabled, [aria-disabled="true"], [inert]) * { cursor: auto !important; }
+  /* Exclude disabled targets from charms; let authored not-allowed cues win. */
+  :where(:disabled, [aria-disabled="true"], [inert]) { cursor: auto; }
+  :where(:disabled, [aria-disabled="true"], [inert]) * { cursor: inherit; }
   /* Zero specificity preserves authored grab/grabbing/resize feedback. */
   :where([draggable="true"]) { cursor: auto; }
   :where([draggable="true"] *) { cursor: inherit; }
