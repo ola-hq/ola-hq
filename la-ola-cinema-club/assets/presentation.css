@@ -66,3 +66,58 @@ body.cinema-home .hero-world::before { display: none; }
   .club-wave .club-portrait.cinema-surface-panel { padding: 26px 20px; border-radius: 20px; }
   .about-card.cinema-surface-panel { padding: 24px; }
 }
+
+/* Cinema111 — quiet controls, a compact journal title, and personal favorites. */
+.living-cinema .ocean-motion-control {
+  position: static; inset: auto; z-index: auto;
+  width: auto !important; height: auto !important; min-height: 44px;
+  padding: 10px 16px !important; margin: 0;
+  border: 1px solid #9faec25c !important; border-radius: 24px !important;
+  background: #10263e85; color: var(--cream); box-shadow: none;
+  font: inherit; font-size: .875rem; line-height: 1.4; overflow: visible;
+}
+.living-cinema .ocean-motion-control[aria-pressed=true] { box-shadow: none; border-color: var(--gold) !important; }
+.living-cinema .ocean-motion-control:disabled { opacity: .65; }
+.journal-title-years { display: none; }
+#our-taste .taste-card {
+  border: 1px solid color-mix(in srgb, var(--taste) 55%, #9faec2);
+  border-radius: 28px; overflow: hidden;
+  background: linear-gradient(155deg, #13263be8, #071526f5);
+  box-shadow: 0 16px 40px #02081245;
+}
+#our-taste .taste-heading {
+  justify-content: center; gap: 12px; padding: 20px 18px 16px;
+  background: transparent; color: var(--cream); text-align: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--taste) 32%, transparent);
+}
+#our-taste .taste-heading h3 { font-size: 2rem; }
+#our-taste .taste-heading img { width: 42px; height: 42px; padding: 0; background: transparent; }
+#our-taste .taste-hook {
+  margin: 0; padding: 24px 24px 10px; border: 0; background: transparent;
+  text-align: center; font: italic 1.3rem/1.5 Club, Georgia, serif;
+  color: var(--cream);
+}
+#our-taste .taste-picks { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 18px 20px 24px; text-align: center; }
+#our-taste .taste-picks > section {
+  padding: 23px 18px 18px; border: 1px solid #eed6a62b; border-radius: 20px;
+  background: linear-gradient(130deg, #fff1d50d, #fff1d503);
+}
+#our-taste .taste-picks h4 {
+  margin: 0 0 16px; color: var(--gold);
+  font: 1.65rem/1.2 Club, Georgia, serif; text-wrap: balance;
+}
+#our-taste .taste-picks ul { list-style: none; padding: 0; margin: 0; }
+#our-taste .taste-picks li { margin: 0; padding: 9px 0; font: 1.12rem/1.4 Club, Georgia, serif; text-wrap: balance; }
+#our-taste .taste-picks li + li { border-top: 1px solid #eed6a61c; }
+#our-taste .taste-source { display: block; padding: 16px 20px; text-align: center; font-size: .875rem; border-top-color: #eed6a62b; }
+#letterboxd { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .journal-intro .journal-brand { display: none; }
+  .journal-intro h1 { margin-top: 0; font-size: clamp(3.1rem, 15.5vw, 3.8rem); }
+  .journal-title-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .journal-title-years { display: inline; flex: none; color: var(--gold); font: 700 .875rem/1.4 system-ui, sans-serif; letter-spacing: .08em; white-space: nowrap; }
+  #our-taste .taste-heading { padding-top: 18px; }
+  #our-taste .taste-hook { padding-inline: 20px; }
+  #our-taste .taste-picks { padding: 14px 14px 20px; }
+  #our-taste .taste-picks h4 { font-size: 1.55rem; }
+}
