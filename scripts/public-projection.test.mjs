@@ -1,3 +1,5 @@
+// Run the new route/native-control regressions in the existing hosted CI entry.
+import './world-cursor-v10.test.cjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
