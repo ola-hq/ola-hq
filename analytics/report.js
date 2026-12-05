@@ -30,6 +30,8 @@
  const worlds=[['wedding','La Ola de Amor'],['cinema','La Ola Cinema Club'],['blockbuster','Blockbuster Wave archive'],['polaroid','Polaroid Project'],['wave26','Wave 26'],['fpl','FPL Wave'],['simulation','Simulation Wave'],['gdb','GDB Wave'],['arsenal','Arsenal Wave'],['offbrand','Offbrand Wave'],['willpwr','Willpwr Wave'],['wuwei','Wu Wei Wave'],['capybara','Capybara Wave'],['aios','AIOS'],['tools','Tools'],['archive','Archive']];
  const sites=[['all','All experiences'],['hq_site','OLA HQ website'],['hq_app','OLA HQ app'],['loda_site','La Ola de Amor'],['loda_app','Festival Guide'],['loda_app_entrance','Guide entrance']];
  function siteNavigation(data){
+  const focus=by('focus-tabs');if(focus){focus.replaceChildren();
+  for(const [id,name] of [['all','All OLA HQ'],['cinema','Cinema'],['polaroid','Polaroid'],['wedding','La Ola de Amor']]){const button=document.createElement('button');button.type='button';button.textContent=name;button.setAttribute('aria-pressed',String(by('scope').value===id));button.addEventListener('click',()=>{if(loading)return;by('scope').value=id;load()});focus.append(button)}}
   const tabs=by('site-tabs');tabs.replaceChildren();
   for(const [id,name] of sites){const button=document.createElement('button');button.type='button';button.textContent=name;button.setAttribute('aria-pressed',String(by('scope').value===id));button.addEventListener('click',()=>{by('scope').value=id;load()});tabs.append(button)}
   const area=by('site-breakdown');area.replaceChildren();
@@ -56,6 +58,7 @@
  }
  function render(data){
   siteNavigation(data);
+  const limit=by('data-limit');if(limit){limit.hidden=!data.extended?.sampled;limit.textContent=data.extended?.sampled?'This report reached its 10,000-event detail limit. Project and audience details may cover only the newest activity in this period; some overall totals use the full period. Choose a shorter period before comparing.':'';}
   coach(data);
   by('cards').replaceChildren();
   for(const [key,label] of [['visitors','Visitors'],['visits','Visits'],['page_views','Page views'],['clicks','Clicks'],['app_visitors','App visitors'],['installed_app_visits','Installed app visits'],['observed_installs','Observed installations']]){

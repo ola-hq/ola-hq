@@ -1,3 +1,4 @@
+import {mediaDelivery} from '../../assets/shared/media-delivery.js';
 import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-104';
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 export const clipTime=seconds=>{const n=Math.max(0,Math.floor(Number.isFinite(seconds)?seconds:0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
@@ -29,7 +30,7 @@ export class CinemaScreeningViewer extends CinemaCardViewer{
  show(){
   this.releaseMedia();super.show();const item=this.items[this.index];this.dialog.dataset.clipId=item.id;
   this.title.textContent=item.title;this.meta.textContent=item.kind+' · '+item.durationLabel+(item.silent?' · Silent animation':'');this.position.textContent=(this.index+1)+' / '+this.items.length;this.status.textContent='';
-  this.companion.href=item.companionURL;this.companion.textContent=item.companionLabel;this.video.poster=item.src;this.video.src=item.mediaSrc;this.video.setAttribute('aria-label',item.title+' · '+item.kind);this.seek.disabled=true;this.seek.value='0';this.syncPlayback();this.startPlayback();
+  this.companion.href=item.companionURL;this.companion.textContent=item.companionLabel;this.video.poster=item.src;mediaDelivery.setSource(this.video,item.mediaSrc);this.video.setAttribute('aria-label',item.title+' · '+item.kind);this.seek.disabled=true;this.seek.value='0';this.syncPlayback();this.startPlayback();
  }
  updateFace(){super.updateFace();this.flipButton.textContent='Play / pause';}
  flip(){this.togglePlayback();}

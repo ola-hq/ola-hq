@@ -1,0 +1,7 @@
+{
+  "schema": "ola-public-media-delivery-v1",
+  "enabled": true,
+  "origin": "https://media.ola-hq.com/site-media/v1/",
+  "access": "APPROVED_PRODUCTION_ORIGIN",
+  "legacyBinaryURLs": "EXPLICIT_BREAKING_BINARY_URL_CUTOVER"
+}
