@@ -1,3 +1,4 @@
+import {initJournalComparison} from './journal-comparison.js?v=20261205-128';
 let journalRoom,roomPromise;
 const panels=[...document.querySelectorAll('[data-edition-panel]')];
 const choices=[...document.querySelectorAll('[data-edition]')];
@@ -49,3 +50,5 @@ for(const panel of panels){const gallery=panel.querySelector('.recap-gallery'),t
  const b=document.createElement('button');b.type='button';b.className='journal-open-room';b.textContent='Open in cinema';b.addEventListener('click',()=>openJournal(panel.id,page(),b));gallery.append(b);
 }
 for(const a of document.querySelectorAll('a[href="#journal-method"]'))a.addEventListener('click',e=>{e.preventDefault();const method=document.querySelector('#journal-method');method.open=true;method.scrollIntoView({block:'start',behavior:'smooth'});});
+
+initJournalComparison();
