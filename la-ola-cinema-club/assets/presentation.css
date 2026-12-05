@@ -299,3 +299,8 @@ body.cinema-home .site-header .site-nav .nav-group[open]>summary::before{backgro
 }
 body.cinema-home .site-header .brand{flex-direction:row}
 body.cinema-home .home-sky-window{margin:0;padding:0}
+
+/* Cinema127 — waterline alignment at both sizes, with a quieter desktop tagline. */
+body.cinema-home{--home-building-top:calc(var(--cinema-sky-width) * .296875 + 1px)}
+@media(min-width:1001px){body.cinema-home .site-header .brand-lockup small{font-size:11px}}
+@media(max-width:700px){body.cinema-home{--home-building-top:calc(var(--home-scene-width) * .9402777778)}}
