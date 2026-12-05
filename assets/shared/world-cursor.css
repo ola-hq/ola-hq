@@ -43,6 +43,20 @@
     [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)):is(:hover, :active) {
     cursor: var(--ola-cursor-clickable) !important;
   }
+  /* Home deck links use the Cinema charm; a held deck retains native grabbing.
+     Direct-child links inherit that stage cue without overriding image/text cursors. */
+  :root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready] > a[href]):not(:where(
+    [style*="cursor:"], [style*="cursor:"] *, [draggable="true"], [draggable="true"] *,
+    [contenteditable], [contenteditable] *, :disabled, :disabled *,
+    [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)):hover {
+    cursor: var(--ola-cursor-clickable) !important;
+  }
+  :root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:active > a[href]):not(:where(
+    [style*="cursor:"], [style*="cursor:"] *, [draggable="true"], [draggable="true"] *,
+    [contenteditable], [contenteditable] *, :disabled, :disabled *,
+    [aria-disabled="true"], [aria-disabled="true"] *, [inert], [inert] *)) {
+    cursor: inherit !important;
+  }
   /* Missing photographs have no data-photo action; their shared .photo styling
      must not advertise a clickable hand. They stay noninteractive Explorer tiles. */
   :root[data-ola-cursor-family="polaroid"] :where(div.photo:not([data-photo])):not(:where(

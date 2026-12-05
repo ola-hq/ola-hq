@@ -682,7 +682,7 @@ test('all cursor declarations are inside the fine-hover and forced-colors safety
  assert.match(css,/contenteditable="plaintext-only"\]\) \*\s*\{\s*cursor: text !important/);
  assert.match(css,/:where\(:disabled, \[aria-disabled="true"\], \[inert\]\) \{ cursor: auto; \}/);
  assert.match(css,/:where\(:disabled, \[aria-disabled="true"\], \[inert\]\) \* \{ cursor: inherit; \}/);
- assert.equal((css.match(/:disabled \*,/g)||[]).length,2,"clickable and Seeker both exclude disabled ancestors");
+ assert.equal((css.match(/:disabled \*,/g)||[]).length,4,"generic Clickable, Cinema deck hover/held, and Seeker exclude disabled ancestors");
  const authored=fs.readFileSync(path.join(__dirname,"../arsenal-scores.css"),"utf8");
  assert.match(authored,/\.ars-scores-date button:disabled\{[^}]*cursor:not-allowed/);
  assert.doesNotMatch(css,/cursor: auto !important;[^}]*\}\s*\/\* Exclude disabled/);
@@ -714,7 +714,7 @@ test('unavailable Polaroid photographs retain Explorer without changing real con
  assert.equal(unavailable.length,1);assert.ok(unavailable[0][1].trim().startsWith(':root[data-ola-cursor-family="polaroid"] :where(div.photo:not([data-photo])):not(:where('));
  for(const guard of ['[style*="cursor:"] *','[draggable="true"] *','[contenteditable] *','[aria-disabled="true"] *','[inert] *'])assert.ok(unavailable[0][1].includes(guard),guard);
  assert.equal(unavailable[0][2].trim(),'cursor: var(--ola-cursor-explorer);');
- assert.doesNotMatch(css,/cursor:\s*inherit\s*!important/,'no descendant override of authored grab or resize feedback');
+ assert.equal((css.match(/cursor:\s*inherit\s*!important/g)||[]).length,1,'only the bounded Cinema deck A inherits held-stage feedback');
  const portfolio=fs.readFileSync(path.join(__dirname,'../our-polaroid-project/portfolio.js'),'utf8'),portfolioCSS=fs.readFileSync(path.join(__dirname,'../our-polaroid-project/portfolio.css'),'utf8');
  assert.match(portfolio,/<button class="photo" data-photo=/);assert.match(portfolio,/<img loading="lazy" decoding="async"/);assert.match(portfolio,/<span>FRAME /);
  assert.match(portfolio,/<div class="photo"><div class="unavailable">Photograph not available yet/);assert.match(portfolio,/querySelectorAll\('\[data-photo\]'\)/);
@@ -741,4 +741,28 @@ test('Cinema Explorer, Clickable and genuine Seeker share the rotated art click 
  const build=fs.readFileSync(path.join(__dirname,'build-public-site.mjs'),'utf8');
  assert.ok(build.includes("protectedPaths.push('assets/shared/world-cursor.js',...cursorCharmAssets)"));
  assert.ok(build.includes('protectedPaths.push(...legacyCursorCharmAssets)'));
+});
+
+
+test('Cinema Home real deck links use Clickable on hover and inherit native grabbing while held',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
+ const rules=[...css.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+ const deck=rules.filter(r=>r[1].includes('> a[href]'));assert.equal(deck.length,2);
+ const [hover,held]=deck;
+ assert.ok(hover[1].trim().startsWith(':root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready] > a[href]):not(:where('));
+ assert.ok(hover[1].trim().endsWith(')):hover'));assert.equal(hover[2].trim(),'cursor: var(--ola-cursor-clickable) !important;');
+ assert.ok(held[1].trim().startsWith(':root[data-ola-cursor-family="cinema"] :where(.stage-cards[data-deck-ready]:active > a[href]):not(:where('));
+ assert.equal(held[2].trim(),'cursor: inherit !important;');
+ for(const r of deck){
+  for(const guard of ['[style*="cursor:"] *','[draggable="true"] *','[contenteditable] *',':disabled *','[aria-disabled="true"] *','[inert] *'])assert.ok(r[1].includes(guard),guard);
+  assert.doesNotMatch(r[1],/a\[href\]\s+\*|\bimg\b|\bspan\b/,'no descendant blanket override');
+ }
+ assert.ok(css.indexOf(held[0])>css.indexOf(hover[0]),'same-specificity held rule wins while the stage is active');
+ const authored=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/recaps.css'),'utf8');
+ assert.match(authored,/\.stage-cards\[data-deck-ready\]\{cursor:grab\}/);
+ assert.match(authored,/\.stage-cards\[data-deck-ready\]:active\{cursor:grabbing\}/);
+ const deckJS=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/home-deck.js'),'utf8');
+ assert.match(deckJS,/a=document.createElement\('a'\);const img=document.createElement\('img'\)/);
+ assert.match(deckJS,/a.append\(img\)/);assert.match(deckJS,/phone.replaceChildren\(\.\.\.cards\)/);
+ assert.doesNotMatch(deckJS,/style\.cursor|cursor:/,'gesture code does not supply a competing inline cursor');
 });
