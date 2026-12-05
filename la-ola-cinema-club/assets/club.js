@@ -5,7 +5,7 @@ import {initMobileNavigation} from './mobile-navigation.js?v=20261202-105';
 import {initCollectionControls} from './collection-controls.js?v=20261201-104';
 import {readSaved,setSaved,watchSaved} from './favorites-store.js?v=20261201-101';
 import {initReviewHeaders} from './review-header.js?v=20261201-104';
-import {initRatingComparison} from './rating-comparison.js?v=20261201-98';
+import {initRatingComparison,openRatingComparison} from './rating-comparison.js?v=20261204-112';
 import {initHomeDeck} from './home-deck.js?v=20261201-104';
 import {initScreenings} from './screenings.js?v=20261202-106';
 import {matchesFilmSearch} from './film-search.js?v=20261129-77';
@@ -63,7 +63,7 @@ function card(f){
  const summary=el('a','film-summary');summary.href=new URL('films/'+f.slug+'/?details=1#review-details',base);summary.setAttribute('aria-label','Read the full '+f.title+' review');
  const h=el('h3',null,f.title),meta=el('div','film-meta'),score=el('span','score-chip',f.clubScore===null?'Unrated':scoreText(f.clubScore));if(f.clubScore!==null)score.append(el('small',null,' /10'));meta.append(score);
  const pairing=el('div','film-genres');for(const[name,color,role]of [[f.genre||'Archive',f.primaryColor,'Primary'],[f.secondaryGenre,f.secondaryColor,'Secondary']]){if(!name||(role==='Secondary'&&name===f.genre))continue;const chip=genreChip(name,color,role),label=el('span',chip.className);label.style.cssText=chip.style.cssText;label.append(...chip.childNodes);pairing.append(label);}
- summary.append(h,meta,pairing,f.stamp?el('span','stamp-label',f.stamp):el('span','muted',f.cardEdition));const bottom=el('div','card-bottom');bottom.append(saveButton(f));a.append(frame,summary,bottom);return a;
+ summary.append(h,meta,pairing,f.stamp?el('span','stamp-label',f.stamp):el('span','muted',f.cardEdition));const bottom=el('div','card-bottom');if(f.id!=='cinema2025-258'){const compare=el('button','card-compare','Compare');compare.type='button';compare.dataset.compareFilm=f.id;compare.setAttribute('aria-label','Compare '+f.title+' with audience and critic ratings');compare.setAttribute('aria-haspopup','dialog');compare.setAttribute('aria-expanded','false');compare.onclick=()=>openRatingComparison(f,compare);bottom.append(compare);}bottom.append(saveButton(f));a.append(frame,summary,bottom);return a;
 }
 function empty(message){const n=el('div','empty');n.append(el('p',null,message));return n}
 async function load(path){const r=await fetch(new URL(path,base),{cache:'no-cache'});if(!r.ok)throw Error('Could not load collection');return r.json()}

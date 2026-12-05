@@ -10,18 +10,13 @@ const logos={letterboxd:'letterboxd.svg',rtAudience:'rotten-tomatoes.png',rtCrit
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
 const loadCatalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/external-ratings.json?v=20261130-97',base)).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{if(d.schema!==1||!d.films||typeof d.films!=='object')throw Error();return d;}).catch(e=>{catalogPromise=null;throw e;}));
 function sourceLink(label,url){const a=node('a',null,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
-export function initRatingComparison(){
- if(!watching){watching=true;document.addEventListener('club-collection',event=>{collection=event.detail.films;initRatingComparison();refreshActive?.();});}
- const id=document.body.dataset.filmId,ratings=document.querySelector('.film-layout .ratings')||document.querySelector('.ratings');
- // Unity is the Tomorrowland/Insomniac live show, not the unrelated documentary.
- if(!id||id==='cinema2025-258'||!ratings){refreshActive=null;return;}if(document.querySelector('[data-rating-comparison]'))return;
- if(!document.querySelector('[data-rating-comparison-style]')){const css=node('link');css.dataset.ratingComparisonStyle='';css.rel='stylesheet';css.href=new URL('assets/rating-comparison.css?v=20261201-98',base);document.head.append(css);}
- let film=collection?.find(f=>f.id===id)||null,loaded=false,busy=false;const panel=node('details','rating-comparison');panel.dataset.ratingComparison=id;panel.id='rating-comparison';const summary=node('summary','comparison-invitation'),content=node('div','rating-comparison-content');content.setAttribute('aria-live','polite');const emblem=node('img','comparison-invitation-mark');emblem.src=new URL('assets/brand/la-ola-emblem-v2.webp',base);emblem.alt='';emblem.width=56;emblem.height=56;emblem.setAttribute('aria-hidden','true');const invitation=node('span','comparison-invitation-copy');invitation.append(node('span','comparison-invitation-label','The Club & the crowd'),node('strong',null,'See how we compare'),node('span','comparison-invitation-note','Our take. A few other perspectives.'));const indicator=node('span','comparison-invitation-toggle','+');indicator.setAttribute('aria-hidden','true');summary.append(emblem,invitation,indicator);panel.append(summary,content);ratings.after(panel);
- const original=ratings.querySelector('.rating.total dd');if(original){const button=node('button','club-score-compare');button.type='button';button.setAttribute('aria-label','Compare this Club score with audience and critic ratings');button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');while(original.firstChild)button.append(original.firstChild);original.append(button);button.onclick=()=>{panel.open=!panel.open;};panel.addEventListener('toggle',()=>button.setAttribute('aria-expanded',String(panel.open)));}
- refreshActive=()=>{film=collection?.find(f=>f.id===id)||null;if(loaded&&panel.open)render();};
- function render(entry=panel._entry){
+function ensureComparisonStyles(){
+ if(document.querySelector('[data-rating-comparison-style]'))return;
+ const css=node('link');css.dataset.ratingComparisonStyle='';css.rel='stylesheet';css.href=new URL('assets/rating-comparison.css?v=20261204-112',base);document.head.append(css);
+}
+function renderComparison(content,film,entry,fallbackScore='—'){
   content.replaceChildren();content.append(node('h3',null,'One scale. Different perspectives.'),node('p','comparison-intro','Shown out of 10. Tap or click a score to see its original rating and what it measures.'));
-  const own=node('div','comparison-own'),identity=node('div','comparison-club-identity'),logo=node('img','comparison-club-logo');logo.src=new URL('assets/brand/la-ola-horizontal-tan-v97.webp',base);logo.alt='La Ola Cinema Club';logo.width=2172;logo.height=724;identity.append(logo,node('span',null,'Brain + Heart'));const ownValue=node('strong',null,film?String(film.clubScore):original?.textContent.trim()||'—');if(film)ownValue.append(node('small',null,' /10'));own.append(identity,ownValue);content.append(own);
+  const own=node('div','comparison-own'),identity=node('div','comparison-club-identity'),logo=node('img','comparison-club-logo');logo.src=new URL('assets/brand/la-ola-horizontal-tan-v97.webp',base);logo.alt='La Ola Cinema Club';logo.width=2172;logo.height=724;identity.append(logo,node('span',null,'Brain + Heart'));const ownValue=node('strong',null,film?String(film.clubScore):fallbackScore);if(film)ownValue.append(node('small',null,' /10'));own.append(identity,ownValue);content.append(own);
   const available=Object.entries(providers).filter(([key])=>usableRating(key,entry?.ratings?.[key]));if(!available.length)content.append(node('p','comparison-empty','Outside scores are not available for this title yet.'));
   for(const group of['Audience','Critics']){
    const rows=available.filter(([key])=>providers[key].group===group);if(!rows.length)continue;const section=node('section','comparison-source-group');section.append(node('h4',null,group));
@@ -30,12 +25,47 @@ export function initRatingComparison(){
     img.src=new URL('assets/brand/ratings/'+logos[key],base);img.alt=key.startsWith('rt')?'Rotten Tomatoes®':p.name;copy.append(img,label);value.append(node('small',null,' /10'));head.append(copy,value);head.setAttribute('aria-label',p.name+', '+scoreOutOfTen(key,r.value)+' out of 10. Original score and explanation');
     const body=node('div','comparison-source-detail'),native=node('p','comparison-native-score','Original: '+nativeScore(key,r.value));body.append(native,node('p','comparison-explanation',scoreExplanation(key,r.value)));
     const meta=node('p','comparison-source-meta');if(r.countLabel)meta.append(node('span',null,r.countLabel+' · '));else if(Number.isFinite(r.count))meta.append(node('span',null,new Intl.NumberFormat('en-US').format(r.count)+(group==='Critics'?' reviews · ':' ratings · ')));const date=node('time',null,'Checked '+checkedDate(r.checkedAt));date.dateTime=r.checkedAt;meta.append(date);body.append(meta,sourceLink('View on '+p.name+' ↗',r.url));row.append(head,body);
-    row.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();row.open=false;head.focus();}});section.append(row);
+    row.addEventListener('keydown',e=>{if(e.key==='Escape'&&row.open){e.preventDefault();row.open=false;head.focus();}});section.append(row);
    }content.append(section);
   }
   content.append(node('p','comparison-snapshot-note','Saved source snapshots. Open a source for its latest rating.'));
   const how=node('details','comparison-how');how.append(node('summary',null,'About the common scale'),node('p',null,'These numbers share a display scale, not a scoring method. Letterboxd and Metacritic are averages; Rotten Tomatoes measures positive-review percentages. Rescaling does not make them equivalent, so we keep each perspective separate rather than blend an outside average.'));content.append(how);
+}
+
+let comparisonDialog=null;
+export function openRatingComparison(film,opener){
+ // The live Unity event is deliberately not matched to an unrelated film.
+ if(!film?.id||film.id==='cinema2025-258')return;
+ if(comparisonDialog?.open){comparisonDialog.focus();return;}
+ ensureComparisonStyles();
+ const dialog=node('dialog','rating-comparison-dialog');comparisonDialog=dialog;
+ dialog.setAttribute('aria-labelledby','card-rating-comparison-title');
+ const header=node('header','comparison-modal-header'),titles=node('div'),heading=node('h2',null,film.title),close=node('button','comparison-modal-close','Close');
+ heading.id='card-rating-comparison-title';titles.append(node('p','eyebrow','The Club & the crowd'),heading);close.type='button';close.autofocus=true;close.setAttribute('aria-label','Close ratings comparison');header.append(titles,close);
+ const body=node('div','comparison-modal-body'),content=node('div','rating-comparison-content');content.setAttribute('aria-live','polite');body.append(content);dialog.append(header,body);document.body.append(dialog);
+ const previousOverflow=document.documentElement.style.overflow,previousScroll={left:scrollX,top:scrollY};let cleaned=false;
+ const leave=()=>{if(dialog.open)dialog.close();cleanup();};
+ const cleanup=()=>{if(cleaned)return;cleaned=true;document.documentElement.style.overflow=previousOverflow;removeEventListener('pagehide',leave);dialog.remove();if(comparisonDialog===dialog)comparisonDialog=null;opener?.setAttribute('aria-expanded','false');requestAnimationFrame(()=>{if(comparisonDialog)return;scrollTo({...previousScroll,behavior:'instant'});if(opener?.isConnected)opener.focus({preventScroll:true});});};
+ dialog.addEventListener('close',cleanup,{once:true});dialog.addEventListener('cancel',event=>{event.preventDefault();leave();});close.onclick=leave;
+ dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)leave();});
+ addEventListener('pagehide',leave);dialog.showModal();document.documentElement.style.overflow='hidden';opener?.setAttribute('aria-expanded','true');
+ async function show(){
+  content.replaceChildren(node('p',null,'Opening the comparison…'));
+  try{const data=await loadCatalog();if(!dialog.isConnected||!dialog.open)return;renderComparison(content,film,data.films[film.id]);}
+  catch{if(!dialog.isConnected||!dialog.open)return;const retry=node('button','comparison-retry','Try again');retry.type='button';retry.onclick=show;content.replaceChildren(node('p',null,'The comparison could not load right now.'),retry);}
  }
+ show();
+}
+export function initRatingComparison(){
+ if(!watching){watching=true;document.addEventListener('club-collection',event=>{collection=event.detail.films;initRatingComparison();refreshActive?.();});}
+ const id=document.body.dataset.filmId,ratings=document.querySelector('.film-layout .ratings')||document.querySelector('.ratings');
+ // Unity is the Tomorrowland/Insomniac live show, not the unrelated documentary.
+ if(!id||id==='cinema2025-258'||!ratings){refreshActive=null;return;}if(document.querySelector('[data-rating-comparison]'))return;
+ ensureComparisonStyles();
+ let film=collection?.find(f=>f.id===id)||null,loaded=false,busy=false;const panel=node('details','rating-comparison');panel.dataset.ratingComparison=id;panel.id='rating-comparison';const summary=node('summary','comparison-invitation'),content=node('div','rating-comparison-content');content.setAttribute('aria-live','polite');const emblem=node('img','comparison-invitation-mark');emblem.src=new URL('assets/brand/la-ola-emblem-v2.webp',base);emblem.alt='';emblem.width=56;emblem.height=56;emblem.setAttribute('aria-hidden','true');const invitation=node('span','comparison-invitation-copy');invitation.append(node('span','comparison-invitation-label','The Club & the crowd'),node('strong',null,'See how we compare'),node('span','comparison-invitation-note','Our take. A few other perspectives.'));const indicator=node('span','comparison-invitation-toggle','+');indicator.setAttribute('aria-hidden','true');summary.append(emblem,invitation,indicator);panel.append(summary,content);ratings.after(panel);
+ const original=ratings.querySelector('.rating.total dd');if(original){const button=node('button','club-score-compare');button.type='button';button.setAttribute('aria-label','Compare this Club score with audience and critic ratings');button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');while(original.firstChild)button.append(original.firstChild);original.append(button);button.onclick=()=>{panel.open=!panel.open;};panel.addEventListener('toggle',()=>button.setAttribute('aria-expanded',String(panel.open)));}
+ refreshActive=()=>{film=collection?.find(f=>f.id===id)||null;if(loaded&&panel.open)render();};
+ function render(entry=panel._entry){renderComparison(content,film,entry,original?.textContent.trim()||'—');}
  async function show(){if(loaded||busy)return;busy=true;content.replaceChildren(node('p',null,'Opening the comparison…'));try{const data=await loadCatalog();if(!panel.isConnected)return;panel._entry=data.films[id];loaded=true;render();if(location.hash==='#rating-comparison'&&!history.state?.cinemaPosition)document.fonts?.ready.then(()=>requestAnimationFrame(()=>panel.scrollIntoView({block:'start',behavior:'instant'})));}catch{const retry=node('button','comparison-retry','Try again');retry.type='button';retry.onclick=()=>show();content.replaceChildren(node('p',null,'The comparison could not load right now.'),retry);}finally{busy=false;}}
  panel.addEventListener('toggle',()=>{if(panel.open)show();});if(location.hash==='#rating-comparison')panel.open=true;
 }
