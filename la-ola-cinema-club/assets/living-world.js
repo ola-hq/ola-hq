@@ -60,17 +60,3 @@ function entrance({manual=false}={}){
 const replay=document.createElement('button');replay.type='button';replay.className='entrance-replay';replay.textContent='Replay cinema entrance';replay.onclick=()=>entrance({manual:true});(document.querySelector('.site-footer')||document.body).append(replay);
 if(!seen&&!constrained()&&!paused)entrance();
 if(livingBackground){if(!constrained()&&!paused)play();else stop();}else if(world){setMotionLabel(constrained()?'Ocean motion off — reduced motion or data saving':'Play ocean motion');button.disabled=Boolean(constrained());}
-
-// Keep the Home emblem on the actual moon, independently of the wordmark below it.
-if(document.body.classList.contains('cinema-home')){
- const header=document.querySelector('.site-header');
- const alignHomeBrand=()=>{
-  const portrait=innerWidth<=700,w=portrait?Math.max(innerWidth+80,500):Math.max(innerWidth*1.1,1000);
-  const x=portrait?innerWidth*.5+40-w*.067:innerWidth*.5+Math.max(innerWidth*.030078125,27.34375)-w*.02734375;
-  const y=w*(portrait?16/9*.28:9/16*.262),top=header.getBoundingClientRect().top+scrollY;
-  header.style.setProperty('--home-moon-x',(x-header.getBoundingClientRect().left)+'px');
-  header.style.setProperty('--home-moon-y',(y-top)+'px');
-  header.style.setProperty('--home-brand-y',(y-top+Math.min(150,Math.max(100,innerWidth*.14))/2+28)+'px');
- };
- alignHomeBrand();addEventListener('resize',alignHomeBrand);document.fonts?.ready.then(alignHomeBrand);
-}
