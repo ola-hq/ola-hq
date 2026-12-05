@@ -16,7 +16,7 @@ import {initCinemaEvents} from './cinema-events.js?v=20261201-101';
 import {initContactSheet} from './contact-sheet.js?v=20261202-106';
 import {scoreText, matchesDate, applyArtwork, artworkURL} from './collection-data.js?v=20261125-worlds35';
 export {scoreText} from './collection-data.js?v=20261125-worlds35';
-import {initArtViewer} from './art-viewer.js?v=20261201-104';
+import {initArtViewer} from './art-viewer.js?v=20261204-114';
 import {collectionStats,watchedRecords} from './stats-data.js?v=20261125-worlds35';
 const base=new URL('../',import.meta.url);
 const $=(s,r=document)=>r.querySelector(s);
