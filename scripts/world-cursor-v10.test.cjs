@@ -1,0 +1,292 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{createHash}=require('node:crypto');
+const cursor=require('../assets/shared/world-cursor.js');
+const expectedAssets={
+  "trophy.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "54f999d2bc7e671ef1e514a4b25fa80d7b5e0bdebd6c8884c08e1cc97700d18c"
+  },
+  "note.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "f7ebff06511954d8a169a3cb6db0bbf12c96f74a71fb6dd99d5e46159d9de914"
+  },
+  "cinema.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "8f6bcb009c6fbe362f947bc3c3c505e41c609e17b89fa7acc5aca9bf945c93ff"
+  },
+  "note-key.png": {
+    "size": [
+      48,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "a246665073c7694a66a8b75f5c2fa1f1575b6d19a0cb351d08b2d12b110cdd5e"
+  },
+  "hq-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "981b8a30ef6aaf33c620e01b806a6fbba9afc29b729eeae89c57ff4624d8f248"
+  },
+  "key.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "67712de873be16ccbf5c4f5d2901a1950b6ff7122f20281cc62a1f1b87ad7d8b"
+  },
+  "wave-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "1030358a0d08afcf7d37ead97267d244ae452af0ee4740a0b02cddfe9cbd47ef"
+  },
+  "cinema-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "071f738535957df4715fd1096d43bd288ce17f52724aad1177404e68ce73372c"
+  },
+  "note-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "0f88630a85485502c76bf6bb2692c7203cbc8eebfc70e0f05967323187d20a45"
+  },
+  "wave.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "bdcec6788a4f59afffec2fa8d6d14ae35265ad223a54fdc891df33770f955c41"
+  },
+  "polaroid-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "f501f58dad2e6ed68e75080b48cdf69850abb889e07c733b31245d0575a6ec53"
+  },
+  "hq.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "3e5745e764bc53e008c38ba582770da72b42350eab799ac1fe99d14cd15b2165"
+  },
+  "trophy-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "ee70fd4854463250404f3282aedb081b372869a3c88544594408d5334a5a3ca8"
+  },
+  "polaroid.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "030696b0c96d48ab1cf75fddd3ec4ae93804964361a9dcde4a5c2f4e22d52aa9"
+  },
+  "heart.png": {
+    "size": [
+      40,
+      40
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "2de52a6b95499185d7793d189a3d0ea02c848ada1c4fa989426b84a4ca7a51d1"
+  },
+  "heart-active.png": {
+    "size": [
+      40,
+      40
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "f62b5a45ed6006f77169d8a50f7c2cc8284555f4cc3fb4235e7de9358a0fbc27"
+  },
+  "heart-key.png": {
+    "size": [
+      36,
+      42
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "cda7aab77ea017d593772565c925747f6053f82445039af8ee6f6bbe82f1acc5"
+  }
+};
+
+test('every declared native asset is approved exact bytes with a valid matching CSS hotspot',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
+ const actual=[...css.matchAll(/url\("cursor-charms-v10\/([^"]+)"\) (\d+) (\d+), (auto|pointer)/g)];
+ assert.equal(actual.length,17);assert.equal(new Set(actual.map(m=>m[1])).size,17);
+ assert.deepEqual([...cursor.assets].sort(),Object.keys(expectedAssets).map(n=>'assets/shared/cursor-charms-v10/'+n).sort());
+ for(const [,name,x,y]of actual){
+  const expected=expectedAssets[name],data=fs.readFileSync(path.join(__dirname,'../assets/shared/cursor-charms-v10',name));
+  assert.equal(createHash('sha256').update(data).digest('hex'),expected.sha256,name);
+  assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],expected.size);
+  assert.deepEqual([Number(x),Number(y)],expected.hotspot,name);
+  assert.ok(Number(x)<expected.size[0]&&Number(y)<expected.size[1]);
+ }
+});
+
+test('canonical nested and app-world routes select the approved families without query leakage',()=>{
+ const groups={hq:['','index.html','app/index.html','simulation-wave/index.html','more-waves.html','tools.html','private-tools/index.html','orientation.html','publish.html','archive.html','what-wave.html','worlds-beta/index.html'],heart:['la-ola-de-amor/index.html','la-ola-de-amor/scan/guide/magic-mirror/index.html'],polaroid:['our-polaroid-project/events/lib-2026/index.html'],cinema:['la-ola-cinema-club/films/film/index.html','blockbuster-wave/index.html'],music:['wave-26.html','gdb-university/media.html','gdb-wave.html'],football:['fpl-wave.html','fpl-league-hq.html','football-wave.html','arsenal-wave.html','collectibles/index.html'],calm:['willpwr-wave.html','wu-wei-wave.html','offbrand-wave.html','capybara-wave.html']};
+ for(const [family,paths]of Object.entries(groups))for(const p of paths){assert.equal(cursor.familyForPath(p),family,p);assert.equal(cursor.familyForPath('./'+p+'?v=12#room'),family,p)}
+});
+
+function worldFixture(missing=[]){
+ const elements={},attrs={},classes=new Set(),observed=[];let callback,writes=0,disconnects=0;
+ for(const id of ['app','club006','gardenRoomOverlay','hqRoomOverlay','roomShell','mapShell','welcomeShell'])if(!missing.includes(id))elements[id]={hidden:true,dataset:{},closest(){return this.hidden?this:null}};
+ const html={classList:{contains:k=>classes.has(k)},getAttribute:k=>attrs[k],setAttribute(k,v){attrs[k]=v;writes++}};
+ const doc={documentElement:html,body:{},getElementById:id=>elements[id]};
+ class Observer{constructor(fn){callback=fn}observe(target,options){observed.push({target,options})}disconnect(){disconnects++}}
+ const mounted=cursor.mount(doc,'worlds-beta/index.html',Observer);
+ return {elements,classes,attrs,mounted,paint:()=>callback([{type:'attributes',target:elements.app}]),insert:()=>callback([{type:'childList',target:doc.body}]),writes:()=>writes,disconnected:()=>disconnects,observed,html,doc};
+}
+
+test('actual DOM observer respects Club, garden, active room and Village precedence including stale state',()=>{
+ const f=worldFixture(),e=f.elements;
+ e.app.dataset.world='calm';e.mapShell.hidden=false;f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'hq');
+ e.mapShell.hidden=true;e.roomShell.hidden=false;f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'calm');
+ e.app.dataset.world='sub';f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'hq');
+ e.app.dataset.world='work';f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'hq');
+ e.gardenRoomOverlay.hidden=false;f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'calm');
+ e.club006.hidden=false;f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'music');
+ e.club006.hidden=true;f.classes.add('club-active');f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'music');
+ f.classes.delete('club-active');e.gardenRoomOverlay.hidden=true;e.hqRoomOverlay.hidden=false;f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'hq');
+ e.hqRoomOverlay.hidden=true;e.roomShell.hidden=true;e.welcomeShell.hidden=false;e.app.dataset.world='calm';f.paint();assert.equal(f.attrs['data-ola-cursor-family'],'hq');
+ const before=f.writes();f.paint();assert.equal(f.writes(),before,'no self-triggering mutation writes');
+ const htmlWatch=f.observed.find(r=>r.target===f.html),appWatch=f.observed.find(r=>r.target===e.app),bodyWatch=f.observed.find(r=>r.target===f.doc.body);
+ assert.deepEqual(htmlWatch.options,{attributes:true,attributeFilter:['class']});
+ assert.deepEqual(appWatch.options.attributeFilter,['hidden','class','aria-hidden','data-world']);
+ assert.deepEqual(bodyWatch.options,{childList:true,subtree:true});assert.ok(f.observed.every(r=>!r.options.attributes||!r.options.subtree));
+ const inserted=f.writes();f.insert();assert.equal(f.writes(),inserted,'ordinary added control nodes do not reroute');
+ f.mounted.destroy();assert.equal(f.disconnected(),1);
+});
+
+test('late-inserted Club and garden roots acquire only their own visibility observers',()=>{
+ const f=worldFixture(['club006','gardenRoomOverlay']);
+ f.elements.club006={hidden:false,dataset:{},closest(){return this.hidden?this:null}};f.insert();assert.equal(f.attrs['data-ola-cursor-family'],'music');
+ f.elements.club006.hidden=true;f.elements.gardenRoomOverlay={hidden:false,dataset:{room:'treehouse'},closest(){return this.hidden?this:null}};f.insert();assert.equal(f.attrs['data-ola-cursor-family'],'calm');
+ for(const id of ['club006','gardenRoomOverlay'])assert.equal(f.observed.filter(r=>r.target===f.elements[id]).length,1);
+ f.insert();assert.equal(f.observed.filter(r=>r.target===f.elements.club006).length,1);
+});
+
+test('family bootstrap touches only document metadata and installs no pointer or control behavior',()=>{
+ const file=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.js'),'utf8'),attrs={};
+ const deny=()=>{throw Error('Cursor selection must not own input, storage, network or animation')};
+ const win={location:{href:'https://ola-hq.github.io/ola-hq/our-polaroid-project/events/lib-2026/index.html'},document:{currentScript:{src:'https://ola-hq.github.io/ola-hq/assets/shared/world-cursor.js?v=123'},documentElement:{getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v},addEventListener:deny,createElement:deny},requestAnimationFrame:deny,setInterval:deny,fetch:deny,localStorage:new Proxy({},{get:deny})};
+ vm.runInNewContext(file,{window:win,URL});assert.equal(attrs['data-ola-cursor-family'],'polaroid');
+ assert.deepEqual(Object.keys(attrs),['data-ola-cursor-family']);
+});
+
+test('all cursor declarations are inside the fine-hover and forced-colors safety gate',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8').replace(/\/\*[\s\S]*?\*\//g,'');
+ const gate=css.match(/@media\s*\(hover: hover\) and \(pointer: fine\) and \(forced-colors: none\)\s*\{/);assert.ok(gate);
+ let depth=1,i=gate.index+gate[0].length;for(;i<css.length&&depth;i++){if(css[i]==='{')depth++;if(css[i]==='}')depth--}
+ assert.equal(depth,0);assert.equal(css.slice(i).trim(),'','no cursor override outside the safety gate');
+ assert.doesNotMatch(css,/animation\s*:|transition\s*:/);
+ assert.match(css,/:is\(input, textarea, select, audio, video, iframe, object, embed\) \*\s*\{\s*cursor: auto !important/);
+ assert.match(css,/contenteditable="plaintext-only"\]\) \*\s*\{\s*cursor: text !important/);
+ assert.match(css,/:where\(:disabled, \[aria-disabled="true"\], \[inert\]\) \{ cursor: auto; \}/);
+ assert.match(css,/:where\(:disabled, \[aria-disabled="true"\], \[inert\]\) \* \{ cursor: inherit; \}/);
+ assert.equal((css.match(/:disabled \*,/g)||[]).length,2,"clickable and Seeker both exclude disabled ancestors");
+ const authored=fs.readFileSync(path.join(__dirname,"../arsenal-scores.css"),"utf8");
+ assert.match(authored,/\.ars-scores-date button:disabled\{[^}]*cursor:not-allowed/);
+ assert.doesNotMatch(css,/cursor: auto !important;[^}]*\}\s*\/\* Exclude disabled/);
+ assert.match(css,/:where\(\[draggable="true"\]\) \{ cursor: auto; \}/);
+ assert.match(css,/\.has-3d-globe,[\s\S]*\.cabin-view,[\s\S]*\.stage-cards\[data-deck-ready\]/);
+ assert.ok(css.includes('.stage-cards[data-deck-ready] *, [style*="cursor:"]'));
+ assert.match(css,/:where\(html\) \{ cursor: var\(--ola-cursor-explorer\); \}/);
+ assert.doesNotMatch(css,/:where\(html, body\)|:where\(body\)|body\s*\*/,'authored html cursors and child span resize/grab cursors must continue to inherit normally');
+ // Seeker is restricted to three genuine, keyboard/touch-operable cabin buttons.
+ const passage=fs.readFileSync(path.join(__dirname,'../labs/lore-preview/passage.html'),'utf8');
+ for(const id of ['chair','bar','window']){assert.match(passage,new RegExp('<button[^>]*data-secret="'+id+'"'));assert.ok(css.includes('button.scene-region[data-secret="'+id+'"]'))}
+ assert.doesNotMatch(css,/\[data-secret\](?!\s*=)/);
+});
+
+test('projection opts in only the My Tools shell and preserves body/private embed and admin exclusions',async()=>{
+ const {withWorldCursor}=await import('./shared-world-style.mjs');
+ const body='<body><iframe id="private-frame" hidden></iframe><script>const existing="access unchanged";</script></body>';
+ const source='<html lang="en"><head><title>Private tools</title></head>'+body+'</html>';
+ const result=withWorldCursor(source,'private-tools/index.html','abcdef0123456789');
+ assert.ok(result.includes('data-ola-cursor-family="hq"'));assert.ok(result.includes('../assets/shared/world-cursor.js?v=abcdef012345'));assert.ok(result.includes(body));
+ assert.equal(withWorldCursor(result,'private-tools/index.html','another'),result);
+ assert.equal(withWorldCursor(source,'private-tools/admin.html','123'),source);assert.equal(withWorldCursor(source,'analytics/index.html','123'),source);
+});

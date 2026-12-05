@@ -23,9 +23,9 @@
  if(!root.document)return;
  const doc=root.document,anchor=doc.querySelector('.portal-globe-door,#hero-world-jump'),stage=anchor?.closest('.globe-stage');if(!stage)return;
  let memory=clean(null);
- const motion=root.matchMedia('(prefers-reduced-motion: reduce)'),ledger=create(read()),seen=new Set(unlocked(ledger.snapshot()).map(r=>r.id));
+ const motion=root.matchMedia('(prefers-reduced-motion: reduce)'),pointer=root.matchMedia('(pointer: coarse)'),ledger=create(read()),seen=new Set(unlocked(ledger.snapshot()).map(r=>r.id));
  const moments=root.OLAJourney?.create(stage,{reduced:()=>motion.matches});
- let pending={radians:0,seconds:0},saved=ledger.snapshot(),saveTimer=0,paintTimer=0,noticeTimer=0,raf=0,lastFrame=0,visible=true,energy=0,lastTravel=0,nextMeteor=0,meteor=null,fieldTurn=0,passageOpen=false,lastSkyFrame=0,skyTime=0,novaOpen=false,eventQueue=[];
+ let pending={radians:0,seconds:0},saved=ledger.snapshot(),saveTimer=0,paintTimer=0,noticeTimer=0,raf=0,lastFrame=0,visible=true,energy=0,lastTravel=0,nextMeteor=0,meteor=null,passageOpen=false,lastSkyFrame=0,skyTime=0,novaOpen=false,eventQueue=[];
  const courier=Sky.createCourier(),space=Sky.createSpinScene(),residentLanding=Math.random();let courierEncounter=-1,courierArrival=0;
  function read(){try{const raw=root.localStorage.getItem(KEY);if(raw!==null)memory=clean(JSON.parse(raw))}catch{}return {...memory}}
  function flush(){clearTimeout(saveTimer);saveTimer=0;if(!pending.radians&&!pending.seconds)return;const latest=read();const merged={radians:Math.min(1e10,latest.radians+pending.radians),seconds:Math.min(1e9,latest.seconds+pending.seconds)};try{root.localStorage.setItem(KEY,JSON.stringify(merged))}catch{}memory=merged;pending={radians:0,seconds:0};saved=merged;ledger.replace(merged)}
@@ -63,12 +63,12 @@
   if(motion.matches)draw(root.performance.now());playNextEvent();
  }
  // Deliberate rotation only: reset, idle time, hidden time and merely opening the log earn nothing.
- function travel(a,b,ms){if(doc.hidden||!visible||passageOpen||novaOpen||stage.closest('[hidden]'))return;const before=ledger.snapshot(),angle=ledger.add(a,b,ms);if(!angle)return;const s=ledger.snapshot();pending.radians+=s.radians-before.radians;pending.seconds+=s.seconds-before.seconds;lastTravel=root.performance.now();revealLog();energy=Math.min(1,energy+angle*1.8);fieldTurn+=angle;space.travel(angle,b[1]-a[1],b[0]-a[0]);if(!saveTimer)saveTimer=setTimeout(flush,3000);if(!paintTimer)paintTimer=setTimeout(paint,200);start()}
+ function travel(a,b,ms){if(doc.hidden||!visible||passageOpen||novaOpen||stage.closest('[hidden]'))return;const before=ledger.snapshot(),angle=ledger.add(a,b,ms);if(!angle)return;const s=ledger.snapshot();pending.radians+=s.radians-before.radians;pending.seconds+=s.seconds-before.seconds;lastTravel=root.performance.now();revealLog();energy=Math.min(1,energy+angle*1.8);space.travel(angle,b[1]-a[1],b[0]-a[0]);if(!saveTimer)saveTimer=setTimeout(flush,3000);if(!paintTimer)paintTimer=setTimeout(paint,200);start()}
  root.OLACosmos=Object.freeze({travel,save:flush,boost:()=>progress(ledger.snapshot()).boost,scene:()=>motion.matches?{energy:0,phase:0,x:0,y:0}:space.snapshot()});
  let w=0,h=0,stars=[];
  function resize(){const r=stage.getBoundingClientRect();w=r.width;h=r.height;const d=Math.min(root.devicePixelRatio||1,1.5);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx?.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(240,Math.round(w*h/4500))},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.1,p:Math.random()*TAU}));if(ctx)draw(root.performance.now())}
  function draw(now){if(!ctx||!w||!h)return;ctx.clearRect(0,0,w,h);const dt=lastSkyFrame?Math.max(0,Math.min(250,now-lastSkyFrame)):0;lastSkyFrame=now;const scene=space.step(dt,motion.matches),liveEnergy=scene.energy,cx=w/2,cy=h/2;skyTime+=dt*liveEnergy;stage.style.setProperty('--cosmic-energy',liveEnergy.toFixed(3));stage.style.setProperty('--cosmic-breath',(liveEnergy*(.5+.5*Math.sin(skyTime/1600))).toFixed(3));
-  const orbitalReady=orbital?.render({width:w,height:h,phase:scene.phase,energy:liveEnergy,reduced:motion.matches,interactionPhase:fieldTurn*.25});
+  const orbitalReady=orbital?.render({width:w,height:h,phase:scene.phase*Sky.orbitalTempo(pointer.matches),energy:liveEnergy,reduced:motion.matches,interactionPhase:space.interactionPhase*Sky.orbitalTempo(pointer.matches)});
   if(!orbitalReady&&!motion.matches){ctx.save();ctx.globalCompositeOperation='screen';for(let lane=0;lane<3;lane++){const a=skyTime/13000+lane*2.1,r=Math.min(w*.38,280)+lane*24;ctx.strokeStyle=['#74e8dc','#dcc08c','#8eb8d4'][lane];ctx.globalAlpha=.012+liveEnergy*.24;ctx.lineWidth=1+liveEnergy*2;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(cx+Math.sin(a)*15,cy,r,r*.35,a*.2,0,Math.PI*1.7);ctx.stroke()}ctx.restore()}
   for(const s of stars){ctx.fillStyle='rgba(207,229,246,'+(motion.matches?.45:.38+Math.sin(skyTime/3200+s.p)*.09+liveEnergy*.12)+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill()}
   root.OLAJourney?.sky(ctx,{width:w,height:h,level:Number(stage.dataset.skyCount||0),now:skyTime,reduced:motion.matches,energy:liveEnergy});
