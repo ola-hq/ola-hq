@@ -2,7 +2,7 @@
   "schema": "ola-public-catalog-policy-v1",
   "publication_scope": "Owner requested the collection public and financial details private on2026-11-29.",
   "record_count": 1782,
-  "catalog_sha256": "9efa4bd9ce25eac51ae67ca09ed82b04ed46f426c1d8f221ae997e98f47a8dfd",
+  "catalog_sha256": "9a4900db77dd8d4def7c254787ac60b409f619dca9a49b74fed153a7441ecbfb",
   "item_fields": [
     "athlete_portrait",
     "attribute_states",
@@ -68,9 +68,9 @@
   "images": "Existing rights-checked athlete portraits remain separate. Owner-authorized card-design reference display: outside copies, not owned-copy, finish, serial or condition certification. Third-party reuse license is not established; no license claim is made for these card references.",
   "athlete_portrait_assets": 124,
   "card_image_publication": {
-    "batch": "2026-12-04-016",
-    "record_count": 784,
-    "unique_assets": 681,
+    "batch": "2026-12-04-017",
+    "record_count": 790,
+    "unique_assets": 687,
     "source_type": "reviewed_references",
     "third_party_license": "not_established",
     "display_authorization": "Owner requested existing recovered images published in100-record batches on2026-12-01.",
@@ -4265,9 +4265,39 @@
         "url": "assets/cards/10f6d018ef1e862be3b9e740e6952cf62a275e819c6ae4aa32315b75154a6fc7.webp",
         "sha256": "10f6d018ef1e862be3b9e740e6952cf62a275e819c6ae4aa32315b75154a6fc7",
         "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-8319CB4A9EB47BC9",
+        "url": "assets/cards/f82816539491729a0d843a67bfe1e684dcbe41fac99efbd3796d425d4a1230fe.jpg",
+        "sha256": "f82816539491729a0d843a67bfe1e684dcbe41fac99efbd3796d425d4a1230fe"
+      },
+      {
+        "public_id": "COL-B52E64E244A6E52C",
+        "url": "assets/cards/777a204a782873c161a61cb9f28201514a0cc64a275b10800a7940bf66c4e091.jpg",
+        "sha256": "777a204a782873c161a61cb9f28201514a0cc64a275b10800a7940bf66c4e091"
+      },
+      {
+        "public_id": "COL-088BCA898FD54193",
+        "url": "assets/cards/c5596f4c0b8aedaa7fd46702de875bf32c42976c7f9a742b78bf8e334afcbd6e.jpg",
+        "sha256": "c5596f4c0b8aedaa7fd46702de875bf32c42976c7f9a742b78bf8e334afcbd6e"
+      },
+      {
+        "public_id": "COL-CF61A2D2C727E6A2",
+        "url": "assets/cards/4bc9e79498f9bb2bc1cd800c3c4264c710bd32a86815ab94107771efce2cf99b.jpg",
+        "sha256": "4bc9e79498f9bb2bc1cd800c3c4264c710bd32a86815ab94107771efce2cf99b"
+      },
+      {
+        "public_id": "COL-06385D04A24A0494",
+        "url": "assets/cards/dab6de2cc3cd802e28064a2c4db7bf05f2583984835a602b49099e94a938e865.jpg",
+        "sha256": "dab6de2cc3cd802e28064a2c4db7bf05f2583984835a602b49099e94a938e865"
+      },
+      {
+        "public_id": "COL-EB21C0AD2EBCC928",
+        "url": "assets/cards/81f9e4b360fcb8d9d3f4ef04e196da83850170a9d49ff37fe5f2be9b19f8bc35.jpg",
+        "sha256": "81f9e4b360fcb8d9d3f4ef04e196da83850170a9d49ff37fe5f2be9b19f8bc35"
       }
     ],
-    "previous_published_image_records": 778,
+    "previous_published_image_records": 784,
     "latest_batch_size": 6,
     "source_types": [
       "design_reference",
