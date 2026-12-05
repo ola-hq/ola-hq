@@ -166,6 +166,9 @@ export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map
    range=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN,Range:'bytes=0-1'},signal:AbortSignal.timeout(30000)});
    if(range.status!==206||range.url&&range.url!==url||!['*',MEDIA_REQUEST_ORIGIN].includes(range.headers.get('access-control-allow-origin'))||range.headers.get('content-range')!==`bytes 0-1/${row.bytes}`||!Buffer.from(await range.arrayBuffer()).equals(first))throw Error('Remote media Range: '+row.path);
   }
+  }catch(error){
+   // Stop assignment at the observed failure, before an asynchronous body cancellation can finish.
+   if(!failed){failed=true;failure=error;}throw error;
   }finally{
    // Release responses rejected before their body was consumed (including bad Range headers).
    await Promise.all([response,range].map(async result=>{try{await result?.body?.cancel?.();}catch{}}));

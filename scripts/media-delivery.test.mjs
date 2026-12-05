@@ -158,6 +158,18 @@ test('first verification failure stops new assignments and waits for all active 
  await verifierUntil(()=>requests===4&&cancelledBadBody);await verifierTick();assert.equal(requests,4);assert.equal(active,3);assert.equal(settled,false,'already-active bodies remain awaited after the first header failure');
  for(const current of held)current.release();const error=await observed;assert.match(error.message,/Remote media MIME\/CORS/);assert.equal(requests,4);assert.equal(active,0);assert.equal(settled,true);
 });
+test('known verification failure stops assignment while its body cancellation is still pending',async()=>{
+ const entries=Array.from({length:10},(_,i)=>row('cancel-pending-'+i+'.jpg'));let requests=0,cancelStarted=false,cancelFinished=false,settled=false,finishCancel;
+ const cancellation=new Promise(resolve=>{finishCancel=()=>{cancelFinished=true;resolve();};});
+ const pending=verifyRemoteBindings(entries,{fetcher:async(url,options)=>{
+  const first=requests++===0;const result=response('abc',{'content-type':first?'image/png':'image/jpeg','access-control-allow-origin':options.headers.Origin},url);
+  if(first)result.body={async cancel(){cancelStarted=true;await cancellation;}};
+  return result;
+ }});const observed=pending.then(()=>{settled=true;return null;},error=>{settled=true;return error;});
+ await verifierUntil(()=>cancelStarted);for(let i=0;i<5;i++)await verifierTick();
+ assert.equal(requests,4,'the three good initial rows cannot assign more work while known-failed cleanup is pending');assert.equal(cancelFinished,false);assert.equal(settled,false);
+ finishCancel();const error=await observed;assert.match(error.message,/Remote media MIME\/CORS/);assert.equal(requests,4);assert.equal(cancelFinished,true);assert.equal(settled,true);
+});
 test('build verifier checks remote body SHA, MIME, CORS, redirects and attachment filenames without network',async()=>{
  const entry=row('photo.jpg'),requests=[];
  await verifyRemoteBindings([entry],{fetcher:async(url,options)=>{requests.push({url,options});return response('abc',{},url);}});assert.equal(requests[0].url,MEDIA_ORIGIN+'photo.jpg');assert.equal(requests[0].options.credentials,'omit');assert.equal(requests[0].options.redirect,'error');
