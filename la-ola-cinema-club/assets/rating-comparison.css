@@ -18,3 +18,26 @@
 @media(hover:hover){.rating-comparison>summary.comparison-invitation:hover{border-color:#d9b96b99;background:linear-gradient(115deg,#29455c8c,#172d405c)}}
 @media(max-width:420px){.rating-comparison>summary.comparison-invitation{gap:11px;padding:16px 12px}.comparison-invitation-mark{width:42px;height:42px}.comparison-invitation-copy>strong{font-size:1.35rem}.comparison-invitation-note{font-size:12px}.comparison-invitation-toggle{width:24px;height:24px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.comparison-invitation-toggle{transition:none}}
+
+/* Cinema115 — a compact score salon, with an honest common-scale chart. */
+.rating-comparison-dialog .rating-comparison-content{max-width:none}
+.comparison-own{padding:18px 22px;margin:22px 0 12px;border:1px solid #e9bf6d66;border-radius:16px;background:linear-gradient(115deg,#e9bf6d16,#13394c33)}
+.comparison-source-group{margin-top:18px;padding:16px 20px;border:1px solid #ffffff1c;border-radius:16px;background:#07152455}
+.comparison-source-row>summary{min-height:72px;padding:14px 0}
+.comparison-provider-logo{max-width:100%;height:28px}
+.comparison-chart{margin-top:24px;padding:22px;border:1px solid #d1af6b44;border-radius:16px;background:linear-gradient(140deg,#203a4b66,#071524aa)}
+.comparison-chart h4{font:1.7rem/1.2 Club,Georgia,serif;margin:4px 0 18px;color:var(--cream)}
+.comparison-chart .eyebrow{font-size:11px;margin:0;color:var(--gold)}
+.comparison-chart-sort{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.comparison-chart-sort select{max-width:180px;min-width:0;min-height:44px;padding:7px 10px;border:1px solid #e9bf6d66;border-radius:8px;background:#0b1a2d;color:var(--cream);font:inherit}
+.comparison-bars{list-style:none;margin:22px 0;padding:0;display:grid;gap:20px}
+.comparison-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.comparison-bar-label{display:grid;line-height:1.4;gap:3px;font-size:14px}
+.comparison-bar-label small{font-size:11px;color:var(--muted)}
+.comparison-bar-value{font:1.4rem Club,Georgia,serif;white-space:nowrap}
+.comparison-bar-track{grid-column:1/-1;height:10px;border-radius:3px;background:#ffffff15;overflow:hidden}
+.comparison-bar-track span{display:block;height:100%;background:#80aabb;border-radius:3px}
+.comparison-bar[data-source=club] .comparison-bar-track span{background:linear-gradient(90deg,#b68a3d,#f4d994)}
+.comparison-bar[data-source=club] .comparison-bar-value{color:var(--gold)}
+.comparison-chart-caution{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+@media(max-width:420px){.comparison-own{padding:16px 12px;gap:10px}.comparison-own .comparison-club-logo{width:140px}.comparison-own strong{font-size:1.9rem}.comparison-source-group{padding:14px 12px}.comparison-chart{padding:18px 12px}.comparison-chart-sort{align-items:flex-start;flex-direction:column}}

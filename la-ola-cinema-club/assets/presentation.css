@@ -180,3 +180,47 @@ body.cinema-home .hero-world::before { display: none; }
 #our-taste .taste-reading .taste-picks li{font:1rem/1.45 system-ui,sans-serif;border:0;padding:7px 0}
 @media(max-width:700px){.film-card:has(>.film-summary){padding:8px;border-radius:12px}.film-card>.film-summary{gap:10px 5px;margin:13px 1px}.film-card>.film-summary>h3{font-size:1.1rem}.film-summary .score-chip{font-size:1.4rem}.film-card.perfect-score .film-summary .score-chip{font-size:1.54rem}.film-summary .score-chip small{font-size:.6rem}.film-card>.film-summary .genre-chip{font-size:.7rem}.film-card>.card-bottom>.card-compare,.film-card>.card-bottom>.save-button{font-size:.72rem;padding-inline:3px}.film-card:has(>.film-summary)>.view-card-button{font-size:.78rem}.film-card:has(>.film-summary)>.card-bottom{gap:5px}#our-taste .taste-card-toggle::after{width:36px;height:36px} }
 @media(prefers-reduced-motion:reduce){.film-card.perfect-score .film-summary .score-chip::after{animation:none;opacity:.7;transform:none}}
+
+/* Cinema115 — three ways into a movie night, with clear routes through the Club. */
+.cinema-entry-links{display:flex;align-items:center;gap:8px;padding:14px max(20px,calc((100vw - 1260px)/2)) 0;position:relative;z-index:31}
+.cinema-entry-links .hq-return,.cinema-home-return{margin:0;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#102033a6;font:600 .82rem/1.4 system-ui;text-decoration:none;color:var(--cream)}
+.cinema-home-return{border-color:#e9bf6d66}.cinema-entry-links a:hover{border-color:var(--gold)}
+a.genre-strip{display:flex;cursor:pointer;min-height:16px;transition:filter .2s}
+a.genre-strip:hover{filter:brightness(1.25)}a.genre-strip:focus-visible{outline:3px solid var(--cream);outline-offset:6px}
+.movie-night-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 10px}
+.night-choice{display:flex;flex-direction:column;gap:12px;min-width:0;padding:26px 22px;border:1px solid #d7b66c66;border-radius:18px;text-decoration:none;background:linear-gradient(145deg,#39405880,#071526d9),url('surfaces/journal-foil-v106.webp') center/cover;box-shadow:inset 0 1px #fff1;transition:transform .2s,border-color .2s}
+.night-choice--wheel{background:linear-gradient(145deg,#0c555b99,#071526dd),url('surfaces/latest-glass-v106.webp') center/cover;border-color:#65aaa677}
+.night-choice--journey{background:linear-gradient(145deg,#62375899,#071526d9),url('surfaces/journal-foil-v106.webp') right/cover;border-color:#c37aa077}
+.night-choice strong{font:clamp(1.35rem,2.6vw,2rem)/1.1 Club,Georgia,serif;color:var(--cream)}
+.night-choice>span:not(.night-symbol){font-size:.88rem;line-height:1.6;color:var(--muted)}
+.night-choice .night-symbol{font-size:2.2rem;line-height:1;color:var(--gold)}.night-choice small{margin-top:auto;padding-top:12px;color:var(--gold);font-weight:600}
+.night-choice:hover{transform:translateY(-3px);border-color:var(--cream)}
+.movie-night-intro{font:1.5rem Club,Georgia,serif;color:var(--cream)}
+.latest-actions{justify-content:flex-start;gap:10px}
+.latest-actions .button,.latest-actions [data-contact-open]{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 16px;border-radius:10px;background:#0c2031b8;border-color:#bac4d044;font-size:.9rem;flex:0 1 auto}
+.latest-actions .button:first-child{border-color:#e9bf6d77}.latest-actions a span[aria-hidden]{color:var(--gold);font-size:1.3em}
+.welcome-seats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.welcome-seats span{padding:8px 14px;border-left:2px solid var(--gold);background:#07152666;font-size:.85rem;color:var(--cream)}
+.cinema-home .hero-world .hero-copy{padding:clamp(20px,3.5vw,48px);border:1px solid #e9bf6d33;border-radius:22px;background:linear-gradient(135deg,#071526c9,#152b3e88);align-self:center}
+.cinema-home .hero-world .lead{font-size:clamp(1rem,1.6vw,1.18rem);line-height:1.8}
+.cinema-home .hero-world{min-height:0;padding-block:24px 40px}
+.cinema-home .hero-world .hero-note{font-size:.85rem;border-top:1px solid #e9bf6d33;padding-top:18px}
+/* Let the brand sit within the moon's upper field instead of leaving a moon-only gap. */
+body.cinema-home{--cinema-sky-width:max(110vw,1000px);--cinema-moon-offset:max(3.0078125vw,27.34375px)}
+body.cinema-home .home-sky-window{height:clamp(70px,10vw,150px)}
+body.cinema-home .site-header{padding-block:24px;min-height:156px}
+.cinema-entrance{pointer-events:auto;animation:none!important}
+.cinema-entrance[data-ready=true]{animation:entrance-reveal 3.2s both!important}
+.cinema-entrance .entrance-lockup{top:58%;gap:22px;max-width:90vw}
+.cinema-entrance .entrance-emblem{width:clamp(150px,24vmin,280px);height:auto;max-height:35dvh;object-fit:contain}
+.cinema-entrance .entrance-logo{width:min(520px,78vw)}
+.cinema-entrance .entrance-play,.cinema-entrance .entrance-status{z-index:4}
+@media(max-width:1000px) and (min-width:701px){body.cinema-home .site-header{flex-direction:column;justify-content:center;gap:12px}body.cinema-home .brand{justify-content:center}body.cinema-home .site-nav{justify-content:center}}
+@media(max-width:700px){.movie-night-choices{grid-template-columns:1fr;gap:12px}.night-choice{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px 14px;padding:20px}.night-choice .night-symbol{grid-column:1;grid-row:1/4;align-self:center}.night-choice>strong,.night-choice>span:not(.night-symbol),.night-choice small{grid-column:2}.night-choice small{padding-top:6px}.latest-actions .button,.latest-actions [data-contact-open]{flex:1 1 calc(50% - 10px);font-size:.8rem;padding:10px}.cinema-entry-links{padding-top:12px}.cinema-home .site-header .brand{flex-direction:column;gap:12px}.cinema-home .site-header .brand-emblem{width:100px;height:100px}.cinema-home .brand-lockup{text-align:center}.cinema-home .site-header{min-height:0}body.cinema-home .home-sky-window{height:70px}body.cinema-home::before{background-position:center,calc(50% + 40px) top;background-size:auto,max(calc(100vw + 80px),500px) auto}.cinema-home .hero-world .hero-copy{padding:24px 20px}.welcome-seats{gap:8px}.welcome-seats span{font-size:.78rem}.cinema-entrance .entrance-lockup{top:56%;gap:16px}}
+@media(prefers-reduced-motion:reduce){.night-choice,a.genre-strip{transition:none}.night-choice:hover{transform:none}.cinema-entrance[data-ready=true],.cinema-entrance .entrance-lockup{animation:none!important}}
+.cinema-entrance[data-manual=true]{display:grid}
+@media(max-width:360px){.cinema-home .brand-lockup{width:240px}.cinema-home .wordmark-window{height:52px}.cinema-home .brand .brand-wordmark{top:-14px}}
+@media(max-width:700px){.cinema-home .site-header .brand{align-items:center}.cinema-home .site-header .brand-emblem{align-self:center}}
+/* Color and stamp explanations remain a guide, with choices visible before the examples. */
+.genre-panel{scroll-margin-top:24px}.genre-toggles{display:flex;flex-wrap:wrap;gap:8px}.genre-panel .genre-picks{gap:18px}
+#genres>h2,#stamps>h2{max-width:720px}#genres>p,#stamps>p{max-width:760px}
+.guide-wayfinding{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 28px}.guide-wayfinding a{padding:10px 14px;min-height:44px;background:#14304499;border:1px solid #bac4d044;border-radius:10px;text-decoration:none;font-size:.9rem}.guide-wayfinding a:hover{border-color:var(--gold)}

@@ -37,7 +37,7 @@ if(navigator.getBattery)navigator.getBattery().then(b=>{if(!b.charging&&b.level<
 let seen=false;try{seen=sessionStorage.getItem('ola-cinema-entered')==='yes'}catch{seen=true;}
 function entrance({manual=false}={}){
  if(document.querySelector('.cinema-entrance'))return;
- const intro=document.createElement('div');intro.className='cinema-entrance';intro.dataset.manual=String(manual);
+ const intro=document.createElement('div');intro.className='cinema-entrance';intro.dataset.manual=String(manual);intro.setAttribute('role','dialog');intro.setAttribute('aria-modal','true');intro.setAttribute('aria-label','Cinema entrance');const previousFocus=document.activeElement,previousOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
  const scene=document.createElement('video');
  // Set inline/muted attributes before attaching a source: WebKit evaluates these at play().
  scene.muted=true;scene.defaultMuted=true;scene.playsInline=true;scene.autoplay=true;
@@ -48,13 +48,13 @@ function entrance({manual=false}={}){
  const retry=document.createElement('button');retry.type='button';retry.className='entrance-play';retry.textContent='Play entrance';retry.hidden=true;
  const status=document.createElement('p');status.className='entrance-status';status.setAttribute('role','status');status.textContent='Opening the Club…';
  const emblem=document.createElement('img');emblem.src=new URL('assets/brand/la-ola-emblem-v2.webp',base);emblem.alt='';emblem.className='entrance-emblem';const lockup=document.createElement('div');lockup.className='entrance-lockup';lockup.append(emblem,logo);intro.append(scene,lockup,status,retry,skip);document.body.append(intro);
- const portrait=innerWidth<=700;const frame=()=>{const ratio=portrait?9/16:16/9,w=Math.max(innerWidth*1.06,innerHeight*ratio*1.06),h=w/ratio;Object.assign(scene.style,{width:w+'px',height:h+'px',left:(innerWidth*.5-w*(portrait?.433:.476))+'px',top:(innerHeight*.27-h*(portrait?.28:.262))+'px'});};frame();addEventListener('resize',frame);let done=false,timer;
- const finish=()=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(fallback);scene.pause();removeEventListener('resize',frame);intro.remove();document.removeEventListener('keydown',escape);if(manual)replay.focus({preventScroll:true});};
- const escape=e=>{if(e.key==='Escape'){e.preventDefault();finish();}};document.addEventListener('keydown',escape);
- const blocked=()=>{if(done||timer)return;clearTimeout(fallback);intro.dataset.blocked='true';status.textContent=scene.error?'The entrance video could not load. You can retry or enter the Club.':'Tap to play the entrance.';retry.hidden=false;skip.textContent='Enter the Club';};
- const fallback=setTimeout(blocked,5000);
+ const frame=()=>{const portrait=innerWidth<=700,ratio=portrait?9/16:16/9,w=Math.max(innerWidth*1.06,innerHeight*ratio*1.06),h=w/ratio;Object.assign(scene.style,{width:w+'px',height:h+'px',left:(innerWidth*.5-w*(portrait?.433:.476))+'px',top:(innerHeight*.27-h*(portrait?.28:.262))+'px'});};frame();addEventListener('resize',frame);let done=false,timer,fallback;
+ const finish=()=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(fallback);scene.pause();scene.removeAttribute('src');scene.load();removeEventListener('resize',frame);removeEventListener('pagehide',finish);intro.remove();document.documentElement.style.overflow=previousOverflow;document.removeEventListener('keydown',escape);if(manual)replay.focus({preventScroll:true});else if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});};
+ const escape=e=>{if(e.key==='Escape'){e.preventDefault();finish();}if(e.key==='Tab'){e.preventDefault();(document.activeElement===skip&&!retry.hidden?retry:skip).focus();}};document.addEventListener('keydown',escape);addEventListener('pagehide',finish);skip.focus({preventScroll:true});
+ const blocked=()=>{if(done||timer)return;clearTimeout(fallback);intro.dataset.blocked='true';status.hidden=false;status.textContent=scene.error?'The entrance video could not load. You can retry or enter the Club.':'Tap to play the entrance.';retry.hidden=false;skip.textContent='Enter the Club';};
+ // Every retry gets its own recovery deadline.
  const start=()=>{if(done||timer)return;clearTimeout(fallback);delete intro.dataset.blocked;intro.dataset.ready='true';retry.hidden=true;status.hidden=true;try{sessionStorage.setItem('ola-cinema-entered','yes')}catch{}timer=setTimeout(finish,3200);};
- const attempt=()=>{if(done)return;status.textContent='Opening the Club…';retry.hidden=true;if(scene.error)scene.load();try{scene.play()?.catch(blocked);}catch{blocked();}};
+ const attempt=()=>{if(done||timer)return;clearTimeout(fallback);fallback=setTimeout(blocked,5000);status.hidden=false;status.textContent='Opening the Club…';retry.hidden=true;if(scene.error)scene.load();try{scene.play()?.catch(blocked);}catch{blocked();}};
  skip.onclick=finish;retry.onclick=attempt;scene.addEventListener('playing',start,{once:true});scene.addEventListener('error',blocked);attempt();
 }
 const replay=document.createElement('button');replay.type='button';replay.className='entrance-replay';replay.textContent='Replay cinema entrance';replay.onclick=()=>entrance({manual:true});(document.querySelector('.site-footer')||document.body).append(replay);

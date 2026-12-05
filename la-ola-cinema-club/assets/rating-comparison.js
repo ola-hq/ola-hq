@@ -12,7 +12,23 @@ const loadCatalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/extern
 function sourceLink(label,url){const a=node('a',null,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function ensureComparisonStyles(){
  if(document.querySelector('[data-rating-comparison-style]'))return;
- const css=node('link');css.dataset.ratingComparisonStyle='';css.rel='stylesheet';css.href=new URL('assets/rating-comparison.css?v=20261204-112',base);document.head.append(css);
+ const css=node('link');css.dataset.ratingComparisonStyle='';css.rel='stylesheet';css.href=new URL('assets/rating-comparison.css?v=20261205-115',base);document.head.append(css);
+}
+// A common display scale keeps source methods separate; no outside aggregate.
+export function comparisonScores(film,entry,order='score'){
+ const rows=[];
+ if(Number.isFinite(film?.clubScore)&&film.clubScore>=0&&film.clubScore<=10)rows.push({key:'club',name:'La Ola Cinema Club',method:'Brain + Heart',score:film.clubScore});
+ for(const [key,p]of Object.entries(providers)){const r=entry?.ratings?.[key];if(usableRating(key,r))rows.push({key,name:p.name,method:p.type,score:scoreOutOfTen(key,r.value)});}
+ return order==='source'?rows:rows.sort((a,b)=>b.score-a.score);
+}
+function comparisonChart(film,entry){
+ const chart=node('section','comparison-chart');chart.setAttribute('aria-label','Scores side by side');
+ chart.append(node('p','eyebrow','A different view'),node('h4',null,'See the scores side by side.'));
+ const label=node('label','comparison-chart-sort','Arrange by '),select=node('select');select.setAttribute('aria-label','Arrange comparison scores');
+ for(const[value,text]of [['score','Highest first'],['source','Source order']]){const option=node('option',null,text);option.value=value;select.append(option);}label.append(select);
+ const plot=node('ol','comparison-bars');plot.setAttribute('aria-live','polite');
+ function draw(){plot.replaceChildren();for(const row of comparisonScores(film,entry,select.value)){const item=node('li','comparison-bar');item.dataset.source=row.key;const text=node('div','comparison-bar-label');text.append(node('strong',null,row.name),node('small',null,row.method));const value=node('strong','comparison-bar-value',row.score+' /10'),track=node('div','comparison-bar-track'),fill=node('span');track.setAttribute('aria-hidden','true');fill.style.width=row.score*10+'%';track.append(fill);item.append(text,value,track);plot.append(item);}}
+ select.onchange=draw;draw();chart.append(label,plot,node('p','comparison-chart-caution','Same 0–10 display, different measures. Approval is not an average rating. Missing sources stay off the chart.'));return chart;
 }
 function renderComparison(content,film,entry,fallbackScore='—'){
   content.replaceChildren();content.append(node('h3',null,'One scale. Different perspectives.'),node('p','comparison-intro','Shown out of 10. Tap or click a score to see its original rating and what it measures.'));
@@ -28,6 +44,7 @@ function renderComparison(content,film,entry,fallbackScore='—'){
     row.addEventListener('keydown',e=>{if(e.key==='Escape'&&row.open){e.preventDefault();row.open=false;head.focus();}});section.append(row);
    }content.append(section);
   }
+  if(available.length)content.append(comparisonChart(film,entry));
   content.append(node('p','comparison-snapshot-note','Saved source snapshots. Open a source for its latest rating.'));
   const how=node('details','comparison-how');how.append(node('summary',null,'About the common scale'),node('p',null,'These numbers share a display scale, not a scoring method. Letterboxd and Metacritic are averages; Rotten Tomatoes measures positive-review percentages. Rescaling does not make them equivalent, so we keep each perspective separate rather than blend an outside average.'));content.append(how);
 }
