@@ -1,6 +1,7 @@
 /* Native cursor family selection only. No pointer overlay, animation or storage. */
 (function(root){'use strict';
- const assets=['hq','hq-active','heart','heart-active','heart-key','polaroid','polaroid-active','cinema','cinema-active','note','note-active','note-key','trophy','trophy-active','wave','wave-active','key'].map(n=>'assets/shared/cursor-charms-v10/'+n+'.png');
+ const legacyAssets=['hq','hq-active','heart','heart-active','heart-key','polaroid','polaroid-active','cinema','cinema-active','note','note-active','note-key','trophy','trophy-active','wave','wave-active','key'].map(n=>'assets/shared/cursor-charms-v10/'+n+'.png');
+ const assets=legacyAssets.map(p=>p.replace('cursor-charms-v10/','cursor-charms-v12/')).concat('assets/shared/cursor-charms-v12/trophy-key.png');
  function familyForPath(path=''){
   const p=String(path).replace(/\\/g,'/').replace(/^(?:\.\/|\/)+/,'').split(/[?#]/)[0];
   if(/^la-ola-de-amor(?:\/|$)/.test(p))return 'heart';
@@ -38,7 +39,7 @@
   }
   return {refresh:paint,destroy(){observer?.disconnect()}};
  }
- const api=Object.freeze({assets,familyForPath,familyForWorlds,mount});
+ const api=Object.freeze({assets,legacyAssets,familyForPath,familyForWorlds,mount});
  if(typeof module!=='undefined')module.exports=api;
  if(root.document){
   root.OLANativeCursor=api;

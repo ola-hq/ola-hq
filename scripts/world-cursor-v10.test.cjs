@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{createHash}=require('node:crypto');
 const cursor=require('../assets/shared/world-cursor.js');
-const expectedAssets={
+const expectedLegacyAssets={
   "trophy.png": {
     "size": [
       36,
@@ -190,14 +190,216 @@ const expectedAssets={
     "sha256": "cda7aab77ea017d593772565c925747f6053f82445039af8ee6f6bbe82f1acc5"
   }
 };
+const expectedAssets={
+  "cinema-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "071f738535957df4715fd1096d43bd288ce17f52724aad1177404e68ce73372c"
+  },
+  "cinema.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "8f6bcb009c6fbe362f947bc3c3c505e41c609e17b89fa7acc5aca9bf945c93ff"
+  },
+  "heart-active.png": {
+    "size": [
+      40,
+      40
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "f62b5a45ed6006f77169d8a50f7c2cc8284555f4cc3fb4235e7de9358a0fbc27"
+  },
+  "heart-key.png": {
+    "size": [
+      36,
+      42
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "cda7aab77ea017d593772565c925747f6053f82445039af8ee6f6bbe82f1acc5"
+  },
+  "heart.png": {
+    "size": [
+      40,
+      40
+    ],
+    "hotspot": [
+      3,
+      5
+    ],
+    "sha256": "2de52a6b95499185d7793d189a3d0ea02c848ada1c4fa989426b84a4ca7a51d1"
+  },
+  "hq-active.png": {
+    "size": [
+      44,
+      38
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "116b920414d820e982e841d592ab2b381371b480b69bb8557c8c2af5391ef84b"
+  },
+  "hq.png": {
+    "size": [
+      44,
+      38
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "b6b1054682da0c196bb678b7845695bed3ed43c00eeb9439c0a066dbe7637ebf"
+  },
+  "key.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "67712de873be16ccbf5c4f5d2901a1950b6ff7122f20281cc62a1f1b87ad7d8b"
+  },
+  "note-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "0f88630a85485502c76bf6bb2692c7203cbc8eebfc70e0f05967323187d20a45"
+  },
+  "note-key.png": {
+    "size": [
+      48,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "a246665073c7694a66a8b75f5c2fa1f1575b6d19a0cb351d08b2d12b110cdd5e"
+  },
+  "note.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      14,
+      3
+    ],
+    "sha256": "f7ebff06511954d8a169a3cb6db0bbf12c96f74a71fb6dd99d5e46159d9de914"
+  },
+  "polaroid-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "ddccf16628f11f916cead8639db806832ac82012e7ff4aea42c6a3275c761c88"
+  },
+  "polaroid.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "9250fb2fffa61a0aae6c89bd798374e6d6f918554542773eff0dc433b0e3be6f"
+  },
+  "trophy-active.png": {
+    "size": [
+      39,
+      38
+    ],
+    "hotspot": [
+      6,
+      4
+    ],
+    "sha256": "1be84e287040b887096d8a5a7217022066e0e3c8e2a427e51344e85056998195"
+  },
+  "trophy-key.png": {
+    "size": [
+      39,
+      41
+    ],
+    "hotspot": [
+      6,
+      4
+    ],
+    "sha256": "6a52ce237bc917ede116046daa26dc3e62fc3ccd2aefb0aa5def3ee442b8f79c"
+  },
+  "trophy.png": {
+    "size": [
+      39,
+      38
+    ],
+    "hotspot": [
+      6,
+      4
+    ],
+    "sha256": "3ad4b009b89651bc254722279f573e226de8512847d7d120554f20f4b83d536d"
+  },
+  "wave-active.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "a91001ebd9f121218f0041db1de68e0e20bcdf925d823f23eade16a25c4304a7"
+  },
+  "wave.png": {
+    "size": [
+      36,
+      40
+    ],
+    "hotspot": [
+      3,
+      3
+    ],
+    "sha256": "1151adf7977de96d7cd5d83eccde0401fdf3f8d31c4b025ccd1bcbd3666870c8"
+  }
+};
 
 test('every declared native asset is approved exact bytes with a valid matching CSS hotspot',()=>{
  const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
- const actual=[...css.matchAll(/url\("cursor-charms-v10\/([^"]+)"\) (\d+) (\d+), (auto|pointer)/g)];
- assert.equal(actual.length,17);assert.equal(new Set(actual.map(m=>m[1])).size,17);
- assert.deepEqual([...cursor.assets].sort(),Object.keys(expectedAssets).map(n=>'assets/shared/cursor-charms-v10/'+n).sort());
+ const actual=[...css.matchAll(/url\("cursor-charms-v12\/([^"]+)"\) (\d+) (\d+), (auto|pointer)/g)];
+ assert.equal(actual.length,18);assert.equal(new Set(actual.map(m=>m[1])).size,18);
+ assert.deepEqual([...cursor.legacyAssets].sort(),Object.keys(expectedLegacyAssets).map(n=>'assets/shared/cursor-charms-v10/'+n).sort());
+ for(const [name,e]of Object.entries(expectedLegacyAssets)){const b=fs.readFileSync(path.join(__dirname,'../assets/shared/cursor-charms-v10',name));assert.equal(createHash('sha256').update(b).digest('hex'),e.sha256,'legacy '+name)}
+ assert.deepEqual([...cursor.assets].sort(),Object.keys(expectedAssets).map(n=>'assets/shared/cursor-charms-v12/'+n).sort());
  for(const [,name,x,y]of actual){
-  const expected=expectedAssets[name],data=fs.readFileSync(path.join(__dirname,'../assets/shared/cursor-charms-v10',name));
+  const expected=expectedAssets[name],data=fs.readFileSync(path.join(__dirname,'../assets/shared/cursor-charms-v12',name));
   assert.equal(createHash('sha256').update(data).digest('hex'),expected.sha256,name);
   assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],expected.size);
   assert.deepEqual([Number(x),Number(y)],expected.hotspot,name);
@@ -289,4 +491,29 @@ test('projection opts in only the My Tools shell and preserves body/private embe
  assert.ok(result.includes('data-ola-cursor-family="hq"'));assert.ok(result.includes('../assets/shared/world-cursor.js?v=abcdef012345'));assert.ok(result.includes(body));
  assert.equal(withWorldCursor(result,'private-tools/index.html','another'),result);
  assert.equal(withWorldCursor(source,'private-tools/admin.html','123'),source);assert.equal(withWorldCursor(source,'analytics/index.html','123'),source);
+});
+
+test('unavailable Polaroid photographs retain Explorer without changing real controls or native cursors',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
+ const rules=[...css.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+ const unavailable=rules.filter(r=>r[1].includes('div.photo:not([data-photo])'));
+ assert.equal(unavailable.length,1);assert.ok(unavailable[0][1].trim().startsWith(':root[data-ola-cursor-family="polaroid"] :where(div.photo:not([data-photo])):not(:where('));
+ for(const guard of ['[style*="cursor:"] *','[draggable="true"] *','[contenteditable] *','[aria-disabled="true"] *','[inert] *'])assert.ok(unavailable[0][1].includes(guard),guard);
+ assert.equal(unavailable[0][2].trim(),'cursor: var(--ola-cursor-explorer);');
+ assert.doesNotMatch(css,/cursor:\s*inherit\s*!important/,'no descendant override of authored grab or resize feedback');
+ const portfolio=fs.readFileSync(path.join(__dirname,'../our-polaroid-project/portfolio.js'),'utf8'),portfolioCSS=fs.readFileSync(path.join(__dirname,'../our-polaroid-project/portfolio.css'),'utf8');
+ assert.match(portfolio,/<button class="photo" data-photo=/);assert.match(portfolio,/<img loading="lazy" decoding="async"/);assert.match(portfolio,/<span>FRAME /);
+ assert.match(portfolio,/<div class="photo"><div class="unavailable">Photograph not available yet/);assert.match(portfolio,/querySelectorAll\('\[data-photo\]'\)/);
+ assert.match(portfolioCSS,/\.photo\{[^}]*cursor:pointer/);
+ const gallery=fs.readFileSync(path.join(__dirname,'../shared/gallery/gallery.js'),'utf8');assert.match(gallery,/<button type="button" class="og-frame" data-photo=/);
+ const cinema=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/contact-sheet.js'),'utf8');assert.match(cinema,/node\('button','contact-card'\)/);
+ const deckCSS=fs.readFileSync(path.join(__dirname,'../la-ola-cinema-club/assets/recaps.css'),'utf8');assert.match(deckCSS,/\.stage-cards\[data-deck-ready\]\{[^}]*cursor:grab/);assert.match(deckCSS,/\.stage-cards\[data-deck-ready\]:active\{[^}]*cursor:grabbing/);
+});
+
+
+test('refined trophy keeps the same click point for Explorer, Clickable and genuine Seeker',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../assets/shared/world-cursor.css'),'utf8');
+ const block=css.match(/:root\[data-ola-cursor-family="football"\]\s*\{([^}]+)\}/)[1];
+ for(const name of ['trophy.png','trophy-active.png','trophy-key.png'])assert.ok(block.includes('url("cursor-charms-v12/'+name+'") 6 4, '),name);
+ const build=fs.readFileSync(path.join(__dirname,'build-public-site.mjs'),'utf8');assert.ok(build.includes('protectedPaths.push(...legacyCursorCharmAssets)'));
 });
