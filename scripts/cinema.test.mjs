@@ -1,4 +1,5 @@
 import './cinema-favorites-store.test.mjs';
+import './cinema-introduction.test.mjs';
 import './cinema-review-genres.test.mjs';
 import './cinema-archive-board.test.mjs';
 import './cinema-screenings.test.mjs';
