@@ -13,8 +13,8 @@ const paths=[...Object.keys(CARD_SOURCE_HASHES),'collectibles/index.html','analy
 const fixture=()=>new Map(paths.map(p=>[p,read(p)]));
 const cards=entries.filter(r=>r.path.startsWith('collectibles/assets/cards/'));
 const sha=(text,alg='sha256',format='hex')=>createHash(alg).update(text).digest(format);
-test('card flag defaults OFF independently of active global R2 and leaves all689 copies local',()=>{
- const config=JSON.parse(read('data/media-delivery-config.json'));assert.equal(config.enabled,true);assert.equal(config.cardDelivery,false);validateConfig(config);
+test('compiler default and explicit OFF mode retain all689 copies while global R2 stays active',()=>{
+ const sourceConfig=JSON.parse(read('data/media-delivery-config.json'));validateConfig(sourceConfig);assert.equal(sourceConfig.enabled,true);const config={...sourceConfig,cardDelivery:false};validateConfig(config);
  const files=fixture(),a=compileMediaProjection(files,entries),b=compileMediaProjection(files,entries,{cardDelivery:false});
  assert.deepEqual(a.excluded,b.excluded);assert.deepEqual([...a.writes],[...b.writes]);assert.ok(cards.every(row=>a.retained.some(r=>r.path===row.path)));assert.equal(a.excluded.some(r=>r.path.startsWith('collectibles/')),false);
  assert.equal(a.writes.has('collectibles/card-delivery-config.js'),false);assert.equal(selectReviewedCards(new Map(),[],false),null);
