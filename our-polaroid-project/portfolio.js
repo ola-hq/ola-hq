@@ -15,7 +15,7 @@ async function openSharedPhoto(index, opener) {
   viewer.open(source, index, opener, context);
   return true;
 }
-const ASSET_ROOT=new URL('./',import.meta.url),photoURL=value=>value?new URL(value,ASSET_ROOT).href:'';
+const ASSET_ROOT=new URL('./',document.currentScript.src),photoURL=value=>value?new URL(value,ASSET_ROOT).href:'';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const all=portfolioData.collections;let activePhotos=[],lightboxIndex=0,shown=48,currentCollection=null;const baseCover=c=>c.photos.find(p=>p.src)?.src||'';
 const portfolioCoverOverrides = {
   "favorites": "img20220627_18591595_17",

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {targetHTML} from './frontend-domain-projection.mjs';
@@ -54,4 +55,21 @@ test('actual Polaroid adapter randomizes once on release and never calls Favorit
  v.up(point(200,300,1400),kind!=='cancel');if(kind==='multi')v.up(point(210,300,1410,2),true);await new Promise(setImmediate);
  assert.equal(saves,0);assert.equal(v.index===1,kind!=='release');assert.ok(!v.randomizing);
  }finally{v.destroy();delete globalThis.document;delete globalThis.matchMedia;}}
+});
+
+test('portfolio remains a parseable classic script while resolving pictures from its physical script URL',()=>{new vm.Script(read('our-polaroid-project/portfolio.js'));});
+test('a closed motion-permission session cannot enable itself after the same viewer reopens',async()=>{
+ const v=viewer(),prior=globalThis.window;let resolve,adds=0;
+ globalThis.window={DeviceMotionEvent:{requestPermission:()=>new Promise(r=>resolve=r)},addEventListener(){adds++;},removeEventListener(){}};
+ try{const pending=v.enablePhoneShake();v.disablePhoneShake();v.dialog.open=false;v.dialog.open=true;resolve('granted');await pending;assert.equal(adds,0);assert.equal(v.motionEnabled,false);}
+ finally{globalThis.window=prior;v.destroy();delete globalThis.document;delete globalThis.matchMedia;}
+});
+
+test('actual film-room source changes invalidate a pending manual Play before it can start the next film',async()=>{
+ const source=read('our-polaroid-project/film-room.js'),body=source.slice(source.indexOf('class FilmCardRoom'),source.indexOf('async function open('));
+ const Room=new Function('PolaroidCardViewer','requestFilmPlay','cancelFilmPlay','releaseFilmSource','prepareFilmSource','resumeFilmSource','return '+body)(class{show(){}},requestFilmPlay,cancelFilmPlay,()=>{},()=>Promise.resolve('standard'),()=>{});
+ const room=Object.create(Room.prototype),plays=[];let resolve;
+ room.dialog={open:true};room.video={src:'old.mp4',dataset:{},paused:true,readyState:0,isConnected:true,pause(){this.paused=true;},setAttribute(){},play(){plays.push(this.src);this.paused=false;return Promise.resolve();}};
+ room.playback={load(src){room.video.src=src;room.video.paused=true;}};room.items=[{video:'new.mp4',src:'poster.jpg',title:'New'}];room.index=0;room.seek={};room.sourceReady=new Promise(r=>resolve=r);
+ const pending=room.togglePlayback();assert.deepEqual(plays,['old.mp4']);room.show();resolve('cancelled');await pending;await Promise.resolve();assert.deepEqual(plays,['old.mp4']);
 });

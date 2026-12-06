@@ -52,13 +52,14 @@ export class PolaroidCardViewer extends CardViewer {
   }
   async enablePhoneShake(){
     if(this.motionEnabled){this.disablePhoneShake();return;}
-    const request=window.DeviceMotionEvent?.requestPermission;
+    const generation=this.motionGeneration=(this.motionGeneration||0)+1;const request=window.DeviceMotionEvent?.requestPermission;
     try{const granted=typeof request==='function'?await request.call(window.DeviceMotionEvent):'granted';
+      if(generation!==this.motionGeneration)return;
       if(granted!=='granted'||!this.dialog.open){this.favoriteStatus.textContent='Phone motion is unavailable. Shake the print with your finger or choose Random photograph.';return;}
       this.motionEnabled=true;window.addEventListener('devicemotion',this.motionListener);this.motionButton.textContent='Disable phone shake';this.motionButton.setAttribute('aria-pressed','true');
-    }catch{this.favoriteStatus.textContent='Phone motion is unavailable. Shake the print with your finger or choose Random photograph.';}
+    }catch{if(generation!==this.motionGeneration)return;this.favoriteStatus.textContent='Phone motion is unavailable. Shake the print with your finger or choose Random photograph.';}
   }
-  disablePhoneShake(){if(typeof window!=='undefined')window.removeEventListener?.('devicemotion',this.motionListener);this.motionEnabled=false;this.motionState=null;if(this.motionButton){this.motionButton.textContent='Enable phone shake';this.motionButton.setAttribute('aria-pressed','false');}}
+  disablePhoneShake(){this.motionGeneration=(this.motionGeneration||0)+1;if(typeof window!=='undefined')window.removeEventListener?.('devicemotion',this.motionListener);this.motionEnabled=false;this.motionState=null;if(this.motionButton){this.motionButton.textContent='Enable phone shake';this.motionButton.setAttribute('aria-pressed','false');}}
   destroy() { this.disablePhoneShake(); this.stopFavorites?.(); this.trackpad.destroy(); return super.destroy(); }
   drag(event) {
     if(this.shakeTrace){if(this.pointers.size!==1||this.multi||event.shiftKey||event.altKey)this.shakeTrace=null;else this.shakeTrace.points.push({x:event.clientX,y:event.clientY,t:event.timeStamp||performance.now()});}

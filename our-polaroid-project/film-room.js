@@ -23,20 +23,20 @@ class FilmCardRoom extends PolaroidCardViewer{
   bar.append(back,this.button('Previous film',()=>this.move(-1)),this.button('Next film',()=>this.move(1)),this.playButton,this.seek,this.soundToggle,smaller,bigger,rotate,reset,shelf);this.dialog.append(bar);this.fitTransport=()=>{this.dialog.style.setProperty('--film-controls-height',((bar.offsetHeight||0)+24)+'px');this.paint();};if(typeof ResizeObserver!=='undefined'){this.transportResize=new ResizeObserver(this.fitTransport);this.transportResize.observe(bar);}
   for(const name of ['play','pause','ended'])this.video.addEventListener(name,()=>{this.playButton.textContent=this.video.paused?'Play film':'Pause film';});
   this.video.addEventListener('timeupdate',()=>{if(Number.isFinite(this.video.duration))this.seek.value=String(this.video.currentTime/this.video.duration*1000);});
-  this.dialog.addEventListener('close',()=>{releaseFilmSource(this.video);this.playback.close();});
+  this.dialog.addEventListener('close',()=>{cancelFilmPlay(this.video);releaseFilmSource(this.video);this.playback.close();});
   this.stage.setAttribute('aria-label','Film card. Drag to position; pinch to resize and twist to rotate. Swipe sideways to browse. Playback controls below.');
  }
- destroy(){this.transportResize?.disconnect();if(this.video)releaseFilmSource(this.video);this.playback?.close();this.releaseVoyage?.();if(this.roomMount)document.removeEventListener('visibilitychange',this.roomMount.roomVisibility);return super.destroy();}
+ destroy(){if(this.video)cancelFilmPlay(this.video);this.transportResize?.disconnect();if(this.video)releaseFilmSource(this.video);this.playback?.close();this.releaseVoyage?.();if(this.roomMount)document.removeEventListener('visibilitychange',this.roomMount.roomVisibility);return super.destroy();}
  zoom(value,{keepPan=false}={}){if(!keepPan)this.trackpad?.cancel();this.clearPhotoTap();this.scale=Math.max(.25,Math.min(4,value));if(!keepPan)this.panX=this.panY=0;this.zoomButton.textContent=this.scale>1?'Zoom out':'Zoom in';this.paint();}
  restOnShelf(){this.reset();this.zoom(.45);const fit=Number(this.card.style.transform.match(/scale\(([^)]+)\)/)?.[1])||this.scale,stage=this.stage.getBoundingClientRect(),shelf=this.shelf.getBoundingClientRect();this.panY=shelf.top-(stage.top+stage.height/2)-this.card.offsetHeight*fit/2;this.paint();}
  refreshFavorite(){if(this.returnButton){this.returnButton.textContent='Spin and return';this.returnButton.title='Spin this film card and return it to center';}}
  paint(){super.paint();if(this.shelf)this.dialog.dataset.shelved=String(this.scale<=.65);}
  activate(){void this.togglePlayback();}
  loft(options={}){return CardViewer.prototype.loft.call(this,{playMotion:true,...options});}
- async togglePlayback(){if(!this.dialog.open)return;if(!this.video.paused){cancelFilmPlay(this.video);this.video.pause();return;}try{await requestFilmPlay(this.video,this.sourceReady,()=>resumeFilmSource(this.video),{directGesture:true});}catch{if(this.dialog.open){this.video.controls=true;this.caption.textContent='Tap the video’s play control to start this film.';}}}
+ async togglePlayback(){if(!this.dialog.open)return;const ready=this.sourceReady;if(!this.video.paused){cancelFilmPlay(this.video);this.video.pause();return;}try{await requestFilmPlay(this.video,ready,()=>resumeFilmSource(this.video),{directGesture:true});}catch{if(this.dialog.open&&ready===this.sourceReady){this.video.controls=true;this.caption.textContent='Tap the video’s play control to start this film.';}}}
  show(){
-  const wasPlaying=this.video&&!this.video.paused;this.video?.pause();super.show();if(!this.video)return;
-  releaseFilmSource(this.video);this.playback.load(this.items[this.index].video);this.video.dataset.filmSource=this.items[this.index].video;this.video.poster=this.items[this.index].src;this.video.setAttribute('aria-label',this.items[this.index].title);this.seek.value='0';this.sourceReady=prepareFilmSource(this.video,this.items[this.index].video,this.playback);const ready=this.sourceReady;if(wasPlaying)void ready.then(()=>{if(this.dialog.open&&ready===this.sourceReady){resumeFilmSource(this.video);void this.video.play().catch(()=>{});}});
+  const wasPlaying=this.video&&!this.video.paused&&this.video.readyState>=2;this.video?.pause();super.show();if(!this.video)return;
+  cancelFilmPlay(this.video);releaseFilmSource(this.video);this.playback.load(this.items[this.index].video);this.video.dataset.filmSource=this.items[this.index].video;this.video.poster=this.items[this.index].src;this.video.setAttribute('aria-label',this.items[this.index].title);this.seek.value='0';this.sourceReady=prepareFilmSource(this.video,this.items[this.index].video,this.playback);const ready=this.sourceReady;if(wasPlaying)void ready.then(()=>{if(this.dialog.open&&ready===this.sourceReady){resumeFilmSource(this.video);void this.video.play().catch(()=>{});}});
  }
  async openFilms(items,index,opener,time){this.open(items,index,opener);this.fitTransport();const ready=this.sourceReady;await ready;if(!this.dialog.open||ready!==this.sourceReady)return;this.playback.restore(time);resumeFilmSource(this.video);void this.video.play().catch(()=>{});}
 }
