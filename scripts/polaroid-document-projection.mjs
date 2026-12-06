@@ -7,6 +7,12 @@ export function canonicalDocument(value,base,site,routes){
  if(routes.documents.includes(file))url.pathname=next.pathname+tail;
  return url;
 }
+export function withPolaroidCanonical(html,url){
+ const clean=html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,''),tag=`<link rel="canonical" href="${url}">`;
+ if(/<\/head\s*>/i.test(clean))return clean.replace(/<\/head\s*>/i,tag+'</head>');
+ if(/<title\b/i.test(clean))return clean.replace(/<title\b/i,tag+'<title');
+ throw Error('Polaroid document has no metadata insertion point');
+}
 export function projectPolaroidHTML(html,document,site,routes){
  const base=new URL(routes.legacy+document,site),here=canonicalDocument(base,base,site,routes);
  here.pathname=here.pathname.replace(/\/index\.html$/,'/');
@@ -31,9 +37,7 @@ export function projectPolaroidHTML(html,document,site,routes){
   if(raw){const end=chunk.indexOf('>')+1;return rewriteTag(chunk.slice(0,end))+chunk.slice(end);}
   return rewriteTag(chunk);
  });
- result=result.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,'');
- const canonical=`<link rel="canonical" href="${here.href}">`;
- return /<\/head\s*>/i.test(result)?result.replace(/<\/head\s*>/i,canonical+'</head>'):result.replace(/<title\b/i,canonical+'<title');
+ return withPolaroidCanonical(result,here.href);
 }
 export function projectPolaroidDocuments(output,site){
  const routes=JSON.parse(readFileSync(join(output,'our-polaroid-project/document-routes.json'),'utf8'));
@@ -42,7 +46,7 @@ export function projectPolaroidDocuments(output,site){
   mkdirSync(dirname(alias),{recursive:true});writeFileSync(alias,projectPolaroidHTML(html,path,site,routes));
   // Legacy document stays functional, with only an explicit canonical metadata link.
   const canonical=new URL(routes.canonical+path.replace(/index\.html$/,''),site).href;
-  writeFileSync(original,html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,'').replace(/<\/head\s*>/i,`<link rel="canonical" href="${canonical}"></head>`));
+  writeFileSync(original,withPolaroidCanonical(html,canonical));
  }
  return routes.documents.map(path=>routes.canonical+path);
 }

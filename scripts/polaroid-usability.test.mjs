@@ -1,9 +1,11 @@
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {targetHTML} from './frontend-domain-projection.mjs';
-import {projectPolaroidHTML,canonicalDocument} from './polaroid-document-projection.mjs';
+import {projectPolaroidHTML,canonicalDocument,projectPolaroidDocuments} from './polaroid-document-projection.mjs';
 import {rapidShake,motionShake} from '../our-polaroid-project/polaroid-shake.js';
 import {requestFilmPlay,cancelFilmPlay} from '../our-polaroid-project/film-play-request.js';
 import {PolaroidCardViewer} from '../our-polaroid-project/memory-viewer.js';
@@ -80,4 +82,13 @@ test('canonical metadata converges on directory URLs while standalone HTML short
  const expected=new URL(routes.canonical+file.replace(/(?:^|\/)index\.html$/,m=>m.startsWith('/')?'/':''),site).href;
  assert.equal(html.match(/rel="canonical" href="([^"]+)"/)[1],expected);
  }
+});
+
+test('actual document projection gives legacy and new folder/headless documents the same canonical URL',()=>{
+ const output=mkdtempSync(join(tmpdir(),'opw-documents-'));
+ try{const limited={...routes,documents:['events/day-trip-2022/index.html','about.html']};mkdirSync(join(output,routes.legacy,'events/day-trip-2022'),{recursive:true});writeFileSync(join(output,routes.legacy,'document-routes.json'),JSON.stringify(limited));
+ for(const file of limited.documents)writeFileSync(join(output,routes.legacy,file),targetHTML(read(routes.legacy+file),'custom-root'));
+ projectPolaroidDocuments(output,'https://ola-hq.com/');
+ for(const file of limited.documents){const old=read(join(output,routes.legacy,file)),next=read(join(output,routes.canonical,file)),pattern=/rel="canonical" href="([^"]+)"/;assert.ok(pattern.test(old));assert.equal(old.match(pattern)[1],next.match(pattern)[1]);}
+ }finally{rmSync(output,{recursive:true,force:true});}
 });
