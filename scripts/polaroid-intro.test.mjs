@@ -86,7 +86,7 @@ test('reduced motion bypasses the exit fade and enabling it cancels an already-r
 });
 test('the approved seal joins only the final reveal and resets on replay without altering the film or seen policy',()=>{
  const f=fixture(),seal=f.button('opw-intro-seal'),src=f.video.src;
- assert.match(seal.src,/assets\/brand16\/circle-512\.png$/);assert.equal(seal.classList.contains('is-visible'),false);
+ assert.match(seal.src,/assets\/brand16\/crest-512\.png$/);assert.equal(seal.classList.contains('is-visible'),false);
  f.video.currentTime=3.6;f.video.emit('timeupdate');assert.equal(seal.classList.contains('is-visible'),false);
  f.video.currentTime=3.8;f.video.emit('timeupdate');assert.equal(seal.classList.contains('is-visible'),true);assert.equal(f.video.src,src);
  f.button('opw-intro-skip').onclick();assert.equal(seal.classList.contains('is-visible'),false);
