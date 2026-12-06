@@ -28,10 +28,10 @@ const card=r=>catalog.items.find(x=>x.public_id===r.public_id);
 test('published card identities stay relative and satisfy the unchanged public validator',()=>{
  assert.equal(createHash('sha256').update(readFileSync('collectibles/catalog.json')).digest('hex'),delivery.CATALOG_SHA);
  assert.equal(validatePublicCatalog(catalog,policy),true);
- assert.equal(catalog.items.length,1782);assert.equal(rows.length,807);assert.equal(contract.assets.length,704);
+ assert.equal(catalog.items.length,1782);assert.equal(rows.length,816);assert.equal(contract.assets.length,711);
 });
 
-test('all689 assets and792 associations preserve canonical URL, exact metadata and input objects',()=>{
+test('all711 assets and816 associations preserve canonical URL, exact metadata and input objects',()=>{
  const before=JSON.stringify({contract,catalog});const seen=new Set();
  for(const r of rows){
   assert.deepEqual(card(r).images[0],r.image);
@@ -43,7 +43,7 @@ test('all689 assets and792 associations preserve canonical URL, exact metadata a
   assert.equal(d.bytes,asset.bytes);assert.deepEqual(d.source_dimensions,[r.image.width,r.image.height]);
   seen.add(d.url);
  }
- assert.equal(seen.size,704);assert.equal(rows.length,807);
+ assert.equal(seen.size,711);assert.equal(rows.length,816);
  assert.equal(JSON.stringify({contract,catalog}),before);
 });
 
@@ -97,7 +97,7 @@ test('default-local rendering keeps every approved canonical bitmap path',()=>{
  for(const r of rows){const html=lv.render(card(r));assert.ok(html.includes(r.image.url));assert.ok(!html.includes(delivery.ORIGIN));}
 });
 
-test('actual renderer remote variation changes only delivery URL across all792 records',()=>{
+test('actual renderer remote variation changes only delivery URL across all816 records',()=>{
  for(const r of rows){const expected=lv.render(card(r)).split(r.image.url).join(remote.resolve(r.public_id,r.image));assert.equal(rv.render(card(r)),expected);}
 });
 
