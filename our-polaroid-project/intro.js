@@ -2,7 +2,7 @@ const ROOT=new URL('./',import.meta.url),KEY='our-polaroid-wave:intro:approved80
 const FRAME={width:3840,height:1800,coreWidth:720,coreHeight:1280};
 let dialog,video,seal,skip,play,pause,fallback,exitTimer,opener,automatic=false,attempted=false,disposed=false,exiting=false,turn=0;
 function decorativePreview(){try{if(new URL(location.href).searchParams.get('olaPortalPreview')==='1')return true;}catch{}try{return window.frameElement?.dataset.olaPortalPreview==='true';}catch{return false;}}
-function homePage(){const p=new URL(location.href).pathname;return p===ROOT.pathname||p===ROOT.pathname+'index.html';}
+function homePage(){const p=new URL(location.href).pathname;const canonical=new URL('../our-polaroid-wave/',ROOT).pathname;return p===ROOT.pathname||p===ROOT.pathname+'index.html'||p===canonical||p===canonical+'index.html';}
 function home(){return homePage()&&(!location.hash||location.hash==='#home');}
 function seen(){try{return localStorage.getItem(KEY)==='seen';}catch{return attempted;}}
 function mark(){attempted=true;try{localStorage.setItem(KEY,'seen');}catch{}}

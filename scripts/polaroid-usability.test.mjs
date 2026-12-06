@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {targetHTML} from './frontend-domain-projection.mjs';
+import {projectPolaroidHTML,canonicalDocument} from './polaroid-document-projection.mjs';
+import {rapidShake,motionShake} from '../our-polaroid-project/polaroid-shake.js';
+import {requestFilmPlay,cancelFilmPlay} from '../our-polaroid-project/film-play-request.js';
+import {PolaroidCardViewer} from '../our-polaroid-project/memory-viewer.js';
+const routes=JSON.parse(readFileSync('our-polaroid-project/document-routes.json'));
+const read=p=>readFileSync(p,'utf8');
+test('every new document keeps scripts, images and media on existing paths, while document anchors use the new name',()=>{
+ for(const site of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/'])for(const file of routes.documents){
+  const html=projectPolaroidHTML(targetHTML(read('our-polaroid-project/'+file),site.includes('github.io')?'github-project':'custom-root'),file,site,routes),base=new URL(routes.canonical+file,site);
+  assert.ok(!/<base\b/i.test(html));assert.match(html,/rel="canonical"/);
+  for(const [,attr,value]of html.matchAll(/\b(src|poster|href)="([^"]+)"/g)){
+   if(/^(?:data:|mailto:|tel:|javascript:)/.test(value))continue;
+   const url=new URL(value,base);if(url.origin!==base.origin)continue;
+   const prefix=new URL(site).pathname;if(!url.pathname.startsWith(prefix))continue;
+   const path=decodeURI(url.pathname.slice(prefix.length));
+   if(path.startsWith(routes.canonical)){const tail=path.slice(routes.canonical.length);assert.ok(routes.documents.includes(tail.endsWith('/')?tail+'index.html':tail||'index.html'),file+' invalid doc '+value);}
+   else assert.ok(existsSync(path)||existsSync(path+'index.html'),file+' lost '+attr+' '+value);
+  }
+ }
+});
+test('old/new document mapping preserves query and fragment; assets, R2, lookalikes and unrelated worlds stay exact',()=>{
+ const site='https://ola-hq.com/',base=site+routes.legacy+'events/day-trip-2022/';
+ assert.equal(canonicalDocument('../lib-2026/?view=film#photo=abc',base,site,routes).href,site+routes.canonical+'events/lib-2026/?view=film#photo=abc');
+ for(const value of [site+routes.legacy+'films/media/lib-2026.mp4?v=voyage63#t=2','https://media.ola-hq.com/site-media/v1/our-polaroid-project/films/media/lib-2026.mp4','https://example.test/our-polaroid-project/','https://ola-hq.com/la-ola-cinema-club/'])assert.equal(canonicalDocument(value,base,site,routes).href,value);
+});
+const line=(axis,step=55,dt=60)=>[0,1,0,1,0,1,0].map((n,i)=>({x:axis==='y'?0:n*step,y:axis==='x'?0:n*step,t:i*dt}));
+test('rapid shake recognizes horizontal, vertical, diagonal and circular motion, rejecting normal gestures',()=>{
+ for(const axis of ['x','y','xy'])assert.equal(rapidShake(line(axis)),true,axis);
+ assert.equal(rapidShake(Array.from({length:13},(_,i)=>({x:40*Math.cos(i*Math.PI/6),y:40*Math.sin(i*Math.PI/6),t:i*35}))),true);
+ for(const path of [line('x',4),line('y',55,400),Array.from({length:8},(_,i)=>({x:i*30,y:i*4,t:i*50})),[{x:0,y:0,t:0},{x:80,y:0,t:150},{x:0,y:0,t:300}]])assert.equal(rapidShake(path),false);
+});
+test('physical motion needs repeated acceleration changes; a single movement and missing sensors do nothing',()=>{
+ let state;const feed=(x,t)=>{const result=motionShake(state,{acceleration:{x,y:0,z:0}},t);state=result.state;return result.shake;};
+ assert.equal(feed(0,0),false);assert.equal(feed(20,100),false);assert.equal(feed(-20,200),false);assert.equal(feed(20,300),true);
+ assert.equal(motionShake(null,{acceleration:null},0).shake,false);
+});
+test('manual Play requests activation immediately, retries a loading source once, and cancellation prevents deferred retry',async()=>{
+ let ready,plays=0;const v={paused:true,isConnected:true,play(){plays++;if(plays===1)return Promise.reject(Error('loading'));this.paused=false;return Promise.resolve();}};
+ const pending=requestFilmPlay(v,new Promise(r=>ready=r),()=>{},{directGesture:true});assert.equal(plays,1);ready();assert.equal(await pending,true);assert.equal(plays,2);
+ plays=0;v.paused=true;const cancelled=requestFilmPlay(v,new Promise(r=>ready=r),()=>{},{directGesture:true});cancelFilmPlay(v);ready();assert.equal(await cancelled,false);assert.equal(plays,1);
+});
+const fixture=read('scripts/cinema-living.test.mjs');
+const {environment}=new Function(fixture.slice(fixture.indexOf('class Element{'),fixture.indexOf("test('shared Cinema/Polaroid"))+';return {environment};')();
+const point=(x,y,t=1000,id=1)=>({clientX:x,clientY:y,timeStamp:t,pointerId:id,pointerType:'native-touch',preventDefault(){}});
+function viewer(){environment();const v=new PolaroidCardViewer({immersive:true,physicalCard:true,paperBack:false,sound:false});v.stage.getBoundingClientRect=()=>({left:0,right:400,top:0,width:400,height:600});v.open([{id:'a',src:'a.jpg'},{id:'b',src:'b.jpg'},{id:'c',src:'c.jpg'}],1);return v;}
+test('actual Polaroid adapter randomizes once on release and never calls Favorite; cancel and multitouch are excluded',async()=>{
+ for(const kind of ['release','cancel','multi']){const v=viewer();let saves=0;v.favorite=()=>{saves++;throw Error('shake wrote Favorite');};
+ try{v.down({...point(200,300),target:v.image});if(kind==='multi')v.down({...point(210,300,1010,2),target:v.image});
+ for(const p of line('y'))v.drag(point(200,300+p.y,1000+p.t));
+ v.up(point(200,300,1400),kind!=='cancel');if(kind==='multi')v.up(point(210,300,1410,2),true);await new Promise(setImmediate);
+ assert.equal(saves,0);assert.equal(v.index===1,kind!=='release');assert.ok(!v.randomizing);
+ }finally{v.destroy();delete globalThis.document;delete globalThis.matchMedia;}}
+});

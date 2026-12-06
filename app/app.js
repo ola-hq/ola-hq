@@ -9,7 +9,7 @@ const worlds = {
   hq: { name: 'OLA HQ', path: '', parent: null },
   'la-ola': { name: 'La Ola de Amor', path: 'la-ola-de-amor/', parent: null },
   wave26: { name: 'Wave26', path: 'wave-26.html', parent: null },
-  polaroid: { name: 'Our Polaroid Wave', path: 'our-polaroid-project/', parent: null },
+  polaroid: { name: 'Our Polaroid Wave', path: 'our-polaroid-wave/', parent: null },
   blockbuster: { name: 'La Ola Cinema Club', path: 'la-ola-cinema-club/', parent: null },
   fpl: { name: 'FPL Wave', path: 'fpl-wave.html', parent: null },
   collectibles: { name: 'OLA Collectibles', path: 'collectibles/', parent: null },
@@ -53,7 +53,7 @@ function matchWorld(url) {
   if (/^la-ola-de-amor\//.test(path)) return 'la-ola';
   if (/^la-ola-cinema-club\//.test(path)) return 'blockbuster';
   if (/^blockbuster-wave\//.test(path)) return 'blockbuster';
-  if (/^our-polaroid-project\//.test(path)) return 'polaroid';
+  if (/^our-polaroid-(?:project|wave)\//.test(path)) return 'polaroid';
   if (/^collectibles\//.test(path)) return 'collectibles';
   if (/^worlds-beta\//.test(path)) return 'worlds';
   if (/^simulation-wave\//.test(path) || path === 'simulation-wave.html') return 'simulation';

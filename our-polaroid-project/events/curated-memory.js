@@ -1,4 +1,4 @@
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=favorites68';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=usability87';
 
 // The three static curated albums keep their own original links and modal fallback.
 let viewerPromise, sequence = 0, fallback = false;

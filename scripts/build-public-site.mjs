@@ -8,6 +8,7 @@ import {prepareMediaProjection} from './media-delivery-projection.mjs';
 import { syncAnnouncements } from './festival-updates.mjs';
 import { validateEventsPublicExclusions } from './events-public-exclusions.mjs';
 import { addSharedWorldStyle } from './shared-world-style.mjs';
+import { projectPolaroidDocuments } from './polaroid-document-projection.mjs';
 import { finishFrontendTarget } from './frontend-domain-projection.mjs';
 import {frontendBuildTarget} from './pages-frontend-target.mjs';
 import { createRequire } from 'node:module';
@@ -51,6 +52,8 @@ addAnalytics(output);
 const mediaProjection=await prepareMediaProjection(output,source,{frontendOrigin:frontend.origin});
 mediaProjection.apply();
 console.log('Frontend URL projection:',JSON.stringify(finishFrontendTarget(output,frontendTarget)));
+const polaroidDocuments=projectPolaroidDocuments(output,frontend.site);
+console.log('Canonical Polaroid document aliases:',polaroidDocuments.length);
 
 const footballPolicy=JSON.parse(readFileSync(join(output,'data/football-refresh-policy.json'),'utf8'));
 if(footballPolicy.mode!=='manual')throw new Error('Expected manual football refresh policy');
@@ -100,6 +103,7 @@ protectedPaths.push("assets/wave26/clips/i-accept-psychedelic-drop-f9abacf6.mp4"
 protectedPaths.push("gdb-university/assets/gdb-population-03/new-dance-artwork.mp4","gdb-university/assets/gdb-population-03/new-dance-film.mp4","gdb-university/assets/gdb-population-03/new-dance-poster.jpg","gdb-university/assets/gdb-population-03/play-some-records-science-artwork.mp4","gdb-university/assets/gdb-population-03/play-some-records-science-film.mp4","gdb-university/assets/gdb-population-03/play-some-records-science-poster.jpg");
 // Existing logical protected paths retain exact expected bytes on either delivery origin.
 protectedPaths.push('assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','data/media-delivery-config.json','data/media-delivery-manifest.json');
+for(const path of [...polaroidDocuments,...['document-routes.json','document-root.js','polaroid-shake.js','site-navigation.js','site-navigation.css','portfolio.js','portfolio.css','film-room.js','film-room.css','film-play-request.js','memory-viewer.js','assets/brand16/wordmark-blue.svg'].map(path=>'our-polaroid-project/'+path)])if(!protectedPaths.includes(path))protectedPaths.push(path);
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));

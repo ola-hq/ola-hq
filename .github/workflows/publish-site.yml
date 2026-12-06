@@ -74,6 +74,7 @@ jobs:
           node --test scripts/gdb-classroom.test.mjs scripts/gdb-classroom-input.test.mjs scripts/gdb-classroom-library.test.mjs
           node --test scripts/pages-frontend-target.test.mjs scripts/frontend-remote-origin.test.mjs
           node --test scripts/hq-return.test.mjs
+          node --test scripts/polaroid-usability.test.mjs
       - name: Record exact source
         id: source
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
