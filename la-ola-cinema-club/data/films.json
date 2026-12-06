@@ -18647,10 +18647,10 @@
     "sourceDesign": "DAHAZmy7qts",
     "review": "One thing to put up front: we arrived about ten minutes late. That shaped this watch. The audience was already reacting strongly, and we spent much of the film trying to work out what we had missed, what we were meant to know, and what was still being revealed.\n\nTHE BRAIN — 4/5\nBrianna found it beautifully made, captivating, and built around a cool, interesting story. Missing the opening made it harder to settle in and know what to assume. She would love to revisit it from the beginning; four is where her score stands for now.\n\nTHE HEART — 4.25/5\nFor Jonathan, it took until the closing stretch for everything to click. Before that, the performances held his attention, but some moments were difficult to place. Once the story came together, the craft and the way the ending tied it all up became much more rewarding. It left him wanting to unpack the characters’ decisions, different perspectives, and what might happen beyond the ending.\n\nA film we want to talk through—and watch again, this time from the start.",
     "reviewKind": "full-club-review",
-    "image": "assets/cards/club-behemoth.webp",
-    "thumbnail": "assets/cards/club-behemoth.webp",
+    "image": "assets/cards/club-behemoth-drama-music-v20261205.png",
+    "thumbnail": "assets/cards/club-behemoth-drama-music-v20261205.png",
     "slug": "behemoth-club-behemoth",
-    "sourceNotes": "Authentic owner notes and December3 viewing confirmed in Cinema110 on December4. Arrived about ten minutes late; missed-opening limitation retained. Saved native master108 uses original Drama card and Food for Thought stamp; no secondary genre inferred. Brain4/5 is current pending a full rewatch.",
+    "sourceNotes": "Drama + Music verified in Rotten Tomatoes metadata; source Music maps to the existing broad Club Musical category, not a claim of a traditional sung-through musical.",
     "sourceConflict": null,
     "dates": {
       "release": {
@@ -18675,6 +18675,20 @@
       "captionSha256": "05c7eef59c3f31917f9432cf320ac4adb0a3e597a22043b905cb678a50cc257e",
       "originalEditorialStatus": "Editorial synthesis of authentic owner notes; highlights are not presented as verbatim quotations."
     },
-    "secondaryColor": "#ffffff"
+    "secondaryColor": "#dc2626",
+    "secondaryGenre": "Musical",
+    "genreEvidence": {
+      "source": "https://www.rottentomatoes.com/m/behemoth_2026",
+      "sourceGenres": [
+        "Drama",
+        "Music"
+      ],
+      "clubGenres": [
+        "Drama",
+        "Musical"
+      ],
+      "verifiedOn": "2026-12-05",
+      "mapping": "Music → existing Club Musical (#DC2626)"
+    }
   }
 ]
