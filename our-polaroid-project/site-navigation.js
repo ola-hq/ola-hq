@@ -12,11 +12,22 @@ for(const nav of document.querySelectorAll('header nav,nav.opw-site-navigation')
 
 // Use the supplied identity assets without changing navigation or viewer behavior.
 for(const brand of document.querySelectorAll('header.opw-shell-header a.brand,header.opw-shell-header a.og-brand')){
- brand.classList.add('opw-brand-link');const image=document.createElement('img');image.src=new URL('assets/brand16/wordmark.svg',root).href;image.alt='Our Polaroid Wave';image.className='opw-brand-wordmark';image.width=640;brand.replaceChildren(image);
+ brand.classList.add('opw-brand-link');const crest=document.createElement('img');crest.src=new URL('assets/brand16/crest-512.png',root).href;crest.alt='';crest.setAttribute('aria-hidden','true');crest.className='opw-brand-crest';crest.width=96;crest.height=96;const image=document.createElement('img');image.src=new URL('assets/brand16/wordmark.svg',root).href;image.alt='Our Polaroid Wave';image.className='opw-brand-wordmark';image.width=640;brand.replaceChildren(crest,image);
 }
+const footerArt=[];
 for(const identity of document.querySelectorAll('footer > span')){
  if(!/^Our Polaroid Wave\s*[·•]/.test(identity.textContent.trim()))continue;
  const seal=link('#home','');seal.className='opw-brand-seal';
- const image=document.createElement('img');image.src=new URL('assets/brand16/circle-512.png',root).href;image.alt='Our Polaroid Wave';image.width=180;image.height=180;image.loading='lazy';image.decoding='async';
- const caption=document.createElement('span');caption.textContent='Instant film. Real memories.';seal.append(image,caption);identity.replaceWith(seal);
+ const picture=document.createElement('picture'),narrow=document.createElement('source'),image=document.createElement('img');
+ narrow.media='(max-width:700px)';narrow.srcset=new URL('assets/brand16/footer-stacked.svg',root).href;
+ image.alt='Our Polaroid Wave';image.loading='lazy';image.decoding='async';picture.append(narrow,image);seal.append(picture);identity.replaceWith(seal);footerArt.push({seal,image});
 }
+function placeFooterArt(){
+ const page=new URL(location.href),main=page.pathname===root.pathname||page.pathname===root.pathname+'index.html';
+ const stacked=main&&page.hash&& !['#home','#opening','#contact'].includes(page.hash)||!main&&!page.pathname.includes('/films/');
+ for(const {seal,image}of footerArt){
+  const name=stacked?'footer-stacked.svg':'footer-horizontal.png';image.src=new URL('assets/brand16/'+name,root).href;
+  image.width=stacked?360:640;image.height=stacked?410:200;seal.classList.remove('is-stacked','is-horizontal');seal.classList.add(stacked?'is-stacked':'is-horizontal');
+ }
+}
+placeFooterArt();window.addEventListener('hashchange',placeFooterArt);
