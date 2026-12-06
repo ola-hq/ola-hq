@@ -71,6 +71,7 @@ jobs:
           python3 scripts/sync-letterboxd.py --self-test
           python3 scripts/verify-workflows.py
           python3 scripts/test-live-protected-retry.py
+          node --test scripts/gdb-classroom.test.mjs scripts/gdb-classroom-input.test.mjs scripts/gdb-classroom-library.test.mjs
           node --test scripts/pages-frontend-target.test.mjs scripts/frontend-remote-origin.test.mjs
       - name: Record exact source
         id: source

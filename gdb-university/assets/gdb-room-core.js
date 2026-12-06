@@ -22,24 +22,32 @@ export function safeTime(time,duration,ranges){
 }
 export class VideoOwner{
  constructor(video,onChange=()=>{}){
-  this.video=video;this.onChange=onChange;this.epoch=0;this.current=null;this.states=new Map();this.cleanups=[];this.intent=false;
+  this.video=video;this.onChange=onChange;this.epoch=0;this.current=null;this.states=new Map();this.cleanups=[];this.intent=false;this.preferences={muted:false,volume:1,rate:1};this.hasPreferences=false;this.metadataReady=false;this.pendingTime=0;
   this.listen('playing',()=>{if(!this.current||!this.intent){video.pause();return;}this.onChange('playing');});
-  for(const event of ['pause','ended','timeupdate','durationchange','volumechange'])this.listen(event,()=>this.onChange(event));
+  for(const event of ['pause','ended','timeupdate','durationchange','volumechange','ratechange'])this.listen(event,()=>this.onChange(event));
  }
  listen(type,fn){this.video.addEventListener(type,fn);this.cleanups.push(()=>this.video.removeEventListener(type,fn));}
- remember(){if(this.current){const v=this.video;this.states.set(this.current.id,{src:this.current.src,time:Number.isFinite(v.currentTime)?v.currentTime:0,muted:v.muted,volume:v.volume,rate:v.playbackRate});}}
+ setPreferences(state){if(!state)return;this.preferences={muted:Boolean(state.muted),volume:clamp(state.volume??1,0,1),rate:clamp(state.rate??1,.5,2)};this.hasPreferences=true;}
+ remember(){if(this.current){const v=this.video,state={src:this.current.src,time:this.metadataReady&&Number.isFinite(v.currentTime)?v.currentTime:this.pendingTime,muted:v.muted,volume:v.volume,rate:v.playbackRate};this.states.set(this.current.id,state);if(!this.current.silent)this.setPreferences(state);}}
+ continueWhenReady(wantsPlay){
+  const token=this.epoch;this.intent=Boolean(wantsPlay);if(!this.intent)return Promise.resolve(false);
+  return this.ready.then(ready=>ready&&token===this.epoch&&this.current&&this.intent?this.play():false);
+ }
  release(){
-  this.remember();this.epoch++;this.intent=false;this.current=null;this.pendingCleanup?.();this.pendingCleanup=null;
+  this.remember();this.epoch++;this.intent=false;this.current=null;this.metadataReady=false;this.resolveReady?.(false);this.resolveReady=null;this.pendingCleanup?.();this.pendingCleanup=null;
   this.video.pause();this.video.removeAttribute('src');this.video.removeAttribute('poster');this.video.load();
  }
  load(item,initial){
   this.release();this.current=item;const token=this.epoch,v=this.video;
   const state=this.states.get(item.id)?.src===item.src?this.states.get(item.id):initial?.src===item.src?initial:null;
-  v.muted=item.silent?true:state?.muted??false;v.volume=clamp(state?.volume??1,0,1);v.playbackRate=clamp(state?.rate??1,.5,2);
+  this.pendingTime=Number.isFinite(state?.time)?state.time:0;this.metadataReady=false;
+  if(!this.hasPreferences&&state&&!item.silent)this.setPreferences(state);
+  const prefs=this.preferences;v.muted=item.silent?true:prefs.muted;v.volume=prefs.volume;v.playbackRate=prefs.rate;
+  this.ready=new Promise(resolve=>{this.resolveReady=resolve;});
   if(item.poster)v.poster=item.poster;v.src=item.src;
   const valid=()=>token===this.epoch&&this.current===item&&(v.currentSrc||v.src)===item.src;
-  const metadata=()=>{if(!valid())return;try{v.currentTime=safeTime(state?.time??0,v.duration,v.seekable);}catch{}this.onChange('metadata');};
-  const error=()=>{if(valid()){this.intent=false;this.onChange('error');}};
+  const metadata=()=>{if(!valid())return;try{v.currentTime=safeTime(state?.time??0,v.duration,v.seekable);}catch{}this.metadataReady=true;this.resolveReady?.(true);this.resolveReady=null;this.onChange('metadata');};
+  const error=()=>{if(valid()){this.intent=false;this.resolveReady?.(false);this.resolveReady=null;this.onChange('error');}};
   v.addEventListener('loadedmetadata',metadata);v.addEventListener('error',error);
   this.pendingCleanup=()=>{v.removeEventListener('loadedmetadata',metadata);v.removeEventListener('error',error);};
   v.load();return token;
