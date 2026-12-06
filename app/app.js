@@ -76,13 +76,36 @@ function upTarget() {
   if (!isWorldHome(current.url, current.world)) return current.world;
   return worlds[current.world]?.parent || null;
 }
+const WORLD_BRAND_MARKS = Object.freeze({
+  blockbuster: { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753 },
+  polaroid: { path: 'our-polaroid-project/assets/brand16/wordmark.svg', width: 643, height: 84 },
+  collectibles: { path: 'collectibles/assets/brand/collectibles-wordmark.svg', width: 960, height: 246 },
+  'la-ola': { path: 'la-ola-de-amor/assets/loda-wordmark-cream.svg', width: 1920, height: 337 }
+});
+function renderWorldIdentity(world) {
+  const brand = Object.prototype.hasOwnProperty.call(WORLD_BRAND_MARKS, world) ? WORLD_BRAND_MARKS[world] : null;
+  label.classList.toggle('has-world-brand', Boolean(brand));
+  if (!brand) { label.textContent = worlds[world].name; return; }
+  const image = document.createElement('img');
+  image.className = 'active-world-brand-mark active-world-brand-mark--' + world;
+  image.src = new URL(brand.path, ROOT).href;
+  image.alt = worlds[world].name;
+  image.width = brand.width;
+  image.height = brand.height;
+  image.addEventListener('error', () => {
+    if (image.parentNode !== label) return;
+    label.classList.remove('has-world-brand');
+    label.textContent = worlds[world].name;
+  }, { once: true });
+  label.replaceChildren(image);
+}
 function renderNav() {
   const world = current?.world;
   if (!world) return;
   const target = upTarget();
   upLabel.textContent = target ? worlds[target].name : 'OLA HQ';
   up.setAttribute('aria-label', target ? 'Return to ' + worlds[target].name + ' home' : 'Return to OLA HQ app home');
-  label.textContent = worlds[world].name;
+  renderWorldIdentity(world);
   label.dataset.world = world;
   document.title = worlds[world].name + ' · OLA HQ';
   frame.title = worlds[world].name + ' inside OLA HQ';
