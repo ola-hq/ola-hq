@@ -1,3 +1,5 @@
+import {rapidShake,motionShake} from './polaroid-shake.js?v=usability87';
+import {documentURL} from './document-root.js?v=usability87';
 import {mediaDelivery} from '../assets/shared/media-delivery.js?v=r2-inactive1';
 import {favorites, saveFavorite, watchFavorites} from './favorites.js?v=favorites68';
 import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physical45';
@@ -10,8 +12,12 @@ const PHOTO_ROOT=new URL('./',import.meta.url);
 export class PolaroidCardViewer extends CardViewer {
   constructor(options) { super(options); this.loopPhotos = options.loop !== false; this.trackpad = new PolaroidTrackpad(this);
     this.favoriteButton=this.button('Favorite photograph',()=>void this.favorite(!this.isFavorite()));
-    this.favoritesLink=document.createElement('a');this.favoritesLink.href=new URL('./favorites/',import.meta.url);this.favoritesLink.textContent='My favorites';
+    this.favoritesLink=document.createElement('a');this.favoritesLink.href=documentURL('favorites/');this.favoritesLink.textContent='My favorites';
     this.tools.append(this.favoriteButton,this.favoritesLink);
+    this.randomButton=this.button('Random photograph',()=>void this.randomPhoto());this.tools.append(this.randomButton);
+    if(typeof window!=='undefined'&&window.DeviceMotionEvent){this.motionButton=this.button('Enable phone shake',()=>void this.enablePhoneShake());this.tools.append(this.motionButton);}
+    this.motionListener=e=>{if(!this.dialog.open||document.hidden||this.video||this.pointers.size){this.motionState=null;return;}const result=motionShake(this.motionState,e,performance.now());this.motionState=result.state;if(result.shake){this.motionState=null;void this.randomPhoto();}};
+    this.dialog.addEventListener('close',()=>{this.shakeTrace=null;this.disablePhoneShake();});
     this.favoriteStatus=document.createElement('p');this.favoriteStatus.className='polaroid-favorite-status';this.favoriteStatus.setAttribute('role','status');this.favoriteStatus.dataset.analyticsIgnore='';this.dialog.append(this.favoriteStatus);
     this.stopFavorites=watchFavorites(()=>{this.refreshFavorite();try{if(!favorites().pending().length)this.favoriteStatus.textContent=this.favoriteStatus.textContent.replace(' · Saved on this device; private log update pending.','');}catch{}});
   }
@@ -27,9 +33,36 @@ export class PolaroidCardViewer extends CardViewer {
   reset() { this.trackpad?.cancel(); return super.reset(); }
   rotate(degrees) { this.trackpad?.cancel(); return super.rotate(degrees); }
   zoom(scale, options) { if (!options?.keepPan) this.trackpad?.cancel(); return super.zoom(scale, options); }
-  down(event) { this.trackpad?.cancel(); return super.down(event); }
-  destroy() { this.stopFavorites?.(); this.trackpad.destroy(); return super.destroy(); }
+  down(event) { this.trackpad?.cancel();const result=super.down(event);
+    if(this.pointers.size===1&&!this.video&&!event.shiftKey&&!event.altKey&&this.card.contains(event.target))this.shakeTrace={item:this.items[this.index],points:[{x:event.clientX,y:event.clientY,t:event.timeStamp||performance.now()}]};else this.shakeTrace=null;
+    return result;
+  }
+  async randomPhoto(){
+    if(!this.dialog.open||document.hidden||this.video||this.items.length<2||this.pointers.size||this.turning||this.browsing||this.favoriteSaving||this.randomizing||performance.now()-(this.lastRandom||-Infinity)<900)return false;
+    this.lastRandom=performance.now();this.randomizing=true;this.trackpad?.cancel();this.clearPhotoTap();
+    const next=(this.index+1+Math.floor(Math.random()*(this.items.length-1)))%this.items.length;
+    try{await this.toss(next-this.index);return true;}finally{this.randomizing=false;}
+  }
+  finishPhysicalGesture(event,commit){
+    const trace=this.shakeTrace;this.shakeTrace=null;
+    if(commit&&trace&&trace.item===this.items[this.index]&&!this.multi&&!event.shiftKey&&!event.altKey&&rapidShake(trace.points)){
+      this.dialog.dataset.dragging='false';this.suppressTap=true;this.clearPhotoTap();void this.randomPhoto();return;
+    }
+    return super.finishPhysicalGesture(event,commit);
+  }
+  async enablePhoneShake(){
+    if(this.motionEnabled){this.disablePhoneShake();return;}
+    const generation=this.motionGeneration=(this.motionGeneration||0)+1;const request=window.DeviceMotionEvent?.requestPermission;
+    try{const granted=typeof request==='function'?await request.call(window.DeviceMotionEvent):'granted';
+      if(generation!==this.motionGeneration)return;
+      if(granted!=='granted'||!this.dialog.open){this.favoriteStatus.textContent='Phone motion is unavailable. Shake the print with your finger or choose Random photograph.';return;}
+      this.motionEnabled=true;window.addEventListener('devicemotion',this.motionListener);this.motionButton.textContent='Disable phone shake';this.motionButton.setAttribute('aria-pressed','true');
+    }catch{if(generation!==this.motionGeneration)return;this.favoriteStatus.textContent='Phone motion is unavailable. Shake the print with your finger or choose Random photograph.';}
+  }
+  disablePhoneShake(){this.motionGeneration=(this.motionGeneration||0)+1;if(typeof window!=='undefined')window.removeEventListener?.('devicemotion',this.motionListener);this.motionEnabled=false;this.motionState=null;if(this.motionButton){this.motionButton.textContent='Enable phone shake';this.motionButton.setAttribute('aria-pressed','false');}}
+  destroy() { this.disablePhoneShake(); this.stopFavorites?.(); this.trackpad.destroy(); return super.destroy(); }
   drag(event) {
+    if(this.shakeTrace){if(this.pointers.size!==1||this.multi||event.shiftKey||event.altKey)this.shakeTrace=null;else this.shakeTrace.points.push({x:event.clientX,y:event.clientY,t:event.timeStamp||performance.now()});}
     const start=this.start,tracked=this.pointers.has(event.pointerId),single=tracked&&this.pointers.size===1&&!this.multi;
     if(single&&start&&!this.turning&&!this.flipped){
       const dx=event.clientX-start.x,dy=event.clientY-start.y,box=this.stage.getBoundingClientRect();
@@ -59,7 +92,8 @@ export class PolaroidCardViewer extends CardViewer {
   // Keep the reduced-motion exit still while its short sound finishes, then close normally.
   dismiss() { this.trackpad?.cancel(); return super.dismiss({feedbackDelay:260}); }
   show() {
-    super.show();
+    this.shakeTrace=null;this.motionState=null;super.show();
+    if(this.randomButton)this.randomButton.hidden=!!this.video;if(this.motionButton)this.motionButton.hidden=!!this.video;
     this.refreshFavorite();if(this.favoriteStatus)this.favoriteStatus.textContent='';
     if (!this.loopPhotos) {
       this.prev.disabled = this.index === 0;

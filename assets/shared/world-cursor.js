@@ -7,7 +7,7 @@
  function familyForPath(path=''){
   const p=String(path).replace(/\\/g,'/').replace(/^(?:\.\/|\/)+/,'').split(/[?#]/)[0];
   if(/^la-ola-de-amor(?:\/|$)/.test(p))return 'heart';
-  if(/^our-polaroid-project(?:\/|$)/.test(p))return 'polaroid';
+  if(/^our-polaroid-(?:project|wave)(?:\/|$)/.test(p))return 'polaroid';
   if(/^(?:la-ola-cinema-club|blockbuster-wave)(?:\/|$)/.test(p))return 'cinema';
   if(p==='wave-26.html'||/^gdb-university(?:\/|$)/.test(p)||p==='gdb-wave.html')return 'music';
   if(/^collectibles(?:\/|$)/.test(p)||/^(?:fpl|football|arsenal)[^/]*\.html$/.test(p))return 'football';

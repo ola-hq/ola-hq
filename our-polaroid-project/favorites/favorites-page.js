@@ -1,6 +1,6 @@
 import {mediaDelivery} from '../../assets/shared/media-delivery.js?v=r2-inactive1';
 import {favorites,saveFavorite,syncFavorites,watchFavorites} from '../favorites.js?v=favorites68';
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=favorites68';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=usability87';
 const PHOTO_ROOT=new URL('../',import.meta.url);
 const $=id=>document.getElementById(id);let shown=96,viewer,viewerPromise,sequence=0,disposed=false,unwatch;
 const message=text=>$('favorite-error').textContent=text;
