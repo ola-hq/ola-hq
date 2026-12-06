@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "club-introduction",
+      "title": "Welcome to La Ola Cinema Club",
+      "kind": "Club introduction",
+      "duration": 17,
+      "durationLabel": "0:17",
+      "src": "assets/introductions/la-ola-cinema-club-introduction-v07.mp4",
+      "poster": "assets/introductions/la-ola-cinema-club-introduction-v07.jpg",
+      "companion": "about/#club-introduction",
+      "companionLabel": "Meet the Club",
+      "silent": false,
+      "sha256": "f07b78aa23688e393edfd85b14265ceda4e547ef2a71e77b0a6ee91ba923bc91",
+      "posterSha256": "87df5ad1fb1842917f3bd379af0ddbdd84c56236d87fedad3d7fcd3c03817732",
+      "dimensions": [
+        720,
+        1280
+      ]
+    }
+  ],
+  "programme": {
+    "introduction": [
+      "club-introduction"
+    ]
+  }
+}
