@@ -105,3 +105,8 @@ test('native film-room controls keep their own touch/click/seek keys while Escap
  for(const type of ['touchstart','pointerdown','click'])input({controls:true},event(type));input({controls:true},event('keydown','ArrowRight'));assert.equal(stops,4);
  input({controls:true},event('keydown','Escape'));input({controls:true},event('keydown','Tab'));assert.equal(stops,4);
 });
+
+test('actual inline double-click yields native fullscreen without opening the card room',()=>{
+ const source=read('our-polaroid-project/film-room.js'),body=source.match(/v\.addEventListener\('dblclick',(e=>\{[^}]+\})\);/)[1];let opens=0,prevents=0;const v={controls:false},handler=new Function('v','button','open','return '+body)(v,{},()=>{opens++;});
+ handler({preventDefault(){prevents++;}});assert.deepEqual([opens,prevents],[1,1]);v.controls=true;handler({preventDefault(){prevents++;}});assert.deepEqual([opens,prevents],[1,1]);
+});
