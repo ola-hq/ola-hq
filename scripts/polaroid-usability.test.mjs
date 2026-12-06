@@ -110,3 +110,12 @@ test('actual inline double-click yields native fullscreen without opening the ca
  const source=read('our-polaroid-project/film-room.js'),body=source.match(/v\.addEventListener\('dblclick',(e=>\{[^}]+\})\);/)[1];let opens=0,prevents=0;const v={controls:false},handler=new Function('v','button','open','return '+body)(v,{},()=>{opens++;});
  handler({preventDefault(){prevents++;}});assert.deepEqual([opens,prevents],[1,1]);v.controls=true;handler({preventDefault(){prevents++;}});assert.deepEqual([opens,prevents],[1,1]);
 });
+
+
+test('static footer uses existing Contact route without exposing an edge-rewritten email anchor',()=>{
+ const source=read('our-polaroid-project/index.html'),footer=source.match(/<footer>[\s\S]*?<\/footer>/)[0];
+ assert.match(footer,/<a href="\/ola-hq\/our-polaroid-project\/#contact">Contact<\/a>/);assert.doesNotMatch(footer,/mailto:|Thewavehub26@gmail\.com/);
+ const projected=projectPolaroidHTML(targetHTML(source,'custom-root'),'index.html','https://ola-hq.com/',routes);
+ assert.match(projected,/<a href="\/our-polaroid-wave\/#contact">Contact<\/a>/);
+ assert.match(read('our-polaroid-project/portfolio.js'),/mailto:Thewavehub26@gmail\.com/);
+});
