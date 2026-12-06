@@ -72,6 +72,7 @@ const waveCatalogSource=readFileSync(join(output,'assets/wave26/catalog.js'),'ut
 const waveCatalog=JSON.parse(waveCatalogSource.slice(waveCatalogSource.indexOf('{'),waveCatalogSource.lastIndexOf('};')+1));
 for(const path of new Set(waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail].filter(Boolean)))) if(!protectedPaths.includes(path)) protectedPaths.push(path);
 protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg','assets/shared/la-ola-reel-cursor-20261201.png');
+protectedPaths.push('assets/shared/hq-return.css','assets/shared/hq-return.js','assets/entrances/ola-hq-globe-only-header-20261007.webp');
 // Bind every approved native charm and its family router without weakening prior guards.
 protectedPaths.push('assets/shared/world-cursor.js',...cursorCharmAssets);
 // Keep the four selected GDB section images bound to this publication.

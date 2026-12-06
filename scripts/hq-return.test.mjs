@@ -1,0 +1,45 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {withHQReturn,withWorldCursor} from './shared-world-style.mjs';
+import {targetHTML} from './frontend-domain-projection.mjs';
+const {homeURL,decorate,mount,MARK}=createRequire(import.meta.url)('../assets/shared/hq-return.js');
+const script='https://ola-hq.github.io/ola-hq/assets/shared/hq-return.js?v=revision';
+class E{
+ constructor(tag='a',attrs={},text=''){this.tagName=tag.toUpperCase();this.nodeType=1;this.attrs={...attrs};this.textContent=text;this.children=[];this.listeners=[];}
+ getAttribute(k){return this.attrs[k]??null;}hasAttribute(k){return Object.hasOwn(this.attrs,k);}setAttribute(k,v){this.attrs[k]=v;}
+ closest(){return this.excluded?this:null;}querySelector(){return this.hasMark?{}:null;}querySelectorAll(){return this.links||[];}
+ replaceChildren(...children){this.children=children;}addEventListener(...args){this.listeners.push(args);}
+}
+const documentFor=(links=[],baseURI='https://ola-hq.github.io/ola-hq/our-polaroid-project/evo/')=>({baseURI,body:new E('body'),querySelectorAll:()=>links,createElement:tag=>new E(tag)});
+test('only exact published HQ home destinations qualify; siblings, external, query, hash, credentials and insecure URLs do not',()=>{
+ for(const u of ['https://ola-hq.github.io/ola-hq/','https://ola-hq.github.io/ola-hq/index.html','https://ola-hq.com/','https://ola-hq.com/index.html'])assert.equal(homeURL(u,script),true,u);
+ for(const u of ['https://ola-hq.github.io/other/','https://ola-hq.github.io/ola-hq/app/','https://ola-hq.com.evil.test/','https://evil.test/','https://ola-hq.com/?admin=1','https://ola-hq.com/#private','https://name@ola-hq.com/','http://ola-hq.com/','javascript:alert(1)'])assert.equal(homeURL(u,script),false,u);
+});
+test('branding retains the original relative href, accessible name, target, rel and anchor handler',()=>{
+ const a=new E('a',{href:'../../','aria-label':'Return to OLA HQ',target:'_blank',rel:'noopener'},'Return to OLA HQ'),doc=documentFor([a]);const handler=()=>{};a.onclick=handler;
+ assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../../');assert.equal(a.getAttribute('aria-label'),'Return to OLA HQ');assert.equal(a.getAttribute('target'),'_blank');assert.equal(a.getAttribute('rel'),'noopener');assert.equal(a.onclick,handler);
+ assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children[1].textContent,'Return');assert.equal(a.children[2].textContent,'OLA HQ');assert.equal(decorate(a,doc,script),false);
+});
+test('foreign links, download actions, existing marks, viewer/dialog controls and explicit opt-outs remain byte-equivalent objects',()=>{
+ const rows=[new E('a',{href:'https://evil.test/'},'OLA HQ'),new E('a',{href:'../../',download:''},'OLA HQ'),new E('a',{href:'../../'},'Open image'),new E('a',{href:'../../','data-ola-hq-return':'off'},'OLA HQ')];
+ const logo=new E('a',{href:'../../'},'OLA HQ');logo.hasMark=true;const dialog=new E('a',{href:'../../'},'OLA HQ');dialog.excluded=true;rows.push(logo,dialog);
+ for(const a of rows){const before=JSON.stringify(a);assert.equal(decorate(a,documentFor(),script),false);assert.equal(JSON.stringify(a),before);}
+});
+test('late world-navigation insertion is enhanced once, own mutations do not loop, destroy disconnects',()=>{
+ let callback,disconnected=false;class Observer{constructor(fn){callback=fn;}observe(_node,opts){assert.deepEqual(opts,{childList:true,subtree:true});}disconnect(){disconnected=true;}}
+ const first=new E('a',{href:'../../'},'← Return to OLA HQ'),doc=documentFor([first]),instance=mount(doc,script,Observer);assert.equal(first.children.length,3);
+ const late=new E('a',{href:'../../'},'OLA HQ'),wrapper=new E('nav');wrapper.links=[late];callback([{addedNodes:[{nodeType:3},wrapper]}]);assert.equal(late.children.length,3);const mark=late.children[0];callback([{addedNodes:late.children}]);assert.equal(late.children[0],mark);instance.destroy();assert.equal(disconnected,true);
+});
+test('HQ app iframe base URI and later custom-root publication resolve the same existing mark',()=>{
+ const a=new E('a',{href:'../index.html'},'OLA HQ'),doc=documentFor([a],'https://ola-hq.com/gdb-university/media.html'),rootScript='https://ola-hq.com/assets/shared/hq-return.js?v=x';assert.equal(decorate(a,doc,rootScript),true);assert.equal(a.children[0].src,'https://ola-hq.com/'+MARK);assert.equal(a.getAttribute('href'),'../index.html');
+});
+test('public entry injection preserves all authored content, is idempotent, and keeps nested asset paths valid in either target',()=>{
+ const source='<!doctype html><html><head><title>Original world</title></head><body><a href="../../">Return to OLA HQ</a><script>const text="OLA HQ";</script></body></html>';
+ const path='our-polaroid-project/events/day-trip-2022/index.html',revision='1234567890abcdef';const actual=withHQReturn(source,path,revision);
+ const addition='<link rel="stylesheet" data-ola-hq-return-style href="../../../assets/shared/hq-return.css?v=1234567890ab"><script defer data-ola-hq-return-runtime src="../../../assets/shared/hq-return.js?v=1234567890ab"></script>';
+ assert.equal(actual.replace(addition,''),source);assert.equal(withHQReturn(actual,path,revision),actual);assert.ok(withHQReturn(withWorldCursor(source,path,revision),path,revision).includes('data-ola-hq-return-runtime'));assert.equal(targetHTML(actual,'custom-root'),actual);
+});
+test('redirects, analytics, private Tools documents and existing HQ home identity receive no return runtime',()=>{
+ const html='<html><head></head><body>Original</body></html>';for(const path of ['index.html','analytics/index.html','private-tools/index.html','private-tools/documents/book.html'])assert.equal(withHQReturn(html,path,'rev'),html);
+ assert.equal(withHQReturn('<html><head><meta http-equiv="refresh" content="0;url=other/"></head><body></body></html>','legacy.html','rev'),'<html><head><meta http-equiv="refresh" content="0;url=other/"></head><body></body></html>');
+});
