@@ -9,3 +9,5 @@ header.opw-shell-header{display:flex;flex-wrap:wrap;align-items:center;justify-c
 
 /* Final Kit16: exact wordmark and intentional white-rim circle, with room to read. */
 header.opw-shell-header a.opw-brand-link{display:inline-flex;align-items:center;width:clamp(240px,25vw,300px);min-width:240px;max-width:100%;padding:6px 0;flex-shrink:0}.opw-brand-wordmark{display:block;width:100%;height:auto;aspect-ratio:642.4923224900263/83.75297159791121}footer:has(.opw-brand-seal){flex-wrap:wrap;gap:28px;align-items:center}.opw-brand-seal{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;text-decoration:none;flex-shrink:0}.opw-brand-seal img{display:block;width:180px;height:180px;object-fit:contain}.opw-brand-seal span{font:12px/1.5 "Avenir Next",Arial,sans-serif;letter-spacing:.02em}@media(max-width:700px){header.opw-shell-header a.opw-brand-link{width:min(280px,100%);min-width:0}footer:has(.opw-brand-seal){justify-content:center}.opw-brand-seal{order:-1;flex-basis:100%}}
+
+header.opw-shell-header a.opw-brand-link img.opw-brand-wordmark{width:100%;max-width:100%;height:auto}
