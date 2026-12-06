@@ -1,3 +1,4 @@
+import './cinema-shake.test.mjs';
 import './cinema-favorites-store.test.mjs';
 import './cinema-introduction.test.mjs';
 import './cinema-review-genres.test.mjs';
