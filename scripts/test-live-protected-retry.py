@@ -150,9 +150,9 @@ class RemoteBindingTests(unittest.TestCase):
 class ExactCardBindingTests(unittest.TestCase):
     def execute(self,*,mutation=None,mime=None,body=None,cors=None):
         rows=[row for row in json.loads(Path('data/media-delivery-manifest.json').read_text())['files'] if row['path'].startswith('collectibles/assets/cards/')]
-        self.assertEqual(len(rows),689)
+        self.assertEqual(len(rows),704)
         selected=next(row for row in rows if row['path'].endswith('5219028e36ca6a3a2c68443dbf84a0507e00bebede0c9b4727747616c1d9595e.jpg'))
-        exact=Path(selected['path']).read_bytes() # One already-public additive10KB fixture; never a689-body sweep.
+        exact=Path(selected['path']).read_bytes() # One already-public additive10KB fixture; never a704-body sweep.
         endpoint='https://media.ola-hq.com/site-media/v1/'+selected['path']
         bindings={row['path']:{'url':'https://media.ola-hq.com/'+row['key'],'sha256':row['sha256'],'bytes':row['bytes'],'mime':row['mime']} for row in rows}
         protected={selected['path']:selected['sha256']}
@@ -175,8 +175,8 @@ class ExactCardBindingTests(unittest.TestCase):
             self.assertTrue(url.startswith(BASE+'data/fpl/'));return io.BytesIO(FPL)
         namespace={'open':lambda path:io.StringIO(json.dumps(release))}
         with patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry of card mismatch')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123'}),contextlib.redirect_stdout(io.StringIO()):
-            exec(compile(code,'actual-publisher-exact689-card-verification','exec'),namespace)
-    def test_exact689_set_keeps_actual_source_body_mime_origin_agent_and_fpl_checks(self):
+            exec(compile(code,'actual-publisher-exact704-card-verification','exec'),namespace)
+    def test_exact704_set_keeps_actual_source_body_mime_origin_agent_and_fpl_checks(self):
         self.execute();self.assertEqual(len(self.calls),2)
     def test_unknown_or_replaced_card_set_and_models_fail_before_any_request(self):
         for mutation in ['extra','replace','model']:

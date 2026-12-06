@@ -3,11 +3,11 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 export const CARD_IDENTITY_PATHS=Object.freeze(['collectibles/catalog.json','collectibles/catalog-policy.json','collectibles/card-delivery-contract.js']);
 export const CARD_SOURCE_HASHES=Object.freeze({
- 'collectibles/showroom.js':'15c15064488aa0117e52666358ceb185d9b05864705fb9ac060597b66d8c745a',
- 'collectibles/catalog.json':'1d97318a77a0bcd119acb9fb23b90d0f633317ef701f9229dbf7023cc5188ab7',
- 'collectibles/catalog-policy.json':'133388e7f93a9cb7392a46c49cfd3f7b034371b1dd752d3ffaf2cc0cf779d544',
- 'collectibles/card-delivery-contract.js':'fb7b595e8418c7c2b42eee41fca9e557c1cf67d97b9a9cff7d9a52fddfecf61d',
- 'collectibles/card-delivery.js':'1168248973c1606fb37c8660b816ffa34dcb8aa20fbbfd831d39588db37a5cea',
+ 'collectibles/showroom.js':'4d561c71df704321ba505ef2d34134cab6d42dbe9c26b1e93f69e0570951739a',
+ 'collectibles/catalog.json':'d41417d953d8f6eb594eec607547c4aea6f311815bbeb78f37992c4f231ee800',
+ 'collectibles/catalog-policy.json':'c0d2a18e64ce0eb67a062123674c1b8c41bf485f32cd51d7bbff5abefb676b14',
+ 'collectibles/card-delivery-contract.js':'0801e69e394217b1ef0b8b44effff784a5da7967c136d541ce8e7e1213fb244d',
+ 'collectibles/card-delivery.js':'1668f8632cd2094093aecd4595ca929749fb5230854e558e73c08da2323e289c',
  'collectibles/card-delivery-config.js':'c5332d8f2a3063fd5548f4696f9d0dee53a6616689fa1e28a94b578f55330e98',
  'collectibles/archive-visual.js':'24ae55408dce0868022866f501179809c5f55259c3cfa27b38cb6239c4649b3f'
 });
@@ -32,13 +32,13 @@ export function selectReviewedCards(files,entries,enabled=false){
  const serialized=vm.runInNewContext(files.get('collectibles/card-delivery-contract.js')+'\n'+files.get('collectibles/card-delivery.js')+`\nconst catalog=JSON.parse(catalogText),contract=window.OLAReviewedCardContract,resolver=window.OLACardDeliveryFactory.create(contract,{enabled:false,origin:null});
  if(catalog.items.length!==1782)throw Error('Card catalogue count');let pictured=0;
  for(const item of catalog.items){if(item.images.length)pictured++;for(const image of item.images)resolver.describe(item.public_id,image);}
- if(pictured!==792)throw Error('Card pictured count');JSON.stringify(contract);`,context,{timeout:2000});
+ if(pictured!==807)throw Error('Card pictured count');JSON.stringify(contract);`,context,{timeout:2000});
  const contract=JSON.parse(serialized),registry=new Map(entries.map(row=>[row.path,row])),rows=[];
  for(const asset of contract.assets){const path='collectibles/'+asset.url,row=registry.get(path);
   if(!row||row.key!=='site-media/v1/'+path||row.sha256!==asset.sha256||row.bytes!==asset.bytes||row.mime!==asset.content_type||!/^([a-f0-9]{40})$/.test(row.gitBlob))throw Error('Unbound exact card media: '+path);
   rows.push(row);
  }
- if(rows.length!==689||new Set(rows.map(row=>row.path)).size!==689)throw Error('Exact card media count');
+ if(rows.length!==704||new Set(rows.map(row=>row.path)).size!==704)throw Error('Exact card media count');
  return {rows,paths:new Set(rows.map(row=>row.path)),identityPaths:new Set(CARD_IDENTITY_PATHS)};
 }
 export function finishReviewedCards(plan,files,selection,verifiedRows){

@@ -28,7 +28,7 @@ const card=r=>catalog.items.find(x=>x.public_id===r.public_id);
 test('published card identities stay relative and satisfy the unchanged public validator',()=>{
  assert.equal(createHash('sha256').update(readFileSync('collectibles/catalog.json')).digest('hex'),delivery.CATALOG_SHA);
  assert.equal(validatePublicCatalog(catalog,policy),true);
- assert.equal(catalog.items.length,1782);assert.equal(rows.length,792);assert.equal(contract.assets.length,689);
+ assert.equal(catalog.items.length,1782);assert.equal(rows.length,807);assert.equal(contract.assets.length,704);
 });
 
 test('all689 assets and792 associations preserve canonical URL, exact metadata and input objects',()=>{
@@ -43,7 +43,7 @@ test('all689 assets and792 associations preserve canonical URL, exact metadata a
   assert.equal(d.bytes,asset.bytes);assert.deepEqual(d.source_dimensions,[r.image.width,r.image.height]);
   seen.add(d.url);
  }
- assert.equal(seen.size,689);assert.equal(rows.length,792);
+ assert.equal(seen.size,704);assert.equal(rows.length,807);
  assert.equal(JSON.stringify({contract,catalog}),before);
 });
 
