@@ -7,7 +7,7 @@ const script='https://ola-hq.github.io/ola-hq/assets/shared/hq-return.js?v=revis
 class E{
  constructor(tag='a',attrs={},text=''){this.tagName=tag.toUpperCase();this.nodeType=1;this.attrs={...attrs};this.textContent=text;this.children=[];this.listeners=[];}
  getAttribute(k){return this.attrs[k]??null;}hasAttribute(k){return Object.hasOwn(this.attrs,k);}setAttribute(k,v){this.attrs[k]=v;}
- closest(){return this.excluded?this:null;}querySelector(){return this.hasMark?{}:null;}querySelectorAll(){return this.links||[];}
+ closest(){return this.excluded?this:null;}querySelector(){return this.artNodes?.[0]||(this.hasMark?{}:null);}querySelectorAll(selector){return selector==='img,svg,picture'?(this.artNodes||[]):(this.links||[]);}
  replaceChildren(...children){this.children=children;}addEventListener(...args){this.listeners.push(args);}
 }
 const documentFor=(links=[],baseURI='https://ola-hq.github.io/ola-hq/our-polaroid-project/evo/')=>({baseURI,body:new E('body'),querySelectorAll:()=>links,createElement:tag=>new E(tag)});
@@ -18,7 +18,7 @@ test('only exact published HQ home destinations qualify; siblings, external, que
 test('branding retains the original relative href, accessible name, target, rel and anchor handler',()=>{
  const a=new E('a',{href:'../../','aria-label':'Return to OLA HQ',target:'_blank',rel:'noopener'},'Return to OLA HQ'),doc=documentFor([a]);const handler=()=>{};a.onclick=handler;
  assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../../');assert.equal(a.getAttribute('aria-label'),'Return to OLA HQ');assert.equal(a.getAttribute('target'),'_blank');assert.equal(a.getAttribute('rel'),'noopener');assert.equal(a.onclick,handler);
- assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children[1].textContent,'Return');assert.equal(a.children[2].textContent,'OLA HQ');assert.equal(decorate(a,doc,script),false);
+ assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children.length,2);assert.equal(a.children[0].width,24);assert.equal(a.children[0].height,24);assert.equal(a.children[1].textContent,'OLA HQ');assert.equal(decorate(a,doc,script),false);
 });
 test('foreign links, download actions, existing marks, viewer/dialog controls and explicit opt-outs remain byte-equivalent objects',()=>{
  const rows=[new E('a',{href:'https://evil.test/'},'OLA HQ'),new E('a',{href:'../../',download:''},'OLA HQ'),new E('a',{href:'../../'},'Open image'),new E('a',{href:'../../','data-ola-hq-return':'off'},'OLA HQ')];
@@ -27,8 +27,8 @@ test('foreign links, download actions, existing marks, viewer/dialog controls an
 });
 test('late world-navigation insertion is enhanced once, own mutations do not loop, destroy disconnects',()=>{
  let callback,disconnected=false;class Observer{constructor(fn){callback=fn;}observe(_node,opts){assert.deepEqual(opts,{childList:true,subtree:true});}disconnect(){disconnected=true;}}
- const first=new E('a',{href:'../../'},'← Return to OLA HQ'),doc=documentFor([first]),instance=mount(doc,script,Observer);assert.equal(first.children.length,3);
- const late=new E('a',{href:'../../'},'OLA HQ'),wrapper=new E('nav');wrapper.links=[late];callback([{addedNodes:[{nodeType:3},wrapper]}]);assert.equal(late.children.length,3);const mark=late.children[0];callback([{addedNodes:late.children}]);assert.equal(late.children[0],mark);instance.destroy();assert.equal(disconnected,true);
+ const first=new E('a',{href:'../../'},'← Return to OLA HQ'),doc=documentFor([first]),instance=mount(doc,script,Observer);assert.equal(first.children.length,2);
+ const late=new E('a',{href:'../../'},'OLA HQ'),wrapper=new E('nav');wrapper.links=[late];callback([{addedNodes:[{nodeType:3},wrapper]}]);assert.equal(late.children.length,2);const mark=late.children[0];callback([{addedNodes:late.children}]);assert.equal(late.children[0],mark);instance.destroy();assert.equal(disconnected,true);
 });
 test('HQ app iframe base URI and later custom-root publication resolve the same existing mark',()=>{
  const a=new E('a',{href:'../index.html'},'OLA HQ'),doc=documentFor([a],'https://ola-hq.com/gdb-university/media.html'),rootScript='https://ola-hq.com/assets/shared/hq-return.js?v=x';assert.equal(decorate(a,doc,rootScript),true);assert.equal(a.children[0].src,'https://ola-hq.com/'+MARK);assert.equal(a.getAttribute('href'),'../index.html');
@@ -42,4 +42,29 @@ test('public entry injection preserves all authored content, is idempotent, and 
 test('redirects, analytics, private Tools documents and existing HQ home identity receive no return runtime',()=>{
  const html='<html><head></head><body>Original</body></html>';for(const path of ['index.html','analytics/index.html','private-tools/index.html','private-tools/documents/book.html'])assert.equal(withHQReturn(html,path,'rev'),html);
  assert.equal(withHQReturn('<html><head><meta http-equiv="refresh" content="0;url=other/"></head><body></body></html>','legacy.html','rev'),'<html><head><meta http-equiv="refresh" content="0;url=other/"></head><body></body></html>');
+});
+
+test('only the one exact official HQ image may compact; world marks, wrappers, extra art and foreign destinations stay untouched',()=>{
+ const doc=documentFor([], 'https://ola-hq.github.io/ola-hq/app/');
+ const a=new E('a',{href:'../index.html','aria-label':'Return to the OLA HQ website',class:'brand-globe'},'OLA HQ');
+ a.artNodes=[new E('img',{src:'../assets/entrances/ola-hq-globe-only-header-20261007.webp'})];const handler=()=>{};a.onclick=handler;
+ assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../index.html');assert.equal(a.getAttribute('aria-label'),'Return to the OLA HQ website');assert.equal(a.onclick,handler);assert.equal(a.children.length,2);assert.equal(a.children[0].width,24);
+ const rows=[
+  [new E('img',{src:'../assets/other-brand.webp'})],
+  [new E('img',{src:'https://other.test/ola-hq-globe-only-header-20261007.webp'})],
+  [new E('img',{src:'../assets/entrances/ola-hq-globe-only-header-20261007.webp?v=other'})],
+  [new E('picture')],
+  [new E('svg')],
+  [new E('img',{src:'../assets/entrances/ola-hq-globe-only-header-20261007.webp'}),new E('img',{src:'../other.webp'})],
+  [new E('picture'),new E('img',{src:'../assets/entrances/ola-hq-globe-only-header-20261007.webp'})]
+ ];
+ for(const artNodes of rows){const link=new E('a',{href:'../index.html'},'OLA HQ');link.artNodes=artNodes;const before=JSON.stringify(link);assert.equal(decorate(link,doc,script),false);assert.equal(JSON.stringify(link),before);}
+ for(const attrs of [{href:'../our-polaroid-project/'},{href:'../index.html',download:''},{href:'../index.html','data-ola-hq-return':'off'}]){const link=new E('a',attrs,'OLA HQ');link.artNodes=[new E('img',{src:'../assets/entrances/ola-hq-globe-only-header-20261007.webp'})];assert.equal(decorate(link,doc,script),false);}
+});
+test('official-mark exception resolves nested and custom-root links without changing root homepage injection exclusion',()=>{
+ for(const row of [
+  {base:'https://ola-hq.github.io/ola-hq/our-polaroid-project/events/day-trip-2022/',href:'../../../',image:'../../../assets/entrances/ola-hq-globe-only-header-20261007.webp',runtime:script},
+  {base:'https://ola-hq.com/gdb-university/media.html',href:'../',image:'../assets/entrances/ola-hq-globe-only-header-20261007.webp',runtime:'https://ola-hq.com/assets/shared/hq-return.js?v=x'}
+ ]){const link=new E('a',{href:row.href,class:'wordmark globe-lockup'},'OLA HQ');link.artNodes=[new E('img',{src:row.image})];assert.equal(decorate(link,documentFor([],row.base),row.runtime),true);assert.equal(link.getAttribute('href'),row.href);}
+ const html='<html><head></head><body><a class="wordmark globe-lockup" href="index.html">OLA HQ</a></body></html>';assert.equal(withHQReturn(html,'index.html','rev'),html);
 });

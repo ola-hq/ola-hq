@@ -1,9 +1,12 @@
 /* The existing HQ globe and Georgia wordmark, scoped to parent-return links. */
-a[data-ola-hq-return="branded"]{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-height:44px!important;box-sizing:border-box!important;padding:3px 5px!important;white-space:nowrap!important;text-decoration:none!important;vertical-align:middle;max-width:100%}
+a[data-ola-hq-return="branded"]{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;flex-shrink:0!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;min-height:44px!important;box-sizing:border-box!important;padding:3px 5px!important;white-space:nowrap!important;text-decoration:none!important;vertical-align:middle;max-width:100%}
 a[data-ola-hq-return="branded"]::before,a[data-ola-hq-return="branded"]::after{content:none!important}
-a[data-ola-hq-return="branded"]>.ola-hq-return-mark{display:block!important;width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;transform:none!important;box-shadow:none!important;filter:none!important}
+a[data-ola-hq-return="branded"]>.ola-hq-return-mark{display:block!important;width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;transform:none!important;box-shadow:none!important;filter:none!important}
 a[data-ola-hq-return="branded"]>.ola-hq-return-mark[hidden]{display:none!important}
-a[data-ola-hq-return="branded"]>.ola-hq-return-action{display:inline!important;font:normal 11px/1.1 "Avenir Next",Arial,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;color:inherit!important;opacity:.85}
-a[data-ola-hq-return="branded"]>.ola-hq-return-wordmark{display:inline!important;font:normal 18px/1.1 Georgia,serif!important;letter-spacing:.015em!important;text-transform:none!important;color:inherit!important;margin:0!important;padding:0!important}
+a[data-ola-hq-return="branded"]>.ola-hq-return-wordmark{display:inline!important;font:normal 15px/1.1 Georgia,serif!important;letter-spacing:.015em!important;text-transform:none!important;color:inherit!important;margin:0!important;padding:0!important}
 a[data-ola-hq-return="branded"]:focus-visible{outline:3px solid #be9347!important;outline-offset:3px!important}
 @media(forced-colors:active){a[data-ola-hq-return="branded"]:focus-visible{outline-color:Highlight!important}}
+/* Align the existing Polaroid return strip label with its compact parent identity. */
+.hq-return:has(>a[data-ola-hq-return="branded"]){align-items:center}
+/* The Arsenal mobile parent control otherwise wins with its two-class grid rule. */
+a.arsenal-parent[data-ola-hq-return="branded"]{display:inline-flex!important;min-width:max-content!important}
