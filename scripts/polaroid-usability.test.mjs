@@ -97,3 +97,11 @@ test('actual inline-video click shortcut yields to native fallback controls',()=
  const source=read('our-polaroid-project/film-room.js'),body=source.match(/const clickToPlay=(\(\)=>\{[^}]+\});/)[1];let plays=0;const v={controls:false},handler=new Function('v','play','return '+body)(v,{onclick(){plays++;}});
  handler();assert.equal(plays,1);v.controls=true;handler();assert.equal(plays,1);
 });
+
+test('native film-room controls keep their own touch/click/seek keys while Escape and Tab retain dialog behavior',()=>{
+ const source=read('our-polaroid-project/film-room.js'),body=source.match(/function nativeFilmInput\(video,event\)\{[^\n]+\}/)[0],input=new Function(body+';return nativeFilmInput;')();let stops=0;
+ const event=(type,key)=>({type,key,stopPropagation(){stops++;}});
+ input({controls:false},event('touchstart'));assert.equal(stops,0);
+ for(const type of ['touchstart','pointerdown','click'])input({controls:true},event(type));input({controls:true},event('keydown','ArrowRight'));assert.equal(stops,4);
+ input({controls:true},event('keydown','Escape'));input({controls:true},event('keydown','Tab'));assert.equal(stops,4);
+});
