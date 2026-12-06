@@ -362,3 +362,13 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .gdb-selected-image img[width="1920"][height="1200"]{aspect-ratio:auto 1920/1200}
 .gdb-selected-image figcaption{padding:12px 16px;color:#f4ead8;font-size:.875rem;line-height:1.5}
 .gdb-selected-image figcaption a{color:#dfbb7e;text-underline-offset:3px}
+
+/* Existing GDB University combined crest/wordmark; departmental headings stay distinct. */
+.sitehead .brand.gdb-university-brand{gap:0;min-height:44px}
+.sitehead .gdb-university-brand .gdb-wordmark-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:100%}
+.sitehead .gdb-university-brand .gdb-university-wordmark{display:block;width:180px;height:60px;max-width:100%;object-fit:contain;object-position:left center;flex:none}
+@media(max-width:600px){.sitehead .gdb-university-brand .gdb-university-wordmark{width:162px;height:54px}}
+
+/* The same existing identity in the exact university-brand footer placement only. */
+.footer .footerinner .gdb-footer-brand{display:block;width:180px;max-width:100%}
+.footer .footerinner .gdb-footer-wordmark{display:block;width:180px;height:60px;max-width:100%;object-fit:contain;object-position:left center}

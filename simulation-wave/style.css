@@ -5,3 +5,9 @@
 
 /* Navigation patch 01: keep the existing OLA HQ return link visible on phones. */
 @media(max-width:760px){.site-header nav{flex-wrap:wrap;justify-content:flex-end;row-gap:3px;max-width:235px}.site-header nav a:last-child{display:inline-flex;width:100%;justify-content:flex-end;color:var(--acid);font-weight:650}.site-header nav a:last-child:hover{color:var(--text)}}
+
+/* Reuse the existing Simulation Wave SVG/type identity at its footer home link. */
+.footer-brand.footer-logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:850 13px/1.03 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.03em;color:var(--text)}
+.footer-brand.footer-logo svg{display:block;width:32px;height:32px;flex:none}
+.footer-brand.footer-logo .footer-wordmark{color:inherit;margin:0}
+.footer-brand.footer-logo .footer-arrow{color:var(--pink);margin:0 0 0 1px;align-self:center}

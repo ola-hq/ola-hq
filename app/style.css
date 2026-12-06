@@ -290,3 +290,15 @@ body.cinema-card-stage #world-frame{height:100%;min-height:0}
 .app-deeper-heading{grid-column:1/-1;padding:34px 0 4px}
 .app-deeper-heading h3{margin:0;font:700 clamp(26px,5vw,36px)/1.2 Outfit,system-ui,sans-serif;letter-spacing:-.035em}
 @media(max-width:650px){#worlds .world-grid>.world-card[data-tier="main"] .world-card-copy{padding:20px}}
+
+/* Brand title images are foreground identity, separate from the first portal-art image. */
+.world-card-copy>.launcher-brand-title{display:flex;align-items:center;min-width:0;min-height:44px}
+.world-card-copy>.launcher-brand-title>img.launcher-brand-mark{display:block;position:static;inset:auto;z-index:auto;width:auto;max-width:100%;height:40px;object-fit:contain;object-position:left center;margin:0;flex:0 1 auto;transform:none;filter:none}
+.world-card-copy>.launcher-brand-title>img.launcher-brand-mark--cinema{height:44px;padding:5px 8px;background:#F6EFE2;border-radius:5px}
+
+/* The selected-world identity uses four existing approved marks; Up remains semantic navigation. */
+#world-label.has-world-brand{min-width:0;max-width:140px;height:32px;line-height:0;flex:0 1 140px}
+#world-label.has-world-brand>img.active-world-brand-mark{display:block;position:static;inset:auto;z-index:auto;width:auto;max-width:100%;height:32px;object-fit:contain;object-position:center;margin:0 auto;transform:none;filter:none}
+#world-label.has-world-brand>img.active-world-brand-mark--blockbuster{padding:4px 6px;background:#F6EFE2;border-radius:4px}
+
+.launcher-brand-title>.launcher-brand-name{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

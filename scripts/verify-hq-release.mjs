@@ -16,7 +16,9 @@ const count = (source, pattern) => [...source.matchAll(pattern)].length;
 const worldSection = home.match(/<section class="rooms world-entrances home-six-waves"[\s\S]*?<\/section>/)?.[0] ?? '';
 requireThat(Boolean(worldSection), 'Missing the canonical six-wave homepage section');
 requireThat(count(worldSection, /<a class="room(?: [^"]*)?" href="[^"]+"/g) === 6, 'Homepage must retain six clickable world cards');
-requireThat(count(worldSection, /<div class="room-copy"><h2>/g) === 6, 'Homepage must retain six named world cards');
+const namedWorldCards = [...worldSection.matchAll(/<a class="room(?: [^"]*)?" href="([^"]+)"[\s\S]*?<div class="room-copy"><h2(?:\s[^>]*)?>([\s\S]*?)<\/h2>/g)].map(m => ({href:m[1], name:m[2].replace(/<[^>]+>/g,'')}));
+const approvedWorldNames = ['La Ola Cinema Club','Our Polaroid Wave','Wave26','La Ola de Amor','OLA Collectibles','FPL Wave'];
+requireThat(JSON.stringify(namedWorldCards.map(card => card.name)) === JSON.stringify(approvedWorldNames), 'Homepage must retain six named world cards');
 requireThat(count(worldSection, /<span class="portal-label">[^<]+<\/span>/g) === 6, 'All six homepage banner labels must exist');
 const approvedLabels = [
   'CINEMA · REVIEWS · COLLECTION',
@@ -31,7 +33,7 @@ requireThat(JSON.stringify(visibleLabels) === JSON.stringify(approvedLabels), 'H
 requireThat(worldSection.includes('<h2>FPL Wave</h2>'), 'The sixth homepage source label must be FPL Wave (La Ola FC is the destination)');
 requireThat(styles.includes('home-six-waves') && styles.includes('aspect-ratio:16/9'), 'Homepage six-card image treatment is missing');
 
-requireThat(worldSection.includes('href="collectibles/"') && worldSection.includes('<h2>OLA Collectibles</h2>'), 'OLA Collectibles must occupy its approved main-wave entrance');
+requireThat(namedWorldCards.some(card => card.href === 'collectibles/' && card.name === 'OLA Collectibles'), 'OLA Collectibles must occupy its approved main-wave entrance');
 requireThat(!worldSection.includes('simulation-wave/'), 'Simulation Wave belongs in Deeper Waves, not the main six');
 requireThat(readFileSync('more-waves.html','utf8').includes('href="simulation-wave/"'), 'Simulation Wave must remain reachable in Deeper Waves');
 
