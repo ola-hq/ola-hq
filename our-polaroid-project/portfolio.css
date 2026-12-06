@@ -17,3 +17,22 @@
 .about-world{margin-top:80px;border-top:1px solid var(--line);padding-top:38px}.about-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:34px}.about-number{font-size:11px;color:var(--accent);letter-spacing:.2em}.about-chapters h3{font:400 27px Georgia,serif;margin:12px 0}.about-chapters p{font-size:14px;color:var(--muted);line-height:1.85}.about-chapters a{display:inline-block;font-size:12px;color:var(--accent);min-height:44px;padding:12px 0}
 .about-invitation{margin-top:68px;padding:36px 0 8px;border-top:1px solid var(--line);max-width:760px}.about-invitation>p:not(.eyebrow){color:var(--muted)}.about-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.about-actions .button{margin:0;min-height:44px}
 @media(max-width:700px){.about-story,.about-chapters{grid-template-columns:minmax(0,1fr)}.about-opening{margin-bottom:30px}.about-portrait{max-width:480px;margin-inline:auto}.about-copy{margin-top:12px}.about-world{margin-top:44px;padding-top:28px}.about-chapters{gap:22px}.about-chapters article+article{border-top:1px solid var(--line);padding-top:22px}.about-invitation{margin-top:36px}.about-actions{gap:10px 24px}}
+
+/* The cover is the complete scanned print, with a four-pixel mat around its real paper edges. */
+.collections{align-items:start}
+.collection{display:grid;justify-items:start;align-content:start;min-width:0}
+.collection-print{display:block;width:fit-content;max-width:100%;padding:4px;background:#e8e5df20;line-height:0}
+body.opw-space-page .collections .collection-print img{display:block;width:auto;max-width:100%;height:auto;max-height:380px;padding:0;border:0;background:transparent}
+main.opw-portfolio{padding-top:24px}
+.portfolio-opening{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.portfolio-opening h1{font:500 24px/1.3 "Avenir Next",Arial,sans-serif;letter-spacing:0;margin:0}
+.portfolio-opening p{font-size:14px;color:var(--muted);margin:0}
+.opw-portfolio .collections{margin-top:22px}
+@media(max-width:650px){main.opw-portfolio{padding-top:18px}.portfolio-opening{gap:5px}.portfolio-opening h1{width:100%;font-size:21px}body.opw-space-page .collections .collection-print img{max-height:255px}}
+@media(max-width:390px){body.opw-space-page .collections .collection-print img{max-height:215px}}
+
+/* Lift the complete matted print together, so the tiny surrounding margin stays even. */
+.collection-print{transition:transform .2s}
+.collection:hover .collection-print img{transform:none}
+.collection:hover .collection-print{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.collection-print{transition:none}.collection:hover .collection-print{transform:none}}

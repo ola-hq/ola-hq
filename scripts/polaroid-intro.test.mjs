@@ -84,3 +84,17 @@ test('reduced motion bypasses the exit fade and enabling it cancels an already-r
  const f=fixture({hash:'#opening',reduced:true});f.video.emit('ended');assert.equal(f.dialog.open,false);assert.equal(f.video.src,undefined);assert.equal(f.timers.size,0);
  const changing=fixture({hash:'#opening'});changing.video.emit('ended');assert.equal(changing.dialog.open,true);changing.setReduced(true);assert.equal(changing.dialog.open,false);assert.equal(changing.video.src,undefined);assert.equal(changing.timers.size,0);
 });
+test('the approved seal joins only the final reveal and resets on replay without altering the film or seen policy',()=>{
+ const f=fixture(),seal=f.button('opw-intro-seal'),src=f.video.src;
+ assert.match(seal.src,/assets\/brand16\/circle-512\.png$/);assert.equal(seal.classList.contains('is-visible'),false);
+ f.video.currentTime=3.6;f.video.emit('timeupdate');assert.equal(seal.classList.contains('is-visible'),false);
+ f.video.currentTime=3.8;f.video.emit('timeupdate');assert.equal(seal.classList.contains('is-visible'),true);assert.equal(f.video.src,src);
+ f.button('opw-intro-skip').onclick();assert.equal(seal.classList.contains('is-visible'),false);
+ f.hero.children[0].onclick();assert.equal(seal.classList.contains('is-visible'),false);assert.equal(f.video.src,src);
+});
+test('the separate seal stays above the existing centered title through portrait and short landscape fits',()=>{
+ for(const [width,height]of [[320,693],[390,844],[1280,720],[844,390]]){
+  const f=fixture({width,height}),seal=f.button('opw-intro-seal'),size=parseFloat(seal.style.width),top=parseFloat(seal.style.top);
+  assert.ok(size>0&&size<=180);assert.ok(top>=0);assert.ok(top+size<height/2);assert.ok(size<=width);
+ }
+});
