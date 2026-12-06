@@ -307,3 +307,8 @@ body.cinema-home{--home-building-top:calc(var(--cinema-sky-width) * .296875 + 1p
 
 /* Cinema128 — remove redundant desktop entry buttons on every internal Cinema page. */
 @media(min-width:701px){body:not(.cinema-home)>.cinema-entry-links{display:none}}
+
+/* Cinema132 — existing reviewer catalogue views and a centered mobile welcome. */
+.welcome-seats a{display:inline-flex;align-items:center;padding:8px 14px;border-left:2px solid var(--gold);background:#07152666;font-size:.85rem;color:var(--cream);text-decoration:none}
+.welcome-seats a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:700px){body.cinema-home .hero-world .hero-copy{text-align:center}body.cinema-home .hero-world .hero-copy .actions,body.cinema-home .hero-world .welcome-seats{justify-content:center}}
