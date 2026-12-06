@@ -1,6 +1,6 @@
 import {matchesFilmSearch} from './film-search.js?v=20261129-77';
 import {rememberBrowse} from './browse-context.js?v=20261125-worlds35';
-import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-104';
+import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261206-135';
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
 export function initContactSheet(){document.addEventListener('club-collection',event=>{
  if(!document.querySelector('[data-latest-grid],[data-review-grid]')||document.querySelector('[data-contact-open]'))return;

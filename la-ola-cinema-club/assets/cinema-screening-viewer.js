@@ -1,5 +1,5 @@
 import {mediaDelivery} from '../../assets/shared/media-delivery.js';
-import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261201-104';
+import {CinemaCardViewer} from './cinema-card-viewer.js?v=20261206-135';
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 export const clipTime=seconds=>{const n=Math.max(0,Math.floor(Number.isFinite(seconds)?seconds:0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
 // Video travels on the same physical card as the reviews. Playback controls stay outside its gesture plane.
