@@ -100,7 +100,7 @@ protectedPaths.push("assets/wave26/clips/i-accept-psychedelic-drop-f9abacf6.mp4"
 protectedPaths.push("gdb-university/assets/gdb-population-03/new-dance-artwork.mp4","gdb-university/assets/gdb-population-03/new-dance-film.mp4","gdb-university/assets/gdb-population-03/new-dance-poster.jpg","gdb-university/assets/gdb-population-03/play-some-records-science-artwork.mp4","gdb-university/assets/gdb-population-03/play-some-records-science-film.mp4","gdb-university/assets/gdb-population-03/play-some-records-science-poster.jpg");
 // Existing logical protected paths retain exact expected bytes on either delivery origin.
 protectedPaths.push('assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','data/media-delivery-config.json','data/media-delivery-manifest.json');
-protectedPaths.push('assets/wave26/lettering/wave26-inline-navy.svg','assets/wave26/lettering/wave26-inline-cream.svg','assets/wave26/lettering/BodoniModa-Italic.ttf','assets/wave26/lettering/OFL.txt','assets/wave26/lettering/lettering.css','ola-fc-cover.css','assets/la-ola-fc/clubhouse-entrance-20261202.jpg','assets/ola-fc/ola-fc-wordmark-navy.svg','assets/ola-fc/ola-fc-wordmark-cream.svg');
+protectedPaths.push('assets/wave26/lettering/wave26-inline-navy.svg','assets/wave26/lettering/wave26-inline-cream.svg','assets/wave26/lettering/BodoniModa-Italic.ttf','assets/wave26/lettering/OFL.txt','assets/wave26/lettering/lettering.css');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));

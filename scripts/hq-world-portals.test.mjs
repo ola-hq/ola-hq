@@ -58,13 +58,13 @@ test('all public shell entrypoints load the shared controller in order',()=>{
 for(const key of ['polaroid','fpl','simulation']){
  test(key+': peek uses a correctly proportioned destination scene and mobile arrival uses the responsive page',()=>{
   const r=runtime({key});r.callbacks[0].start({clientX:250,clientY:300});r.frames[0](350);
-  const lens=r.lens;assert.ok(lens.style.backgroundImage.includes(key==='fpl'?'clubhouse-entrance-20261202.jpg':key==='polaroid'?'milky-way-great-wave-landscape-v47.jpg':key+'-destination.webp'));
-  const [w,h]=lens.style.backgroundSize.split(' ').map(parseFloat);assert.ok(Math.abs(w/h-(key==='fpl'?1672/941:key==='polaroid'?1536/1024:1333/926))<.00001);
+  const lens=r.lens;assert.ok(lens.style.backgroundImage.includes(key==='polaroid'?'milky-way-great-wave-landscape-v47.jpg':key+'-destination.webp'));
+  const [w,h]=lens.style.backgroundSize.split(' ').map(parseFloat);assert.ok(Math.abs(w/h-(key==='polaroid'?1536/1024:1333/926))<.00001);
   const position=lens.style.backgroundPosition;
   r.callbacks[0].move({clientX:330,clientY:340});r.frames.at(-1)(450);assert.notEqual(lens.style.backgroundPosition,position);
   r.api.enter(r.card,()=>{});const arrival=r.overlays[0].children[0];
-  assert.ok(arrival.style.backgroundImage.includes(key==='fpl'?'clubhouse-entrance-20261202.jpg':key==='polaroid'?'milky-way-great-wave-portrait-v47.jpg':key+'-destination-mobile.webp'));
-  const [aw,ah]=arrival.style.backgroundSize.split(' ').map(parseFloat);assert.ok(Math.abs(aw/ah-(key==='fpl'?1672/941:key==='polaroid'?1024/1536:375/844))<.00001);
+  assert.ok(arrival.style.backgroundImage.includes(key==='polaroid'?'milky-way-great-wave-portrait-v47.jpg':key+'-destination-mobile.webp'));
+  const [aw,ah]=arrival.style.backgroundSize.split(' ').map(parseFloat);assert.ok(Math.abs(aw/ah-(key==='polaroid'?1024/1536:375/844))<.00001);
  });
 }
 test('desktop page arrival keeps landscape proportions rather than stretching it square',()=>{
@@ -151,11 +151,4 @@ test('public WORLDS package keeps its reviewed runtime boundary and excludes dev
  for(const file of ['SOURCE_ASSETS.md','.git/config','docs/WORK_NEXT_ACTION.md'])assert.equal(existsSync(new URL(file,root)),false);
  for(const path of ['more-waves.html','app/index.html']){const text=readFileSync(new URL('../'+path,import.meta.url),'utf8');assert.match(text,/data-hq-portal="worlds"/);assert.match(text,/OLA WORLDS · Beta/)}
  assert.match(readFileSync(new URL('../app/app.js',import.meta.url),'utf8'),/name: 'OLA WORLDS · Beta', path: 'worlds-beta\/'/);
-});
-
-test('new Ola FC cover filename keeps its FPL portal, queries and real destination',()=>{
- for(const suffix of ['', '?v=ola-fc-cover-20261206-1']){
- const r=runtime({key:'clubhouse-entrance-20261202',suffix});assert.equal(r.callbacks.length,1);r.callbacks[0].start({clientX:250,clientY:300});r.frames[0](350);assert.ok(r.lens.style.backgroundImage.includes('clubhouse-entrance-20261202.jpg'));assert.ok(r.pages[0].src.includes('fpl-wave.html'));
- let entered=0;r.api.enter(r.card,()=>entered++);r.tasks[0]();assert.equal(entered,1);
- }
 });

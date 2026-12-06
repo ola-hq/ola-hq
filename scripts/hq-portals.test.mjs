@@ -14,7 +14,7 @@ test('all 16 worlds have matching artwork in website and app without losing comm
   assert.equal((deeper.match(/<h2(?: id="academy-card-title")?>/g)||[]).length,10);
   assert.equal((app.match(/class="world-card portal-card"/g)||[]).length,16);
   for(const key of ['la-ola','cinema','polaroid','wave26','fpl','collectibles','simulation','gdb','arsenal','offbrand','willpwr','wu-wei','homebase','capybara']) {
-    const path=key==='fpl'?'assets/la-ola-fc/clubhouse-entrance-20261202.jpg':'assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
+    const path='assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
     assert.ok((home+deeper).includes(path),key+' website art'); assert.ok(app.includes('../'+path),key+' app art');
     assert.ok(existsSync(new URL('../'+path,import.meta.url)),key+' local asset');
   }
@@ -164,16 +164,4 @@ test('homepage pointer movement cannot push stars away even during globe spin',(
  s.listeners.pointermove({clientX:620,clientY:400,pointerType:'mouse'});
  for(let i=1;i<=20;i++)s.frame(i*33);assert.equal(s.arcs[0].x,initial.x);assert.equal(s.arcs[0].y,initial.y);
  s.spin.energy=1;s.spin.phase=.3;s.spin.x=12;for(let i=21;i<=40;i++)s.frame(i*33);assert.ok(Math.abs(s.arcs[0].x-initial.x)<3);assert.equal(s.arcs[0].y,initial.y);assert.ok(s.arcs[0].r>initial.r);
-});
-
-test('Ola FC cover exposes its exact name, retains routes and uses self-contained wordmarks',()=>{
- const home=read('index.html'),app=read('app/index.html'),club=read('fpl-wave.html');
- for(const [html,tag] of [[home,'h2'],[app,'strong'],[club,'h1']]){
- const heading=html.match(new RegExp('<'+tag+' class="ola-fc-cover-name">([\\s\\S]*?)</'+tag+'>'));assert.ok(heading);assert.equal(heading[1].replace(/<[^>]+>/g,''),'Ola FC');
- assert.match(heading[1],/alt="" aria-hidden="true"/);
- }
- assert.equal((club.match(/<h1[ >]/g)||[]).length,1);assert.ok(club.includes('id="league-hq"'));assert.ok(club.includes('fpl-league-hq.html'));assert.ok(club.includes('fpl-publication.html?issue=fantasy2026'));
- assert.match(read('app/app.js'),/fpl: \{ name: 'Ola FC', path: 'fpl-wave\.html'/);
- for(const color of ['navy','cream']){const svg=read('assets/ola-fc/ola-fc-wordmark-'+color+'.svg');assert.match(svg,/<svg[ >]/);assert.doesNotMatch(svg,/<(?:script|foreignObject|image|text)[ >]|(?:href|src)=.https?:|file:|@font-face|font-family|onload=/i);}
- const css=read('ola-fc-cover.css');assert.match(css,/body\.lafc #club\.ola-fc-cover/);assert.ok(css.includes('clubhouse-entrance-20261202.jpg'));assert.ok(css.includes('prefers-reduced-motion'));
 });
