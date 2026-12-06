@@ -4,7 +4,7 @@ const filmScreenings={'cinema2025-56':'wicked','cinema2025-207':'weapons','cinem
 export const screeningForFilm=id=>filmScreenings[id]||null;
 let catalogPromise,introductionPromise,playerPromise,openRequest=0;
 const catalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/screenings.json?v=20261205-131',base)).then(r=>{if(!r.ok)throw Error('Screenings are unavailable');return r.json();}));
-const introduction=()=>introductionPromise||(introductionPromise=fetch(new URL('data/club-introduction.json?v=20261206-134',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Introduction is unavailable');return r.json();}).catch(error=>{introductionPromise=null;throw error;}));
+const introduction=()=>introductionPromise||(introductionPromise=fetch(new URL('data/club-introduction.json?v=20261206-136',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Introduction is unavailable');return r.json();}).catch(error=>{introductionPromise=null;throw error;}));
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
 function ensureStyle(){if(document.querySelector('[data-screenings-style]'))return;const css=node('link');css.rel='stylesheet';css.href=new URL('assets/screenings.css?v=20261201-98',base);css.dataset.screeningsStyle='';document.head.append(css);}
 export async function openScreening(id,trigger=document.activeElement){

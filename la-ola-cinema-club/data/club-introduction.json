@@ -5,19 +5,20 @@
       "id": "club-introduction",
       "title": "Welcome to La Ola Cinema Club",
       "kind": "Club introduction",
-      "duration": 17,
-      "durationLabel": "0:17",
-      "src": "assets/introductions/la-ola-cinema-club-introduction-v07.mp4",
-      "poster": "assets/introductions/la-ola-cinema-club-introduction-v07.jpg",
+      "duration": 20.3079,
+      "durationLabel": "0:20",
+      "src": "assets/introductions/la-ola-cinema-club-teaser-owner-20261206.mp4",
+      "poster": "assets/introductions/la-ola-cinema-club-teaser-owner-20261206.jpg",
       "companion": "about/#club-introduction",
       "companionLabel": "Meet the Club",
       "silent": false,
-      "sha256": "f07b78aa23688e393edfd85b14265ceda4e547ef2a71e77b0a6ee91ba923bc91",
-      "posterSha256": "87df5ad1fb1842917f3bd379af0ddbdd84c56236d87fedad3d7fcd3c03817732",
+      "sha256": "b4164c156cbea37589a215e1ab2efc56ae800d4f87b2276e01bc754e6a6ef899",
+      "posterSha256": "de40cd7888f475bc53e4344c996a7facf30af9b67cb965f9edcfbdaaa962dd10",
       "dimensions": [
         720,
         1280
-      ]
+      ],
+      "sourceSha256": "596f6e43b593c9b1f8df6875db54e8a60c282a16b315a6c1c22ce5e6e0063903"
     }
   ],
   "programme": {
