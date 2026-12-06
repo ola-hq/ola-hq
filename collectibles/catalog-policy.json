@@ -2,7 +2,7 @@
   "schema": "ola-public-catalog-policy-v1",
   "publication_scope": "Owner requested the collection public and financial details private on2026-11-29.",
   "record_count": 1782,
-  "catalog_sha256": "1d97318a77a0bcd119acb9fb23b90d0f633317ef701f9229dbf7023cc5188ab7",
+  "catalog_sha256": "d41417d953d8f6eb594eec607547c4aea6f311815bbeb78f37992c4f231ee800",
   "item_fields": [
     "athlete_portrait",
     "attribute_states",
@@ -68,9 +68,9 @@
   "images": "Existing rights-checked athlete portraits remain separate. Owner-authorized card-design reference display: outside copies, not owned-copy, finish, serial or condition certification. Third-party reuse license is not established; no license claim is made for these card references.",
   "athlete_portrait_assets": 124,
   "card_image_publication": {
-    "batch": "2026-12-05-018",
-    "record_count": 792,
-    "unique_assets": 689,
+    "batch": "2026-12-05-019+020",
+    "record_count": 807,
+    "unique_assets": 704,
     "source_type": "reviewed_references",
     "third_party_license": "not_established",
     "display_authorization": "Owner requested existing recovered images published in100-record batches on2026-12-01.",
@@ -4305,10 +4305,100 @@
         "public_id": "COL-985DEB82E17D931D",
         "url": "assets/cards/aa0484e55b2462046577df42d82fc6a5acdb6ffcd76af3ac28da344e81dd463f.jpg",
         "sha256": "aa0484e55b2462046577df42d82fc6a5acdb6ffcd76af3ac28da344e81dd463f"
+      },
+      {
+        "public_id": "COL-D8B62FD78093AD16",
+        "url": "assets/cards/cf574c97161625333fa6058ea34167f2099601e9295138b3fbd5730ed6b0f4f2.webp",
+        "sha256": "cf574c97161625333fa6058ea34167f2099601e9295138b3fbd5730ed6b0f4f2",
+        "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-21E32EC51F8D98D4",
+        "url": "assets/cards/6ab4c33f8a50fc771a7f4d953376e5bee7173986ea99d9c1aaaa4b6c98a63fad.webp",
+        "sha256": "6ab4c33f8a50fc771a7f4d953376e5bee7173986ea99d9c1aaaa4b6c98a63fad",
+        "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-1AF26FDD89F215B2",
+        "url": "assets/cards/39e5b326ecfc854ab679fbcb84dac57b9e66e08974b86d6d0f9b1a48b7376144.webp",
+        "sha256": "39e5b326ecfc854ab679fbcb84dac57b9e66e08974b86d6d0f9b1a48b7376144",
+        "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-3D8728F386ED3827",
+        "url": "assets/cards/ce0583aeaa7f9045448d0af666e2e62522614cf0fc95ef932b39df7947fffcab.jpg",
+        "sha256": "ce0583aeaa7f9045448d0af666e2e62522614cf0fc95ef932b39df7947fffcab",
+        "source_type": "design_reference"
+      },
+      {
+        "public_id": "COL-CAE69EBD9935ED86",
+        "url": "assets/cards/4ee2a7cfe738bac34ccb093b6d374673724b6c7cac408373e90bcda434757bb4.webp",
+        "sha256": "4ee2a7cfe738bac34ccb093b6d374673724b6c7cac408373e90bcda434757bb4",
+        "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-0B9D69D764F9EC1D",
+        "url": "assets/cards/7604f6781b51352314674688e0c202d92f9b40a72f50d2e3d0759f52dec30506.webp",
+        "sha256": "7604f6781b51352314674688e0c202d92f9b40a72f50d2e3d0759f52dec30506",
+        "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-2EA6497E149481C3",
+        "url": "assets/cards/2e321e5ddc9677294da56bc1caf342f274aaf8ccf141b78a5cb71ed260b0c0dc.jpg",
+        "sha256": "2e321e5ddc9677294da56bc1caf342f274aaf8ccf141b78a5cb71ed260b0c0dc",
+        "source_type": "design_reference"
+      },
+      {
+        "public_id": "COL-05A6A0306B17B645",
+        "url": "assets/cards/fd91095e7c508e5692cd639c2504fa8aff0af1ac7659f17c4d600926b5b6f644.jpg",
+        "sha256": "fd91095e7c508e5692cd639c2504fa8aff0af1ac7659f17c4d600926b5b6f644",
+        "source_type": "design_reference"
+      },
+      {
+        "public_id": "COL-41F7694AA42FA3C9",
+        "url": "assets/cards/79a31f58a8b9a583067976d224c980d95558f167f0822e13620f4717fc788d86.jpg",
+        "sha256": "79a31f58a8b9a583067976d224c980d95558f167f0822e13620f4717fc788d86",
+        "source_type": "design_reference"
+      },
+      {
+        "public_id": "COL-29A8EF287A9F7E4F",
+        "url": "assets/cards/c97907c905ea6244b6cccaf1e91de7dbc9f28c56f0f3a64bd0d280a035baa388.jpg",
+        "sha256": "c97907c905ea6244b6cccaf1e91de7dbc9f28c56f0f3a64bd0d280a035baa388",
+        "source_type": "design_reference"
+      },
+      {
+        "public_id": "COL-A024FEAF16C535BB",
+        "url": "assets/cards/eb6d4290d9f221d771296a286bda2a804fce71af315411fb9b8dbced31f1e022.jpg",
+        "sha256": "eb6d4290d9f221d771296a286bda2a804fce71af315411fb9b8dbced31f1e022",
+        "source_type": "design_reference"
+      },
+      {
+        "public_id": "COL-BD0FC9E8B3CF455A",
+        "url": "assets/cards/7d2af706a9ddead5810c4f3505941be7e72c535955b742a3416b5ebaf66040e8.jpg",
+        "sha256": "7d2af706a9ddead5810c4f3505941be7e72c535955b742a3416b5ebaf66040e8",
+        "source_type": "design_reference"
+      },
+      {
+        "public_id": "COL-B62079005DCD2C14",
+        "url": "assets/cards/9f2ea07ceaa11871d8e1def254f1680f9f95adf64acf7a7fef22545ad751575e.webp",
+        "sha256": "9f2ea07ceaa11871d8e1def254f1680f9f95adf64acf7a7fef22545ad751575e",
+        "source_type": "listing_reference"
+      },
+      {
+        "public_id": "COL-FFD90F6B26AF2A05",
+        "url": "assets/cards/241745c6da42c91e628251faf50c344184e295c699e8802accdf88e8a2342558.jpg",
+        "sha256": "241745c6da42c91e628251faf50c344184e295c699e8802accdf88e8a2342558",
+        "source_type": "design_reference"
+      },
+      {
+        "public_id": "COL-8129BA14841C5668",
+        "url": "assets/cards/40d19d935c0816f844fde3b075d286e43bf55cdce54568e9ab2cbe406b30244b.webp",
+        "sha256": "40d19d935c0816f844fde3b075d286e43bf55cdce54568e9ab2cbe406b30244b",
+        "source_type": "listing_reference"
       }
     ],
-    "previous_published_image_records": 790,
-    "latest_batch_size": 2,
+    "previous_published_image_records": 792,
+    "latest_batch_size": 15,
     "source_types": [
       "design_reference",
       "listing_reference"
