@@ -9,3 +9,14 @@ for(const nav of document.querySelectorAll('header nav,nav.opw-site-navigation')
  const mark=()=>{for(const a of nav.querySelectorAll('a')){const u=new URL(a.href);const active=u.pathname===location.pathname&&u.hash===location.hash;a.toggleAttribute('aria-current',active);if(active)a.setAttribute('aria-current','page');}};mark();window.addEventListener('hashchange',mark);
 }
 
+
+// Use the supplied identity assets without changing navigation or viewer behavior.
+for(const brand of document.querySelectorAll('header.opw-shell-header a.brand,header.opw-shell-header a.og-brand')){
+ brand.classList.add('opw-brand-link');const image=document.createElement('img');image.src=new URL('assets/brand16/wordmark.svg',root).href;image.alt='Our Polaroid Wave';image.className='opw-brand-wordmark';image.width=640;brand.replaceChildren(image);
+}
+for(const identity of document.querySelectorAll('footer > span')){
+ if(!/^Our Polaroid Wave\s*[·•]/.test(identity.textContent.trim()))continue;
+ const seal=link('#home','');seal.className='opw-brand-seal';
+ const image=document.createElement('img');image.src=new URL('assets/brand16/circle-512.png',root).href;image.alt='Our Polaroid Wave';image.width=180;image.height=180;image.loading='lazy';image.decoding='async';
+ const caption=document.createElement('span');caption.textContent='Instant film. Real memories.';seal.append(image,caption);identity.replaceWith(seal);
+}
