@@ -25,3 +25,11 @@ header.opw-shell-header a.opw-brand-link img.opw-brand-wordmark{width:clamp(240p
  header.opw-shell-header a.opw-brand-link img.opw-brand-wordmark{width:min(280px,100%)}
  .opw-brand-seal.is-horizontal,.opw-brand-seal.is-stacked{width:min(360px,100%);flex-basis:auto}
 }
+
+/* Owner placement correction: a small open wave beside the unchanged signature. */
+header.opw-shell-header a.opw-brand-link{flex-direction:row;gap:12px}
+header.opw-shell-header a.opw-brand-link img.opw-brand-open-art{display:block;width:45px;height:32px;max-width:none;flex:none;object-fit:contain}
+.opw-brand-seal.is-circle{width:180px;flex-basis:auto}
+.opw-brand-seal.is-circle img{width:180px;height:180px;object-fit:contain}
+@media(max-width:700px){header.opw-shell-header a.opw-brand-link{flex-direction:row;gap:10px}header.opw-shell-header a.opw-brand-link img.opw-brand-open-art{width:40px;height:auto;aspect-ratio:90/64}.opw-brand-seal.is-circle{width:180px;flex-basis:auto}}
+@media(max-width:370px){header.opw-shell-header a.opw-brand-link{width:calc(100% + 24px);max-width:none;margin-inline:-12px;gap:6px}header.opw-shell-header a.opw-brand-link img.opw-brand-open-art{width:26px}}
