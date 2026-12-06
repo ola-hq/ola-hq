@@ -11,7 +11,7 @@ const worlds = {
   wave26: { name: 'Wave26', path: 'wave-26.html', parent: null },
   polaroid: { name: 'Our Polaroid Wave', path: 'our-polaroid-project/', parent: null },
   blockbuster: { name: 'La Ola Cinema Club', path: 'la-ola-cinema-club/', parent: null },
-  fpl: { name: 'FPL Wave', path: 'fpl-wave.html', parent: null },
+  fpl: { name: 'LLFC', path: 'fpl-wave.html', parent: null },
   collectibles: { name: 'OLA Collectibles', path: 'collectibles/', parent: null },
   worlds: { name: 'OLA WORLDS · Beta', path: 'worlds-beta/', parent: null },
   simulation: { name: 'Simulation Wave', path: 'simulation-wave/', parent: null },
@@ -77,6 +77,7 @@ function upTarget() {
   return worlds[current.world]?.parent || null;
 }
 const WORLD_BRAND_MARKS = Object.freeze({
+  wave26: { path: 'assets/wave26/lettering/wave26-inline-cream.svg', width: 640, height: 170 },
   blockbuster: { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753 },
   polaroid: { path: 'our-polaroid-project/assets/brand16/wordmark.svg', width: 643, height: 84 },
   collectibles: { path: 'collectibles/assets/brand/collectibles-wordmark.svg', width: 960, height: 246 },

@@ -1,0 +1,10 @@
+/* Source-inspired Wave26 type; original raster-logo font is unidentified.
+   Bodoni Moda is unmodified SIL OFL 1.1 software; license retained beside it. */
+@font-face{font-family:"Wave26 Display";src:url("./BodoniModa-Italic.ttf") format("truetype");font-style:italic;font-weight:400 900;font-display:swap}
+.wave26-sea-page .wave26-title-mark{display:block;position:static;width:min(100%,380px);height:auto;max-height:none;object-fit:contain;transform:none}
+.wave26-sea-page .hero-caption{align-items:center}
+.wave26-sea-page .hero-caption .wave26-title-mark{width:110px}
+.wave26-sea-page .great-wave-banner h2{width:100%}
+.wave26-sea-page .page-head h1,.wave26-sea-page .section-head h2{font-family:"Wave26 Display",Georgia,serif;font-style:italic;font-weight:900;font-optical-sizing:auto}
+/* Readable headings at narrow widths retain the existing view controls. */
+@media(max-width:620px){.wave26-sea-page .page-head{flex-wrap:wrap}.wave26-sea-page .page-head h1{max-width:100%;font-size:clamp(32px,8vw,42px);overflow-wrap:normal}.wave26-sea-page .hero-caption .wave26-title-mark{width:96px}}
