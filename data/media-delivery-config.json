@@ -3,5 +3,6 @@
   "enabled": true,
   "origin": "https://media.ola-hq.com/site-media/v1/",
   "access": "APPROVED_PRODUCTION_ORIGIN",
-  "legacyBinaryURLs": "EXPLICIT_BREAKING_BINARY_URL_CUTOVER"
+  "legacyBinaryURLs": "EXPLICIT_BREAKING_BINARY_URL_CUTOVER",
+  "cardDelivery": false
 }

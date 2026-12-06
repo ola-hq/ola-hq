@@ -7,6 +7,10 @@ import {verifyCollectiblesArchive,validatePublicCatalog} from './verify-collecti
 
 const read = p => readFileSync('collectibles/'+p,'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
+function loadReviewedVisual(context){
+ for(const file of ['card-delivery-contract.js','card-delivery-config.js','card-delivery.js','archive-visual.js'])vm.runInContext(read(file),context);
+}
+
 async function runtime(items = [], hash = '#discover') {
   const main = {innerHTML:'', focus(){}, querySelectorAll(){return [];}}, events = {}, requests = [];
   const document = {baseURI:'https://example.test/ola-hq/collectibles/', documentElement:{dataset:{hqHref:'https://ola-hq.github.io/ola-hq/'}},
@@ -14,9 +18,9 @@ async function runtime(items = [], hash = '#discover') {
     addEventListener(type, fn){(events[type] ??= []).push(fn);}};
   const location = {hash}, windowEvents = {};
   const context = vm.createContext({document, location, URL, URLSearchParams, Intl, console, matchMedia:()=>({matches:false}),
-    fetch:async url => { requests.push(String(url)); assert.equal(new URL(url).origin,'https://example.test');assert.equal(new URL(url).pathname,'/ola-hq/collectibles/catalog.json');assert.match(new URL(url).searchParams.get('v'),/^[a-f0-9]{12}$/);return {ok:true,json:async()=>({schema:'ola-public-collection-v1',mode:'public',items})}; },
+    fetch:async url => { requests.push(String(url)); assert.equal(new URL(url).origin,'https://example.test');assert.equal(new URL(url).pathname,'/ola-hq/collectibles/catalog.json');assert.match(new URL(url).searchParams.get('v'),/^[a-f0-9]{12}$/);return {ok:true,json:async()=>vm.runInContext('JSON.parse('+JSON.stringify(JSON.stringify({schema:'ola-public-collection-v1',mode:'public',items}))+')',context)}; },
     window:{scrollY:0,requestAnimationFrame:fn=>fn(),scrollTo(){},addEventListener:(type,fn)=>windowEvents[type]=fn}});
-  for (const file of ['public-core.js','archive-visual.js']) vm.runInContext(read(file),context);
+  for (const file of ['public-core.js','card-delivery-contract.js','card-delivery-config.js','card-delivery.js','archive-visual.js']) vm.runInContext(read(file),context);
   context.OLAPublic=context.window.OLAPublic; context.OLAArchiveVisual=context.window.OLAArchiveVisual;
   vm.runInContext(read('showroom.js'),context);await tick();await tick();
   return {main,requests,async route(next){location.hash=next;await windowEvents.hashchange();await tick();return main.innerHTML;},
@@ -190,7 +194,7 @@ test('Euro Soccer Cards sticker credit is exact-homepage design-only and preserv
 
 test('image failure restores original branded placeholder without substituting an athlete portrait',()=>{
  const handlers=[];const ctx=vm.createContext({window:{},document:{addEventListener:(type,fn)=>{if(type==='error')handlers.push(fn);}}});
- vm.runInContext(read('archive-visual.js'),ctx);let fallback='',removed=false;
+ loadReviewedVisual(ctx);let fallback='',removed=false;
  const figure={dataset:{archiveFallback:JSON.stringify({player:'Reference Player',product:'Recorded Product',sport:'Soccer'})},insertAdjacentHTML:(where,html)=>fallback=html,remove:()=>removed=true};
  for(const handler of handlers)handler({target:{tagName:'IMG',closest:selector=>selector==='.av-photo[data-archive-fallback]'?figure:null}});
  assert.equal(removed,true);assert.match(fallback,/EXACT PHOTO AWAITING REVIEW/);assert.match(fallback,/Recorded Product/);
@@ -199,12 +203,7 @@ test('image failure restores original branded placeholder without substituting a
 
 function listingReferenceFixture(){
  const catalog=JSON.parse(read('catalog.json')),policy=JSON.parse(read('catalog-policy.json'));
- const item=catalog.items.find(x=>x.images.length&&!Object.hasOwn(x.images[0],'crop_viewport_xywh')),im=item.images[0];
- delete im.not_owned_copy;
- Object.assign(im,{source_type:'listing_reference',display_label:'Listing photo reference · physical copy unverified',copy_identity_unverified:true,grade_not_certified:true,physical_receipt_not_certified:true,stock_not_certified:true,source_name:'eBay listing photograph',source_url:'https://www.ebay.com/'});
- item.image_verification='listing_reference_copy_unverified';
- Object.assign(policy.card_image_publication,{source_type:'reviewed_references',source_types:['design_reference','listing_reference']});
- policy.card_image_publication.approved_records.find(x=>x.public_id===item.public_id).source_type='listing_reference';
+ const item=catalog.items.find(x=>x.images[0]?.source_type==='listing_reference'&&!Object.hasOwn(x.images[0],'crop_viewport_xywh'));
  return {catalog,policy,item};
 }
 
@@ -280,7 +279,7 @@ test('invalid runtime viewport shows original branded placeholder rather than a 
 });
 
 test('SVG bitmap errors restore the same safe archive placeholder',()=>{
- const handlers=[],context=vm.createContext({window:{},document:{addEventListener:(type,fn)=>{if(type==='error')handlers.push(fn);}}});vm.runInContext(read('archive-visual.js'),context);
+ const handlers=[],context=vm.createContext({window:{},document:{addEventListener:(type,fn)=>{if(type==='error')handlers.push(fn);}}});loadReviewedVisual(context);
  let fallback='',removed=false;const figure={dataset:{archiveFallback:JSON.stringify({player:'Known recorded player',product:'Recorded set',sport:'Soccer'})},insertAdjacentHTML:(where,html)=>fallback=html,remove:()=>removed=true};
  for(const handler of handlers)handler({target:{tagName:'image',closest:selector=>selector==='.av-photo[data-archive-fallback]'?figure:null}});
  assert.equal(removed,true);assert.match(fallback,/EXACT PHOTO AWAITING REVIEW/);assert.doesNotMatch(fallback,/assets\/cards|assets\/athletes/);

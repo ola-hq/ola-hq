@@ -4,6 +4,8 @@ import {join,relative} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createMediaDelivery,MEDIA_ORIGIN} from '../assets/shared/media-delivery-core.js';
+import {selectReviewedCards,finishReviewedCards} from './collectibles-media-projection.mjs';
+import {frontendOrigin as validateFrontendOrigin} from './pages-frontend-target.mjs';
 
 export const SITE='https://ola-hq.github.io/ola-hq/';
 export const MEDIA_REQUEST_ORIGIN=new URL(SITE).origin;
@@ -28,6 +30,7 @@ const runtimeFiles=new Set(['la-ola-cinema-club/assets/club.js','la-ola-cinema-c
 const immutableLocal=path=>path.startsWith('collectibles/')||path.startsWith('assets/shared/cursor-charms-')||path.startsWith('assets/models/')||path.startsWith('assets/living-sky-')||path.startsWith('labs/lore-preview/')||path.startsWith('worlds-beta/');
 export function validateConfig(config){
  if(config?.schema!=='ola-public-media-delivery-v1'||typeof config.enabled!=='boolean'||config.origin!==MEDIA_ORIGIN)throw Error('Invalid media delivery configuration');
+ if(('cardDelivery'in config&&!Object.hasOwn(config,'cardDelivery'))||Object.hasOwn(config,'cardDelivery')&&typeof config.cardDelivery!=='boolean'||config.cardDelivery===true&&!config.enabled)throw Error('Invalid exact card delivery flag');
  if(config.enabled&&(config.access!=='APPROVED_PRODUCTION_ORIGIN'||config.legacyBinaryURLs!=='EXPLICIT_BREAKING_BINARY_URL_CUTOVER'))throw Error('Media origin/access and legacy binary URL cutover are not approved');
 }
 const decode=value=>value.replaceAll('&amp;','&');
@@ -35,18 +38,20 @@ const encode=value=>value.replaceAll('&','&amp;');
 
 // Compile only known URL-bearing syntax and explicit registry fields. IDs, credit
 // URLs, strings in scripts, privacy decisions and unknown formats are not rewritten.
-export function compileMediaProjection(files,entries,{revision='local',protectedLocal=[],unresolvedLocal=[]}={}){
+export function compileMediaProjection(files,entries,{revision='local',protectedLocal=[],unresolvedLocal=[],cardDelivery=false}={}){
  // This exact reviewed file validates identities for local saved-state recovery;
  // it never loads an image. No other JSON/HTML/JS consumer gets this treatment.
  if(files.has(RECOVERY_IDENTITY_POLICY_PATH))validateRecoveryIdentityPolicy(files.get(RECOVERY_IDENTITY_POLICY_PATH),entries);
+ const cards=selectReviewedCards(files,entries,cardDelivery);
  const protectedSet=new Set([...protectedLocal,...unresolvedLocal]);
- const usable=entries.filter(row=>!immutableLocal(row.path)&&!protectedSet.has(row.path));
+ if(cards&&cards.rows.some(row=>protectedSet.has(row.path)))throw Error('A second/unresolved card consumer prevents exact689 cutover');
+ const usable=entries.filter(row=>(!immutableLocal(row.path)||cards?.paths.has(row.path))&&!protectedSet.has(row.path));
  const delivery=createMediaDelivery({enabled:true,root:SITE,entries:usable});
- const used=new Set(),downloads=new Map(),downloadConflicts=new Set(),writes=new Map();
+ const used=new Set(cards?cards.paths:[]),downloads=new Map(),downloadConflicts=new Set(),writes=new Map();
  const map=(value,base,download)=>{
   if(typeof value!=='string')return value;
   let binding;try{binding=delivery.resolve(decode(value),base);}catch{return value;}
-  if(!binding)return value;
+  if(!binding||cards?.paths.has(binding.row.path))return value; // Only the reviewed C1 resolver delivers card images.
   used.add(binding.row.path);if(download!==undefined){
    const filename=download||binding.row.path.split('/').at(-1);
    if(downloads.has(binding.row.path)&&downloads.get(binding.row.path)!==filename)downloadConflicts.add(binding.row.path);
@@ -148,6 +153,7 @@ export function compileMediaProjection(files,entries,{revision='local',protected
  const unresolved=new Set([...unresolvedLocal,...downloadConflicts]);
  for(const [path,original] of files){
   if(path==='data/media-delivery-manifest.json')continue; // Binding metadata is not a delivery consumer.
+  if(cards?.identityPaths.has(path))continue; // Fixed hash/schema/actual C1 API validated; identities never load media.
   if(path===RECOVERY_IDENTITY_POLICY_PATH)continue; // Exact hash/schema/registry validated above; identity lookup only.
   if(!/\.(?:js|json|css|html)$/.test(path))continue;
   const text=writes.get(path)||original;
@@ -158,21 +164,22 @@ export function compileMediaProjection(files,entries,{revision='local',protected
    unresolved.add(binding.row.path);
   }
  }
- if(unresolved.size>unresolvedLocal.length)return compileMediaProjection(files,entries,{revision,protectedLocal,unresolvedLocal:[...unresolved]});
+ if(unresolved.size>unresolvedLocal.length)return compileMediaProjection(files,entries,{revision,protectedLocal,unresolvedLocal:[...unresolved],cardDelivery});
  const excluded=usable.filter(row=>used.has(row.path));
  // Runtime aliases are exact members of the actual excluded set, never every file.
  const runtime=`import {createMediaDelivery} from './media-delivery-core.js?v=${revision}';\nexport const mediaDelivery=createMediaDelivery({root:new URL('../../',import.meta.url),enabled:true,entries:${JSON.stringify(excluded)}});\n`;
  writes.set('assets/shared/media-delivery.js',runtime);
- return {writes,excluded,downloads,unresolvedLocal,retained:entries.filter(row=>!used.has(row.path))};
+ return {writes,excluded,downloads,unresolvedLocal,retained:entries.filter(row=>!used.has(row.path)),finishCards(verifiedRows){finishReviewedCards(this,files,cards,verifiedRows);}};
 }
 
-export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map()}={}){
+export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map(),frontendOrigin=MEDIA_REQUEST_ORIGIN}={}){
+ const requestOrigin=validateFrontendOrigin(frontendOrigin);
  createMediaDelivery({root:SITE,enabled:true,entries:rows}); // Validate before any request.
  async function verifyRow(row){
   let response,range;try{
-  const url=MEDIA_ORIGIN+row.path;response=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN},signal:AbortSignal.timeout(120000)});
+  const url=MEDIA_ORIGIN+row.path;response=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:requestOrigin},signal:AbortSignal.timeout(120000)});
   if(!response.ok||response.url&&response.url!==url)throw Error('Remote media response: '+row.path);
-  if(response.headers.get('content-type')?.split(';')[0].trim()!==row.mime||!['*',MEDIA_REQUEST_ORIGIN].includes(response.headers.get('access-control-allow-origin')))throw Error('Remote media MIME/CORS: '+row.path);
+  if(response.headers.get('content-type')?.split(';')[0].trim()!==row.mime||!['*',requestOrigin].includes(response.headers.get('access-control-allow-origin')))throw Error('Remote media MIME/CORS: '+row.path);
   if(downloads.has(row.path)){
    const disposition=response.headers.get('content-disposition')||'';
    if(!/^attachment(?:;|$)/i.test(disposition))throw Error('Remote download disposition: '+row.path);
@@ -184,8 +191,8 @@ export async function verifyRemoteBindings(rows,{fetcher=fetch,downloads=new Map
   for await(const bytes of response.body){size+=bytes.length;if(size>row.bytes)throw Error('Remote media length: '+row.path);if(first.length<2)first=Buffer.concat([first,Buffer.from(bytes)]).subarray(0,2);hash.update(bytes);}
   if(size!==row.bytes||hash.digest('hex')!==row.sha256)throw Error('Remote media bytes: '+row.path);
   if(/^audio\//.test(row.mime)||row.mime==='video/mp4'){
-   range=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:MEDIA_REQUEST_ORIGIN,Range:'bytes=0-1'},signal:AbortSignal.timeout(30000)});
-   if(range.status!==206||range.url&&range.url!==url||!['*',MEDIA_REQUEST_ORIGIN].includes(range.headers.get('access-control-allow-origin'))||range.headers.get('content-range')!==`bytes 0-1/${row.bytes}`||!Buffer.from(await range.arrayBuffer()).equals(first))throw Error('Remote media Range: '+row.path);
+   range=await fetcher(url,{credentials:'omit',redirect:'error',headers:{Origin:requestOrigin,Range:'bytes=0-1'},signal:AbortSignal.timeout(30000)});
+   if(range.status!==206||range.url&&range.url!==url||!['*',requestOrigin].includes(range.headers.get('access-control-allow-origin'))||range.headers.get('content-range')!==`bytes 0-1/${row.bytes}`||!Buffer.from(await range.arrayBuffer()).equals(first))throw Error('Remote media Range: '+row.path);
   }
   }catch(error){
    // Stop assignment at the observed failure, before an asynchronous body cancellation can finish.
@@ -213,7 +220,8 @@ export function assertProjectionBudget(currentBytes,plan,currentFiles,{reserve=5
  return projected;
 }
 function totalBytes(folder){let bytes=0;for(const entry of readdirSync(folder,{withFileTypes:true})){const file=join(folder,entry.name);bytes+=entry.isDirectory()?totalBytes(file):statSync(file).size;}return bytes;}
-export async function prepareMediaProjection(output,source){
+export async function prepareMediaProjection(output,source,{frontendOrigin=MEDIA_REQUEST_ORIGIN}={}){
+ validateFrontendOrigin(frontendOrigin);
  const config=JSON.parse(readFileSync(join(output,'data/media-delivery-config.json'),'utf8'));validateConfig(config);
  if(!config.enabled)return {enabled:false,apply(){},bindings:{},hashes:{}};
  const entries=JSON.parse(readFileSync(join(output,'data/media-delivery-manifest.json'),'utf8')).files;
@@ -221,10 +229,12 @@ export async function prepareMediaProjection(output,source){
  for(const row of entries)if(tree.get(row.path)!==row.gitBlob)throw Error('Media source advanced outside reviewed binding: '+row.path);
  const policy=JSON.parse(readFileSync('scripts/events-public-exclusions.json','utf8'));
  const protectedLocal=(policy.albums||[]).flatMap(album=>[album.packagePath,...album.retainedPhotos.map(photo=>`our-polaroid-project/events/${album.eventId}/photos/${photo.filename}`),album.directoryCover?.thumbnail].filter(Boolean));
- const files=textFiles(output),plan=compileMediaProjection(files,entries,{revision:source,protectedLocal});
+ const files=textFiles(output),plan=compileMediaProjection(files,entries,{revision:source,protectedLocal,cardDelivery:config.cardDelivery??false});
  // A default-OFF preparation is not allowed to activate a still-oversized build.
- const projectedBytes=assertProjectionBudget(totalBytes(output),plan,files);
- await verifyRemoteBindings(plan.excluded,{downloads:plan.downloads});
+ let projectedBytes=assertProjectionBudget(totalBytes(output),plan,files);
+ const verifiedRows=await verifyRemoteBindings(plan.excluded,{downloads:plan.downloads,frontendOrigin});
+ plan.finishCards(verifiedRows); // Enabled card config + its exact query/SRI are generated only after verified remote reads.
+ projectedBytes=assertProjectionBudget(totalBytes(output),plan,files);
  const bindings=Object.fromEntries(plan.excluded.map(row=>[row.path,{url:MEDIA_ORIGIN+row.path,sha256:row.sha256,bytes:row.bytes,mime:row.mime,...(plan.downloads.has(row.path)?{downloadFilename:plan.downloads.get(row.path)}:{})}]));
  return {enabled:true,bindings,projectedBytes,hashes:Object.fromEntries(plan.excluded.map(row=>[row.path,row.sha256])),plan,apply(){
   for(const [path,text] of plan.writes)writeFileSync(join(output,path),text);

@@ -34,9 +34,15 @@ jobs:
          github.event.workflow_run.event != 'pull_request' &&
          github.event.workflow_run.head_repository.full_name == github.repository)))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     timeout-minutes: 15
     outputs:
       source_sha: ${{ steps.source.outputs.sha }}
+      frontend_target: ${{ steps.frontend.outputs.target }}
+      frontend_origin: ${{ steps.frontend.outputs.origin }}
+      frontend_site: ${{ steps.frontend.outputs.site }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,10 +71,19 @@ jobs:
           python3 scripts/sync-letterboxd.py --self-test
           python3 scripts/verify-workflows.py
           python3 scripts/test-live-protected-retry.py
+          node --test scripts/pages-frontend-target.test.mjs scripts/frontend-remote-origin.test.mjs
       - name: Record exact source
         id: source
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Read exact managed Pages address metadata
+        id: frontend
+        env:
+          PAGES_METADATA_TOKEN: ${{ github.token }}
+        run: node scripts/pages-frontend-target.mjs >> "$GITHUB_OUTPUT"
       - name: Build tracked public projection and revision receipt
+        env:
+          OLA_FRONTEND_TARGET: ${{ steps.frontend.outputs.target }}
+          OLA_FRONTEND_SITE_URL: ${{ steps.frontend.outputs.site }}
         run: node scripts/build-public-site.mjs
       - name: Upload verified site
         if: github.event_name != 'pull_request'
@@ -93,12 +108,20 @@ jobs:
         uses: actions/github-script@v7
         env:
           SOURCE_SHA: ${{ needs.verify.outputs.source_sha }}
+          FRONTEND_TARGET: ${{ needs.verify.outputs.frontend_target }}
+          FRONTEND_SITE: ${{ needs.verify.outputs.frontend_site }}
         with:
           script: |
             const repo = {owner: context.repo.owner, repo: context.repo.repo};
             const {data: pages} = await github.rest.repos.getPages(repo);
             if (pages.build_type !== 'workflow') {
               throw new Error('Set Settings → Pages → Source to GitHub Actions before release. Branch publishing must be retired.');
+            }
+            // Re-check the build target with the existing authenticated Pages read.
+            const target = pages.cname === null || pages.cname === '' ? 'github-project' : pages.cname === 'ola-hq.com' ? 'custom-root' : null;
+            const site = target === 'github-project' ? 'https://ola-hq.github.io/ola-hq/' : target === 'custom-root' ? 'https://ola-hq.com/' : null;
+            if (!site || ![site,site.slice(0,-1)].includes(pages.html_url) || target !== process.env.FRONTEND_TARGET || site !== process.env.FRONTEND_SITE) {
+              throw new Error('Pages address advanced or is unsupported; refusing a target-mismatched artifact.');
             }
             const {data: main} = await github.rest.repos.getBranch({...repo, branch:'main'});
             if (main.commit.sha !== process.env.SOURCE_SHA) {
@@ -109,14 +132,19 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Verify live revision, protected files and FPL snapshot
         env:
-          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          SITE_URL: ${{ needs.verify.outputs.frontend_site }}
+          DEPLOYED_SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          FRONTEND_ORIGIN: ${{ needs.verify.outputs.frontend_origin }}
           SOURCE_SHA: ${{ needs.verify.outputs.source_sha }}
         run: |
+          test "${DEPLOYED_SITE_URL%/}" = "${SITE_URL%/}"
           curl --fail --retry 3 --max-time 30 -sS "${SITE_URL}release.json?run=${GITHUB_RUN_ID}" -o /tmp/ola-release.json
           python3 - <<'PY'
           import hashlib,json,os,re,time,urllib.request,urllib.error,urllib.parse
           from datetime import datetime
           from email.utils import parsedate_to_datetime
+          frontend_origin=os.environ.get('FRONTEND_ORIGIN','https://ola-hq.github.io')
+          assert frontend_origin in ('https://ola-hq.github.io','https://ola-hq.com'), 'Unsupported frontend Origin'
           retry_wait_seconds=0
           class NoRemoteRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl): return None
@@ -128,19 +156,19 @@ jobs:
               if binding:
                   assert re.fullmatch(r'(?:[-A-Za-z0-9_.]+/)*[-A-Za-z0-9_.]+\.(?:jpe?g|png|webp|mp3|mp4|m3u8|ts|zip)',path), 'Invalid remote media path'
                   assert all(part not in ('.','..') for part in path.split('/')), 'Invalid remote media traversal'
-                  assert not path.startswith(('collectibles/','assets/shared/cursor-charms-','assets/models/','assets/living-sky-','labs/lore-preview/','worlds-beta/')), 'Retained local media cannot move'
+                  assert path in card_delivery_paths or not path.startswith(('collectibles/','assets/shared/cursor-charms-','assets/models/','assets/living-sky-','labs/lore-preview/','worlds-beta/')), 'Retained local media cannot move'
                   assert binding['url']=='https://media.ola-hq.com/site-media/v1/'+path, 'Unapproved remote delivery URL'
                   assert binding['sha256']==release['protected_sha256'][path] and binding['bytes']>0, 'Unbound remote media hash'
               url=binding['url'] if binding else os.environ['SITE_URL']+path+'?run='+os.environ['GITHUB_RUN_ID']
               for attempt in range(1,4):
                   try:
                       request=urllib.request.build_opener(NoRemoteRedirect()).open if binding else urllib.request.urlopen
-                      target=urllib.request.Request(url,headers={'Origin':'https://ola-hq.github.io','User-Agent':'OLA-HQ-ReleaseVerifier/1.0'}) if binding else url
+                      target=urllib.request.Request(url,headers={'Origin':frontend_origin,'User-Agent':'OLA-HQ-ReleaseVerifier/1.0'}) if binding else url
                       with request(target,timeout=30) as response:
                           if not binding: return response.read()
                           assert response.geturl()==url, 'Remote media redirect'
                           assert response.headers.get('Content-Type','').split(';')[0].strip()==binding['mime'], 'Remote media MIME'
-                          assert response.headers.get('Access-Control-Allow-Origin') in ('*','https://ola-hq.github.io'), 'Remote media CORS'
+                          assert response.headers.get('Access-Control-Allow-Origin') in ('*',frontend_origin), 'Remote media CORS'
                           if 'downloadFilename' in binding:
                               disposition=response.headers.get('Content-Disposition','')
                               assert re.match(r'attachment(?:;|$)',disposition,re.I), 'Remote download disposition'
@@ -174,6 +202,9 @@ jobs:
                       time.sleep(delay)
           release=json.load(open('/tmp/ola-release.json'))
           assert release['source_sha']==os.environ['SOURCE_SHA'], 'Live revision mismatch'
+          card_delivery_paths=sorted(path for path in release.get('media_delivery',{}) if path.startswith('collectibles/'))
+          if card_delivery_paths:
+              assert len(card_delivery_paths)==689 and hashlib.sha256('\n'.join(card_delivery_paths).encode()).hexdigest()=='dc231cb17d56acd3d9a0d792840a77b07b2a879da20a148f5fa664a44078ef99', 'Unreviewed exact card delivery set'
           for path,expected in release['protected_sha256'].items():
               actual=hashlib.sha256(read_live_bytes(path)).hexdigest()
               assert actual==expected, 'Live byte mismatch: '+path
