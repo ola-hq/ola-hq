@@ -73,3 +73,5 @@ import "./cinema-gestures.test.mjs";
 import "./cinema-journal-comparison.test.mjs";
 
 import "./cinema-behemoth-intake.test.mjs";
+
+import "./cinema-rocky-format.test.mjs";
