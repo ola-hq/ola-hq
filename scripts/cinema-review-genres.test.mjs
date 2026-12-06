@@ -16,6 +16,7 @@ test('new or changed current review cards require two verified distinct palette 
   if(old&&fields.every(key=>JSON.stringify(old[key])===JSON.stringify(film[key])))continue;
   assert.ok(film.genre&&film.secondaryGenre,film.id+': both genres required');
   assert.notEqual(film.genre,film.secondaryGenre,film.id+': genres must differ');
+  assert.ok(Object.hasOwn(palette,film.genre)&&Object.hasOwn(palette,film.secondaryGenre),film.id+': canonical genre keys required');
   assert.equal(film.primaryColor?.toLowerCase(),palette[film.genre]?.toLowerCase(),film.id+': primary palette');
   assert.equal(film.secondaryColor?.toLowerCase(),palette[film.secondaryGenre]?.toLowerCase(),film.id+': secondary palette');
   assert.equal(film.genreConfirmed,true,film.id+': genre confirmation required');
