@@ -4,7 +4,7 @@ const html=`
 <div id="club006" hidden>
   <header class="club-bar">
     <div class="club-logo">OLA <em>✦</em> WORLDS <span style="color:#88b5ca;margin-left:8px;font-size:10px">/ CLUB OLA</span></div>
-    <div class="club-bar-right"><a class="club-btn small" href="https://ola-hq.github.io/ola-hq/">OLA HQ · Beta</a>
+    <div class="club-bar-right"><a class="club-btn small" href="${new URL('../',document.currentScript.src).href}">OLA HQ · Beta</a>
       <button class="club-btn small" data-club-action="map">⌁ Village</button>
       <button class="club-btn small" data-club-action="home">⌂ Club home</button>
       <button class="club-btn small" data-club-action="quick">⚡ Quick Pad</button>

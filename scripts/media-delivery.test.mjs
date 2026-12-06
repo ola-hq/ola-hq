@@ -11,7 +11,7 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const row=(path,body='abc',mime='image/jpeg')=>({path,key:'site-media/v1/'+path,bytes:Buffer.byteLength(body),sha256:createHash('sha256').update(body).digest('hex'),mime,gitBlob:'0'.repeat(40)});
 const config=JSON.parse(read('data/media-delivery-config.json'));
 test('inactive configuration preserves local URL spellings and performs no remote preparation',async()=>{
- const inactiveConfig={...config,enabled:false};validateConfig(inactiveConfig);
+ const inactiveConfig={...config,enabled:false,cardDelivery:false};validateConfig(inactiveConfig);
  const delivery=createMediaDelivery({root:SITE,enabled:false,entries:[row('photo.jpg')]});
  for(const value of ['photo.jpg?x=1&y=2#view','../photo.jpg','blob:https://ola-hq.github.io/local'])assert.equal(delivery.url(value),value);
  const calls=[],media={set src(value){calls.push(['src',value]);},set crossOrigin(value){calls.push(['cors',value]);}};

@@ -1,4 +1,7 @@
+import './collectibles-card-delivery.test.mjs';
+import './collectibles-global-media.test.mjs';
 import './media-delivery.test.mjs';
+import './frontend-domain.test.mjs';
 // Run the new route/native-control regressions in the existing hosted CI entry.
 import './world-cursor-v10.test.cjs';
 import test from 'node:test';

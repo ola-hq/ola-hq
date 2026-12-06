@@ -97,4 +97,4 @@
 })();
 
 /* Shared OLA site analytics loader: covers all pages that use the common navigation helper. */
-(function(){if(!location.pathname.startsWith('/ola-hq/')||location.pathname.startsWith('/ola-hq/analytics/'))return;if(document.querySelector('script[data-ola-analytics-bootstrap]'))return;const s=document.createElement('script');s.src='/ola-hq/analytics.js?v=20261023-worlds';s.defer=true;s.dataset.olaAnalyticsBootstrap='1';document.head.append(s)})();
+(function(){const base=location.origin==='https://ola-hq.github.io'?'/ola-hq/':location.origin==='https://ola-hq.com'?'/':null;if(!base||!location.pathname.startsWith(base)||(base==='/'&&location.pathname.startsWith('/ola-hq/'))||location.pathname.startsWith(base+'analytics'))return;if(document.querySelector('script[data-ola-analytics-bootstrap]'))return;const s=document.createElement('script');s.src=base+'analytics.js?v=dualbase-20261205';s.defer=true;s.dataset.olaAnalyticsBootstrap='1';document.head.append(s)})();

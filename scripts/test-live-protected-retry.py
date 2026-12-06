@@ -80,7 +80,7 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(len(self.calls),2);self.assertEqual(self.sleeps,[])
 
 class RemoteBindingTests(unittest.TestCase):
-    def execute(self,*,url=None,body=BODY,mime='image/jpeg',cors=None,final_url=None,path='gdb-university/photo.jpg'):
+    def execute(self,*,url=None,body=BODY,mime='image/jpeg',cors=None,final_url=None,path='gdb-university/photo.jpg',frontend_origin='https://ola-hq.github.io'):
         endpoint='https://media.ola-hq.com/site-media/v1/'+path
         binding={'url':url or endpoint,'sha256':hashlib.sha256(BODY).hexdigest(),'bytes':len(BODY),'mime':'image/jpeg'}
         release={'source_sha':'verified-source','protected_sha256':{path:binding['sha256'],'index.html':hashlib.sha256(BODY).hexdigest()},'media_delivery':{path:binding},'fpl_fetched_at':STAMP,'football_refresh_mode':'manual'}
@@ -99,7 +99,7 @@ class RemoteBindingTests(unittest.TestCase):
             value.geturl=lambda:final_url or target
             return value
         namespace={'open':lambda path:io.StringIO(json.dumps(release))}
-        with patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry for a bad binding')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123'}),contextlib.redirect_stdout(io.StringIO()):
+        with patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry for a bad binding')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123','FRONTEND_ORIGIN':frontend_origin}),contextlib.redirect_stdout(io.StringIO()):
             exec(compile(code,'actual-publisher-inline-verification','exec'),namespace)
 
     def test_exact_remote_and_local_protected_bodies_both_remain_required(self):
@@ -126,6 +126,65 @@ class RemoteBindingTests(unittest.TestCase):
 
     def test_remote_hash_length_mime_cors_and_redirect_fail_without_retry(self):
         for args in [{'body':b'wrong'},{'body':BODY+b'overflow'},{'mime':'text/html'},{'cors':'https://evil.invalid'},{'final_url':'https://evil.invalid/photo.jpg'}]:
+            with self.subTest(args=args):
+                with self.assertRaises(AssertionError):self.execute(**args)
+                self.assertEqual(len(self.calls),1)
+
+
+    def test_apex_origin_actual_inline_request_and_conditional_cors(self):
+        for cors in ['*','https://ola-hq.com']:
+            self.execute(frontend_origin='https://ola-hq.com',cors=cors)
+            self.assertEqual(self.origins,['https://ola-hq.com',None,None])
+            self.assertEqual(self.agents,['OLA-HQ-ReleaseVerifier/1.0',None,None])
+        for cors in ['', 'https://ola-hq.github.io', 'https://foreign.invalid']:
+            with self.subTest(cors=cors):
+                with self.assertRaises(AssertionError):self.execute(frontend_origin='https://ola-hq.com',cors=cors)
+                self.assertEqual(len(self.calls),1)
+
+    def test_unsupported_inline_origin_fails_before_fetch(self):
+        for origin in ['*','http://ola-hq.com','https://www.ola-hq.com','https://ola-hq.com/path']:
+            with self.subTest(origin=origin):
+                with self.assertRaisesRegex(AssertionError,'Unsupported frontend Origin'):self.execute(frontend_origin=origin)
+                self.assertEqual(self.calls,[])
+
+class ExactCardBindingTests(unittest.TestCase):
+    def execute(self,*,mutation=None,mime=None,body=None,cors=None):
+        rows=[row for row in json.loads(Path('data/media-delivery-manifest.json').read_text())['files'] if row['path'].startswith('collectibles/assets/cards/')]
+        self.assertEqual(len(rows),689)
+        selected=next(row for row in rows if row['path'].endswith('5219028e36ca6a3a2c68443dbf84a0507e00bebede0c9b4727747616c1d9595e.jpg'))
+        exact=Path(selected['path']).read_bytes() # One already-public additive10KB fixture; never a689-body sweep.
+        endpoint='https://media.ola-hq.com/site-media/v1/'+selected['path']
+        bindings={row['path']:{'url':'https://media.ola-hq.com/'+row['key'],'sha256':row['sha256'],'bytes':row['bytes'],'mime':row['mime']} for row in rows}
+        protected={selected['path']:selected['sha256']}
+        if mutation in ('extra','replace'):
+            unknown='collectibles/assets/cards/'+('0'*64)+'.jpg'
+            if mutation=='replace':bindings.pop(rows[0]['path'])
+            bindings[unknown]={'url':'https://media.ola-hq.com/site-media/v1/'+unknown,'sha256':'0'*64,'bytes':3,'mime':'image/jpeg'}
+        if mutation=='model':
+            path='assets/models/kept.glb';bindings[path]={'url':'https://media.ola-hq.com/site-media/v1/'+path,'sha256':hashlib.sha256(BODY).hexdigest(),'bytes':len(BODY),'mime':'model/gltf-binary'};protected={path:bindings[path]['sha256']}
+        release={'source_sha':'verified-source','protected_sha256':protected,'media_delivery':bindings,'fpl_fetched_at':STAMP,'football_refresh_mode':'manual'}
+        self.calls=[]
+        def request(target,timeout):
+            self.assertEqual(timeout,30)
+            url=target.full_url if isinstance(target,urllib.request.Request) else target
+            self.calls.append(url)
+            if url==endpoint:
+                self.assertEqual(target.get_header('Origin'),'https://ola-hq.github.io')
+                self.assertEqual(target.get_header('User-agent'),'OLA-HQ-ReleaseVerifier/1.0')
+                value=io.BytesIO(exact if body is None else body);value.headers={'Content-Type':mime or selected['mime'],'Access-Control-Allow-Origin':cors or target.get_header('Origin')};value.geturl=lambda:url;return value
+            self.assertTrue(url.startswith(BASE+'data/fpl/'));return io.BytesIO(FPL)
+        namespace={'open':lambda path:io.StringIO(json.dumps(release))}
+        with patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry of card mismatch')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123'}),contextlib.redirect_stdout(io.StringIO()):
+            exec(compile(code,'actual-publisher-exact689-card-verification','exec'),namespace)
+    def test_exact689_set_keeps_actual_source_body_mime_origin_agent_and_fpl_checks(self):
+        self.execute();self.assertEqual(len(self.calls),2)
+    def test_unknown_or_replaced_card_set_and_models_fail_before_any_request(self):
+        for mutation in ['extra','replace','model']:
+            with self.subTest(mutation=mutation):
+                with self.assertRaises(AssertionError):self.execute(mutation=mutation)
+                self.assertEqual(self.calls,[])
+    def test_exact_card_set_does_not_excuse_bad_body_mime_or_cors(self):
+        for args in [{'body':b'wrong'},{'mime':'text/html'},{'cors':'https://evil.invalid'}]:
             with self.subTest(args=args):
                 with self.assertRaises(AssertionError):self.execute(**args)
                 self.assertEqual(len(self.calls),1)
