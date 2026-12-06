@@ -24,7 +24,7 @@ function createFlyby(random=Math.random,{duration=2000,initialDelay}={}){
  };
 }
 function constellationOpacity(ms,index,reduced=false){if(reduced)return 1;const t=(Number.isFinite(ms)?ms:0)/1000;const a=(Math.sin(t/(4.5+index*1.3)+index*1.9)+1)/2;return .045+.91*a*a*(3-2*a)}
-function matchesWorld(key,url){try{const u=new URL(url),w=worlds[key];return !!w&&u.origin===ORIGIN&&u.pathname===w.path}catch{return false}}
+function matchesWorld(key,url){try{const u=new URL(url),w=worlds[key];return !!w&&((u.origin===ORIGIN&&u.pathname===w.path)||(u.origin==='https://ola-hq.com'&&'/ola-hq'+u.pathname===w.path))}catch{return false}}
 function createVisits(){
  let active=null,sequence=0;const greeted=new Set();
  return {

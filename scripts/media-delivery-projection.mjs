@@ -7,6 +7,23 @@ import {createMediaDelivery,MEDIA_ORIGIN} from '../assets/shared/media-delivery-
 
 export const SITE='https://ola-hq.github.io/ola-hq/';
 export const MEDIA_REQUEST_ORIGIN=new URL(SITE).origin;
+export const RECOVERY_IDENTITY_POLICY_PATH='analytics/recovery/public-state-policy.json';
+export const RECOVERY_IDENTITY_POLICY_SHA256='006b4ad29a1d7603223eefbbfd27a76939b2caf77f25f49adcbfdb4c83a3a492';
+export function validateRecoveryIdentityPolicySchema(data,entries){
+ const fields=['cinemaIds','notes','photoPaths','source','version'];
+ if(!data||typeof data!=='object'||Array.isArray(data)||JSON.stringify(Object.keys(data).sort())!==JSON.stringify(fields)||data.version!==1||data.source!=='fcdfcff6c67229b0aed2d527a39cb2aea26bbbbb'||typeof data.notes!=='string'||
+    !Array.isArray(data.cinemaIds)||data.cinemaIds.length!==238||new Set(data.cinemaIds).size!==238||data.cinemaIds.some(id=>typeof id!=='string'||!/^[a-zA-Z0-9_-]{1,160}$/.test(id))||
+    !Array.isArray(data.photoPaths)||data.photoPaths.length!==3498||new Set(data.photoPaths).size!==3498)throw Error('Invalid recovery identity metadata schema');
+ const registry=new Map(entries.map(row=>[row.path,row]));
+ for(const path of data.photoPaths){
+  if(typeof path!=='string'||!/^\/ola-hq\/our-polaroid-project\/[a-zA-Z0-9_./-]+\.(?:jpe?g|png|webp)$/.test(path)||path.includes('..'))throw Error('Invalid recovery identity path');
+  const row=registry.get(path.slice('/ola-hq/'.length));if(!row||!row.mime.startsWith('image/'))throw Error('Recovery identity is outside approved public media registry');
+ }
+}
+export function validateRecoveryIdentityPolicy(text,entries){
+ if(typeof text!=='string'||createHash('sha256').update(text).digest('hex')!==RECOVERY_IDENTITY_POLICY_SHA256)throw Error('Unreviewed recovery identity policy');
+ validateRecoveryIdentityPolicySchema(JSON.parse(text),entries);
+}
 const runtimeFiles=new Set(['la-ola-cinema-club/assets/club.js','la-ola-cinema-club/assets/screenings.js','la-ola-cinema-club/assets/cinema-screening-viewer.js','la-ola-cinema-club/data/screenings.json','assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js','our-polaroid-project/favorites-model.js','our-polaroid-project/favorites.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/favorites/favorites-page.js','our-polaroid-project/events/memory-gallery.js','our-polaroid-project/portfolio.js','our-polaroid-project/site-navigation.js','shared/gallery/gallery.js']);
 const immutableLocal=path=>path.startsWith('collectibles/')||path.startsWith('assets/shared/cursor-charms-')||path.startsWith('assets/models/')||path.startsWith('assets/living-sky-')||path.startsWith('labs/lore-preview/')||path.startsWith('worlds-beta/');
 export function validateConfig(config){
@@ -19,6 +36,9 @@ const encode=value=>value.replaceAll('&','&amp;');
 // Compile only known URL-bearing syntax and explicit registry fields. IDs, credit
 // URLs, strings in scripts, privacy decisions and unknown formats are not rewritten.
 export function compileMediaProjection(files,entries,{revision='local',protectedLocal=[],unresolvedLocal=[]}={}){
+ // This exact reviewed file validates identities for local saved-state recovery;
+ // it never loads an image. No other JSON/HTML/JS consumer gets this treatment.
+ if(files.has(RECOVERY_IDENTITY_POLICY_PATH))validateRecoveryIdentityPolicy(files.get(RECOVERY_IDENTITY_POLICY_PATH),entries);
  const protectedSet=new Set([...protectedLocal,...unresolvedLocal]);
  const usable=entries.filter(row=>!immutableLocal(row.path)&&!protectedSet.has(row.path));
  const delivery=createMediaDelivery({enabled:true,root:SITE,entries:usable});
@@ -128,6 +148,7 @@ export function compileMediaProjection(files,entries,{revision='local',protected
  const unresolved=new Set([...unresolvedLocal,...downloadConflicts]);
  for(const [path,original] of files){
   if(path==='data/media-delivery-manifest.json')continue; // Binding metadata is not a delivery consumer.
+  if(path===RECOVERY_IDENTITY_POLICY_PATH)continue; // Exact hash/schema/registry validated above; identity lookup only.
   if(!/\.(?:js|json|css|html)$/.test(path))continue;
   const text=writes.get(path)||original;
   for(const token of text.matchAll(/(["'])([^"'\n]+)\1/g))for(const base of [SITE,new URL(path,SITE)]){

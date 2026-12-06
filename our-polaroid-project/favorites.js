@@ -19,12 +19,12 @@ export function requestFavoriteConsent(){
 export async function syncFavorites(){
  const store=favorites(),profile=store.profile();
  // Never send local previews, decorative portals, or a collection without explicit disclosure/consent.
- if(busy||!profile||location.hostname!=='ola-hq.github.io'||navigator.onLine===false)return false;
+ if(busy||!profile||!['https://ola-hq.github.io','https://ola-hq.com'].includes(location.origin)||navigator.onLine===false)return false;
  try{if(new URL(location.href).searchParams.get('olaPortalPreview')==='1'||window.frameElement?.dataset.olaPortalPreview==='true')return false;}catch{}
  busy=true;
  try{while(store.pending().length){const pending=store.pending()[0];
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);let response;
-   try{response=await fetch(API,{signal:controller.signal,method:'POST',headers:{'content-type':'application/json',apikey:ANON,authorization:'Bearer '+ANON},body:JSON.stringify({action:'favorite',visitor:profile.visitor,name:profile.name,consentVersion:profile.consentVersion,...pending,photo:pending.photo.replace(/^\/ola-hq\//,'')}),keepalive:true});}finally{clearTimeout(timer);}
+   try{response=await fetch(API,{signal:controller.signal,method:'POST',headers:{'content-type':'application/json',apikey:ANON,authorization:'Bearer '+ANON},body:JSON.stringify({action:'favorite',visitor:profile.visitor,name:profile.name,consentVersion:profile.consentVersion,...pending,photo:pending.photo.startsWith(new URL('../',ROOT).pathname)?pending.photo.slice(new URL('../',ROOT).pathname.length):pending.photo}),keepalive:true});}finally{clearTimeout(timer);}
    if(!response.ok)return false;const receipt=await response.json();if(receipt.saved!==true||receipt.favorite!==pending.favorite)return false;store.acknowledge(pending.requestId);
   }return true;
  }catch{return false;}finally{busy=false;}

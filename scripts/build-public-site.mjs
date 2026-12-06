@@ -8,6 +8,7 @@ import {prepareMediaProjection} from './media-delivery-projection.mjs';
 import { syncAnnouncements } from './festival-updates.mjs';
 import { validateEventsPublicExclusions } from './events-public-exclusions.mjs';
 import { addSharedWorldStyle } from './shared-world-style.mjs';
+import { finishFrontendTarget, siteTarget } from './frontend-domain-projection.mjs';
 import { createRequire } from 'node:module';
 const {assets:cursorCharmAssets,legacyAssets:legacyCursorCharmAssets}=createRequire(import.meta.url)('../assets/shared/world-cursor.js');
 
@@ -16,6 +17,7 @@ syncAnnouncements('.', {check:true});
 validateEventsPublicExclusions('.');
 const source = execFileSync('git', ['rev-parse','HEAD'], {encoding:'utf8'}).trim();
 const output = '.site';
+const frontendTarget=siteTarget(process.env.OLA_FRONTEND_TARGET||'github-project');
 rmSync(output, {recursive:true, force:true});
 mkdirSync(output);
 const archive = join(tmpdir(), 'ola-public-' + process.pid + '.tar');
@@ -46,10 +48,12 @@ function addAnalytics(folder) {
 addAnalytics(output);
 const mediaProjection=await prepareMediaProjection(output,source);
 mediaProjection.apply();
+console.log('Frontend URL projection:',JSON.stringify(finishFrontendTarget(output,frontendTarget)));
 
 const footballPolicy=JSON.parse(readFileSync(join(output,'data/football-refresh-policy.json'),'utf8'));
 if(footballPolicy.mode!=='manual')throw new Error('Expected manual football refresh policy');
 const protectedPaths = ['data/football-refresh-policy.json','arsenal-wave.html','arsenal.js','arsenal-scores.js','fpl-wave.html','fpl-league-hq.html','fpl-home.js','fpl-hub.js','football-live.mjs','football-refresh.css','shared/football-models.mjs','analytics.js','analytics/index.html','analytics/report.js','la-ola-de-amor/scan/sw.js','index.html','world-entrances.css','tools.html','tools.js','app/index.html','la-ola-de-amor/index.html','la-ola-de-amor/app.js','la-ola-de-amor/data/visitor-data.js','la-ola-de-amor/scan/guide/index.html','la-ola-de-amor/scan/guide/guide.css','la-ola-de-amor/scan/guide/guide.js','la-ola-de-amor/scan/guide/festival-updates.js','data/fpl/league-18767.json','data/letterboxd-recent.json','data/arsenal-2026.json','data/arsenal-scores.json'];
+protectedPaths.push('our-polaroid-project/favorites.js','la-ola-de-amor/photos/album.js','ui-arrows.js','app/manifest.webmanifest','analytics/recovery/index.html','analytics/recovery/recovery-ui.mjs','analytics/recovery/state-recovery.mjs','analytics/recovery/domain-base.mjs','analytics/recovery/public-state-policy.json');
 protectedPaths.push('hq-site.css','orientation.html','archive.html','publish.html','what-wave.html','wave-26-preview-v4.html','wave-26-preview-v5.html','wave-26-preview-v6.html','collectibles/index.html','collectibles/room.css','assets/portals-20261124/collectibles.jpg','assets/portals-20261124/collectibles-storefront-20261129.jpg','hq-passage.js','hq-cosmos.js','hq-sky-events.js','assets/living-sky-20261127/ola-orbit-courier-violet.svg','assets/living-sky-20261127/ola-orbit-courier.svg','hq-cosmos.css','hq-orbit-progress.js','hq-journey.js','hq-globe.js','labs/lore-preview/lore-core.js','labs/lore-preview/passage.html','labs/lore-preview/passage-scene.js','labs/lore-preview/lore-preview.css','labs/lore-preview/assets/cabin-passage.jpg','labs/lore-preview/assets/secret-rooms-passage.jpg','more-waves.html','app/app.js','hq-world-portals.js');
 for (const name of ['catalog.json','catalog-policy.json','showroom.js','public-core.js','archive-visual.js','showroom.css','archive-visual.css','connected-archive.css','brand-wave.css','assets/brand/current/wave-cover.webp','assets/brand/current/wave-emblem.webp']) protectedPaths.push('collectibles/'+name);
 // Bind every reviewed card reference to the same source/publication receipt.

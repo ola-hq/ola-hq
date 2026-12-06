@@ -12,7 +12,7 @@ export async function engagementRequest(body){
 }
 export function initTrackEngagement({session,tracks,request=engagementRequest}){
  const registry=new Map(tracks.map(t=>[t.id,t])),cache=new Map(),busy=new Set(),errors=new Map(),receipts=new Map(),attempts=new Map();
- const production=location.hostname==='ola-hq.github.io';let visitor=null,loadedAt=0,loading=null,lastTrack=null;
+ const production=['https://ola-hq.github.io','https://ola-hq.com'].includes(location.origin);let visitor=null,loadedAt=0,loading=null,lastTrack=null;
  function identity(){if(visitor)return visitor;try{let id=localStorage.getItem(VISITOR);if(!validUUID(id)){id=crypto.randomUUID();localStorage.setItem(VISITOR,id);}if(localStorage.getItem(VISITOR)!==id)return null;return visitor=id;}catch{return null;}}
  function apply(data){if(!data||typeof data!=='object')throw Error('Reactions are unavailable. Try again.');for(const [id,row]of Object.entries(data)){if(!registry.has(id)||!validTotals(row))throw Error('Reactions are unavailable. Try again.');cache.set(id,row);errors.delete(id);}paint();}
  function markup(id){const t=registry.get(id);if(!t)return '';return `<div class="track-engagement" data-track-engagement="${esc(id)}" role="group" aria-label="Listener reactions to ${esc(t.title)}"><button type="button" data-track-reaction="1" aria-label="Like ${esc(t.title)}" aria-pressed="false">Like</button><button type="button" data-track-reaction="-1" aria-label="Dislike ${esc(t.title)}" aria-pressed="false">Dislike</button><span class="engagement-error" data-engagement-status role="status"></span></div>`;}
