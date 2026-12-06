@@ -17,7 +17,7 @@ const worldSection = home.match(/<section class="rooms world-entrances home-six-
 requireThat(Boolean(worldSection), 'Missing the canonical six-wave homepage section');
 requireThat(count(worldSection, /<a class="room(?: [^"]*)?" href="[^"]+"/g) === 6, 'Homepage must retain six clickable world cards');
 const namedWorldCards = [...worldSection.matchAll(/<a class="room(?: [^"]*)?" href="([^"]+)"[\s\S]*?<div class="room-copy"><h2(?:\s[^>]*)?>([\s\S]*?)<\/h2>/g)].map(m => ({href:m[1], name:m[2].replace(/<[^>]+>/g,'')}));
-const approvedWorldNames = ['La Ola Cinema Club','Our Polaroid Wave','Wave26','La Ola de Amor','OLA Collectibles','LLFC'];
+const approvedWorldNames = ['La Ola Cinema Club','Our Polaroid Wave','Wave26','La Ola de Amor','OLA Collectibles','Ola FC'];
 requireThat(JSON.stringify(namedWorldCards.map(card => card.name)) === JSON.stringify(approvedWorldNames), 'Homepage must retain six named world cards');
 requireThat(count(worldSection, /<span class="portal-label">[^<]+<\/span>/g) === 6, 'All six homepage banner labels must exist');
 const approvedLabels = [
@@ -30,7 +30,7 @@ const approvedLabels = [
 ];
 const visibleLabels = [...worldSection.matchAll(/<span class="portal-label">([^<]+)<\/span>/g)].map(m => m[1]);
 requireThat(JSON.stringify(visibleLabels) === JSON.stringify(approvedLabels), 'Homepage banner label content or order changed');
-requireThat(namedWorldCards[5]?.name === 'LLFC' && worldSection.includes('assets/llfc/llfc-wordmark-navy.svg'), 'The sixth homepage cover must be LLFC with its local wordmark (canonical fpl route retained)');
+requireThat(namedWorldCards[5]?.name === 'Ola FC' && worldSection.includes('assets/ola-fc/ola-fc-wordmark-navy.svg'), 'The sixth homepage cover must be Ola FC with its local wordmark (canonical fpl route retained)');
 requireThat(styles.includes('home-six-waves') && styles.includes('aspect-ratio:16/9'), 'Homepage six-card image treatment is missing');
 
 requireThat(namedWorldCards.some(card => card.href === 'collectibles/' && card.name === 'OLA Collectibles'), 'OLA Collectibles must occupy its approved main-wave entrance');

@@ -153,8 +153,8 @@ test('public WORLDS package keeps its reviewed runtime boundary and excludes dev
  assert.match(readFileSync(new URL('../app/app.js',import.meta.url),'utf8'),/name: 'OLA WORLDS · Beta', path: 'worlds-beta\/'/);
 });
 
-test('new LLFC cover filename keeps its FPL portal, queries and real destination',()=>{
- for(const suffix of ['', '?v=llfc-cover-20261206-1']){
+test('new Ola FC cover filename keeps its FPL portal, queries and real destination',()=>{
+ for(const suffix of ['', '?v=ola-fc-cover-20261206-1']){
  const r=runtime({key:'clubhouse-entrance-20261202',suffix});assert.equal(r.callbacks.length,1);r.callbacks[0].start({clientX:250,clientY:300});r.frames[0](350);assert.ok(r.lens.style.backgroundImage.includes('clubhouse-entrance-20261202.jpg'));assert.ok(r.pages[0].src.includes('fpl-wave.html'));
  let entered=0;r.api.enter(r.card,()=>entered++);r.tasks[0]();assert.equal(entered,1);
  }
