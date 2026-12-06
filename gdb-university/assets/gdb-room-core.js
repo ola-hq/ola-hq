@@ -42,7 +42,7 @@ export class VideoOwner{
   const state=this.states.get(item.id)?.src===item.src?this.states.get(item.id):initial?.src===item.src?initial:null;
   this.pendingTime=Number.isFinite(state?.time)?state.time:0;this.metadataReady=false;
   if(!this.hasPreferences&&state&&!item.silent)this.setPreferences(state);
-  const prefs=this.preferences;v.muted=item.silent?true:prefs.muted;v.volume=prefs.volume;v.playbackRate=prefs.rate;
+  const prefs=this.preferences;v.muted=item.silent?true:prefs.muted;v.volume=prefs.volume;v.defaultPlaybackRate=prefs.rate;v.playbackRate=prefs.rate;
   this.ready=new Promise(resolve=>{this.resolveReady=resolve;});
   if(item.poster)v.poster=item.poster;v.src=item.src;
   const valid=()=>token===this.epoch&&this.current===item&&(v.currentSrc||v.src)===item.src;

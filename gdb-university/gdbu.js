@@ -5,6 +5,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav?.classList.cont
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 
 // GDB-only progressive enhancement. Existing images / native players remain if loading fails.
-import('./assets/gdb-viewing-room.js?v=20261205-gdb-room2').then(({initGDBRoom})=>initGDBRoom()).catch(()=>{
+import('./assets/gdb-viewing-room.js?v=20261206-gdb-rate1').then(({initGDBRoom})=>initGDBRoom()).catch(()=>{
  const status=document.createElement('p');status.className='gdb-room-load-status';status.setAttribute('role','status');status.textContent='The viewing classroom could not load. Images and page players are still available.';document.querySelector('main')?.prepend(status);
 });

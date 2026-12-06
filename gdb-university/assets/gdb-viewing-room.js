@@ -1,5 +1,5 @@
 import {CardViewer} from '../../assets/ola-worlds/card-viewer.js?v=20261205-gdb-room2';
-import {clamp,fitMedia,navigationIndex,safeTime,videoIdFromSource,VideoOwner} from './gdb-room-core.js?v=20261205-gdb-room2';
+import {clamp,fitMedia,navigationIndex,safeTime,videoIdFromSource,VideoOwner} from './gdb-room-core.js?v=20261206-gdb-rate1';
 import {GDBTrackpad,guardProjectControls,bindProjectControl} from './gdb-room-input.js?v=20261205-gdb-room2';
 import {BOARD_SIZE,BOARD_TARGETS,isProjectBoard,discoverProjects} from './gdb-room-board.js?v=20261205-gdb-room2';
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
@@ -212,7 +212,7 @@ export function collectVideos(root=document,baseURI=root.baseURI,native=true){
   const sources=[...video.querySelectorAll('source')].map(n=>[n,n.getAttribute('src')]),ownSrc=video.getAttribute('src');let nativeEpoch=0,restoreListener;
   item.captureNative=()=>{if(!restoreListener&&video.readyState>=1&&(video.getAttribute('src')||video.querySelector('source[src]')))return item.nativeState={src:item.src,time:video.currentTime,muted:video.muted,volume:video.volume,rate:video.playbackRate};};
   item.releaseNative=()=>{item.captureNative();nativeEpoch++;if(restoreListener)video.removeEventListener('loadedmetadata',restoreListener);restoreListener=null;video.pause();video.removeAttribute('src');for(const [n]of sources)n.removeAttribute('src');video.load();};
-  item.restoreNative=state=>{if(!item.fallback?.open)return;nativeEpoch++;const token=nativeEpoch;if(restoreListener)video.removeEventListener('loadedmetadata',restoreListener);video.pause();if(ownSrc)video.src=absolute(ownSrc);for(const [n,src]of sources)if(src)n.src=absolute(src);const s=state?.src===item.src?state:item.nativeState;video.muted=item.silent?true:s?.muted??false;video.volume=s?.volume??1;video.playbackRate=s?.rate??1;restoreListener=()=>{if(token!==nativeEpoch)return;restoreListener=null;try{video.currentTime=safeTime(s?.time||0,video.duration,video.seekable);}catch{}video.pause();};video.addEventListener('loadedmetadata',restoreListener,{once:true});video.load();};
+  item.restoreNative=state=>{if(!item.fallback?.open)return;nativeEpoch++;const token=nativeEpoch;if(restoreListener)video.removeEventListener('loadedmetadata',restoreListener);video.pause();if(ownSrc)video.src=absolute(ownSrc);for(const [n,src]of sources)if(src)n.src=absolute(src);const s=state?.src===item.src?state:item.nativeState;video.muted=item.silent?true:s?.muted??false;video.volume=s?.volume??1;video.defaultPlaybackRate=s?.rate??1;video.playbackRate=s?.rate??1;restoreListener=()=>{if(token!==nativeEpoch)return;restoreListener=null;try{video.currentTime=safeTime(s?.time||0,video.duration,video.seekable);}catch{}video.pause();};video.addEventListener('loadedmetadata',restoreListener,{once:true});video.load();};
   byId.set(id,item);item.native=video;
  }
  for(const [title,ids]of GROUPS){const items=ids.map(id=>byId.get(id)).filter(Boolean);if(items.length){items.forEach(x=>x.groupTitle=title);groups.push({title,items});}}
