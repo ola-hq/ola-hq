@@ -42,7 +42,7 @@ function show(manual=false,button){
   video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;
   video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-label','A wave of memories. Our Polaroid Wave opening.');
   video.controls=false;video.preload='auto';
-  seal=document.createElement('img');seal.className='opw-intro-seal';seal.src=new URL('assets/brand16/circle-512.png',ROOT).href;seal.alt='';seal.setAttribute('aria-hidden','true');seal.width=180;seal.height=180;
+  seal=document.createElement('img');seal.className='opw-intro-seal';seal.src=new URL('assets/brand16/crest-512.png',ROOT).href;seal.alt='';seal.setAttribute('aria-hidden','true');seal.width=180;seal.height=180;
   skip=document.createElement('button');skip.textContent='Skip intro';skip.className='opw-intro-skip';skip.type='button';skip.onclick=()=>{mark();finish();};
   play=document.createElement('button');play.textContent='Play the opening';play.className='opw-intro-play';play.type='button';play.hidden=true;play.onclick=startPlay;
   pause=document.createElement('button');pause.textContent='Pause intro';pause.className='opw-intro-pause';pause.type='button';pause.hidden=true;
