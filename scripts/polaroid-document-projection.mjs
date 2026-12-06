@@ -9,6 +9,7 @@ export function canonicalDocument(value,base,site,routes){
 }
 export function projectPolaroidHTML(html,document,site,routes){
  const base=new URL(routes.legacy+document,site),here=canonicalDocument(base,base,site,routes);
+ here.pathname=here.pathname.replace(/\/index\.html$/,'/');
  const local=value=>{if(!value||/^(?:data:|blob:|mailto:|tel:|javascript:)/i.test(value))return value;const url=new URL(value,base);return url.origin===base.origin?url.pathname+url.search+url.hash:url.href;};
  const doc=value=>{if(!value||/^(?:mailto:|tel:|javascript:)/i.test(value))return value;const url=canonicalDocument(value,base,site,routes);return url.origin===base.origin?url.pathname+url.search+url.hash:url.href;};
  const rewriteTag=tag=>{

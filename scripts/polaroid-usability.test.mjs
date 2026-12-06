@@ -73,3 +73,11 @@ test('actual film-room source changes invalidate a pending manual Play before it
  room.playback={load(src){room.video.src=src;room.video.paused=true;}};room.items=[{video:'new.mp4',src:'poster.jpg',title:'New'}];room.index=0;room.seek={};room.sourceReady=new Promise(r=>resolve=r);
  const pending=room.togglePlayback();assert.deepEqual(plays,['old.mp4']);room.show();resolve('cancelled');await pending;await Promise.resolve();assert.deepEqual(plays,['old.mp4']);
 });
+
+test('canonical metadata converges on directory URLs while standalone HTML shortcuts remain distinct',()=>{
+ const site='https://ola-hq.com/';for(const file of ['index.html','events/day-trip-2022/index.html','about.html']){
+ const html=projectPolaroidHTML(targetHTML(read('our-polaroid-project/'+file),'custom-root'),file,site,routes);
+ const expected=new URL(routes.canonical+file.replace(/(?:^|\/)index\.html$/,m=>m.startsWith('/')?'/':''),site).href;
+ assert.equal(html.match(/rel="canonical" href="([^"]+)"/)[1],expected);
+ }
+});
