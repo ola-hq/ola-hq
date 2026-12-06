@@ -3,7 +3,7 @@ const base=new URL('../',import.meta.url);
 const filmScreenings={'cinema2025-56':'wicked','cinema2025-207':'weapons','cinema2025-212':'caught-stealing','cinema2025-232':'lurker','cinema2025-208':'relay','cinema2025-51':'y2k','cinema2025-202':'fantastic-four','cinema2025-206':'freakier-friday','cinema2025-209':'the-knife'};
 export const screeningForFilm=id=>filmScreenings[id]||null;
 let catalogPromise,playerPromise,openRequest=0;
-const catalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/screenings.json?v=20261130-92',base)).then(r=>{if(!r.ok)throw Error('Screenings are unavailable');return r.json();}));
+const catalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/screenings.json?v=20261205-131',base)).then(r=>{if(!r.ok)throw Error('Screenings are unavailable');return r.json();}));
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
 function ensureStyle(){if(document.querySelector('[data-screenings-style]'))return;const css=node('link');css.rel='stylesheet';css.href=new URL('assets/screenings.css?v=20261201-98',base);css.dataset.screeningsStyle='';document.head.append(css);}
 export async function openScreening(id,trigger=document.activeElement){
@@ -19,7 +19,7 @@ function mountFilmArchive(data){
  const block=node('aside','film-screening');block.dataset.filmScreening=item.id;
  const label=node('p','eyebrow','From the archive'),title=node('h2',null,'One more thing before you go.'),button=node('button','button secondary','Watch the original edit · '+item.durationLabel);
  button.type='button';button.dataset.screeningId=item.id;
- const note=node('p','screening-notice','An AI-assisted edit from our Blockbuster Wave beginnings.');
+ const note=node('p','screening-notice','An AI-assisted edit from our La Ola Cinema Club beginnings.');
  block.append(label,title,note,button);host.append(block);
 }
 export function initScreenings(){
