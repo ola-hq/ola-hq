@@ -30,3 +30,9 @@ main.opw-portfolio{padding-top:24px}
 .opw-portfolio .collections{margin-top:22px}
 @media(max-width:650px){main.opw-portfolio{padding-top:18px}.portfolio-opening{gap:5px}.portfolio-opening h1{width:100%;font-size:21px}body.opw-space-page .collections .collection-print img{max-height:255px}}
 @media(max-width:390px){body.opw-space-page .collections .collection-print img{max-height:215px}}
+
+/* Lift the complete matted print together, so the tiny surrounding margin stays even. */
+.collection-print{transition:transform .2s}
+.collection:hover .collection-print img{transform:none}
+.collection:hover .collection-print{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.collection-print{transition:none}.collection:hover .collection-print{transform:none}}
