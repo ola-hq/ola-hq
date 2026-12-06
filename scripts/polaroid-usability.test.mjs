@@ -92,3 +92,8 @@ test('actual document projection gives legacy and new folder/headless documents 
  for(const file of limited.documents){const old=read(join(output,routes.legacy,file)),next=read(join(output,routes.canonical,file)),pattern=/rel="canonical" href="([^"]+)"/;assert.ok(pattern.test(old));assert.equal(old.match(pattern)[1],next.match(pattern)[1]);}
  }finally{rmSync(output,{recursive:true,force:true});}
 });
+
+test('actual inline-video click shortcut yields to native fallback controls',()=>{
+ const source=read('our-polaroid-project/film-room.js'),body=source.match(/const clickToPlay=(\(\)=>\{[^}]+\});/)[1];let plays=0;const v={controls:false},handler=new Function('v','play','return '+body)(v,{onclick(){plays++;}});
+ handler();assert.equal(plays,1);v.controls=true;handler();assert.equal(plays,1);
+});
