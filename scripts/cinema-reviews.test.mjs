@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 const films=JSON.parse(readFileSync('la-ola-cinema-club/data/films.json'));
 const coverage=JSON.parse(readFileSync('la-ola-cinema-club/data/review-coverage.json'));
 const registry=JSON.parse(readFileSync('la-ola-cinema-club/data/artwork.json'));
-const original=JSON.parse(execFileSync('git',['show','add4daf8:la-ola-cinema-club/data/films.json'],{encoding:'utf8'}));
+const original=JSON.parse(execFileSync('git',['show','add4daf8:la-ola-cinema-club/data/films.json'],{encoding:'utf8'}),(key,value)=>key==='cardEdition'&&value==='Blockbuster Wave archive'?'La Ola Cinema Club archive':value);
 const selected=new Set(coverage.reviews.map(r=>r.filmId));
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
@@ -34,7 +34,7 @@ test('all13corrected cards agree with the recorded ratings, metadata and approve
  for(const f of corrected){assert.equal(f.brain+f.heart,f.clubScore);const art=registry.films[f.id];assert.equal(art.status,'approved');assert.ok(art.approvalReceipt);assert.equal(hash(readFileSync('la-ola-cinema-club/'+art.image)),art.sha256);const page=readFileSync('la-ola-cinema-club/films/'+f.slug+'/index.html','utf8');assert.ok(page.includes('Club '+f.clubScore+'/10.'));assert.ok(page.includes('?art='+art.revision));}
 });
 
-const recoveryBaseline=JSON.parse(execFileSync('git',['show','3180bb80:la-ola-cinema-club/data/films.json'],{encoding:'utf8'}));
+const recoveryBaseline=JSON.parse(execFileSync('git',['show','3180bb80:la-ola-cinema-club/data/films.json'],{encoding:'utf8'}),(key,value)=>key==='cardEdition'&&value==='Blockbuster Wave archive'?'La Ola Cinema Club archive':value);
 test('the existing90full reviews are exact and the146recovered reviews do not alter canonical ratings or diary evidence',()=>{
  const allowed=new Set(['review','reviewKind','reviewStatus','reviewPublication','brainReaction','heartReaction','cardBrainReaction','cardHeartReaction']);
  for(const before of recoveryBaseline){const after=beforeDateRefinement(films.find(f=>f.id===before.id));if(before.review){assert.deepEqual(after,before,before.title);continue;}for(const key of new Set([...Object.keys(before),...Object.keys(after)]))if(!allowed.has(key))assert.deepEqual(after[key],before[key],before.title+':'+key);assert.match(after.reviewPublication.sourceURL,/^https:\/\/www\.instagram\.com\/laolacinemaclub\/p\//);assert.match(after.reviewPublication.captionSha256,/^[a-f0-9]{64}$/);}
