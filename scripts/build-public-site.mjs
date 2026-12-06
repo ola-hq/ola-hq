@@ -101,6 +101,7 @@ protectedPaths.push("gdb-university/assets/gdb-population-03/new-dance-artwork.m
 // Existing logical protected paths retain exact expected bytes on either delivery origin.
 protectedPaths.push('assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','data/media-delivery-config.json','data/media-delivery-manifest.json');
 protectedPaths.push('assets/wave26/lettering/wave26-inline-navy.svg','assets/wave26/lettering/wave26-inline-cream.svg','assets/wave26/lettering/BodoniModa-Italic.ttf','assets/wave26/lettering/OFL.txt','assets/wave26/lettering/lettering.css');
+protectedPaths.push('la-ola-fc-cover.css','assets/la-ola-fc/clubhouse-entrance-20261202.jpg','assets/deeper/la-ola-fc-crest.png');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));

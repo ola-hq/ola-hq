@@ -1,0 +1,8 @@
+/* Established original crest, unchanged artwork, exact public club name. */
+.club-cover-name{display:flex;align-items:center;gap:12px;min-width:0}
+.club-cover-name>.club-cover-mark{display:block;position:static;inset:auto;z-index:auto;width:52px;height:56px;max-width:none;object-fit:contain;flex:0 0 auto;transform:none;filter:none}
+.club-cover-name>span{min-width:0}
+body.lafc #club.la-ola-fc-cover{background:linear-gradient(90deg,#030c13ed 0%,#030c13b0 38%,#030c1345 70%),linear-gradient(0deg,#030c1390,transparent 60%),url('assets/la-ola-fc/clubhouse-entrance-20261202.jpg') center center/cover no-repeat!important}
+#club.la-ola-fc-cover:before{display:none}
+#club.la-ola-fc-cover h1{max-width:500px;font-size:clamp(42px,7vw,82px);line-height:1.05}
+@media(max-width:760px){body.lafc #club.la-ola-fc-cover{background-position:49% center!important}.world-card .club-cover-name{gap:10px}.world-card .club-cover-name>.club-cover-mark{width:44px;height:48px}}

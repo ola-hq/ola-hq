@@ -11,7 +11,7 @@ const worlds = {
   wave26: { name: 'Wave26', path: 'wave-26.html', parent: null },
   polaroid: { name: 'Our Polaroid Wave', path: 'our-polaroid-project/', parent: null },
   blockbuster: { name: 'La Ola Cinema Club', path: 'la-ola-cinema-club/', parent: null },
-  fpl: { name: 'FPL Wave', path: 'fpl-wave.html', parent: null },
+  fpl: { name: 'LA OLA FC', path: 'fpl-wave.html', parent: null },
   collectibles: { name: 'OLA Collectibles', path: 'collectibles/', parent: null },
   worlds: { name: 'OLA WORLDS · Beta', path: 'worlds-beta/', parent: null },
   simulation: { name: 'Simulation Wave', path: 'simulation-wave/', parent: null },
