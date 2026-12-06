@@ -8,13 +8,13 @@ test('all 16 worlds have matching artwork in website and app without losing comm
   const home=read('index.html'), deeper=read('more-waves.html'), app=read('app/index.html');
   assert.equal((home.match(/<section class="rooms world-entrances home-six-waves"[\s\S]*?<\/section>/)[0].match(/<div class="room-copy"><h2(?:\s[^>]*)?>/g)||[]).length,6);
   const headingText = html => [...html.matchAll(/<(?:h2|strong) class="launcher-brand-title">([\s\S]*?)<\/(?:h2|strong)>/g)].map(m => m[1].replace(/<[^>]+>/g,''));
-  const identities=['La Ola Cinema Club','Our Polaroid Wave','La Ola de Amor','OLA Collectibles'];
+  const identities=['La Ola Cinema Club','Our Polaroid Wave','Wave26','La Ola de Amor','OLA Collectibles'];
   assert.deepEqual(headingText(home),identities,'entrance animation and accessible headings keep their world names');
   assert.deepEqual(headingText(app),identities,'app entrance labels keep their world names');
   assert.equal((deeper.match(/<h2(?: id="academy-card-title")?>/g)||[]).length,10);
   assert.equal((app.match(/class="world-card portal-card"/g)||[]).length,16);
   for(const key of ['la-ola','cinema','polaroid','wave26','fpl','collectibles','simulation','gdb','arsenal','offbrand','willpwr','wu-wei','homebase','capybara']) {
-    const path='assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
+    const path=key==='fpl'?'assets/la-ola-fc/clubhouse-entrance-20261202.jpg':'assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
     assert.ok((home+deeper).includes(path),key+' website art'); assert.ok(app.includes('../'+path),key+' app art');
     assert.ok(existsSync(new URL('../'+path,import.meta.url)),key+' local asset');
   }
