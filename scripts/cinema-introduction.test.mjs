@@ -16,7 +16,7 @@ test('Cinema introduction binds the exact owner-corrected twenty-second portrait
 });
 test('Home and About offer playback on demand with an accessible text and file fallback',()=>{
  const home=read('index.html'),about=read('about/index.html');
- for(const page of [home,about]){assert.equal(page.split('data-screening-id="club-introduction"').length-1,1);assert.ok(page.includes('Watch our introduction · 20 sec'));assert.ok(!page.includes('<video'));assert.ok(page.includes('assets/club.js?v=20261206-134'));}
+ for(const page of [home,about]){assert.equal(page.split('data-screening-id="club-introduction"').length-1,1);assert.ok(page.includes('Watch our introduction · 20 sec'));assert.ok(!page.includes('<video'));assert.ok(page.includes('assets/club.js?v=20261206-137'));}
  assert.ok(about.includes('id="club-introduction"'));assert.ok(about.includes('download="La-Ola-Cinema-Club-Introduction.mp4"'));assert.ok(about.includes('Read the introduction text'));assert.ok(about.includes('Club 9.5/10'));
 });
 test('the current introduction shares the existing room owner without altering the archive or playback lifecycle',()=>{
