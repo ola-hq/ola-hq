@@ -41,3 +41,17 @@
 .comparison-bar[data-source=club] .comparison-bar-value{color:var(--gold)}
 .comparison-chart-caution{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
 @media(max-width:420px){.comparison-own{padding:16px 12px;gap:10px}.comparison-own .comparison-club-logo{width:140px}.comparison-own strong{font-size:1.9rem}.comparison-source-group{padding:14px 12px}.comparison-chart{padding:18px 12px}.comparison-chart-sort{align-items:flex-start;flex-direction:column}}
+
+/* Cinema137 — explicit source groups and honest normalized indices. */
+.comparison-group-controls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.comparison-group-controls button{min-height:44px;padding:8px 14px;border:1px solid #d1af6b66;border-radius:8px;background:#0b1a2d;color:var(--cream);font:inherit;cursor:pointer}
+.comparison-group-controls button[aria-pressed=true]{background:var(--gold);color:#0b1a2d}
+.comparison-group-controls button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.comparison-group-indices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comparison-group-index{min-width:0;padding:16px;border:1px solid #d1af6b44;border-radius:12px;background:#07152455}
+.comparison-group-index h4{margin:0 0 10px;font:600 13px system-ui;color:var(--gold)}
+.comparison-group-index strong{font:1.8rem/1.2 Club,Georgia,serif}
+.comparison-group-index p,.comparison-index-note{font:13px/1.6 system-ui;color:var(--muted)}
+.comparison-group-index p{margin:8px 0 0}
+.comparison-source-group[hidden]{display:none}
+@media(max-width:420px){.comparison-group-indices{grid-template-columns:1fr}.comparison-group-index{padding:14px}}
