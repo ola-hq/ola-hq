@@ -13,7 +13,7 @@ for(const nav of document.querySelectorAll('header nav,nav.opw-site-navigation')
 
 // Use the supplied identity assets without changing navigation or viewer behavior.
 for(const brand of document.querySelectorAll('header.opw-shell-header a.brand,header.opw-shell-header a.og-brand')){
- brand.classList.add('opw-brand-link');const crest=document.createElement('img');crest.src=new URL('assets/brand16/header-open-art-64h.png',root).href;crest.alt='';crest.setAttribute('aria-hidden','true');crest.className='opw-brand-open-art';crest.width=45;crest.height=32;const image=document.createElement('img');image.src=new URL('assets/brand16/wordmark-blue.svg',root).href;image.alt='Our Polaroid Wave';image.className='opw-brand-wordmark';image.width=640;brand.replaceChildren(crest,image);
+ brand.classList.add('opw-brand-link');const crest=document.createElement('img');crest.src=new URL('assets/brand16/header-open-art-64h.png',root).href;crest.alt='';crest.setAttribute('aria-hidden','true');crest.className='opw-brand-open-art';crest.width=45;crest.height=32;const image=document.createElement('img');image.src=new URL('assets/brand16/wordmark-white.svg',root).href;image.alt='Our Polaroid Wave';image.className='opw-brand-wordmark';image.width=640;brand.replaceChildren(crest,image);
 }
 for(const identity of document.querySelectorAll('footer > span')){
  if(!/^Our Polaroid Wave\s*[·•]/.test(identity.textContent.trim()))continue;

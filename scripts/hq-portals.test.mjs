@@ -4,7 +4,58 @@ import {readFileSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
 const read = p => readFileSync(new URL('../'+p, import.meta.url),'utf8');
 
-test('all 16 worlds have matching artwork in website and app without losing community', () => {
+test('Labs is a real same-origin app destination and discovery is the last entrance', () => {
+  const js=read('app/app.js'), html=read('app/index.html');
+  const registry=js.slice(js.indexOf('const worlds ='),js.indexOf('const rootPath'));
+  const functions=js.slice(js.indexOf('const urlFor ='),js.indexOf('function isWorldHome'));
+  for(const root of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/']) {
+    const api=new Function('location',"const ROOT=new URL('../',location.href);let current=null;"+registry+"const rootPath=ROOT.pathname;"+functions+'return {isAllowed,matchWorld,urlFor};')({href:root+'app/'});
+    assert.equal(api.urlFor('labs').href,root+'studio/');
+    assert.equal(api.matchWorld(root+'studio/001/#threshold'),'labs');
+    assert.equal(api.isAllowed('https://elsewhere.example/studio/'),false);
+  }
+  const entrances=[...html.matchAll(/<(?:button|a) class="world-card[^>]*>[\s\S]*?<\/(?:button|a)>/g)].map(m=>m[0]);
+  assert.match(entrances.at(-1),/data-world="what-wave"/);
+  assert.equal(entrances.filter(card=>card.includes('data-world="what-wave"')).length,1);
+  assert.equal(entrances.filter(card=>card.includes('data-world="labs"')).length,1);
+  assert.ok(html.includes('<strong>OLA Labs Beta</strong>'));
+});
+
+test('each core banner keeps one emblem, one semantic world name and its original entrance art', () => {
+  for(const [path,tag] of [['index.html','h2'],['app/index.html','strong']]) {
+    const html=read(path);
+    const headings=[...html.matchAll(new RegExp('<'+tag+' class="launcher-brand-title">([\\s\\S]*?)</'+tag+'>','g'))];
+    assert.equal(headings.length,5);
+    for(const [,body] of headings) {
+      assert.equal((body.match(/class="launcher-brand-emblem"/g)||[]).length,1);
+      assert.equal((body.match(/class="launcher-brand-name"/g)||[]).length,1);
+      for(const image of body.matchAll(/<img[^>]*>/g))assert.match(image[0],/alt="" aria-hidden="true"/);
+    }
+    const fc=html.match(new RegExp('<'+tag+' class="club-cover-name">([\\s\\S]*?)</'+tag+'>'))[1];
+    assert.equal((fc.match(/class="club-cover-mark"/g)||[]).length,1);
+    assert.equal(fc.replace(/<[^>]+>/g,''),'LA OLA FC');
+    assert.ok(!html.includes('la-ola-fc-crest-transparent.png'));
+  }
+  assert.ok(read('app/style.css').includes('filter:brightness(0) invert(1)'));
+  assert.ok(read('app/index.html').includes('src="../assets/brand-entries/cinema-emblem-white.png"'));
+  assert.ok(!read('app/style.css').includes('padding:5px 8px;background:#F6EFE2'));
+  assert.match(read('index.html'),/<source media="\(max-width:760px\)" srcset="assets\/entrances\/ola-hq-floating-header-20261007.webp">/);
+});
+
+test('late old identity failure cannot erase a newer selection; current failure keeps its accessible name', () => {
+  const js=read('app/app.js');
+  const body=js.slice(js.indexOf('const WORLD_BRAND_MARKS'),js.indexOf('function renderNav'));
+  const label={children:[],classList:{toggle(){},remove(){}},replaceChildren(...items){this.children.forEach(n=>n.parentNode=null);this.children=items;items.forEach(n=>n.parentNode=this)},set textContent(value){this.replaceChildren();this.text=value}};
+  const document={createElement(){return {parentNode:null,events:{},setAttribute(){},addEventListener(type,fn){this.events[type]=fn}}}};
+  const render=new Function('label','document','ROOT','worlds',body+'return renderWorldIdentity;')(label,document,new URL('https://ola-hq.com/'),{polaroid:{name:'Our Polaroid Wave'},wave26:{name:'Wave26'},fpl:{name:'LA OLA FC'},blockbuster:{name:'La Ola Cinema Club'}});
+  render('polaroid');const old=label.children[1];assert.equal(old.alt,'Our Polaroid Wave');
+  render('wave26');const current=label.children[1];old.events.error();assert.equal(label.children[1],current);
+  current.events.error();assert.equal(label.text,'Wave26');
+  render('fpl');assert.equal(label.children[1].alt,'LA OLA FC');assert.match(label.children[1].src,/la-ola-fc-wordmark-white.svg$/);
+  render('blockbuster');assert.match(label.children[0].src,/cinema-emblem-white.png$/);assert.equal(label.children[1].alt,'La Ola Cinema Club');
+});
+
+test('all existing worlds retain matching artwork in website and app without losing community', () => {
   const home=read('index.html'), deeper=read('more-waves.html'), app=read('app/index.html');
   assert.equal((home.match(/<section class="rooms world-entrances home-six-waves"[\s\S]*?<\/section>/)[0].match(/<div class="room-copy"><h2(?:\s[^>]*)?>/g)||[]).length,6);
   const headingText = html => [...html.matchAll(/<(?:h2|strong) class="launcher-brand-title">([\s\S]*?)<\/(?:h2|strong)>/g)].map(m => m[1].replace(/<[^>]+>/g,''));
@@ -12,7 +63,7 @@ test('all 16 worlds have matching artwork in website and app without losing comm
   assert.deepEqual(headingText(home),identities,'entrance animation and accessible headings keep their world names');
   assert.deepEqual(headingText(app),identities,'app entrance labels keep their world names');
   assert.equal((deeper.match(/<h2(?: id="academy-card-title")?>/g)||[]).length,10);
-  assert.equal((app.match(/class="world-card portal-card"/g)||[]).length,16);
+  assert.equal((app.match(/class="world-card portal-card"/g)||[]).length,17);
   for(const key of ['la-ola','cinema','polaroid','wave26','fpl','collectibles','simulation','gdb','arsenal','offbrand','willpwr','wu-wei','homebase','capybara']) {
     const path=key==='fpl'?'assets/la-ola-fc/clubhouse-entrance-20261202.jpg':'assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
     assert.ok((home+deeper).includes(path),key+' website art'); assert.ok(app.includes('../'+path),key+' app art');
@@ -149,11 +200,11 @@ test('app experience hides the HQ ocean backdrop and restores it on return',()=>
 });
 
 
-test('WORLDS is the last doorway in both deeper groups and uses the approved dedicated banner',()=>{
+test('WORLDS stays last in Deeper Waves; app discovery follows all doors and retains the dedicated banner',()=>{
  const deeper=read('more-waves.html'), app=read('app/index.html');
  const titles=[...deeper.matchAll(/<h2(?: id="academy-card-title")?>([^<]+)<\/h2>/g)].map(m=>m[1]);
  assert.deepEqual(titles,['Simulation Wave','GDB Wave','Arsenal','Arsenal Academy Worlds','Offbrand Wave','Willpwr Wave','Wu Wei Wave','Purple Angels · HOME BASE','Capybara Wave','OLA WORLDS · Beta']);
- const worlds=[...app.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]);assert.equal(worlds.at(-1),'worlds');
+ const worlds=[...app.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(worlds.slice(-2),['worlds','what-wave']);
  assert.equal((app.match(/data-world="worlds"/g)||[]).length,1);assert.match(app,/data-hq-portal="worlds"/);
  const banner=readFileSync(new URL('../assets/portals-20261124/worlds-doorway-20261202.webp',import.meta.url));
  assert.equal(banner.subarray(0,4).toString(),'RIFF');assert.equal(banner.subarray(8,12).toString(),'WEBP');assert.ok(banner.length<1024*1024);

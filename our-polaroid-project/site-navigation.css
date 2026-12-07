@@ -34,9 +34,9 @@ header.opw-shell-header a.opw-brand-link img.opw-brand-open-art{display:block;wi
 @media(max-width:700px){header.opw-shell-header a.opw-brand-link{flex-direction:row;gap:10px}header.opw-shell-header a.opw-brand-link img.opw-brand-open-art{width:40px;height:auto;aspect-ratio:90/64}.opw-brand-seal.is-circle{width:180px;flex-basis:auto}}
 @media(max-width:370px){header.opw-shell-header a.opw-brand-link{width:calc(100% + 24px);max-width:none;margin-inline:-12px;gap:6px}header.opw-shell-header a.opw-brand-link img.opw-brand-open-art{width:26px}}
 
-/* Smaller exact signature in the established blue, on a quiet paper surface. */
-header.opw-shell-header a.opw-brand-link{width:auto;max-width:100%;margin:0;padding:8px 12px;gap:8px;background:#f6efe2;border-radius:5px}
-header.opw-shell-header a.opw-brand-link img.opw-brand-wordmark{width:210px;max-width:calc(100% - 38px);height:auto}
+/* Exact white signature on the existing dark header; retain its native clear space. */
+header.opw-shell-header a.opw-brand-link{width:auto;max-width:100%;margin:0;padding:0;min-height:44px;gap:8px;background:transparent;border:0;border-radius:0;box-shadow:none}
+header.opw-shell-header a.opw-brand-link img.opw-brand-wordmark{width:235px;max-width:none;height:auto;aspect-ratio:auto;margin-inline:-12.43px}
 header.opw-shell-header a.opw-brand-link img.opw-brand-open-art{width:34px;height:26px}
 header.opw-shell-header{overflow:visible}
 .opw-nav-menu{max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain}
@@ -45,7 +45,7 @@ header.opw-shell-header{overflow:visible}
  header.opw-shell-header nav details[open]{order:1;flex-basis:100%;width:100%}
  header.opw-shell-header nav details[open] summary{width:100%;justify-content:space-between}
  header.opw-shell-header nav .opw-nav-menu{position:static;min-width:0;width:100%;max-width:100%;max-height:55dvh;box-sizing:border-box}
- header.opw-shell-header a.opw-brand-link{width:auto;max-width:100%;margin:0;padding:8px 10px;gap:8px}
- header.opw-shell-header a.opw-brand-link img.opw-brand-wordmark{width:210px;max-width:calc(100% - 38px)}
+ header.opw-shell-header a.opw-brand-link{width:auto;max-width:100%;margin:0;padding:0;gap:8px}
+ header.opw-shell-header a.opw-brand-link img.opw-brand-wordmark{width:235px;max-width:none}
  header.opw-shell-header a.opw-brand-link img.opw-brand-open-art{width:30px;height:24px}
 }
