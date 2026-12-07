@@ -37,6 +37,7 @@ test('each core banner keeps one emblem, one semantic world name and its origina
     assert.ok(!html.includes('la-ola-fc-crest-transparent.png'));
   }
   assert.ok(read('app/style.css').includes('filter:brightness(0) invert(1)'));
+  assert.ok(read('app/index.html').includes('src="../assets/brand-entries/cinema-emblem-white.png"'));
   assert.ok(!read('app/style.css').includes('padding:5px 8px;background:#F6EFE2'));
   assert.match(read('index.html'),/<source media="\(max-width:760px\)" srcset="assets\/entrances\/ola-hq-floating-header-20261007.webp">/);
 });
@@ -46,11 +47,12 @@ test('late old identity failure cannot erase a newer selection; current failure 
   const body=js.slice(js.indexOf('const WORLD_BRAND_MARKS'),js.indexOf('function renderNav'));
   const label={children:[],classList:{toggle(){},remove(){}},replaceChildren(...items){this.children.forEach(n=>n.parentNode=null);this.children=items;items.forEach(n=>n.parentNode=this)},set textContent(value){this.replaceChildren();this.text=value}};
   const document={createElement(){return {parentNode:null,events:{},setAttribute(){},addEventListener(type,fn){this.events[type]=fn}}}};
-  const render=new Function('label','document','ROOT','worlds',body+'return renderWorldIdentity;')(label,document,new URL('https://ola-hq.com/'),{polaroid:{name:'Our Polaroid Wave'},wave26:{name:'Wave26'},fpl:{name:'LA OLA FC'}});
+  const render=new Function('label','document','ROOT','worlds',body+'return renderWorldIdentity;')(label,document,new URL('https://ola-hq.com/'),{polaroid:{name:'Our Polaroid Wave'},wave26:{name:'Wave26'},fpl:{name:'LA OLA FC'},blockbuster:{name:'La Ola Cinema Club'}});
   render('polaroid');const old=label.children[1];assert.equal(old.alt,'Our Polaroid Wave');
   render('wave26');const current=label.children[1];old.events.error();assert.equal(label.children[1],current);
   current.events.error();assert.equal(label.text,'Wave26');
   render('fpl');assert.equal(label.children[1].alt,'LA OLA FC');assert.match(label.children[1].src,/la-ola-fc-wordmark-white.svg$/);
+  render('blockbuster');assert.match(label.children[0].src,/cinema-emblem-white.png$/);assert.equal(label.children[1].alt,'La Ola Cinema Club');
 });
 
 test('all existing worlds retain matching artwork in website and app without losing community', () => {

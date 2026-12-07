@@ -79,7 +79,7 @@ function upTarget() {
   return worlds[current.world]?.parent || null;
 }
 const WORLD_BRAND_MARKS = Object.freeze({
-  'blockbuster': { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753, emblem: 'la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp', emblemWidth: 1254, emblemHeight: 1254 },
+  'blockbuster': { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753, emblem: 'assets/brand-entries/cinema-emblem-white.png', emblemWidth: 256, emblemHeight: 256 },
   'polaroid': { path: 'assets/brand-entries/polaroid-wordmark-white.svg', width: 718, height: 160, emblem: 'our-polaroid-project/assets/brand16/crest-512.png', emblemWidth: 512, emblemHeight: 512 },
   'wave26': { path: 'assets/wave26/lettering/wave26-inline-white.svg', width: 640, height: 170, emblem: 'assets/brand-entries/wave26-wave-only.png', emblemWidth: 256, emblemHeight: 256 },
   'la-ola': { path: 'la-ola-de-amor/assets/loda-wordmark-cream.svg', width: 1920, height: 337, emblem: 'assets/brand-entries/amor-sunmoon.png', emblemWidth: 256, emblemHeight: 194 },
