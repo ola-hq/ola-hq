@@ -6,3 +6,9 @@ body.lafc #club.la-ola-fc-cover{background:linear-gradient(90deg,#030c13ed 0%,#0
 #club.la-ola-fc-cover:before{display:none}
 #club.la-ola-fc-cover h1{max-width:500px;font-size:clamp(42px,7vw,82px);line-height:1.05}
 @media(max-width:760px){body.lafc #club.la-ola-fc-cover{background-position:49% center!important}.world-card .club-cover-name{gap:10px}.world-card .club-cover-name>.club-cover-mark{width:44px;height:48px}}
+
+/* Owner-approved crest02 and lettering traced from that same crest, primary club identity only. */
+body.lafc .club-lockup .club-header-wordmark{display:block;width:145px;height:auto;max-height:28px;object-fit:contain}
+body.lafc #club .club-page-wordmark{display:block;width:min(100%,400px);height:auto;object-fit:contain}
+body.lafc .club-brand-text{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){body.lafc .club-lockup .club-header-wordmark{width:122px}}
