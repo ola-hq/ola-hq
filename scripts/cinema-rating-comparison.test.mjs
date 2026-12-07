@@ -34,4 +34,5 @@ test('perfect score typography preserves the ordinary baseline and adds no star'
  const css=read('la-ola-cinema-club/assets/presentation.css');assert.ok(!css.includes('cinema-score-glint'));assert.ok(!css.includes('score-chip::after'));
  for(const match of css.matchAll(/\.film-card\.perfect-score \.film-summary \.score-chip\{([^}]+)\}/g))assert.ok(!/font-size|transform|padding|margin/.test(match[1]));
  assert.match(css,/\.film-card\.perfect-score/);
+ const home=read('la-ola-cinema-club/assets/discovery-home.css');for(const match of home.matchAll(/\.cinema-home \.film-card\.perfect-score \.film-summary\{([^}]+)\}/g))assert.ok(!/padding|margin|transform/.test(match[1]),'perfect cards must share ordinary summary spacing');
 });
