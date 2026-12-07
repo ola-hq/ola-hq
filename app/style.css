@@ -294,11 +294,24 @@ body.cinema-card-stage #world-frame{height:100%;min-height:0}
 /* Brand title images are foreground identity, separate from the first portal-art image. */
 .world-card-copy>.launcher-brand-title{display:flex;align-items:center;min-width:0;min-height:44px}
 .world-card-copy>.launcher-brand-title>img.launcher-brand-mark{display:block;position:static;inset:auto;z-index:auto;width:auto;max-width:100%;height:40px;object-fit:contain;object-position:left center;margin:0;flex:0 1 auto;transform:none;filter:none}
-.world-card-copy>.launcher-brand-title>img.launcher-brand-mark--cinema{height:44px;padding:5px 8px;background:#F6EFE2;border-radius:5px}
+.world-card-copy>.launcher-brand-title>img.launcher-brand-mark--cinema{filter:brightness(0) invert(1);padding:0;background:none;border-radius:0}
 
 /* The selected-world identity uses four existing approved marks; Up remains semantic navigation. */
 #world-label.has-world-brand{min-width:0;max-width:140px;height:32px;line-height:0;flex:0 1 140px}
 #world-label.has-world-brand>img.active-world-brand-mark{display:block;position:static;inset:auto;z-index:auto;width:auto;max-width:100%;height:32px;object-fit:contain;object-position:center;margin:0 auto;transform:none;filter:none}
-#world-label.has-world-brand>img.active-world-brand-mark--blockbuster{padding:4px 6px;background:#F6EFE2;border-radius:4px}
+#world-label.has-world-brand>img.active-world-brand-mark--blockbuster{filter:brightness(0) invert(1);padding:0;background:none;border-radius:0}
 
 .launcher-brand-title>.launcher-brand-name{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Blue app surfaces retain their theme: light names plus one established emblem. */
+.world-card-copy>.launcher-brand-title{gap:10px}
+.world-card-copy>.launcher-brand-title>img.launcher-brand-emblem{position:static;inset:auto;z-index:auto;display:block;width:44px;height:44px;max-width:44px;object-fit:contain;flex:0 0 44px;transform:none;filter:none}
+.world-card-copy>.launcher-brand-title>img.launcher-brand-mark{min-width:0;width:auto;max-width:calc(100% - 54px);height:auto;max-height:44px;flex:0 1 auto;padding:0;border:0;border-radius:0;background:none}
+.world-card-copy>.launcher-brand-title>img.launcher-brand-mark--polaroid{width:min(265px,calc(100% - 54px));max-height:60px}
+.world-card-copy>.club-cover-name>.club-cover-wordmark{display:block;position:static;inset:auto;z-index:auto;min-width:0;width:min(265px,calc(100% - 64px));height:auto;max-height:44px;object-fit:contain;transform:none;filter:none}
+.world-card-copy>.club-cover-name>.launcher-brand-name{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#world-label.has-world-brand{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;max-width:180px;flex-basis:180px}
+#world-label.has-world-brand>img.active-world-emblem{display:block;position:static;inset:auto;z-index:auto;width:26px;height:28px;max-width:26px;object-fit:contain;flex:0 0 26px;transform:none;filter:none}
+#world-label.has-world-brand>img.active-world-emblem[hidden]{display:none}
+#world-label.has-world-brand>img.active-world-brand-mark{min-width:0;max-width:calc(100% - 32px);height:auto;max-height:30px;flex:0 1 auto;margin:0;padding:0;border:0;border-radius:0;background:none}
+#world-label.has-world-brand>span{font-size:12px;line-height:1.2;letter-spacing:0;white-space:normal}

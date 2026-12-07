@@ -21,6 +21,7 @@ const worlds = {
   willpwr: { name: 'Willpwr Wave', path: 'willpwr-wave.html', parent: null },
   offbrand: { name: 'Offbrand Wave', path: 'offbrand-wave.html', parent: null },
   capybara: { name: 'Capybara Wave', path: 'capybara-wave.html', parent: null },
+  labs: { name: 'OLA Labs Beta', path: 'studio/', parent: null },
   'what-wave': { name: "What's Your Wave?", path: 'what-wave.html', parent: null }
 };
 const rootPath = ROOT.pathname;
@@ -55,6 +56,7 @@ function matchWorld(url) {
   if (/^blockbuster-wave\//.test(path)) return 'blockbuster';
   if (/^our-polaroid-(?:project|wave)\//.test(path)) return 'polaroid';
   if (/^collectibles\//.test(path)) return 'collectibles';
+  if (/^studio\//.test(path)) return 'labs';
   if (/^worlds-beta\//.test(path)) return 'worlds';
   if (/^simulation-wave\//.test(path) || path === 'simulation-wave.html') return 'simulation';
   if (/^gdb-university\//.test(path) || path === 'gdb-wave.html') return 'gdb';
@@ -77,16 +79,31 @@ function upTarget() {
   return worlds[current.world]?.parent || null;
 }
 const WORLD_BRAND_MARKS = Object.freeze({
-  wave26: { path: 'assets/wave26/lettering/wave26-inline-cream.svg', width: 640, height: 170 },
-  blockbuster: { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753 },
-  polaroid: { path: 'our-polaroid-project/assets/brand16/wordmark.svg', width: 643, height: 84 },
-  collectibles: { path: 'collectibles/assets/brand/collectibles-wordmark.svg', width: 960, height: 246 },
-  'la-ola': { path: 'la-ola-de-amor/assets/loda-wordmark-cream.svg', width: 1920, height: 337 }
+  'blockbuster': { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753, emblem: 'assets/brand-entries/cinema-emblem-white.png', emblemWidth: 256, emblemHeight: 256 },
+  'polaroid': { path: 'assets/brand-entries/polaroid-wordmark-white.svg', width: 718, height: 160, emblem: 'our-polaroid-project/assets/brand16/crest-512.png', emblemWidth: 512, emblemHeight: 512 },
+  'wave26': { path: 'assets/wave26/lettering/wave26-inline-white.svg', width: 640, height: 170, emblem: 'assets/brand-entries/wave26-wave-only.png', emblemWidth: 256, emblemHeight: 256 },
+  'la-ola': { path: 'la-ola-de-amor/assets/loda-wordmark-cream.svg', width: 1920, height: 337, emblem: 'assets/brand-entries/amor-sunmoon.png', emblemWidth: 256, emblemHeight: 194 },
+  'collectibles': { path: 'collectibles/assets/brand/current/ola-wordmark-dark.svg', width: 680, height: 210, emblem: 'collectibles/assets/brand/current/wave-emblem.webp', emblemWidth: 768, emblemHeight: 768 },
+  fpl: { path: 'assets/brand-entries/la-ola-fc-wordmark-white.svg', width: 1120, height: 189, emblem: 'assets/brand-entries/la-ola-fc-crest-02.png', emblemWidth: 1105, emblemHeight: 1423 }
 });
 function renderWorldIdentity(world) {
   const brand = Object.prototype.hasOwnProperty.call(WORLD_BRAND_MARKS, world) ? WORLD_BRAND_MARKS[world] : null;
   label.classList.toggle('has-world-brand', Boolean(brand));
   if (!brand) { label.textContent = worlds[world].name; return; }
+  const emblem = document.createElement('img');
+  emblem.className = 'active-world-emblem';
+  emblem.src = new URL(brand.emblem, ROOT).href;
+  emblem.alt = '';
+  emblem.setAttribute('aria-hidden', 'true');
+  emblem.width = brand.emblemWidth;
+  emblem.height = brand.emblemHeight;
+  emblem.addEventListener('error', () => { emblem.hidden = true; }, { once: true });
+  if (!brand.path) {
+    const text = document.createElement('span');
+    text.textContent = worlds[world].name;
+    label.replaceChildren(emblem, text);
+    return;
+  }
   const image = document.createElement('img');
   image.className = 'active-world-brand-mark active-world-brand-mark--' + world;
   image.src = new URL(brand.path, ROOT).href;
@@ -98,7 +115,7 @@ function renderWorldIdentity(world) {
     label.classList.remove('has-world-brand');
     label.textContent = worlds[world].name;
   }, { once: true });
-  label.replaceChildren(image);
+  label.replaceChildren(emblem, image);
 }
 function renderNav() {
   const world = current?.world;

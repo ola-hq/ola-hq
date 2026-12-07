@@ -30,7 +30,7 @@ const approvedLabels = [
 ];
 const visibleLabels = [...worldSection.matchAll(/<span class="portal-label">([^<]+)<\/span>/g)].map(m => m[1]);
 requireThat(JSON.stringify(visibleLabels) === JSON.stringify(approvedLabels), 'Homepage banner label content or order changed');
-requireThat(namedWorldCards[5]?.name === 'LA OLA FC' && namedWorldCards[5]?.href === 'fpl-wave.html' && /<a class="room fc-entrance"[^>]*>[\s\S]*?<h2[^>]*>[\s\S]*?assets\/deeper\/la-ola-fc-crest\.png/.test(worldSection), 'The sixth homepage source label must be LA OLA FC (canonical fpl route retained)');
+requireThat(namedWorldCards[5]?.name === 'LA OLA FC' && namedWorldCards[5]?.href === 'fpl-wave.html' && /<a class="room fc-entrance"[^>]*>[\s\S]*?<h2[^>]*>[\s\S]*?assets\/brand-entries\/la-ola-fc-crest-02\.png/.test(worldSection), 'The sixth homepage source label must be LA OLA FC (canonical fpl route retained)');
 requireThat(styles.includes('home-six-waves') && styles.includes('aspect-ratio:16/9'), 'Homepage six-card image treatment is missing');
 
 requireThat(namedWorldCards.some(card => card.href === 'collectibles/' && card.name === 'OLA Collectibles'), 'OLA Collectibles must occupy its approved main-wave entrance');
