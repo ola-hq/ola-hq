@@ -5,7 +5,7 @@ test('comparison guards reject unsafe links, wrong-source rows, missing scores a
 
 test('common /10 display rescales averages and approval without changing saved snapshots',async()=>{const{scoreOutOfTen,nativeScore,scoreExplanation}=await import('../la-ola-cinema-club/assets/rating-comparison.js');assert.equal(scoreOutOfTen('letterboxd',3.75),7.5);assert.equal(scoreOutOfTen('letterboxd',3.73),7.46);assert.equal(scoreOutOfTen('rtAudience',95),9.5);assert.equal(scoreOutOfTen('rtCritics',88),8.8);assert.equal(scoreOutOfTen('metacritic',73),7.3);assert.equal(scoreOutOfTen('rtCritics',0),0);assert.equal(scoreOutOfTen('letterboxd',5),10);for(const value of[-1,101,null,NaN])assert.equal(scoreOutOfTen('rtCritics',value),null);assert.equal(nativeScore('rtCritics',88),'88%');assert.equal(nativeScore('letterboxd',3.73),'3.73/5');assert.match(scoreExplanation('rtCritics',88),/positive critic reviews/);assert.match(scoreExplanation('rtAudience',95),/not their average rating/);});
 
-test('comparison chart ranks only usable snapshots, preserves genuine zero and source order, and never makes an aggregate',async()=>{
+test('comparison chart ranks only usable snapshots, preserves genuine zero and source order, without hiding individual source methods',async()=>{
  const {comparisonScores}=await import('../la-ola-cinema-club/assets/rating-comparison.js');
  const film={clubScore:7.75},entry={ratings:{letterboxd:{value:3.07,url:'https://letterboxd.com/film/example/',checkedAt:'2026-12-01'},rtAudience:{value:87,url:'https://www.rottentomatoes.com/m/example',checkedAt:'2026-12-01'},rtCritics:{value:0,url:'https://www.rottentomatoes.com/m/example',checkedAt:'2026-12-01'},metacritic:{value:99,url:'https://invalid.test/',checkedAt:'2026-12-01'}}};
  const before=JSON.stringify(entry);
@@ -13,4 +13,25 @@ test('comparison chart ranks only usable snapshots, preserves genuine zero and s
  assert.deepEqual(comparisonScores(film,entry,'source').map(x=>x.key),['club','letterboxd','rtAudience','rtCritics']);
  assert.equal(comparisonScores(null,null).length,0);assert.equal(comparisonScores({clubScore:null},null).length,0);
  assert.equal(JSON.stringify(entry),before);
+});
+
+
+test('group indices use only their own valid sources, equal weight, explicit missing coverage and Club differences',async()=>{
+ const{groupComparison}=await import('../la-ola-cinema-club/assets/rating-comparison.js');
+ const row=(value,url)=>({value,url,checkedAt:'2026-12-01'}),entry={ratings:{letterboxd:row(3.5,'https://letterboxd.com/film/example/'),rtAudience:row(90,'https://www.rottentomatoes.com/m/example'),rtCritics:row(40,'https://www.rottentomatoes.com/m/example'),metacritic:row(60,'https://www.metacritic.com/movie/example/')}};
+ const before=JSON.stringify(entry);
+ assert.deepEqual(groupComparison({clubScore:8},entry,'Audience'),{group:'Audience',index:8,sources:['letterboxd','rtAudience'],available:2,total:2,difference:0,relation:'equal'});
+ assert.equal(groupComparison({clubScore:8},entry,'Critics').index,5);
+ assert.equal(groupComparison({clubScore:8},entry,'Critics').relation,'above');
+ assert.equal(groupComparison({clubScore:4},entry,'Critics').difference,-1);
+ entry.ratings.rtCritics.value=0;entry.ratings.metacritic.url='https://invalid.test/';
+ const partial=groupComparison({clubScore:8},entry,'Critics');assert.equal(partial.index,0);assert.equal(partial.available,1);assert.equal(partial.total,2);
+ assert.equal(groupComparison({clubScore:8},null,'Audience').index,null);
+ assert.equal(groupComparison(null,entry,'Audience').relation,null);
+ entry.ratings.rtCritics.value=40;entry.ratings.metacritic.url='https://www.metacritic.com/movie/example/';assert.equal(JSON.stringify(entry),before);
+});
+test('perfect score typography preserves the ordinary baseline and adds no star',()=>{
+ const css=read('la-ola-cinema-club/assets/presentation.css');assert.ok(!css.includes('cinema-score-glint'));assert.ok(!css.includes('score-chip::after'));
+ for(const match of css.matchAll(/\.film-card\.perfect-score \.film-summary \.score-chip\{([^}]+)\}/g))assert.ok(!/font-size|transform|padding|margin/.test(match[1]));
+ assert.match(css,/\.film-card\.perfect-score/);
 });
