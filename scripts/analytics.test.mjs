@@ -78,3 +78,6 @@ test('new report runtime renders legacy cached markup without optional project c
   if(nodes.has('data-limit'))assert.equal(nodes.get('data-limit').hidden,false);
  }
 });
+
+// Execute focused project-report regression cases in the existing analytics CI suite.
+import './analytics-report.test.mjs';
