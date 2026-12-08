@@ -1,18 +1,21 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.95.3';
 
 const SITE='https://ola-hq.github.io';
+const SITES=new Set([SITE,'https://ola-hq.com']);
 const secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'';
 const db=createClient(Deno.env.get('SUPABASE_URL')||'',secret,{auth:{persistSession:false,autoRefreshToken:false}});
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const hex=(bytes:ArrayBuffer)=>[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
-const headers={'content-type':'application/json','cache-control':'no-store','access-control-allow-origin':SITE,'vary':'Origin','access-control-allow-methods':'POST,OPTIONS','access-control-allow-headers':'apikey,authorization,content-type,x-loda-moderator-token'};
-const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers});
 const safePath=(s:unknown)=>typeof s==='string'&&s.length<=300&&/^\/ola-hq\/[a-z0-9_./-]*(?:#[a-z0-9_./-]*)?$/i.test(s)&&!s.includes('..')?s:null;
 const surface=(path:string)=>path.startsWith('/ola-hq/la-ola-de-amor/scan/guide/')?'loda_app':path.startsWith('/ola-hq/la-ola-de-amor/scan/app/')?'loda_app_entrance':path.startsWith('/ola-hq/la-ola-de-amor/')?'loda_site':path.startsWith('/ola-hq/app/')?'hq_app':'hq_site';
 
 Deno.serve(async req=>{
+ const origin=req.headers.get('origin');
+ const headers={'content-type':'application/json','cache-control':'no-store',...(SITES.has(origin||'')?{'access-control-allow-origin':origin||SITE}:{}),'vary':'Origin','access-control-allow-methods':'POST,OPTIONS','access-control-allow-headers':'apikey,authorization,content-type,x-loda-moderator-token'};
+ const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers});
+
  try {
-  if(req.headers.get('origin')!==SITE)return reply({error:'ORIGIN_NOT_ALLOWED'},403);
+  if(!SITES.has(origin||''))return reply({error:'ORIGIN_NOT_ALLOWED'},403);
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
   if(req.method!=='POST')return reply({error:'METHOD_NOT_ALLOWED'},405);
   if(!req.headers.get('content-type')?.includes('application/json'))return reply({error:'JSON_REQUIRED'},415);
@@ -42,11 +45,16 @@ Deno.serve(async req=>{
    const groups=(xs:any[],key:string,type:string,sortKey:string)=>{const m=new Map<string,any[]>();for(const x of xs){const v=String(x[key]||'');if(!m.has(v))m.set(v,[]);m.get(v)!.push(x)}return [...m].map(([k,items])=>type==='pages'?{path:k,views:items.length,visitors:unique(items,'visitor_id')}:type==='clicks'?{target:k,path:items[0]?.path||'',clicks:items.length}:type==='sources'?{referrer_host:k,visitors:unique(items,'visitor_id')}:type==='surfaces'?{surface:k,visitors:unique(items,'visitor_id'),views:items.length}:{day:k,visitors:unique(items,'visitor_id'),views:items.filter(x=>x.event_name==='page_view').length,clicks:items.filter(x=>x.event_name==='click').length}).sort((a:any,b:any)=>b[sortKey]-a[sortKey]).slice(0,50)};
    const pageRows=filtered.filter((x:any)=>x.event_name==='page_view');
    const clickRows=filtered.filter((x:any)=>x.event_name==='click');
+   // Project summaries use the same page-view visitor/session definition as the existing RPC.
+   // Detail-derived sections still cover only the newest 10,000 rows; metadata discloses that boundary.
+   const clickGroups=()=>{const m=new Map<string,any>();for(const x of clickRows){const key=JSON.stringify([x.path,x.target,x.label]);const item=m.get(key)||{path:x.path,target:x.target,label:x.label,clicks:0};item.clicks++;m.set(key,item)}return [...m.values()].sort((a,b)=>b.clicks-a.clicks).slice(0,50)};
+   const dayFormatter=new Intl.DateTimeFormat('en-US',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'});
+   const dayGroups=()=>{const m=new Map<string,any[]>();for(const x of filtered){const parts=dayFormatter.formatToParts(new Date(x.occurred_at));const part=(type:string)=>parts.find(p=>p.type===type)!.value;const key=part('year')+'-'+part('month')+'-'+part('day');if(!m.has(key))m.set(key,[]);m.get(key)!.push(x)}return [...m].sort(([a],[b])=>a.localeCompare(b)).map(([day,items])=>({day,visitors:unique(items.filter(x=>x.event_name==='page_view'),'visitor_id'),views:items.filter(x=>x.event_name==='page_view').length,clicks:items.filter(x=>x.event_name==='click').length}))};
    const scoped=['hq_site','hq_app','loda_site','loda_app','loda_app_entrance',...Object.keys(worldPaths)].includes(scope);
-   const summary=scoped?{visitors:unique(filtered,'visitor_id'),visits:unique(filtered,'session_id'),page_views:pageRows.length,clicks:clickRows.length,app_visitors:scope==='hq_app'||scope.startsWith('loda_app')?unique(filtered,'visitor_id'):0,installed_app_visits:unique(filtered.filter((x:any)=>x.mode==='standalone'),'session_id'),observed_installs:filtered.filter((x:any)=>x.event_name==='app_install').length}:data.summary;
-   const report=scoped?{summary,pages:groups(pageRows,'path','pages','views'),clicks:groups(clickRows,'target','clicks','clicks'),sources:groups(filtered.filter((x:any)=>x.referrer_host),'referrer_host','sources','visitors'),surfaces:groups(pageRows,'surface','surfaces','views'),days:[],tracking_started:filtered.length?filtered[filtered.length-1].occurred_at:null}:data;
-   const worldTotals=Object.entries(worldPaths).map(([id,prefix])=>{const relevant=filtered.filter((x:any)=>String(x.path||'').startsWith(prefix));return {id,events:relevant.length,visitors:unique(relevant,'visitor_id'),sessions:unique(relevant,'session_id'),views:relevant.filter((x:any)=>x.event_name==='page_view').length,clicks:relevant.filter((x:any)=>x.event_name==='click').length}});
-   return reply({...report,worlds:worldTotals,extended:{devices:distinct('device_type'),operating_systems:distinct('os_family'),browsers:distinct('browser_family'),locations:distinct('country_code'),campaigns:distinct('campaign_source'),activity:count('event_name'),cinema_actions:count('label',(x:any)=>String(x.path).startsWith('/ola-hq/la-ola-cinema-club/')&&String(x.label).startsWith('cinema:')),files:count('target',(x:any)=>x.event_name==='file_open'||x.event_name==='file_download'),active_seconds:(detail||[]).filter((x:any)=>x.event_name==='engagement').reduce((n:number,x:any)=>n+(x.duration_seconds||0),0),sampled:detail?.length===10000}});
+   const summary=scoped?{visitors:unique(pageRows,'visitor_id'),visits:unique(pageRows,'session_id'),page_views:pageRows.length,clicks:clickRows.length,app_visitors:unique(pageRows.filter((x:any)=>['hq_app','loda_app'].includes(x.surface)),'visitor_id'),installed_app_visits:unique(pageRows.filter((x:any)=>x.mode==='standalone'),'session_id'),observed_installs:filtered.filter((x:any)=>x.event_name==='app_install').length}:data.summary;
+   const report=scoped?{summary,pages:groups(pageRows,'path','pages','views'),clicks:clickGroups(),sources:groups(pageRows.filter((x:any)=>x.referrer_host),'referrer_host','sources','visitors'),surfaces:groups(pageRows,'surface','surfaces','views'),days:dayGroups(),tracking_started:filtered.length?filtered[filtered.length-1].occurred_at:null}:data;
+   const worldTotals=Object.entries(worldPaths).map(([id,prefix])=>{const relevant=filtered.filter((x:any)=>String(x.path||'').startsWith(prefix));return {id,events:relevant.length,visitors:unique(relevant.filter((x:any)=>x.event_name==='page_view'),'visitor_id'),sessions:unique(relevant.filter((x:any)=>x.event_name==='page_view'),'session_id'),views:relevant.filter((x:any)=>x.event_name==='page_view').length,clicks:relevant.filter((x:any)=>x.event_name==='click').length}});
+   return reply({...report,report_metadata:{summary_basis:scoped?'newest_detail_window_page_views':'rpc_period',detail_limit:10000,detail_limit_reached:filtered.length===10000,tracking_started_is_window:scoped,time_zone:'America/Mexico_City'},worlds:worldTotals,extended:{devices:distinct('device_type'),operating_systems:distinct('os_family'),browsers:distinct('browser_family'),locations:distinct('country_code'),campaigns:distinct('campaign_source'),activity:count('event_name'),cinema_actions:count('label',(x:any)=>String(x.path).startsWith('/ola-hq/la-ola-cinema-club/')&&String(x.label).startsWith('cinema:')),files:count('target',(x:any)=>x.event_name==='file_open'||x.event_name==='file_download'),active_seconds:(detail||[]).filter((x:any)=>x.event_name==='engagement').reduce((n:number,x:any)=>n+(x.duration_seconds||0),0),sampled:detail?.length===10000}});
   }
   if(body.action!=='collect'||!Array.isArray(body.events)||body.events.length<1||body.events.length>20)return reply({error:'INVALID_INPUT'},400);
   // Discard known bots, automated previews and search crawlers. Never store the user agent.
@@ -86,3 +94,4 @@ Deno.serve(async req=>{
   return error?reply({error:'COLLECTOR_UNAVAILABLE'},503):reply({ok:true});
  }catch{return reply({error:'UNAVAILABLE'},503)}
 });
+
