@@ -5,7 +5,7 @@
  const status=text=>{by('status').textContent=text};
  const names={hq_site:'OLA HQ website',hq_app:'OLA HQ app',loda_site:'La Ola de Amor website',loda_app:'Festival Guide app',loda_app_entrance:'Festival Guide entrance'};
  function table(id,headings,rows){
-  const node=by(id);node.replaceChildren();
+  const node=by(id);if(!node)return;node.replaceChildren();
   if(!rows.length){const p=document.createElement('p');p.textContent='Nothing recorded in this category for the selected site and period.';node.append(p);return}
   const table=document.createElement('table'),thead=document.createElement('thead'),tbody=document.createElement('tbody'),tr=document.createElement('tr');
   for(const title of headings){const th=document.createElement('th');th.textContent=title;tr.append(th)}thead.append(tr);table.append(thead,tbody);
@@ -59,12 +59,17 @@
  function render(data){
   siteNavigation(data);
   const limit=by('data-limit');if(limit){limit.hidden=!data.extended?.sampled;limit.textContent=data.extended?.sampled?'This report reached its 10,000-event detail limit. Project and audience details may cover only the newest activity in this period; some overall totals use the full period. Choose a shorter period before comparing.':'';}
+  const photoLimit=by('photo-limit');if(photoLimit){photoLimit.hidden=!data.report_metadata?.photo_rows_limit_reached;photoLimit.textContent='The photo list reached its 100-pair limit. Additional photographs may be omitted; total photo views and total browser reach still use the full selected period.';}
   coach(data);
   by('cards').replaceChildren();
-  for(const [key,label] of [['visitors','Visitors'],['visits','Visits'],['page_views','Page views'],['clicks','Clicks'],['app_visitors','App visitors'],['installed_app_visits','Installed app visits'],['observed_installs','Observed installations']]){
-   const card=document.createElement('div'),number=document.createElement('strong'),caption=document.createElement('span'),help=document.createElement('small');card.className='card';number.textContent=Number(data.summary[key]||0).toLocaleString();caption.textContent=label;const guides={visitors:'Anonymous browser IDs, not named individuals.',visits:'Sessions reset after 30 minutes inactive.',page_views:'Pages or tracked in-page routes opened.',clicks:'Tracked buttons and navigation links.',app_visitors:'Visitors to app-designated routes.',installed_app_visits:'Sessions recorded in standalone mode.',observed_installs:'Only installations reported by supported browsers.'};help.textContent=guides[key]||'';card.append(number,caption,help);by('cards').append(card);
+  for(const [key,label] of [['photo_views','Photo views'],['photo_reach','Photo browser reach'],['visitors','Visitors'],['visits','Visits'],['page_views','Page views'],['clicks','Clicks'],['app_visitors','App visitors'],['installed_app_visits','Installed app visits'],['observed_installs','Observed installations']]){
+   const card=document.createElement('div'),number=document.createElement('strong'),caption=document.createElement('span'),help=document.createElement('small');card.className='card';number.textContent=Number(data.summary[key]||0).toLocaleString();caption.textContent=label;const guides={photo_views:'Successful deliberate photo displays, including repeats.',photo_reach:'Distinct browsers that displayed a tracked photograph.',visitors:'Anonymous browser IDs, not named individuals.',visits:'Sessions reset after 30 minutes inactive.',page_views:'Pages or tracked in-page routes opened.',clicks:'Tracked buttons and navigation links.',app_visitors:'Visitors to app-designated routes.',installed_app_visits:'Sessions recorded in standalone mode.',observed_installs:'Only installations reported by supported browsers.'};help.textContent=guides[key]||'';card.append(number,caption,help);by('cards').append(card);
   }
   by('started').textContent=data.tracking_started?(data.report_metadata?.tracking_started_is_window?'Earliest activity in the loaded report period: ':'First recorded visit: ')+new Date(data.tracking_started).toLocaleString('en-US',{timeZone:'America/Mexico_City'})+' · Mexico City time.':'No visits recorded in this report period.';
+  const audience=by('audience')?.value||'unclassified';
+  if(by('audience-note'))by('audience-note').textContent=audience==='unclassified'?'Unclassified browsers have no owner-verified category and may include unregistered staff devices. They are not confirmed outside people.':'Selected category: '+audience+'. Categories are owner-verified browser metadata, not people or access permissions. Automated test events remain excluded.';
+  table('audiences',['Category · selected site and period','Browsers','Sessions','Page views'],(data.audiences||[]).map(r=>[r.category,r.browsers,r.sessions,r.views]));
+  table('photos',['Collection ID','Photograph ID','Views','Browser reach'],(data.photos||[]).map(r=>[r.collection_id.replace(/^button:photo:/,''),r.photo_id,r.views,r.browser_reach]));
   table('pages',['Page','Views','Visitors'],data.pages.map(r=>[r.path,r.views,r.visitors]));
   table('clicks',['Destination or button','From page','Clicks'],data.clicks.map(r=>[r.target,r.path,r.clicks]));
   table('surfaces',['Experience','Visitors','Views'],data.surfaces.map(r=>[names[r.surface]||r.surface,r.visitors,r.views]));
@@ -77,7 +82,7 @@
  async function load(){
   if(loading)return;loading=true;by('refresh').disabled=true;by('unlock').disabled=true;status('Loading your report…');const requestToken=token;
   try{
-   const response=await fetch(API,{method:'POST',headers:{'content-type':'application/json','apikey':ANON,'authorization':'Bearer '+ANON,'x-loda-moderator-token':token},body:JSON.stringify({action:'report',days:Number(by('days').value),scope:by('scope').value})});
+   const response=await fetch(API,{method:'POST',headers:{'content-type':'application/json','apikey':ANON,'authorization':'Bearer '+ANON,'x-loda-moderator-token':token},body:JSON.stringify({action:'report',days:Number(by('days').value),scope:by('scope').value,audience:by('audience')?.value||'unclassified'})});
    if(token!==requestToken)return;
    if(response.status===401){token='';by('report').hidden=true;by('login').hidden=false;throw Error('That host password was not accepted.')}
    if(!response.ok)throw Error('The report is temporarily unavailable. Please try again.');
@@ -91,14 +96,15 @@
    token=[...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('');await load();
   }catch{status('Unable to unlock the report.');by('unlock').disabled=false}
  });
- by('refresh').addEventListener('click',load);by('days').addEventListener('change',load);by('scope').addEventListener('change',load);
- by('lock').addEventListener('click',()=>{token='';by('report').hidden=true;by('login').hidden=false;by('cards').replaceChildren();aiHistory.length=0;aiThread.replaceChildren();aiStatus.textContent='Conversation cleared on lock.';for(const id of ['pages','clicks','surfaces','days-table','sources','devices','oses','browsers','locations','campaigns','files','activity','cinema-actions'])by(id).replaceChildren();status('Report locked.');});
+ by('refresh').addEventListener('click',load);by('days').addEventListener('change',load);by('scope').addEventListener('change',load);by('audience')?.addEventListener('change',load);
+ by('lock').addEventListener('click',()=>{token='';by('report').hidden=true;by('login').hidden=false;by('cards').replaceChildren();aiHistory.length=0;aiThread.replaceChildren();aiStatus.textContent='Conversation cleared on lock.';for(const id of ['pages','clicks','surfaces','days-table','sources','devices','oses','browsers','locations','campaigns','files','activity','cinema-actions','audiences','photos'])by(id).replaceChildren();status('Report locked.');});
 
  const aiHistory=[],aiThread=by('ola-ai-thread'),aiInput=by('ola-ai-input'),aiStatus=by('ola-ai-status');
  let aiBusy=false;
  function aiBubble(role,message){const node=document.createElement('div');node.className='ola-ai-bubble '+role;node.textContent=message;aiThread.append(node);aiThread.scrollTop=aiThread.scrollHeight;return node}
  async function askOLA(message){
-  if(aiBusy||!token||!message.trim())return;aiBusy=true;by('ola-ai-send').disabled=true;
+  if(aiBusy||!token||!message.trim())return;
+  if(by('audience')?.value!=='all'){aiStatus.textContent='The AI coach currently uses all traffic categories. Choose All categories to ask it a question; the filtered report above stays separate.';return;}aiBusy=true;by('ola-ai-send').disabled=true;
   const clean=message.trim().slice(0,1500);aiInput.value='';aiBubble('user',clean);
   const pending=aiBubble('assistant','Thinking about your OLA universe…');
   aiStatus.textContent='Asking OLA AI…';
@@ -117,6 +123,11 @@
  by('ola-ai-form').addEventListener('submit',e=>{e.preventDefault();void askOLA(aiInput.value)});
  document.querySelectorAll('[data-ola-prompt]').forEach(b=>b.addEventListener('click',()=>void askOLA(b.dataset.olaPrompt||'')));
 
+ by('identify-browser')?.addEventListener('click',()=>{
+  const output=by('browser-identity');output.hidden=false;let id=null;try{id=JSON.parse(localStorage.getItem('olaAnalyticsVisitor')||'null')}catch{}
+  output.textContent=/^[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(id||'')?'This browser’s existing ID: '+id+'. Private classification must be confirmed by an owner. Exclusion remains unchanged.':'This browser has no existing analytics ID on this site. Nothing was created or sent. Your privacy and exclusion settings remain unchanged.';
+ });
  try{by('exclude').checked=JSON.parse(localStorage.getItem('olaAnalyticsDisabled')||'false')===true}catch{}
  by('exclude').addEventListener('change',()=>{try{localStorage.setItem('olaAnalyticsDisabled',JSON.stringify(by('exclude').checked));if(by('exclude').checked)localStorage.removeItem('olaAnalyticsQueue')}catch{}status(by('exclude').checked?'This browser is excluded.':'Tracking is enabled for this browser.');});
 })();
+

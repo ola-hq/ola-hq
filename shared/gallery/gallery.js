@@ -2,6 +2,7 @@
 (() => {
 'use strict';
 const ROOT = new URL('../../', document.currentScript.src);
+const photoViewReady=import(new URL('assets/shared/photo-view.js?v=photo1',ROOT)).then(m=>m.createPhotoViewTracker).catch(()=>null);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url = value => {
   const parsed = new URL(value, ROOT);
@@ -96,16 +97,16 @@ class OlaGallery extends HTMLElement {
       this.selectionPreview=this.preview&&(this.event.selectionOnly||this.recommendationPreview||new URLSearchParams(location.search).get('reviewSelection')==='1');
       if(this.selectionPreview)this.photos=this.photos.filter(p=>p.draftDecision==='include');
       this.shown = 36;
-      this.polaroidEntrance=this.getAttribute('brand')==='polaroid' && location.pathname.startsWith(new URL('our-polaroid-project/events/',ROOT).pathname);
+      this.polaroidEntrance=this.getAttribute('brand')==='polaroid' && ['our-polaroid-project/events/','our-polaroid-wave/events/'].some(path=>location.pathname.startsWith(new URL(path,ROOT).pathname));
       if(this.polaroidEntrance){
         try{const [{eventIntroduction},{eventFeatures}]=await Promise.all([import(new URL('our-polaroid-project/events/intro-copy.js?v=20261126-intro46',ROOT)),import(new URL('our-polaroid-project/events/entrance-features.js?v=20261126-intro46',ROOT))]);this.introduction=eventIntroduction(this.event);this.featureMarkup=eventFeatures(this.event,url);}catch{/* Existing event copy remains available if editorial enhancement cannot load. */}
         if(!this.isConnected)return;
       }
       this.render();
       // Opt in only the Events entrance. Dedicated Wedding/Guide viewers remain unchanged.
-      if(this.getAttribute('brand')==='polaroid' && location.pathname.startsWith(new URL('our-polaroid-project/events/',ROOT).pathname)){
+      if(this.getAttribute('brand')==='polaroid' && ['our-polaroid-project/events/','our-polaroid-wave/events/'].some(path=>location.pathname.startsWith(new URL(path,ROOT).pathname))){
         try{
-          const {createEventMemoryViewer}=await import(new URL('our-polaroid-project/events/memory-gallery.js?v=favorites68',ROOT));
+          const {createEventMemoryViewer}=await import(new URL('our-polaroid-project/events/memory-gallery.js?v=photo1',ROOT));
           this.memoryViewer=await createEventMemoryViewer(this,url);
           if(!this.isConnected){this.memoryViewer.destroy();return;}
         }catch{/* Keep the original gallery/download viewer if enhancement cannot load. */}
@@ -120,7 +121,7 @@ class OlaGallery extends HTMLElement {
     if(location.hash!=='#photographs')return;
     requestAnimationFrame(()=>{if(this.isConnected&&location.hash==='#photographs')this.querySelector('#photographs')?.scrollIntoView({block:'start',behavior:'instant'});});
   }
-  disconnectedCallback() { window.removeEventListener('hashchange',this.onHash); this.memoryViewer?.destroy(); }
+  disconnectedCallback() { this.photoViewRequest=(this.photoViewRequest||0)+1;this.photoViews?.cancel();window.removeEventListener('hashchange',this.onHash); this.memoryViewer?.destroy(); }
   render() {
     const e=this.event,brand=this.getAttribute('brand')||'default';
     const copy={eyebrow:'EVENT PHOTO ARCHIVE',heading:e.title,emphasis:'One frame at a time.',coverLabel:e.title+' · '+e.dateLabel,collectionLabel:'photographs',gridLabel:'Event photographs',emptyMessage:'The photographs are being prepared.',relatedPrefix:'',gridEyebrow:'A LITTLE PIECE OF THAT NIGHT',gridHeading:'Keep the feeling.',gridButton:'Find your people ↓',downloadHint:'Photographs need an internet connection. On iPhone, open the original and touch and hold to save it to Photos.',downloadsHeading:'A little wave. Or all of it.',downloadsDescription:'Choose a smaller part for your phone, or keep the complete collection.',...e.gallery,...e.gallery?.brands?.[brand],...this.introduction};
@@ -171,6 +172,8 @@ class OlaGallery extends HTMLElement {
     const p=this.photos[this.index], large=this.querySelector('.og-viewer-image img');
     this.querySelector('.og-image-error').hidden=true;
     large.hidden=p.displayAvailable===false;large.src=p.displayAvailable===false?'':url(p.display);large.alt=p.caption;if(p.displayAvailable===false)this.querySelector('.og-image-error').hidden=false;
+    const photoRequest=this.photoViewRequest=(this.photoViewRequest||0)+1;
+    photoViewReady.then(create=>{if(!create||photoRequest!==this.photoViewRequest)return;this.photoViews??=create();this.photoViews.begin(large,{photoId:p.id,collectionId:this.event.id,dialog:this.dialog});});
     this.querySelector('.og-caption').textContent=(this.event.isAggregate&&p.sourceEventTitle?p.sourceEventTitle+' · ':'')+p.caption;
     this.querySelector('.og-position').textContent=`${this.index+1} / ${this.photos.length} · ${this.event.title}`;
     const save=this.querySelector('.og-save');save.href=url(p.download);save.download=p.originalFilename;save.textContent=(p.downloadLabel||'Download original')+' ↓';save.hidden=p.downloadAvailable===false;
@@ -281,3 +284,4 @@ class OlaEvents extends HTMLElement {
 customElements.define('ola-gallery',OlaGallery);
 customElements.define('ola-events',OlaEvents);
 })();
+

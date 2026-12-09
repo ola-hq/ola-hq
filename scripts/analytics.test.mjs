@@ -35,7 +35,7 @@ test('offline events replay once with their original IDs and expire sessions',as
 
 function server(){
  let handler;const inserted=[],reports=[],acceptedHash=createHash('sha256').update('a'.repeat(64)).digest('hex');
- const db={from:()=>{const filters={};return {select(){return this},eq(k,v){filters[k]=v;return this},gte(){return this},order(){return this},limit(){return this},like(){return this},then(resolve){return Promise.resolve({count:0,data:[],error:null}).then(resolve)},async maybeSingle(){return {data:filters.token_hash===acceptedHash?{id:'owner'}:null}},async upsert(rows){inserted.push(...rows);return {error:null}}}},async rpc(name,args){reports.push({name,args});return {data:{summary:{visitors:0}},error:null}}};
+ const db={from:()=>{const filters={};return {select(){return this},eq(k,v){filters[k]=v;return this},gte(){return this},order(){return this},limit(){return this},like(){return this},or(){return this},then(resolve){return Promise.resolve({count:0,data:[],error:null}).then(resolve)},async maybeSingle(){return {data:filters.token_hash===acceptedHash?{id:'owner'}:null}},async upsert(rows){inserted.push(...rows);return {error:null}}}},async rpc(name,args){reports.push({name,args});return {data:{summary:{visitors:0}},error:null}}};
  const code=stripTypeScriptTypes(readFileSync('scripts/supabase/ola-analytics/index.ts','utf8').replace(/^import[^\n]+\n/,''));
  runInNewContext(code,{createClient:()=>db,Deno:{env:{get:k=>k==='SUPABASE_URL'?'https://example.supabase.co':'test-server-secret'},serve:fn=>handler=fn},Response,Date,JSON,Array,Number,crypto:webcrypto,TextEncoder});
  const request=(body,extra={})=>handler(new Request('https://example.com',{method:'POST',headers:{origin:'https://ola-hq.github.io','content-type':'application/json','user-agent':'OLA verification',...extra},body:JSON.stringify(body)}));
@@ -73,11 +73,34 @@ test('new report runtime renders legacy cached markup without optional project c
   const nodes=new Map(ids.filter(id=>!absent.includes(id)).map(id=>[id,new Node()]));nodes.get('scope').value='all';
   let requests=0;const context={document:{getElementById:id=>nodes.get(id)||null,createElement:()=>new Node(),querySelectorAll:()=>[]},localStorage:{getItem:()=>null},fetch:()=>{requests++;throw Error('No account request expected')}};
   runInNewContext(code,context);context.__testRender({summary:{visitors:2,visits:3,page_views:4,clicks:1},pages:[],clicks:[],surfaces:[],days:[],sources:[],worlds:[],extended:{sampled:true}});
-  assert.equal(nodes.get('cards').children.length,7);assert.equal(nodes.get('site-tabs').children.length,6);assert.equal(nodes.get('world-breakdown').children.length,16);assert.equal(requests,0);
+  assert.equal(nodes.get('cards').children.length,9);assert.equal(nodes.get('site-tabs').children.length,6);assert.equal(nodes.get('world-breakdown').children.length,16);assert.equal(requests,0);
   if(nodes.has('focus-tabs'))assert.equal(nodes.get('focus-tabs').children.length,4);
   if(nodes.has('data-limit'))assert.equal(nodes.get('data-limit').hidden,false);
  }
 });
 
+
+test('photo displays use static IDs only, preserve test flag and respect optout, DNT and GPC',async()=>{
+ const b=browser();await tick();b.context.location=new URL('https://ola-hq.github.io/ola-hq/our-polaroid-project/');
+ b.events['ola:photo-view']({detail:{photoId:'scan_01',collectionId:'favorites',caption:'NEVER_SEND_THIS'}});await tick();let e=b.requests.at(-1).events[0];assert.equal(e.event_name,'photo_view');assert.equal(e.target,'button:photo:favorites');assert.equal(e.label,'scan_01');assert(!JSON.stringify(b.requests).includes('NEVER_SEND_THIS'));
+ const before=b.requests.length;for(const detail of [{photoId:'https://private.invalid/x',collectionId:'favorites'},{photoId:'scan_01',collectionId:'Name / private text'}])b.events['ola:photo-view']({detail});await tick();assert.equal(b.requests.length,before);
+ b.storage.set('olaAnalyticsDisabled','true');b.events['ola:photo-view']({detail:{photoId:'scan_01',collectionId:'favorites'}});await tick();assert.equal(b.requests.length,before);
+ for(const privacy of ['doNotTrack','globalPrivacyControl']){const f=browser();await tick();const n=f.requests.length;f.context.location=new URL('https://ola-hq.github.io/ola-hq/our-polaroid-project/');f.context.navigator[privacy]=privacy==='globalPrivacyControl'?true:'1';f.events['ola:photo-view']({detail:{photoId:'scan_01',collectionId:'favorites'}});await tick();assert.equal(f.requests.length,n);}
+ const t=browser({saved:{olaAnalyticsTest:'true'}});await tick();t.context.location=new URL('https://ola-hq.github.io/ola-hq/our-polaroid-project/');t.events['ola:photo-view']({detail:{photoId:'scan_01',collectionId:'favorites'}});await tick();assert.equal(t.requests.at(-1).events[0].is_test,true);
+});
+test('photo collector rejects URL/caption identifiers and unrelated surfaces; supplied owner category never enters stored rows',async()=>{
+ const s=server();const event={...sample(),event_name:'photo_view',path:'/ola-hq/our-polaroid-project/',target:'button:photo:favorites',label:'scan_01',traffic_category:'owner'};
+ assert.equal((await s.request({action:'collect',events:[event]})).status,200);assert.equal(s.inserted.length,1);assert(!('traffic_category' in s.inserted[0]));
+ for(const extra of [{label:'A name and caption'},{target:'https://public.invalid/photo.jpg'},{path:'/ola-hq/la-ola-cinema-club/'}])assert.equal((await s.request({action:'collect',events:[{...event,...extra}]})).status,400);
+ assert.equal(s.inserted.length,1);
+});
+import './photo-view.test.mjs';
+import './photo-view-projection.test.mjs';
+
 // Execute focused project-report regression cases in the existing analytics CI suite.
 import './analytics-report.test.mjs';
+
+
+test('canonical Polaroid document aliases produce the same safe photo event path as legacy documents',async()=>{
+ const b=browser();await tick();b.context.location=new URL('https://ola-hq.github.io/ola-hq/our-polaroid-wave/events/lib-2026/?private=omit');b.events['ola:photo-view']({detail:{photoId:'frame-01',collectionId:'lib-2026'}});await tick();const e=b.requests.at(-1).events[0];assert.equal(e.event_name,'photo_view');assert.equal(e.path,'/ola-hq/our-polaroid-project/events/lib-2026/');assert(!JSON.stringify(e).includes('private'));
+});

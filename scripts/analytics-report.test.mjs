@@ -13,13 +13,13 @@ function server(rows,source=after,{rpcError=false,detailError=false}={}){
  const rpcData={summary:{visitors:71,visits:72,page_views:73,clicks:74},days:[{day:'rpc-sentinel',views:73}],tracking_started:'2026-10-01T00:00:00Z',pages:[],clicks:[],sources:[],surfaces:[]};
  class Query{
   constructor(table){this.table=table;this.filters=[];this.max=Infinity;operations.push({table});}
-  select(){return this} eq(k,v){this.filters.push([k,v]);return this} gte(){return this} order(){return this} limit(n){this.max=n;return this} like(k,p){this.prefix=[k,p.slice(0,-1)];return this}
+  select(){return this} eq(k,v){this.filters.push([k,v]);return this} gte(){return this} order(){return this} limit(n){this.max=n;return this} like(k,p){this.prefix=[k,p.slice(0,-1)];return this} or(){this.photoPaths=true;return this}
   async maybeSingle(){return {data:this.filters.some(([k,v])=>k==='token_hash'&&v===hash)&&this.filters.some(([k,v])=>k==='is_active'&&v===true)?{id:'synthetic-owner'}:null,error:null}}
-  then(resolve){const selected=rows.filter(x=>(!this.prefix||String(x[this.prefix[0]]).startsWith(this.prefix[1]))&&this.filters.every(([k,v])=>k==='is_test'?v===false&&!x.is_test:x[k]===v)).slice(0,this.max);return Promise.resolve({data:selected,error:detailError?{message:'SYNTHETIC_INTERNAL_DB_ERROR'}:null}).then(resolve)}
+  then(resolve){const selected=rows.filter(x=>(!this.photoPaths||['/ola-hq/our-polaroid-project/','/ola-hq/our-polaroid-wave/'].some(p=>x.path.startsWith(p)))&&(!this.prefix||String(x[this.prefix[0]]).startsWith(this.prefix[1]))&&this.filters.every(([k,v])=>k==='is_test'?v===false&&!x.is_test:x[k]===v)).slice(0,this.max);return Promise.resolve({data:selected,error:detailError?{message:'SYNTHETIC_INTERNAL_DB_ERROR'}:null}).then(resolve)}
  }
  const db={from:t=>new Query(t),rpc:async(name,args)=>{operations.push({rpc:name,args});return {data:rpcData,error:rpcError?{message:'SYNTHETIC_INTERNAL_RPC_ERROR'}:null}}};
  runInNewContext(stripTypeScriptTypes(source.replace(/^import[^\n]+\n/,'')),{createClient:()=>db,Deno:{env:{get:()=>''},serve:h=>handler=h},Response,Date,JSON,Array,Number,Intl,crypto:webcrypto,TextEncoder,fetch:()=>{throw Error('NETWORK_FORBIDDEN')}});
- const request=(scope='cinema',origin=ORIGINS[1],token=TOKEN)=>handler(new Request('https://offline.invalid/',{method:'POST',headers:{origin,'content-type':'application/json',...(token?{'x-loda-moderator-token':token}:{})},body:JSON.stringify({action:'report',scope,days:90})}));
+ const request=(scope='cinema',origin=ORIGINS[1],token=TOKEN,audience)=>handler(new Request('https://offline.invalid/',{method:'POST',headers:{origin,'content-type':'application/json',...(token?{'x-loda-moderator-token':token}:{})},body:JSON.stringify({action:'report',scope,days:90,...(audience?{audience}:{})})}));
  return {request,operations,rpcData};
 }
 test('project summary and world visitor/session counts use page views, retaining all event and install counts',async()=>{
@@ -59,4 +59,30 @@ test('frontend labels the scoped earliest row as loaded-period activity, not lif
  runInNewContext(code,{document:{getElementById:by,createElement:()=>new Element(),querySelectorAll:()=>[]},crypto:webcrypto,TextEncoder,Uint8Array,localStorage:{getItem:()=>null,setItem(){},removeItem(){}},fetch:async()=>{requests++;return {ok:true,json:async()=>structuredClone(response)}}});
  assert.equal(requests,0);await by('login-form').listeners.submit({preventDefault(){}});assert.match(by('started').textContent,/Earliest activity in the loaded report period/);assert.doesNotMatch(by('started').textContent,/First recorded visit/);assert.equal(by('password').value,'');
  response={...response,tracking_started:null};by('refresh').listeners.click();await new Promise(r=>setImmediate(r));assert.equal(by('started').textContent,'No visits recorded in this report period.');by('lock').listeners.click();assert.equal(by('report').hidden,true);assert.equal(by('login').hidden,false);
+});
+
+
+test('audience filtering is applied in the private query before the detail cap and preserves full-period RPC aggregates',async()=>{
+ const rows=[row('private-owner','page_view',{traffic_category:'owner'}),row('private-unknown','page_view',{traffic_category:'unclassified'})];
+ const h=server(rows);const d=await(await h.request('polaroid',ORIGINS[1],TOKEN,'unclassified')).json();
+ assert(h.operations.some(x=>x.table==='ola_analytics_classified_events'));const rpc=h.operations.find(x=>x.rpc);assert.equal(rpc.rpc,'ola_analytics_audience_report');assert.equal(rpc.args.report_audience,'unclassified');assert.equal(rpc.args.report_scope,'polaroid');assert.deepEqual(d.summary,h.rpcData.summary);assert.equal(d.report_metadata.summary_basis,'rpc_period');assert.equal(d.report_metadata.audience,'unclassified');assert(!JSON.stringify(d).includes('private-owner'));
+ const denied=server(rows);assert.equal((await denied.request('all',ORIGINS[1],'','owner')).status,401);assert.equal(denied.operations.length,0);
+});
+test('this-browser identification is local, explicit, preserves exclusion and creates no ID or network request',()=>{
+ const code=readFileSync(new URL('analytics/report.js',root),'utf8');
+ class Element{constructor(){this.listeners={};this.children=[];this.value='unclassified';this.textContent=''}addEventListener(k,fn){this.listeners[k]=fn}append(...x){this.children.push(...x)}replaceChildren(...x){this.children=x}setAttribute(){}}
+ const nodes=new Map(),by=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id)};
+ const id='12345678-1234-4234-8234-123456789012',storage=new Map([['olaAnalyticsVisitor',JSON.stringify(id)],['olaAnalyticsDisabled','true']]);let writes=0,requests=0;
+ runInNewContext(code,{document:{getElementById:by,querySelectorAll:()=>[]},localStorage:{getItem:k=>storage.get(k)||null,setItem(){writes++},removeItem(){writes++}},fetch(){requests++}});
+ assert.equal(by('browser-identity').textContent,'');by('identify-browser').listeners.click();assert(by('browser-identity').textContent.includes(id));assert.equal(by('exclude').checked,true);assert.equal(requests,0);assert.equal(writes,0);
+ storage.delete('olaAnalyticsVisitor');by('identify-browser').listeners.click();assert.match(by('browser-identity').textContent,/Nothing was created or sent/);assert.equal(writes,0);
+});
+
+test('invalid audience/scope cannot silently widen a filtered report',async()=>{
+ const h=server([]);let r=await h.request('all',ORIGINS[1],TOKEN,'invalid');assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:'INVALID_AUDIENCE'});assert(!h.operations.some(x=>x.rpc));
+ const s=server([]);r=await s.request('invalid-scope',ORIGINS[1],TOKEN,'unclassified');assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:'INVALID_SCOPE'});assert(!s.operations.some(x=>x.rpc));
+});
+test('the top-100 photo-pair boundary is disclosed independently of the extended detail cap',async()=>{
+ const h=server([]);h.rpcData.photos=Array.from({length:100},(_,i)=>({photo_id:'static-'+i,collection_id:'button:photo:favorites',views:1,browser_reach:1}));
+ const d=await(await h.request('polaroid',ORIGINS[1],TOKEN,'unclassified')).json();assert.equal(d.photos.length,100);assert.equal(d.report_metadata.photo_rows_limit_reached,true);assert.equal(d.report_metadata.detail_limit_reached,false);assert.deepEqual(d.summary,h.rpcData.summary);
 });
