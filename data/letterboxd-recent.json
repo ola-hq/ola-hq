@@ -2,9 +2,25 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-08T19:36:31.820985Z",
+  "checkedAt": "2026-12-09T22:31:24.334544Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "The Gallerist",
+      "year": "2026",
+      "score": 3.0,
+      "watchedDate": "2026-12-08",
+      "activityDate": "2026-12-10",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/the-gallerist-2026/"
+    },
+    {
+      "title": "Above the Below",
+      "year": "2026",
+      "score": 3.0,
+      "watchedDate": "2026-12-08",
+      "activityDate": "2026-12-10",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/above-the-below/"
+    },
     {
       "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
       "year": "2023",
@@ -356,22 +372,6 @@
       "watchedDate": "2026-08-13",
       "activityDate": "2026-08-19",
       "url": "https://letterboxd.com/ourpolaroidproj/film/the-end-of-oak-street/"
-    },
-    {
-      "title": "The Wrong Girls",
-      "year": "2026",
-      "score": 4.0,
-      "watchedDate": "2026-08-18",
-      "activityDate": "2026-08-19",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/the-wrong-girls/"
-    },
-    {
-      "title": "Nimrods",
-      "year": "2025",
-      "score": 4.0,
-      "watchedDate": "2026-08-11",
-      "activityDate": "2026-08-12",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/nimrods/"
     }
   ],
   "totalEntries": 46
