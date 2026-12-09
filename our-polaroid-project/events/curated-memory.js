@@ -1,4 +1,4 @@
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=usability87';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=photo1';
 
 // The three static curated albums keep their own original links and modal fallback.
 let viewerPromise, sequence = 0, fallback = false;
@@ -17,9 +17,10 @@ document.addEventListener('click', async event => {
   try {
     const viewer = await getViewer();
     if (request !== sequence || !link.isConnected) return;
-    viewer.open(photos, frames.indexOf(link), link, {collection:document.querySelector('h1')?.textContent || 'Our Polaroid Wave'});
+    viewer.open(photos, frames.indexOf(link), link, {collectionId:link.dataset.group, collection:document.querySelector('h1')?.textContent || 'Our Polaroid Wave'});
   } catch {
     fallback = true; try { link.click(); } finally { fallback = false; }
   }
 }, true);
 addEventListener('pagehide', () => { sequence++; viewerPromise?.then(viewer => viewer.destroy()); viewerPromise = null; });
+

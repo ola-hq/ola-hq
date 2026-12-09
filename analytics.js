@@ -16,7 +16,7 @@
  if(!/^[a-f0-9-]{36}$/i.test(visitor||'')){visitor=id();write('olaAnalyticsVisitor',visitor)}
  let queue=read('olaAnalyticsQueue',[]).filter(e=>Date.parse(e.occurred_at)>Date.now()-7*86400000).slice(-100),busy=false,lastPath='';
  // Keep backend/report keys stable across frontend origins; never send raw root paths.
- const path=url=>{const canonical=url.origin===location.origin&&url.pathname.startsWith(ROOT)?'/ola-hq/'+url.pathname.slice(ROOT.length):url.pathname;return canonical.replace(/[^a-z0-9_./-]/gi,'').slice(0,200)+(/^#[a-z0-9_./-]{1,90}$/i.test(url.hash)?url.hash:'')};
+ const path=url=>{const canonical=url.origin===location.origin&&url.pathname.startsWith(ROOT)?'/ola-hq/'+url.pathname.slice(ROOT.length).replace(/^our-polaroid-wave\//,'our-polaroid-project/'):url.pathname;return canonical.replace(/[^a-z0-9_./-]/gi,'').slice(0,200)+(/^#[a-z0-9_./-]{1,90}$/i.test(url.hash)?url.hash:'')};
  const mode=()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||window.top!==window&&window.top.matchMedia('(display-mode: standalone)').matches?'standalone':'browser'}catch{return 'browser'}};
  const session=()=>{let s=read('olaAnalyticsSession',{});if(!s.id||Date.now()-s.at>1800000)s={id:id()};s.at=Date.now();write('olaAnalyticsSession',s);return s.id};
  const agent=navigator.userAgent||'';
@@ -69,6 +69,8 @@
  window.addEventListener('pageshow',e=>{if(e.persisted){lastPath='';page()}});
  // Explicit Cinema UI actions only; never collect typed searches, messages or free text.
  window.addEventListener('ola:cinema',e=>{if(!location.pathname.startsWith(ROOT+'la-ola-cinema-club/'))return;const d=e.detail||{};if(!/^(filter_genre|filter_stamp|filter_score|filter_date|search_used|shelf_view|archive_folder|genre_role|save_film|quiz_start|quiz_answer|quiz_complete|quiz_restart|brief_open|brief_copy|brief_download|concept_vote|stats_scope|spoiler_reveal|card_open|details_navigate|film_reaction|visitor_review)$/.test(d.action||''))return;const value=String(d.value||'').replace(/[^a-z0-9_-]/gi,'-').slice(0,60);track('engagement','button:cinema:'+d.action+(value?':'+value:''),'cinema:'+d.action+(value?':'+value:''),{duration_seconds:0});});
+ // Static public catalog IDs only; the viewer confirms loaded, visible display.
+ window.addEventListener('ola:photo-view',e=>{const d=e.detail||{};if(!location.pathname.startsWith(ROOT+'our-polaroid-project/')&&!location.pathname.startsWith(ROOT+'our-polaroid-wave/')&&!location.pathname.startsWith(ROOT+'la-ola-de-amor/photos/'))return;if(!/^[a-z0-9_.-]{1,80}$/i.test(d.photoId||'')||!/^[a-z0-9_.-]{1,80}$/i.test(d.collectionId||''))return;track('photo_view','button:photo:'+d.collectionId,d.photoId);});
  window.addEventListener('appinstalled',()=>track('app_install'));
  window.addEventListener('online',()=>void flush());
  window.addEventListener('pagehide',()=>{engagement();void flush()});
@@ -76,3 +78,4 @@
  setInterval(()=>void flush(),10000);
  page();
 })();
+

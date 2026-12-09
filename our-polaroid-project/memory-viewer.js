@@ -6,18 +6,20 @@ import {CardViewer} from '../assets/ola-worlds/card-viewer.js?v=20261125-physica
 import {PaperSound} from './paper-sound.js?v=20261125-polaroid45';
 import {PolaroidTrackpad} from './trackpad.js?v=20261127-trackpad52';
 
+import {createPhotoViewTracker} from '../assets/shared/photo-view.js?v=photo1';
+
 const PHOTO_ROOT=new URL('./',import.meta.url);
 
 // Reuse every shared gesture; only Polaroid's sound backend differs from Cinema.
 export class PolaroidCardViewer extends CardViewer {
-  constructor(options) { super(options); this.loopPhotos = options.loop !== false; this.trackpad = new PolaroidTrackpad(this);
+  constructor(options) { super(options); this.photoViews=createPhotoViewTracker(); this.loopPhotos = options.loop !== false; this.trackpad = new PolaroidTrackpad(this);
     this.favoriteButton=this.button('Favorite photograph',()=>void this.favorite(!this.isFavorite()));
     this.favoritesLink=document.createElement('a');this.favoritesLink.href=documentURL('favorites/');this.favoritesLink.textContent='My favorites';
     this.tools.append(this.favoriteButton,this.favoritesLink);
     this.randomButton=this.button('Random photograph',()=>void this.randomPhoto());this.tools.append(this.randomButton);
     if(typeof window!=='undefined'&&window.DeviceMotionEvent){this.motionButton=this.button('Enable phone shake',()=>void this.enablePhoneShake());this.tools.append(this.motionButton);}
     this.motionListener=e=>{if(!this.dialog.open||document.hidden||this.video||this.pointers.size){this.motionState=null;return;}const result=motionShake(this.motionState,e,performance.now());this.motionState=result.state;if(result.shake){this.motionState=null;void this.randomPhoto();}};
-    this.dialog.addEventListener('close',()=>{this.shakeTrace=null;this.disablePhoneShake();});
+    this.dialog.addEventListener('close',()=>{this.photoViews.cancel();this.shakeTrace=null;this.disablePhoneShake();});
     this.favoriteStatus=document.createElement('p');this.favoriteStatus.className='polaroid-favorite-status';this.favoriteStatus.setAttribute('role','status');this.favoriteStatus.dataset.analyticsIgnore='';this.dialog.append(this.favoriteStatus);
     this.stopFavorites=watchFavorites(()=>{this.refreshFavorite();try{if(!favorites().pending().length)this.favoriteStatus.textContent=this.favoriteStatus.textContent.replace(' · Saved on this device; private log update pending.','');}catch{}});
   }
@@ -60,7 +62,7 @@ export class PolaroidCardViewer extends CardViewer {
     }catch{if(generation!==this.motionGeneration)return;this.favoriteStatus.textContent='Phone motion is unavailable. Shake the print with your finger or choose Random photograph.';}
   }
   disablePhoneShake(){this.motionGeneration=(this.motionGeneration||0)+1;if(typeof window!=='undefined')window.removeEventListener?.('devicemotion',this.motionListener);this.motionEnabled=false;this.motionState=null;if(this.motionButton){this.motionButton.textContent='Enable phone shake';this.motionButton.setAttribute('aria-pressed','false');}}
-  destroy() { this.disablePhoneShake(); this.stopFavorites?.(); this.trackpad.destroy(); return super.destroy(); }
+  destroy() { this.photoViews.cancel();this.disablePhoneShake(); this.stopFavorites?.(); this.trackpad.destroy(); return super.destroy(); }
   drag(event) {
     if(this.shakeTrace){if(this.pointers.size!==1||this.multi||event.shiftKey||event.altKey)this.shakeTrace=null;else this.shakeTrace.points.push({x:event.clientX,y:event.clientY,t:event.timeStamp||performance.now()});}
     const start=this.start,tracked=this.pointers.has(event.pointerId),single=tracked&&this.pointers.size===1&&!this.multi;
@@ -93,6 +95,8 @@ export class PolaroidCardViewer extends CardViewer {
   dismiss() { this.trackpad?.cancel(); return super.dismiss({feedbackDelay:260}); }
   show() {
     this.shakeTrace=null;this.motionState=null;super.show();
+    const item=this.items[this.index];
+    this.photoViews?.begin(this.image,{photoId:item.analyticsPhotoId,collectionId:item.analyticsCollectionId,dialog:this.dialog,ready:()=>!this.turning&&!this.browsing});
     if(this.randomButton)this.randomButton.hidden=!!this.video;if(this.motionButton)this.motionButton.hidden=!!this.video;
     this.refreshFavorite();if(this.favoriteStatus)this.favoriteStatus.textContent='';
     if (!this.loopPhotos) {
@@ -126,7 +130,7 @@ export function publicMemoryItems(photos, context = {}) {
       if (typeof photo[key] === 'string' && photo[key].trim()) fields[key] = photo[key];
     }
     const title = publicMemoryTitle(photo, position, context.collection);
-    return [{id:photo.sourceId || photo.src, src:mediaDelivery.url(photo.src,PHOTO_ROOT), title, alt:title,
+    return [{analyticsPhotoId:photo.sourceId,analyticsCollectionId:context.collectionId, id:photo.sourceId || photo.src, src:mediaDelivery.url(photo.src,PHOTO_ROOT), title, alt:title,
       position, collection:context.collection || photo.collection || '',
       description:context.description || '', fields,
       download:mediaDelivery.url(photo.download || photo.src,PHOTO_ROOT), filename:photo.filename || '',
@@ -338,3 +342,4 @@ export function mountPolaroidRoom(viewer){
   roomVisibility(); document.addEventListener('visibilitychange', roomVisibility);
   return {room,roomVisibility};
 }
+
