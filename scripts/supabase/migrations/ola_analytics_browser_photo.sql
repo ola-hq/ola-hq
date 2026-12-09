@@ -65,7 +65,7 @@ returns jsonb language sql stable security invoker set search_path=public as $$
    count(distinct visitor_id) filter(where event_name='photo_view') photo_reach from events
  ), pages as (select path,count(*) views,count(distinct visitor_id) visitors from events where event_name='page_view' group by path order by views desc,path limit 50),
  clicks as (select path,target,label,count(*) clicks from events where event_name='click' group by path,target,label order by clicks desc,path,target,label limit 50),
- days as (select (occurred_at at time zone 'America/Mexico_City')::date day,
+ days as (select (occurred_at at time zone 'America/Mexico_City')::date AS day,
   count(distinct visitor_id) filter(where event_name='page_view') visitors,count(*) filter(where event_name='page_view') views,
   count(*) filter(where event_name='click') clicks from events group by 1 order by 1),
  surfaces as (select surface,count(distinct visitor_id) filter(where event_name='page_view') visitors,count(*) filter(where event_name='page_view') views from events group by surface order by views desc,surface),
