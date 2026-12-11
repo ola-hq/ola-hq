@@ -5,7 +5,7 @@
 (function(root){'use strict';
 const ORIGIN='https://media.ola-hq.com';
 const PREFIX='/site-media/v1/collectibles/';
-const CATALOG_SHA='5844fe166501bd533fd80df4a0bdcfc84350fa0b91843d616a5500d50e0ddd9f';
+const CATALOG_SHA='3b54244b8c0df79cf9811be35de77b1ec5135d0a58ec408c985317473e61c012';
 const PATH=/^assets\/cards\/([a-f0-9]{64})\.(jpg|png|webp)$/;
 const fail=message=>{throw new TypeError('Card delivery: '+message);};
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
@@ -28,7 +28,7 @@ function geometry(im){
 }
 function create(contract,config={enabled:false,origin:null}){
  if(!keys(config,['enabled','origin'])||typeof config.enabled!=='boolean'||(config.enabled?config.origin!==ORIGIN:config.origin!==null))return fail('origin configuration not exact');
- if(!keys(contract,['schema','catalog_sha256','asset_count','record_count','assets','records'])||contract.schema!=='ola-card-delivery-v1'||contract.catalog_sha256!==CATALOG_SHA||contract.asset_count!==711||contract.record_count!==816||!Array.isArray(contract.assets)||!Array.isArray(contract.records)||contract.assets.length!==711||contract.records.length!==816)return fail('unreviewed card contract');
+ if(!keys(contract,['schema','catalog_sha256','asset_count','record_count','assets','records'])||contract.schema!=='ola-card-delivery-v1'||contract.catalog_sha256!==CATALOG_SHA||contract.asset_count!==715||contract.record_count!==826||!Array.isArray(contract.assets)||!Array.isArray(contract.records)||contract.assets.length!==715||contract.records.length!==826)return fail('unreviewed card contract');
  const assets=new Map(),records=new Map();
  for(const input of contract.assets){
   if(!keys(input,['url','sha256','bytes','width','height','content_type']))return fail('asset policy fields');
@@ -45,7 +45,7 @@ function create(contract,config={enabled:false,origin:null}){
   geometry(im);
   records.set(input.public_id,{image:im,fingerprint:stable(im)});used.add(im.url);
  }
- if(used.size!==711)return fail('orphan contract asset');
+ if(used.size!==715)return fail('orphan contract asset');
  const remote=config.enabled; // Captured immutable primitive; later caller mutation cannot activate it.
  function describe(publicId,image){
   if(!plain(image)||typeof image.url!=='string'||!PATH.test(image.url))return fail('canonical URL must remain relative');

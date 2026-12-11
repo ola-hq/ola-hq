@@ -133,3 +133,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .public-curation .curation-intro>p:last-child{max-width:62ch;color:#c1cbd3;line-height:1.7}
 .curation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px;margin-top:30px}
 @media(max-width:600px){.public-curation{padding-block:26px}.public-curation h1{font-size:38px}.curation-actions{align-items:flex-start;flex-direction:column;gap:18px}.curation-actions .button{min-height:44px}}
+
+/* MOB-001: existing route anchors, with room for phone safe areas and modal overlays. */
+.collectibles-mobile-nav{display:none}
+@media(max-width:700px){
+ body.collectibles-has-mobile-nav{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+ .collectibles-mobile-nav{position:fixed;z-index:70;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:#102237f5;border-top:1px solid #DAA85666;color:#f7f1e4}
+ .collectibles-mobile-nav a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;padding:4px;font:600 12px/1.2 Manrope,sans-serif;color:#b8c4d8;text-decoration:none;border-radius:8px;box-sizing:border-box}
+ .collectibles-mobile-nav a[aria-current=page]{color:#f7f1e4;background:#DAA85624}
+ .collectibles-mobile-nav a:focus-visible{outline:2px solid #DAA856;outline-offset:-2px}
+ .collectibles-mobile-nav[hidden],.collectibles-dialog-open .collectibles-mobile-nav{display:none}
+}
