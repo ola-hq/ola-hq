@@ -207,7 +207,7 @@ jobs:
           assert release['source_sha']==os.environ['SOURCE_SHA'], 'Live revision mismatch'
           card_delivery_paths=sorted(path for path in release.get('media_delivery',{}) if path.startswith('collectibles/'))
           if card_delivery_paths:
-              assert len(card_delivery_paths)==711 and hashlib.sha256('\n'.join(card_delivery_paths).encode()).hexdigest()=='392a69b6913c51e340de4dccf575d278ad7ce59b53ecc6e7b70fd5ae76a1e209', 'Unreviewed exact card delivery set'
+              assert len(card_delivery_paths)==715 and hashlib.sha256('\n'.join(card_delivery_paths).encode()).hexdigest()=='7947dc65177f2001fc654b91c5c6d19b4e8f7384b72e49319fa4e88b30f7b387', 'Unreviewed exact card delivery set'
           for path,expected in release['protected_sha256'].items():
               actual=hashlib.sha256(read_live_bytes(path)).hexdigest()
               assert actual==expected, 'Live byte mismatch: '+path

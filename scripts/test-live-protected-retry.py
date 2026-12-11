@@ -150,9 +150,9 @@ class RemoteBindingTests(unittest.TestCase):
 class ExactCardBindingTests(unittest.TestCase):
     def execute(self,*,mutation=None,mime=None,body=None,cors=None):
         rows=[row for row in json.loads(Path('data/media-delivery-manifest.json').read_text())['files'] if row['path'].startswith('collectibles/assets/cards/')]
-        self.assertEqual(len(rows),711)
-        selected=next(row for row in rows if row['path'].endswith('5219028e36ca6a3a2c68443dbf84a0507e00bebede0c9b4727747616c1d9595e.jpg'))
-        exact=Path(selected['path']).read_bytes() # One already-public additive10KB fixture; never a704-body sweep.
+        self.assertEqual(len(rows),715)
+        selected=next(row for row in rows if row['path'].endswith('8994c8cef871bd4704564448cd472f8868289214efc3e1b76e23a532db54d319.jpg'))
+        exact=Path(selected['path']).read_bytes() # One reviewed new additive fixture; no historical card-body sweep.
         endpoint='https://media.ola-hq.com/site-media/v1/'+selected['path']
         bindings={row['path']:{'url':'https://media.ola-hq.com/'+row['key'],'sha256':row['sha256'],'bytes':row['bytes'],'mime':row['mime']} for row in rows}
         protected={selected['path']:selected['sha256']}
