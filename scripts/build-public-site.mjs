@@ -40,8 +40,8 @@ function addAnalytics(folder) {
     const file=join(folder,entry.name);
     if(entry.isDirectory()){addAnalytics(file);continue;}
     if(!entry.name.endsWith('.html'))continue;
-    const path=relative(output,file);
-    if(path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
+    const path=relative(output,file).split('\\').join('/');
+    if(path==='studio/arcade/index.html'||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
     const html=readFileSync(file,'utf8').replace(/(<script\b[^>]*\bsrc=["'])([^"']+)(["'])/gi,(full,prefix,value,quote)=>{
       let resolved;try{resolved=new URL(value,'https://projection.invalid/'+path).pathname.replace(/^\/ola-hq(?=\/)/,'');}catch{return full;}
       return ['/our-polaroid-project/portfolio.js','/shared/gallery/gallery.js','/our-polaroid-project/events/curated-memory.js'].includes(resolved)?prefix+value.split('?')[0]+'?v='+source.slice(0,12)+quote:full;
@@ -113,6 +113,8 @@ for(const path of [...polaroidDocuments,...['document-routes.json','document-roo
 // Current owner-approved launcher identities and app surface styles.
 protectedPaths.push('assets/brand-entries/cinema-emblem-white.png','our-polaroid-project/assets/brand16/wordmark-white.svg');
 for(const path of ["assets/brand-entries/wave26-wave-only.png", "assets/brand-entries/amor-sunmoon.png", "assets/brand-entries/polaroid-wordmark-white.svg", "assets/brand-entries/la-ola-fc-crest-02.png", "assets/brand-entries/la-ola-fc-wordmark-navy.svg", "assets/brand-entries/la-ola-fc-wordmark-white.svg", "assets/wave26/lettering/wave26-inline-white.svg", "assets/entrances/ola-hq-floating-header-20261007.webp", "our-polaroid-project/assets/brand16/wordmark-blue.svg", "our-polaroid-project/assets/brand16/crest-512.png", "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp", "la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp", "collectibles/assets/brand/current/ola-wordmark-light.svg", "collectibles/assets/brand/current/ola-wordmark-dark.svg", "collectibles/assets/brand/current/wave-emblem.webp", "la-ola-de-amor/assets/loda-wordmark-navy.svg", "la-ola-de-amor/assets/loda-wordmark-cream.svg", "studio/assets/labs-workshop-wide.webp", "app/style.css"])if(!protectedPaths.includes(path))protectedPaths.push(path);
+// Bind the standalone Arcade shell to the same normal release verification.
+protectedPaths.push(...['index.html','arcade.css','arcade.mjs','arcade-core.mjs','icon.svg','manifest.webmanifest','sw.js','icon-192.png','icon-512.png'].map(path=>'studio/arcade/'+path));
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));

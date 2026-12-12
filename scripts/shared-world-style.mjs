@@ -7,7 +7,7 @@ const {familyForPath}=createRequire(import.meta.url)('../assets/shared/world-cur
 // iframe documents, receive the same assets. Redirects and analytics do not.
 // The owner-approved My Tools shell opts in; its embedded private documents do not.
 export function withWorldCursor(html, path, revision) {
-  if (/^analytics\//.test(path) || (path.startsWith('private-tools/')&&path!=='private-tools/index.html') ||
+  if (path==='studio/arcade/index.html' || /^analytics\//.test(path) || (path.startsWith('private-tools/')&&path!=='private-tools/index.html') ||
       /http-equiv\s*=\s*["']refresh["']/i.test(html) ||
       !/<\/head\s*>/i.test(html) || html.includes('data-ola-world-cursor')) return html;
   const href = relative(dirname(path), 'assets/shared/world-cursor.css').split('\\').join('/');
@@ -33,7 +33,7 @@ export function addSharedWorldStyle(output, revision) {
 }
 
 export function withHQReturn(html,path,revision){
-  if(path==='index.html'||/^analytics\//.test(path)||path.startsWith('private-tools/')||
+  if(path==='studio/arcade/index.html'||path==='index.html'||/^analytics\//.test(path)||path.startsWith('private-tools/')||
     /http-equiv\s*=\s*["']refresh["']/i.test(html)||!/<\/head\s*>/i.test(html)||!/<body\b/i.test(html)||html.includes('data-ola-hq-return-runtime'))return html;
   const asset=name=>relative(dirname(path),'assets/shared/hq-return.'+name).split('\\').join('/');
   return html.replace(/<\/head\s*>/i,`<link rel="stylesheet" data-ola-hq-return-style href="${asset('css')}?v=${revision.slice(0,12)}"><script defer data-ola-hq-return-runtime src="${asset('js')}?v=${revision.slice(0,12)}"></script></head>`);
