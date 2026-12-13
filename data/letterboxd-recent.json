@@ -2,9 +2,25 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-12T23:12:11.940393Z",
+  "checkedAt": "2026-12-13T22:55:20.052177Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "Bad Day",
+      "year": "2026",
+      "score": 2.5,
+      "watchedDate": "2026-12-12",
+      "activityDate": "2026-12-13",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/bad-day-2026-1/"
+    },
+    {
+      "title": "The Holiday",
+      "year": "2006",
+      "score": 3.5,
+      "watchedDate": "2026-12-11",
+      "activityDate": "2026-12-13",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/the-holiday/"
+    },
     {
       "title": "The Departed",
       "year": "2006",
@@ -356,22 +372,6 @@
       "watchedDate": "2026-08-27",
       "activityDate": "2026-08-29",
       "url": "https://letterboxd.com/ourpolaroidproj/film/idiots-2026/"
-    },
-    {
-      "title": "Capsized: Blood in the Water",
-      "year": "2019",
-      "score": 2.0,
-      "watchedDate": "2026-08-22",
-      "activityDate": "2026-08-23",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/capsized-blood-in-the-water/"
-    },
-    {
-      "title": "Firehouse Dog",
-      "year": "2007",
-      "score": 3.0,
-      "watchedDate": "2026-08-21",
-      "activityDate": "2026-08-22",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/firehouse-dog/"
     }
   ],
   "totalEntries": 46
