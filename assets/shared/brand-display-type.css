@@ -15,6 +15,6 @@ body[data-ola-mobile-world="wave26"] .wave26-gift-entry>span{font:700 11px/1.5 A
 body[data-ola-mobile-world="wave26"] .wave26-gift-entry:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
 
 /* Keep all three header destinations usable when the complete HQ logo shares a narrow screen. */
-@media(max-width:620px){body[data-ola-mobile-world="wave26"]>header{height:auto;min-height:62px;flex-wrap:wrap;gap:8px 14px;padding-top:8px;padding-bottom:8px}body[data-ola-mobile-world="wave26"]>header>.topnav{flex:1 1 220px;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px}body[data-ola-mobile-world="wave26"]>header>.topnav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}}
+@media(max-width:620px){body[data-ola-mobile-world="wave26"]>header{height:auto;min-height:62px;flex-wrap:wrap;gap:8px 14px;padding-top:8px;padding-bottom:8px}body[data-ola-mobile-world="wave26"]>header>.topnav{flex:1 1 220px;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px}body[data-ola-mobile-world="wave26"]>header>.topnav a,body[data-ola-mobile-world="wave26"]>header>.wordmark{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}}
 
 body[data-ola-mobile-world="wave26"] .hero-image>img.wave26-approved-hero{aspect-ratio:1500/420;max-width:1100px;height:auto;object-fit:contain}
