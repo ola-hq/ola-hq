@@ -1,0 +1,3 @@
+/* Exact owner-selected Wave02 display face; body copy and complete logos remain separate. */
+@font-face{font-family:"Wave26 Tide Display02";src:url('../brand/type-approved-20261213/Wave26TideDisplay02-BlackItalic-9cbae9023d52.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
+body[data-ola-mobile-world="wave26"] .page-head h1,body[data-ola-mobile-world="wave26"] .section-head h2{font-family:"Wave26 Tide Display02","Bodoni Moda",Georgia,serif;font-weight:400;font-style:italic}

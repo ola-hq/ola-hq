@@ -35,6 +35,8 @@ const openAlone = document.querySelector('#open-alone');
 const heroWorldJump = document.querySelector('#hero-world-jump');
 let current = null;
 let deferredInstall = null;
+let frameNavBridge = null;
+function bindFrameChrome(){frameNavBridge?.destroy();frameNavBridge=null;if(!current||experience.hidden||!['fpl','polaroid','wave26','la-ola','collectibles'].includes(current.world))return;try{frameNavBridge=window.OLAAppFrameNavigation?.install(frame.contentDocument,ROOT.href);}catch{}}
 let frameTimer = null;
 let frameNavigating = false;
 
@@ -81,7 +83,7 @@ function upTarget() {
 const WORLD_BRAND_MARKS = Object.freeze({
   'blockbuster': { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753, emblem: 'assets/brand-entries/cinema-emblem-white.png', emblemWidth: 256, emblemHeight: 256 },
   'polaroid': { path: 'assets/brand-entries/polaroid-wordmark-white.svg', width: 718, height: 160, emblem: 'our-polaroid-project/assets/brand16/crest-512.png', emblemWidth: 512, emblemHeight: 512 },
-  'wave26': { path: 'assets/wave26/lettering/wave26-inline-white.svg', width: 640, height: 170, emblem: 'assets/brand-entries/wave26-wave-only.png', emblemWidth: 256, emblemHeight: 256 },
+  'wave26': { path: 'assets/wave26/brand/family03/wave26-05-horizontal-white.svg', width: 1500, height: 420, whole: true },
   'la-ola': { path: 'la-ola-de-amor/assets/loda-wordmark-cream.svg', width: 1920, height: 337, emblem: 'assets/brand-entries/amor-sunmoon.png', emblemWidth: 256, emblemHeight: 194 },
   'collectibles': { path: 'collectibles/assets/brand/current/ola-wordmark-dark.svg', width: 680, height: 210, emblem: 'collectibles/assets/brand/current/wave-emblem.webp', emblemWidth: 768, emblemHeight: 768 },
   fpl: { path: 'assets/brand-entries/la-ola-fc-wordmark-white.svg', width: 1120, height: 189, emblem: 'assets/brand-entries/la-ola-fc-crest-02.png', emblemWidth: 1105, emblemHeight: 1423 }
@@ -90,6 +92,7 @@ function renderWorldIdentity(world) {
   const brand = Object.prototype.hasOwnProperty.call(WORLD_BRAND_MARKS, world) ? WORLD_BRAND_MARKS[world] : null;
   label.classList.toggle('has-world-brand', Boolean(brand));
   if (!brand) { label.textContent = worlds[world].name; return; }
+  if(brand.whole){const image=document.createElement('img');image.className='active-world-brand-mark active-world-brand-mark--'+world;image.src=new URL(brand.path,ROOT).href;image.alt=worlds[world].name;image.width=brand.width;image.height=brand.height;image.addEventListener('error',()=>{if(image.parentNode===label){label.classList.remove('has-world-brand');label.textContent=worlds[world].name;}},{once:true});label.replaceChildren(image);return;}
   const emblem = document.createElement('img');
   emblem.className = 'active-world-emblem';
   emblem.src = new URL(brand.emblem, ROOT).href;
@@ -139,6 +142,7 @@ function syncAddress(push = false) {
   else history.replaceState({}, '', u);
 }
 function showHome(push = true) {
+  frameNavBridge?.destroy();frameNavBridge=null;document.body.classList.remove('world-experience-active');
   document.body.classList.remove('cinema-card-stage');
   current = null;
   experience.hidden = true;
@@ -151,6 +155,7 @@ function showHome(push = true) {
 }
 function openWorld(world, href = urlFor(world).href, push = true) {
   if (!worlds[world] || !isAllowed(href)) return;
+  document.body.classList.add('world-experience-active');
   document.body.classList.remove('cinema-card-stage');
   const absolute = new URL(href, ROOT).href;
   current = {world, url:absolute};
@@ -164,6 +169,7 @@ function openWorld(world, href = urlFor(world).href, push = true) {
   // than creating a second entry in the browser's joint session history.
   syncAddress(push);
   if (!alreadyLoaded) frame.contentWindow.location.replace(absolute);
+  else bindFrameChrome();
   document.title = worlds[world].name + ' · OLA HQ';
   scrollTo({top:0,behavior:'instant'});
 }
@@ -218,6 +224,7 @@ frame.addEventListener('load', () => {
     frame.contentWindow.addEventListener('hashchange', frameHistoryChanged);
     frame.contentWindow.addEventListener('popstate', frameHistoryChanged);
     frame.contentDocument.addEventListener('click', followFrameLink);
+    bindFrameChrome();
   } catch {}
 });
 document.querySelectorAll('[data-world]').forEach(button => button.addEventListener('click', () => {

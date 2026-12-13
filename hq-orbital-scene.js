@@ -1,6 +1,7 @@
 /* Local orbital flight study. Procedural 3D geometry; no progress, storage or network writes. */
 (function(root){'use strict';
  const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+ const RING_RADII=Object.freeze([1.6,1.85,2.1]),GLOBE_MASK_RADIUS=1/.77;
  const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  function flight(phase=0,span=1){
   const t=phase*.9-2.3,position=[2.05*span*Math.cos(t),.45-1.4*Math.sin(t),1.45*Math.sin(t+.7)];
@@ -9,7 +10,7 @@
   return {position,basis:[...forward,...u,...s]};
  }
  function ringBasis(index,phase){
-  const tilt=[.62,1.12,-.92][index],azimuth=-phase*.58+index*TAU/3,c=Math.cos(azimuth),s=Math.sin(azimuth),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const tilt=[.35,.52,-.65][index],azimuth=-phase*.58+index*TAU/3,c=Math.cos(azimuth),s=Math.sin(azimuth),ct=Math.cos(tilt),st=Math.sin(tilt);
   return [c,s,0,-s*ct,c*ct,st,s*st,-c*st,ct];
  }
  function growth(index,phase,reduced=false){return reduced?1:clamp(phase*1.35-index*.78)}
@@ -37,7 +38,7 @@
   function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error('Orbital shader: '+gl.getShaderInfoLog(s));return s}
   let program,uniforms,attributes,mask,rings,ship,referenceTexture,lost=false,lastRender=null,latestOptions=null,referenceReady=false,referenceLoaded=false;
   function mesh(g,color,mode=0,alpha=1){const buffers={};for(const[n,data,width]of [['position',g.positions,3],['normal',g.normals,3],['along',g.along,1]]){const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);buffers[n]={buffer,width}}return {buffers,color,mode,alpha,count:g.along.length}}
-  const maskGeometry=sphere(1,1,1),ringGeometry=[1.45,1.67,1.88].map(r=>torus(r,.012));
+  const maskGeometry=sphere(GLOBE_MASK_RADIUS,GLOBE_MASK_RADIUS,GLOBE_MASK_RADIUS),ringGeometry=RING_RADII.map(r=>torus(r,.012));
   const shipParts=root.OLAOrbitalShip.build(),groups=new Map();for(const g of shipParts){const key=[...g.color,g.kind,g.alpha].join(',');if(!groups.has(key))groups.set(key,{positions:[],normals:[],along:[],color:g.color,kind:g.kind,alpha:g.alpha});const m=groups.get(key);for(const k of ['positions','normals','along'])for(const value of g[k])m[k].push(value)}
   const reference=new root.Image();
   function uploadReference(){
@@ -75,5 +76,5 @@
    stage.classList.add('has-orbital-space');canvas.dataset.shipAppearance='reference-textured-volume';canvas.dataset.materialReady=String(referenceReady);canvas.dataset.shipParts=String(shipParts.length);canvas.dataset.shipDrawCalls=String(ship.length);canvas.dataset.phase=posePhase.toFixed(4);canvas.dataset.reducedMotion=String(reduced);canvas.dataset.shipPosition=f.position.map(x=>x.toFixed(3)).join(',');canvas.dataset.rings=rings.map((_,i)=>growth(i,phase,reduced).toFixed(3)).join(',');return true;
   }};return renderer;
  }
- const api={flight,ringBasis,growth,create};root.OLAOrbitalScene=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
+ const api={flight,ringBasis,growth,create,ringRadii:RING_RADII,globeMaskRadius:GLOBE_MASK_RADIUS};root.OLAOrbitalScene=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

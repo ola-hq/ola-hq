@@ -118,6 +118,8 @@ for(const path of ["assets/brand-entries/wave26-wave-only.png", "assets/brand-en
 // Bind the standalone Arcade shell to the same normal release verification.
 protectedPaths.push(...['arcade-core.e6b254a63eaf.mjs','arcade-core.mjs','arcade.01838a7e1968.mjs','arcade.c04f33c6c83a.css','arcade.css','arcade.mjs','assets/ola-favicon.png','assets/ola-globe.webp','assets/ola-hq-lockup.png','assets/ola-touch-icon.png','icon-192.png','icon-512.png','icon.svg','index.html','manifest.webmanifest','sw.js'].map(path=>'studio/arcade/'+path));
 protectedPaths.push('studio/index.html','studio/hub.css','studio/hub.mjs','studio/assets/ola-favicon.png','studio/assets/ola-globe.webp','studio/assets/ola-hq-lockup.png','studio/assets/ola-touch-icon.png');
+// Bind the reviewed responsive navigation and approved Wave26 family assets.
+protectedPaths.push('app/frame-navigation.js','assets/shared/mobile-world-nav.js','assets/shared/mobile-world-nav.css','assets/wave26/brand/family03/wave26-05-horizontal-navy.svg','assets/wave26/brand/family03/wave26-05-horizontal-white.svg','assets/wave26/brand/family03/wave26-01-compact-navy.svg','our-polaroid-project/index.html','assets/brand/type-approved-20261213/Wave26TideDisplay02-BlackItalic-9cbae9023d52.woff','assets/brand/type-approved-20261213/Wave26-OFL.txt','assets/shared/brand-display-type.css');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
