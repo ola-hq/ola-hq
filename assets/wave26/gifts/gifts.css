@@ -1,0 +1,43 @@
+.w26-gift-page{margin:0;background:#102d50;color:#f4eddb;font-family:Avenir,"Avenir Next",Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.w26-gift-page *{box-sizing:border-box}
+.w26-gift-page a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+.w26-gift-page a:focus-visible{outline:3px solid #d3ad61;outline-offset:5px}
+.w26-gift-page h1,.w26-gift-page h2,.w26-gift-page h3,.w26-gift-page p,.w26-gift-page figure{margin:0}
+.w26-gift-page h1,.w26-gift-page h2{font-family:"Wave26 Tide Display02","Bodoni Moda",Georgia,serif;font-weight:400;font-style:italic;font-synthesis:none;letter-spacing:-.035em;line-height:1.02}
+.w26-gift-page h1{font-size:clamp(3.6rem,7.2vw,7.2rem)}
+.w26-gift-page h2{font-size:clamp(2.8rem,4.5vw,4.7rem)}
+.w26-gift-skip{position:absolute;top:-100px;left:1rem;z-index:10;background:#f4eddb;color:#102d50!important;padding:.75rem 1rem}
+.w26-gift-skip:focus{top:1rem}
+.w26-gift-header{max-width:1440px;margin:auto;padding:1rem clamp(1.25rem,5vw,5rem);display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:1px solid #f4eddb26}
+.w26-gift-brand{display:block;flex-shrink:0;line-height:0;min-width:0}
+.w26-gift-brand img{display:block;width:230px;max-width:100%;height:auto}
+.w26-gift-nav{display:flex;align-items:center;gap:2rem;font-size:.875rem}
+.w26-gift-nav a{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.w26-gift-nav a:last-child{text-decoration:none;border:1px solid #d3ad61;padding:.6rem 1rem}
+.w26-gift-hero{max-width:1440px;margin:auto;padding:clamp(2rem,5vw,5rem) clamp(1.25rem,5vw,5rem) clamp(3rem,6vw,6rem);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.w26-gift-eyebrow{font-size:.8125rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#d3ad61;margin-bottom:1.25rem!important}
+.w26-gift-lead{max-width:42ch;font-size:1.0625rem;color:#dddccf;line-height:1.7;margin-top:1.75rem!important}
+.w26-gift-button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.8rem 1.4rem;background:#d3ad61;border:1px solid #d3ad61;color:#102d50!important;font-size:1rem;font-weight:700;text-decoration:none;margin-top:1.8rem;transition:background .15s ease}
+.w26-gift-button:hover{background:#e4c78e}
+.w26-gift-note{font-size:.875rem;color:#c0cbd3;margin-top:.8rem!important;max-width:40ch}
+.w26-gift-art{min-width:0}
+.w26-gift-art-frame{border:1px solid #d3ad6159;padding:.65rem;background:#0c2441;box-shadow:0 24px 60px #06132955}
+.w26-gift-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.w26-gift-art figcaption{font-size:.8125rem;color:#c2ccd2;line-height:1.5;margin-top:1rem;text-align:center}
+.w26-gift-idea{max-width:1440px;margin:auto;padding:clamp(2.5rem,5vw,5rem) clamp(1.25rem,5vw,5rem);display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;border-top:1px solid #f4eddb26}
+.w26-gift-prompts article{border-top:1px solid #f4eddb33;padding:1.5rem 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:1rem}
+.w26-gift-prompts article:last-child{border-bottom:1px solid #f4eddb33}
+.w26-gift-prompts h3{font-size:1.2rem;line-height:1.5;font-weight:500;letter-spacing:-.02em}
+.w26-gift-prompts p{font-size:1rem;color:#d3d9d9;max-width:34ch}
+.w26-gift-invitation{background:#f4eddb;color:#102d50;padding:clamp(2.5rem,5vw,5rem) max(1.25rem,calc((100vw - 1280px)/2));display:flex;align-items:center;justify-content:space-between;gap:3rem}
+.w26-gift-invitation .w26-gift-eyebrow{color:#6a582e}
+.w26-gift-invitation p:not(.w26-gift-eyebrow){max-width:47ch;margin-top:1rem;font-size:1rem}
+.w26-gift-button-dark{background:#102d50;border-color:#102d50;color:#f4eddb!important;white-space:nowrap;margin-top:0}
+.w26-gift-button-dark:hover{background:#1d426c}
+.w26-gift-button-dark:focus-visible{outline-color:#102d50!important}
+.w26-gift-footer{max-width:1440px;margin:auto;padding:1.5rem clamp(1.25rem,5vw,5rem);display:flex;justify-content:space-between;gap:1rem;font-size:.875rem;color:#c5cfd4}
+.w26-gift-footer div{display:flex;gap:1.5rem}
+@media(max-width:850px){.w26-gift-header{padding-top:.9rem;padding-bottom:.9rem;gap:1rem}.w26-gift-brand img{width:190px}.w26-gift-nav{gap:1rem}.w26-gift-nav a:first-child{display:none}.w26-gift-hero{grid-template-columns:1fr 1fr;gap:1.5rem}.w26-gift-page h1{font-size:clamp(3.4rem,8vw,5rem)}.w26-gift-lead{font-size:1rem}.w26-gift-idea{gap:2rem}.w26-gift-prompts article{grid-template-columns:1fr;gap:.5rem}.w26-gift-invitation{padding-left:1.5rem;padding-right:1.5rem;gap:1.5rem}}
+@media(max-width:600px){.w26-gift-header{padding:1rem 1.25rem;flex-wrap:wrap;align-items:center;gap:.75rem}.w26-gift-brand img{width:180px}.w26-gift-nav{margin-left:auto}.w26-gift-nav a:last-child{font-size:.875rem;padding:.5rem .65rem}.w26-gift-hero{display:flex;flex-direction:column;align-items:stretch;padding-top:2.2rem;padding-bottom:3rem;gap:2.3rem}.w26-gift-page h1{font-size:clamp(3.5rem,13vw,5rem)}.w26-gift-eyebrow{font-size:.75rem;margin-bottom:1rem!important}.w26-gift-lead{margin-top:1.5rem!important;max-width:38ch}.w26-gift-button{width:100%}.w26-gift-note{font-size:.875rem;max-width:none}.w26-gift-art{max-width:420px;width:100%;align-self:center}.w26-gift-art-frame{padding:.45rem}.w26-gift-idea{grid-template-columns:1fr;gap:2rem}.w26-gift-page h2{font-size:3.2rem}.w26-gift-prompts article{padding:1.25rem 0;grid-template-columns:1fr;gap:.5rem}.w26-gift-prompts p{max-width:none}.w26-gift-invitation{display:block;padding:3rem 1.25rem}.w26-gift-invitation .w26-gift-button{margin-top:1.75rem}.w26-gift-footer{align-items:flex-start;gap:1rem}.w26-gift-footer div{gap:1rem}}
+@media(max-width:380px){.w26-gift-header{display:block}.w26-gift-brand img{width:190px}.w26-gift-nav{margin-top:.85rem}.w26-gift-nav a:last-child{width:100%;justify-content:center}.w26-gift-page h1{font-size:3.6rem}.w26-gift-page h2{font-size:2.8rem}.w26-gift-footer{flex-direction:column}.w26-gift-footer div{gap:1.5rem}}
+@media(prefers-reduced-motion:reduce){.w26-gift-page *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

@@ -25,8 +25,8 @@
  }
  // Only these existing public Polaroid entries share the five-action dock.
  function mobileNavigation(doc,scriptURL){
-  try{const script=new URL(scriptURL),home=new URL('../../',script),page=new URL(doc.baseURI),path=page.pathname.slice(home.pathname.length);
-   if(page.origin!==home.origin||!page.pathname.startsWith(home.pathname)||page.username||page.password||page.search||!/^our-polaroid-project\/(?:index\.html|(?:favorites|events)\/(?:index\.html)?)?$/.test(path)||!doc.body||doc.body.getAttribute('data-ola-mobile-nav')==='off'||doc.querySelector('script[data-ola-mobile-nav-runtime],script[src*="assets/shared/mobile-world-nav.js"]'))return false;
+  try{const script=new URL(scriptURL),home=new URL('../../',script),page=new URL(doc.URL||doc.baseURI),path=page.pathname.slice(home.pathname.length);
+   if(page.origin!==home.origin||!page.pathname.startsWith(home.pathname)||page.username||page.password||page.search||!/^our-polaroid-(?:project|wave)\/(?:index\.html|(?:favorites|events)\/(?:index\.html)?)?$/.test(path)||!doc.body||doc.body.getAttribute('data-ola-mobile-nav')==='off'||doc.querySelector('script[data-ola-mobile-nav-runtime],script[src*="assets/shared/mobile-world-nav.js"]'))return false;
    const version=script.searchParams.get('v');const asset=name=>{const u=new URL('assets/shared/mobile-world-nav.'+name,home);if(version)u.searchParams.set('v',version);return u.href;};
    const css=doc.createElement('link');css.rel='stylesheet';css.href=asset('css');css.setAttribute('data-ola-mobile-nav-style','');
    const js=doc.createElement('script');js.src=asset('js');js.defer=true;js.setAttribute('data-ola-mobile-nav-runtime','');js.dataset.olaNavRoot=home.href;js.dataset.olaNavPolaroid='true';doc.head.append(css,js);return true;

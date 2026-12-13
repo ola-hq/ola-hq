@@ -5,7 +5,7 @@
   try{if(a.tagName!=='A'||!a.hasAttribute('href')||a.hasAttribute('download')||a.closest('dialog,[role="dialog"],[data-ola-hq-return="off"]'))return false;const u=new URL(a.getAttribute('href'),doc.baseURI),h=new URL(home);return !u.username&&!u.password&&!u.search&&!u.hash&&u.origin===h.origin&&(u.pathname===h.pathname||u.pathname===h.pathname+'index.html')&&/\bOLA\s+HQ\b/i.test(a.getAttribute('aria-label')||a.textContent||'');}catch{return false;}
  }
  function canOwnDocument(value,home,world){
-  try{const u=new URL(value),h=new URL(home);if(u.origin!==h.origin||u.username||u.password||u.search||!u.pathname.startsWith(h.pathname))return false;const path=u.pathname.slice(h.pathname.length);const routes={fpl:/^fpl-wave\.html$/,wave26:/^wave-26\.html$/,polaroid:/^our-polaroid-project\/(?:index\.html|(?:favorites|events)\/(?:index\.html)?)?$/, 'la-ola':/^la-ola-de-amor\/(?:index\.html)?$/,collectibles:/^collectibles\/(?:index\.html)?$/};return Boolean(routes[world]?.test(path));}catch{return false;}
+  try{const u=new URL(value),h=new URL(home);if(u.origin!==h.origin||u.username||u.password||u.search||!u.pathname.startsWith(h.pathname))return false;const path=u.pathname.slice(h.pathname.length);const routes={fpl:/^fpl-wave\.html$/,wave26:/^wave-26\.html$/,polaroid:/^our-polaroid-(?:project|wave)\/(?:index\.html|(?:favorites|events)\/(?:index\.html)?)?$/, 'la-ola':/^la-ola-de-amor\/(?:index\.html)?$/,collectibles:/^collectibles\/(?:index\.html)?$/};return Boolean(routes[world]?.test(path));}catch{return false;}
  }
  function install(doc,home,Observer=root.MutationObserver){
   if(!doc?.head||!doc.body)return null;

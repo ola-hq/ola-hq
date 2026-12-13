@@ -2097,6 +2097,125 @@ export const catalog = {
       "lyricsSource": "Suno song lyrics",
       "songArt": "assets/wave26/song-art/htfdydt-20261202.webp",
       "songThumbnail": "assets/wave26/song-art/htfdydt-20261202-thumb.webp"
+    },
+    {
+      "id": "welcome-to-la-ola-de-amor-original-c6c71710",
+      "title": "Welcome to La Ola de Amor",
+      "src": "assets/wave26/audio/laola-original-01-welcome-to-la-ola-de-amor-c6c71710e395.m4a",
+      "duration": 179.433333,
+      "collection": "La Ola de Amor",
+      "cover": "assets/worlds/la-ola-track-01.png",
+      "sourceLabel": "Welcome to La Ola de Amor",
+      "albumId": "laola",
+      "trackNumber": 1,
+      "sunoId": null,
+      "sourceSHA256": "c6c71710e395e956873808690262256aa920d13175a99ad68c5002982baf7bfc",
+      "sourceFormat": "Visualizer-derived WAV",
+      "sourceEdition": "Original visualizer review audio",
+      "about": "From the original La Ola de Amor collection. Visualizer-derived recording; the existing album recordings are retained.",
+      "lyrics": ""
+    },
+    {
+      "id": "come-as-you-are-original-6ee98912",
+      "title": "Come As You Are",
+      "src": "assets/wave26/audio/laola-original-02-come-as-you-are-6ee98912d313.m4a",
+      "duration": 178.068,
+      "collection": "La Ola de Amor",
+      "cover": "assets/worlds/la-ola-track-01.png",
+      "sourceLabel": "Come As You Are",
+      "albumId": "laola",
+      "trackNumber": 2,
+      "sunoId": null,
+      "sourceSHA256": "6ee98912d3132149fd238b2e99fa8f2ea1bea9297c20f1b2b598e094f9a77a2c",
+      "sourceFormat": "Visualizer-derived WAV",
+      "sourceEdition": "Original visualizer review audio",
+      "about": "From the original La Ola de Amor collection. Visualizer-derived recording; the existing album recordings are retained.",
+      "lyrics": ""
+    },
+    {
+      "id": "gates-open-original-6a49e692",
+      "title": "Gates Open",
+      "src": "assets/wave26/audio/laola-original-04-gates-open-6a49e6927cc1.m4a",
+      "duration": 166.846667,
+      "collection": "La Ola de Amor",
+      "cover": "assets/worlds/la-ola-track-01.png",
+      "sourceLabel": "Gates Open",
+      "albumId": "laola",
+      "trackNumber": 4,
+      "sunoId": null,
+      "sourceSHA256": "6a49e6927cc137a257b5141fa20c6a633602afa09b798f4e3a2325124681a70f",
+      "sourceFormat": "Visualizer-derived WAV",
+      "sourceEdition": "Original visualizer review audio",
+      "about": "From the original La Ola de Amor collection. Visualizer-derived recording; the existing album recordings are retained.",
+      "lyrics": ""
+    },
+    {
+      "id": "la-ola-original-24665eb7",
+      "title": "La Ola",
+      "src": "assets/wave26/audio/laola-original-06-la-ola-24665eb7adeb.m4a",
+      "duration": 168.212,
+      "collection": "La Ola de Amor",
+      "cover": "assets/worlds/la-ola-track-01.png",
+      "sourceLabel": "La Ola",
+      "albumId": "laola",
+      "trackNumber": 6,
+      "sunoId": null,
+      "sourceSHA256": "24665eb7adeb0d86a7b98309788c78ec827946ef47aa013fd1891555fa01f585",
+      "sourceFormat": "Visualizer-derived WAV",
+      "sourceEdition": "Original visualizer review audio",
+      "about": "From the original La Ola de Amor collection. Visualizer-derived recording; the existing album recordings are retained.",
+      "lyrics": ""
+    },
+    {
+      "id": "o-l-a-original-eb941cf3",
+      "title": "O-L-A",
+      "src": "assets/wave26/audio/laola-original-08-o-l-a-eb941cf3f5cf.m4a",
+      "duration": 224.532,
+      "collection": "La Ola de Amor",
+      "cover": "assets/worlds/la-ola-track-01.png",
+      "sourceLabel": "O-L-A",
+      "albumId": "laola",
+      "trackNumber": 8,
+      "sunoId": null,
+      "sourceSHA256": "eb941cf3f5cff07703ec876a40092bf21950eed7268bec05155ece20b7fb29b4",
+      "sourceFormat": "Visualizer-derived WAV",
+      "sourceEdition": "Original visualizer review audio",
+      "about": "From the original La Ola de Amor collection. Visualizer-derived recording; the existing album recordings are retained.",
+      "lyrics": ""
+    },
+    {
+      "id": "leavin-original-82e26c05",
+      "title": "Leavin’",
+      "src": "assets/wave26/audio/laola-original-10-leavin-82e26c05c1d2.m4a",
+      "duration": 194.750667,
+      "collection": "La Ola de Amor",
+      "cover": "assets/worlds/la-ola-track-01.png",
+      "sourceLabel": "Leavin’",
+      "albumId": "laola",
+      "trackNumber": 10,
+      "sunoId": null,
+      "sourceSHA256": "82e26c05c1d2f2cf398ba672c59b5899a48438a91857c4a1b5f95c4746fe27fc",
+      "sourceFormat": "Visualizer-derived WAV",
+      "sourceEdition": "Original visualizer review audio",
+      "about": "From the original La Ola de Amor collection. Visualizer-derived recording; the existing album recordings are retained.",
+      "lyrics": ""
+    },
+    {
+      "id": "love-you-goodnight-original-f47b1a3a",
+      "title": "Love You, Goodnight",
+      "src": "assets/wave26/audio/laola-original-11-love-you-goodnight-f47b1a3a2a1f.m4a",
+      "duration": 179.902667,
+      "collection": "La Ola de Amor",
+      "cover": "assets/worlds/la-ola-track-01.png",
+      "sourceLabel": "Love You, Goodnight",
+      "albumId": "laola",
+      "trackNumber": 11,
+      "sunoId": null,
+      "sourceSHA256": "f47b1a3a2a1f11b48d6fb94a555346de382605e7d01b7f7895683fab7f6a9329",
+      "sourceFormat": "Visualizer-derived WAV",
+      "sourceEdition": "Original visualizer review audio",
+      "about": "From the original La Ola de Amor collection. Visualizer-derived recording; the existing album recordings are retained.",
+      "lyrics": ""
     }
   ],
   "albums": [
@@ -2105,20 +2224,42 @@ export const catalog = {
       "title": "La Ola de Amor",
       "art": "assets/worlds/la-ola-track-01.png",
       "playlist": "PLNs-SF2-DMBE",
-      "desc": "The soundtrack to the world Brianna and Jonathan built around their Guadalajara wedding. It moves through love, travel, family, friends, Plaza San Roberto, and the strange little details that turned one night into La Ola de Amor.",
+      "desc": "The soundtrack to the world Brianna and Jonathan built around their Guadalajara wedding. It moves through love, travel, family, friends, Plaza San Roberto, and the strange little details that turned one night into La Ola de Amor. Includes the six recordings previously available here and seven additional visualizer-derived recordings.",
       "tracks": [
+        "Welcome to La Ola de Amor",
+        "Come As You Are",
         "Jalisco Time",
+        "Gates Open",
         "Golden Hour",
+        "La Ola",
         "Wrong Way, Right Place",
+        "O-L-A",
         "La Plaza San Roberto",
+        "Leavin’",
+        "Love You, Goodnight",
         "THANK YOU (We Really Mean It)",
         "13 Years"
       ],
       "trackEntries": [
         {
+          "title": "Welcome to La Ola de Amor",
+          "recordingId": "welcome-to-la-ola-de-amor-original-c6c71710",
+          "originalTrackNumber": 1
+        },
+        {
+          "title": "Come As You Are",
+          "recordingId": "come-as-you-are-original-6ee98912",
+          "originalTrackNumber": 2
+        },
+        {
           "title": "Jalisco Time",
           "recordingId": "jalisco-time-73fa009b",
           "originalTrackNumber": 3
+        },
+        {
+          "title": "Gates Open",
+          "recordingId": "gates-open-original-6a49e692",
+          "originalTrackNumber": 4
         },
         {
           "title": "Golden Hour",
@@ -2126,14 +2267,34 @@ export const catalog = {
           "originalTrackNumber": 5
         },
         {
+          "title": "La Ola",
+          "recordingId": "la-ola-original-24665eb7",
+          "originalTrackNumber": 6
+        },
+        {
           "title": "Wrong Way, Right Place",
           "recordingId": "wrong-way-right-place-08be54cd",
           "originalTrackNumber": 7
         },
         {
+          "title": "O-L-A",
+          "recordingId": "o-l-a-original-eb941cf3",
+          "originalTrackNumber": 8
+        },
+        {
           "title": "La Plaza San Roberto",
           "recordingId": "la-plaza-san-roberto-5eba2822",
           "originalTrackNumber": 9
+        },
+        {
+          "title": "Leavin’",
+          "recordingId": "leavin-original-82e26c05",
+          "originalTrackNumber": 10
+        },
+        {
+          "title": "Love You, Goodnight",
+          "recordingId": "love-you-goodnight-original-f47b1a3a",
+          "originalTrackNumber": 11
         },
         {
           "title": "THANK YOU (We Really Mean It)",
@@ -2146,7 +2307,7 @@ export const catalog = {
           "originalTrackNumber": 13
         }
       ],
-      "availableSelection": true
+      "availableSelection": false
     },
     {
       "id": "oui",

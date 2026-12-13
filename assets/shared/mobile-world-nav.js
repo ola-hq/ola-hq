@@ -17,7 +17,7 @@
  }
  function ensurePolaroidDock(doc,home){
   if(!doc?.body||doc.body.getAttribute('data-ola-mobile-nav')==='off'||doc.querySelector('.ola-world-mobile-nav,.collectibles-mobile-nav'))return false;
-  const base=new URL('our-polaroid-project/',home),page=new URL(doc.baseURI);
+  const page=new URL(doc.URL||doc.baseURI),rootURL=new URL(home),relative=page.pathname.startsWith(rootURL.pathname)?page.pathname.slice(rootURL.pathname.length):'',family=/^our-polaroid-(?:project|wave)\//.exec(relative)?.[0];if(!family)return false;const base=new URL(family,rootURL);
   if(page.origin!==base.origin||page.username||page.password||page.search||![base.pathname,base.pathname+'index.html',base.pathname+'favorites/',base.pathname+'favorites/index.html',base.pathname+'events/',base.pathname+'events/index.html'].includes(page.pathname))return false;
   const nav=doc.createElement('nav');nav.className='ola-world-mobile-nav';nav.setAttribute('aria-label','Polaroid navigation');nav.style.setProperty('--ola-world-nav-count','5');
   for(const [title,href]of [['Home','#home'],['Portfolio','#portfolio'],['Favorites','favorites/'],['Events','events/'],['About','#about']]){const a=doc.createElement('a');a.href=new URL(href,base).href;a.textContent=title;nav.append(a);}

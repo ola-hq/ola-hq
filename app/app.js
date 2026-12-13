@@ -73,6 +73,7 @@ function isWorldHome(url, world) {
   if (!world || !url) return false;
   const u = new URL(url, ROOT), canonical = urlFor(world);
   if (world === 'hq') return (u.pathname === rootPath || u.pathname === rootPath + 'index.html') && !u.search && !u.hash;
+  if(world==='polaroid')return u.origin===canonical.origin&&['our-polaroid-project/','our-polaroid-wave/'].some(path=>u.pathname===rootPath+path||u.pathname===rootPath+path+'index.html')&&!u.search&&!u.hash;
   return u.pathname.replace(/\/$/, '') === canonical.pathname.replace(/\/$/, '') && !u.search && !u.hash;
 }
 function upTarget() {
