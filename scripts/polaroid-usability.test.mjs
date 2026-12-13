@@ -117,5 +117,5 @@ test('static footer uses existing Contact route without exposing an edge-rewritt
  assert.match(footer,/<a href="\/ola-hq\/our-polaroid-project\/#contact">Contact<\/a>/);assert.doesNotMatch(footer,/mailto:|Thewavehub26@gmail\.com/);
  const projected=projectPolaroidHTML(targetHTML(source,'custom-root'),'index.html','https://ola-hq.com/',routes);
  assert.match(projected,/<a href="\/our-polaroid-wave\/#contact">Contact<\/a>/);
- assert.match(read('our-polaroid-project/portfolio.js'),/mailto:Thewavehub26@gmail\.com/);
+ assert.match(read('our-polaroid-project/portfolio.js'),/mailto:polaroid@ola-hq\.com/);
 });

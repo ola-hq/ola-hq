@@ -1,0 +1,23 @@
+{
+  "name": "Ola Arcade \u00b7 Ola Labs",
+  "short_name": "Ola Arcade",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4eddb",
+  "theme_color": "#102d50",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/ola-touch-icon.png",
+      "sizes": "160x160",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

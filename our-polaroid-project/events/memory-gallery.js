@@ -1,4 +1,4 @@
-import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=usability87';
+import {createPolaroidMemoryViewer} from '../memory-viewer.js?v=photo1';
 
 // Only records already admitted by OlaGallery's public/selection filters enter here.
 export function eventMemoryPhotos(photos, resolve, event = {}) {
@@ -20,7 +20,7 @@ export function eventMemoryPhotos(photos, resolve, event = {}) {
 export async function createEventMemoryViewer(gallery, resolve) {
   const photos = eventMemoryPhotos(gallery.photos, resolve, gallery.event);
   const event = gallery.event;
-  const context = {collection:event.title,
+  const context = {collectionId:event.id, collection:event.title,
     description:[event.dateLabel && 'Event date: ' + event.dateLabel,
       event.location && 'Event location: ' + event.location, event.description].filter(Boolean).join('\n\n')};
   const viewer = await createPolaroidMemoryViewer({
@@ -37,3 +37,4 @@ export async function createEventMemoryViewer(gallery, resolve) {
     close:() => viewer.close(), destroy:() => viewer.destroy()
   };
 }
+
