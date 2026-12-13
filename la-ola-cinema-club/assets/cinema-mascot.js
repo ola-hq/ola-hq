@@ -11,6 +11,10 @@ const shows = [
   ['Saturday, December 12 · 2:00 p.m.', 'https://ticketing.uswest.veezi.com/purchase/5156?siteToken=fmtswb0qqbym3de6c4bbsqj89m', Date.parse('2026-12-12T22:00:00Z')],
   ['Sunday, December 13 · 2:00 p.m.', 'https://ticketing.uswest.veezi.com/purchase/5157?siteToken=fmtswb0qqbym3de6c4bbsqj89m', Date.parse('2026-12-13T22:00:00Z')]
 ];
+const duneShowtime = Date.parse('2026-12-21T03:00:00Z');
+const duneTitle = 'Dune: Part Three in IMAX 70mm';
+const duneTickets = 'https://www.fandango.com/regal-edwards-ontario-palace-aaedm/theater-page?date=2026-12-20&format=IMAX+70MM';
+export const hasUpcomingDuneShow = now => now < duneShowtime;
 export const upcomingElfShows = now => shows.filter(([, , time]) => now < time);
 export function viewingReels(records) {
   return records.filter(f => f.review && /^[a-z0-9-]+$/.test(f.slug ?? '') &&
@@ -54,13 +58,15 @@ function initElfReview() {
   watchShowtimes(refresh);
 }
 
-function watchShowtimes(render) {
+function watchShowtimes(render, additionalDeadline = Infinity) {
   let timeout;
   function refresh() {
     clearTimeout(timeout);
     render();
     const [next] = upcomingElfShows(Date.now());
-    if (next) timeout=setTimeout(refresh,Math.max(1,Math.min(2147483647,next[2]-Date.now())));
+    const now=Date.now();
+    const deadline=Math.min(next?.[2] ?? Infinity, additionalDeadline > now ? additionalDeadline : Infinity);
+    if (Number.isFinite(deadline)) timeout=setTimeout(refresh,Math.max(1,Math.min(2147483647,deadline-now)));
   }
   refresh();
   window.addEventListener('pageshow',refresh);
@@ -142,7 +148,7 @@ function initHome() {
   kicker.className='cinema-mascot-kicker';
   choices.className='cinema-mascot-choices';
   footer.className='cinema-mascot-footer';
-  const back=button('Back',()=>go(['elf','club'].includes(step)?'secrets':'home'));
+  const back=button('Back',()=>go(['elf','dune','club'].includes(step)?'secrets':'home'));
   footer.append(back,button('Close',()=>panel.close()));
   panel.append(kicker,title,copy,choices,footer);
   document.body.append(launch,panel);
@@ -183,7 +189,11 @@ function initHome() {
   }
   function render() {
     const hasElf=upcomingElfShows(Date.now()).length>0;
-    if (!hasElf && step==='elf') step='secrets';
+    const hasDune=hasUpcomingDuneShow(Date.now());
+    if ((!hasElf && step==='elf') || (!hasDune && step==='dune')) {
+      step='secrets';
+      title.focus();
+    }
     let heading, paragraphs=[], actions=[];
     if (step==='home') {
       heading='The lights are down. What are you looking for?';
@@ -191,11 +201,19 @@ function initHome() {
     } else if (step==='secrets') {
       heading='Any secrets?';
       if (hasElf) actions.push(button('A 35mm Christmas matinee',()=>go('elf')));
+      if (hasDune) actions.push(button(duneTitle,()=>go('dune')));
       actions.push(button('After the credits',()=>go('club')));
     } else if (step==='elf') {
       heading=elfTitle;
       paragraphs=[node('p',elfLine)];
       actions=[link('Check the Elf review',elf)];
+    } else if (step==='dune') {
+      heading=duneTitle;
+      paragraphs=[
+        node('p','Sunday, December 20 · 7:00 p.m. · Regal Edwards Ontario Palace, Ontario, CA'),
+        node('p','See Arrakis projected on 70mm film. Here’s the extra: IMAX is giving away a collectible filmstrip with a ticket to this opening-weekend show, while supplies last.')
+      ];
+      actions=[link('Check tickets for December 20',duneTickets),link('Read the IMAX filmstrip details','https://www.imax.com/movie/dune-part-three')];
     } else if (step==='club') {
       heading='After the credits';
       paragraphs=[node('p','One film got a perfect score from both seats.')];
@@ -224,7 +242,7 @@ function initHome() {
     choices.replaceChildren(...actions);
     back.hidden=step==='home';
   }
-  watchShowtimes(()=>{if(panel.open)render();});
+  watchShowtimes(()=>{if(panel.open)render();},duneShowtime);
 }
 
 if (typeof document !== 'undefined') {
