@@ -20,3 +20,6 @@ a.hq-approved-authored-return{display:inline-flex;align-items:center;gap:5px;min
 a.hq-approved-authored-return>img{display:block;width:24px;height:24px;flex:none;object-fit:contain}
 a.hq-approved-authored-return>span{font:700 15px/1.1 "OLA HQ Tide Display05",Georgia,serif;color:inherit}
 .portal-hq .home-topbar a.hq-approved-authored-header>img{width:44px;height:44px}
+
+/* Keep the navigation adjacent to the changed parent marks fully tappable. */
+header:has(>a.hq-approved-authored-header) nav a,.hq-return:has(>a.hq-approved-authored-return)>a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
