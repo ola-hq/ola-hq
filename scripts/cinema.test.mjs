@@ -25,7 +25,7 @@ test('mood journey excludes horror in both genre roles when gentle is selected',
  const picks=journeyPicks(films,{dark:'gentle',energy:'tense',world:'imaginative',perspective:'heart'});assert.equal(picks.length,0,'contradictory gentle and tense choices must not be silently relaxed');
 });
 test('reconciles 44 existing placeholders and 44 additions without losing historic IDs',()=>{
- assert.equal(films.length,238);assert.equal(new Set(films.map(f=>f.id)).size,238);assert.equal(current.length,92);
+ assert.equal(films.length,243);assert.equal(new Set(films.map(f=>f.id)).size,243);assert.equal(current.length,97);
  const legacy=JSON.parse(readFileSync(new URL('../blockbuster-wave/blockbuster-wave-complete-gallery.html',import.meta.url),'utf8').match(/id="data">(.*?)<\/script>/s)[1]);
  assert.equal(legacy.length,234);assert.equal(legacy.find(f=>f.id==='cinema2026-14').clubScore,9);
  assert.equal(JSON.parse(readFileSync(new URL('../la-ola-cinema-club/data/archives.json',import.meta.url))).length,125);
@@ -66,7 +66,7 @@ test('touch artwork tilt remains bounded and respects the neutral center',async(
 });
 
 
-test('owner-curated guide examples diversify Drama and label the Historical fallback honestly',()=>{const drama=genreExamples(films,'Drama');assert.ok(drama.some(x=>x.film.id==='cinema2026-16'));assert.equal(new Set(drama.map(x=>x.film.secondaryGenre)).size,3);const history=genreExamples(films,'Historical');assert.equal(history.filter(x=>x.role==='primary').length,2);assert.ok(history.some(x=>x.film.id==='cinema2026-15'&&x.role==='secondary'));const guide=readFileSync(new URL('../la-ola-cinema-club/guide/index.html',import.meta.url),'utf8');const clubLabel=guide.indexOf('class="guide-club-brand"');assert.ok(clubLabel>=0&&clubLabel<guide.indexOf('<strong>The Brain</strong>'));assert.match(guide.slice(clubLabel,guide.indexOf('<strong>The Brain</strong>')),/la-ola-wordmark-official-v2.webp/);});
+test('owner-curated guide examples diversify Drama and label the Historical fallback honestly',()=>{const drama=genreExamples(films,'Drama');assert.ok(drama.some(x=>x.film.id==='cinema2026-16'));assert.equal(new Set(drama.map(x=>x.film.secondaryGenre)).size,3);const history=genreExamples(films,'Historical');assert.equal(history.filter(x=>x.role==='primary').length,3);const fallback=genreExamples(films.filter(f=>f.id!=='club-november-1963'),'Historical');assert.ok(fallback.some(x=>x.film.id==='cinema2026-15'&&x.role==='secondary')); const guide=readFileSync(new URL('../la-ola-cinema-club/guide/index.html',import.meta.url),'utf8');const clubLabel=guide.indexOf('class="guide-club-brand"');assert.ok(clubLabel>=0&&clubLabel<guide.indexOf('<strong>The Brain</strong>'));assert.match(guide.slice(clubLabel,guide.indexOf('<strong>The Brain</strong>')),/la-ola-wordmark-official-v2.webp/);});
 
 import "./cinema-rating-comparison.test.mjs";
 import "./cinema-review-header.test.mjs";

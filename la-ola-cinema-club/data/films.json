@@ -18690,5 +18690,491 @@
       "verifiedOn": "2026-12-05",
       "mapping": "Music → existing Club Musical (#DC2626)"
     }
+  },
+  {
+    "id": "club-november-1963",
+    "title": "November 1963",
+    "order": 238,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHdi_gVYQM",
+        "page": 4,
+        "pageID": "PBngYhtHvgMKZ8T2"
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 3,
+    "heart": 3.25,
+    "score": 3.125,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 6.25,
+    "clubScoreScale": 10,
+    "genre": "Historical",
+    "secondaryGenre": "Thriller",
+    "genreConfirmed": true,
+    "primaryColor": "#7F1D1D",
+    "secondaryColor": "#0E707A",
+    "stamp": "Food for Thought",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Roland Joffé",
+    "quote": "Big conspiracies, ordinary men willing to get their hands dirty.",
+    "brainReaction": "Interesting and entertaining, with plenty to question.",
+    "heartReaction": "An unexpectedly entertaining watch that left plenty of questions.",
+    "cardBrainReaction": "Interesting and entertaining, with plenty to question.",
+    "cardHeartReaction": "Unexpectedly entertaining. Plenty to question.",
+    "sourcePage": 4,
+    "sourceDesign": "DAHdi_gVYQM",
+    "review": "November 1963 feels like the kind of movie you might watch with your dad and then be surprised by how much it holds your attention. John Travolta does a good job, and the most interesting part is how ordinary the men at the center of this story seem.\n\nThese mobsters and alleged operatives don’t come across as untouchable criminal masterminds. They’re messy, limited and sometimes outright foolish—average men willing to get their hands dirty. Watching them that way makes the film’s version of events unsettling in a different way: enormous consequences can grow out of people who hardly seem equipped to manage them.\n\nSeeing that side of the story unfold was genuinely entertaining, even with all the questions it leaves behind. The film’s explanation can feel persuasive as a narrative, but that isn’t the same as knowing what happened. Which details can actually be proven? Which remain disputed, and how much belongs to this particular telling? An interesting watch, with the historical questions still open.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-november-1963-approved-v20261212.png",
+    "thumbnail": "assets/cards/club-november-1963-approved-v20261212.png",
+    "slug": "november-1963-club-november-1963",
+    "sourceNotes": "Approved December12 owner review and native Canva export. Brain/Heart highlights are editorial condensations, not verbatim testimony. Missing separate Brain commentary was explicitly filled from shared owner notes at the owner’s direction. Screening date, time and Ontario Mills venue are owner-selected from uncertain recollection, not ticket/diary verified.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "Approved film identity and original sourced title artwork; https://www.november1963movie.com/"
+      },
+      "watched": {
+        "value": "2026-12-06",
+        "precision": "day",
+        "verified": true,
+        "source": "Owner-selected from recollection; not ticket/diary verified",
+        "capturedAt": "2026-12-12",
+        "kind": "owner-selected-recollection",
+        "independentlyVerified": false,
+        "confirmedAttendance": true
+      }
+    },
+    "screening": {
+      "localTime": "20:15",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Ontario Mills",
+      "provenance": "OWNER_SELECTED_FROM_RECOLLECTION"
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-12",
+      "source": "Direct owner approval of five reviews/posters, followed by explicit request to upload all five to website.",
+      "sourceChat": "01a20990-836a-7c11-ac3f-0efab147af31",
+      "captionSha256": "096afb8cdb95ddffa70d7cb80ab6022abcee5b23c44194e9a5dc08df35b736e4",
+      "bodySha256": "622329cf813c9040391cca9dfcc49d6b92b779e0bebdb9ac2de25b9c0bd84b41",
+      "originalEditorialStatus": "Owner-approved shared-voice editorial adaptation of authentic notes; short reactions are not presented as verbatim independent testimony."
+    },
+    "genreEvidence": {
+      "source": "https://www.november1963movie.com/",
+      "sourceGenres": [
+        "History",
+        "Thriller"
+      ],
+      "clubGenres": [
+        "Historical",
+        "Thriller"
+      ],
+      "verifiedOn": "2026-12-12",
+      "mapping": "Source History maps to the existing Club Historical category; Thriller retains its source category."
+    }
+  },
+  {
+    "id": "club-above-the-below",
+    "title": "Above the Below",
+    "order": 239,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHdi_gVYQM",
+        "page": 1,
+        "pageID": "PBHWkBQp0tNSw0z0"
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 2,
+    "heart": 3,
+    "score": 2.5,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 5,
+    "clubScoreScale": 10,
+    "genre": "Sci-Fi",
+    "secondaryGenre": "Action",
+    "genreConfirmed": true,
+    "primaryColor": "#7C3AED",
+    "secondaryColor": "#FF5E0E",
+    "stamp": "Mixed Bag",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Idris Elba & Martin Owen",
+    "quote": "A familiar survival story with some very strange choices.",
+    "brainReaction": "Cookie-cutter and boring, with too much familiar territory.",
+    "heartReaction": "Silly and familiar, but still entertaining along the way.",
+    "cardBrainReaction": "Cookie-cutter. Too familiar. Hard to engage.",
+    "cardHeartReaction": "Silly and familiar, but still entertaining.",
+    "sourcePage": 1,
+    "sourceDesign": "DAHdi_gVYQM",
+    "review": "Above the Below takes a familiar survival setup and sends it somewhere deep. The trouble is that the astronauts rarely felt convincing to us. Their conversations, personalities and talk about AI often played like a theatrical idea of what astronauts might be, leaving us questioning the choices more than believing in the situation.\n\nThere was still entertainment in it. We could enjoy the ride while wondering why an opening conversation with a girlfriend never seemed to return as meaningful motivation, or why sharks, injuries and particular character beats landed the way they did. Discovering Idris Elba’s directing credit brought another round of curiosity about how this project came together.\n\nThe familiarity wore thin, and the characters never quite gave us enough to hold onto. It’s a watchable, sometimes silly version of a survival movie we feel we’ve seen many times, with more questions about its decisions than lasting investment in its characters.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-above-the-below-approved-v20261212.png",
+    "thumbnail": "assets/cards/club-above-the-below-approved-v20261212.png",
+    "slug": "above-the-below-club-above-the-below",
+    "sourceNotes": "Approved December12 owner review and native Canva export. Brain/Heart highlights are editorial condensations, not verbatim testimony.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "Approved film identity and original sourced title artwork; https://tv.apple.com/us/movie/above-the-below/umc.cmc.bcayfvy12hi79sa1mcoirw9p"
+      },
+      "watched": {
+        "value": "2026-12-08",
+        "precision": "day",
+        "verified": true,
+        "source": "Owner-confirmed viewing date/time/venue, December12",
+        "capturedAt": "2026-12-12",
+        "kind": "owner-reported",
+        "independentlyVerified": false,
+        "confirmedAttendance": true
+      }
+    },
+    "screening": {
+      "localTime": "19:15",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Puente Hills",
+      "provenance": "OWNER_CONFIRMED"
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-12",
+      "source": "Direct owner approval of five reviews/posters, followed by explicit request to upload all five to website.",
+      "sourceChat": "01a20990-836a-7c11-ac3f-0efab147af31",
+      "captionSha256": "2d44138e66b3ec65a04875cc10ea0cf98f10dc2e8d70c846770a114853f98075",
+      "bodySha256": "9eefa87bde0caa35d64b3e19384fdf8dca33dae47466c0342ee698785fbece37",
+      "originalEditorialStatus": "Owner-approved shared-voice editorial adaptation of authentic notes; short reactions are not presented as verbatim independent testimony."
+    },
+    "genreEvidence": {
+      "source": "https://tv.apple.com/us/movie/above-the-below/umc.cmc.bcayfvy12hi79sa1mcoirw9p",
+      "sourceGenres": [
+        "Sci-Fi",
+        "Action"
+      ],
+      "clubGenres": [
+        "Sci-Fi",
+        "Action"
+      ],
+      "verifiedOn": "2026-12-12",
+      "mapping": "Existing Club palette and owner-approved primary/secondary ordering."
+    }
+  },
+  {
+    "id": "club-the-gallerist",
+    "title": "The Gallerist",
+    "order": 240,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHdi_gVYQM",
+        "page": 2,
+        "pageID": "PBYvr57VSDTRWhPw"
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 3.5,
+    "heart": 4,
+    "score": 3.75,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 7.5,
+    "clubScoreScale": 10,
+    "genre": "Comedy",
+    "secondaryGenre": "Thriller",
+    "genreConfirmed": true,
+    "primaryColor": "#FFD23F",
+    "secondaryColor": "#0E707A",
+    "stamp": "Messy Fun",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Cathy Yan",
+    "quote": "Everybody wants their moment. Morals can wait until after.",
+    "brainReaction": "Good cast, interesting story, a little predictable but enjoyable.",
+    "heartReaction": "Messy ambition and moral tug-of-war make an entertaining watch.",
+    "cardBrainReaction": "Good cast. A little predictable. Still enjoyable.",
+    "cardHeartReaction": "Messy ambition. Moral tug-of-war. A fun watch.",
+    "sourcePage": 2,
+    "sourceDesign": "DAHdi_gVYQM",
+    "review": "The Gallerist drops us into an art world so ironic, self-involved and ridiculous that it starts to feel believable. We’re not experts in that scene, but its strange mix of spectacle, status and ambition made the movie easy to get swept up in.\n\nWhat held our attention was watching how badly someone wants to make her mark, and what she’ll put herself and everyone around her through to get there. Almost everybody is pursuing something for themselves. Their interests happen to line up, and suddenly even the characters wrestling hardest with their conscience can be swayed by the promise of doing something iconic.\n\nThat push and pull gives the film its best moments: excitement at getting away with something, disgust at what it means, and the urge to keep going anyway. Natalie Portman carries that conflict, while the experienced cast keeps the chaos entertaining. Even recognizing Charli xcx became its own little double take.\n\nIt can be a little predictable, but the cast, absurdity and moral bargaining give it plenty to work with. A strange, fun watch about people finding a reason to do what gets them closer to what they want.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-the-gallerist-approved-v20261212.png",
+    "thumbnail": "assets/cards/club-the-gallerist-approved-v20261212.png",
+    "slug": "the-gallerist-club-the-gallerist",
+    "sourceNotes": "Approved December12 owner review and native Canva export. Brain/Heart highlights are editorial condensations, not verbatim testimony.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "Approved film identity and original sourced title artwork; https://roadsideattractionspublicity.com/strapi/uploads/THE_GALLERIST_Press_Notes_11_20_26_96e34187d4.pdf"
+      },
+      "watched": {
+        "value": "2026-12-08",
+        "precision": "day",
+        "verified": true,
+        "source": "Owner-confirmed viewing date/time/venue, December12",
+        "capturedAt": "2026-12-12",
+        "kind": "owner-reported",
+        "independentlyVerified": false,
+        "confirmedAttendance": true
+      }
+    },
+    "screening": {
+      "localTime": "20:45",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Puente Hills",
+      "provenance": "OWNER_CONFIRMED"
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-12",
+      "source": "Direct owner approval of five reviews/posters, followed by explicit request to upload all five to website.",
+      "sourceChat": "01a20990-836a-7c11-ac3f-0efab147af31",
+      "captionSha256": "1075ea71dda1a05a468a8f8912965737703778dcb4fcae0a315f5190e1d2f593",
+      "bodySha256": "b1a7246ee7f4ed0107d4bb93ca876ca52c928206bfafa29cfeacc19e2e46f484",
+      "originalEditorialStatus": "Owner-approved shared-voice editorial adaptation of authentic notes; short reactions are not presented as verbatim independent testimony."
+    },
+    "genreEvidence": {
+      "source": "https://roadsideattractionspublicity.com/strapi/uploads/THE_GALLERIST_Press_Notes_11_20_26_96e34187d4.pdf",
+      "sourceGenres": [
+        "Comedy",
+        "Thriller"
+      ],
+      "clubGenres": [
+        "Comedy",
+        "Thriller"
+      ],
+      "verifiedOn": "2026-12-12",
+      "mapping": "Existing Club palette and owner-approved primary/secondary ordering."
+    }
+  },
+  {
+    "id": "club-josephine",
+    "title": "Josephine",
+    "order": 241,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHdi_gVYQM",
+        "page": 3,
+        "pageID": "PBHzZF8cMM9Cmvxy"
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 3.5,
+    "heart": 4.25,
+    "score": 3.875,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 7.75,
+    "clubScoreScale": 10,
+    "genre": "Drama",
+    "secondaryGenre": "Thriller",
+    "genreConfirmed": true,
+    "primaryColor": "#1E3A8A",
+    "secondaryColor": "#0E707A",
+    "stamp": "Hits Home",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Beth de Araújo",
+    "quote": "Childhood, trauma, and the things a family cannot outrun.",
+    "brainReaction": "Heavy, instantly gripping, and beautifully acted.",
+    "heartReaction": "Heavy, instantly gripping, and carried by remarkable family performances.",
+    "cardBrainReaction": "Heavy, instantly gripping, and beautifully acted.",
+    "cardHeartReaction": "Heavy. Instantly gripping. Beautifully acted.",
+    "sourcePage": 3,
+    "sourceDesign": "DAHdi_gVYQM",
+    "review": "Josephine is heavy in a way that takes hold quickly. Going in hesitant about watching something this difficult and then being hooked within minutes says a lot about how immediate it feels. The performances make this family feel real, which makes the situation they’re trying to survive even harder to sit with.\n\nThe father, mother and little girl each bring a different way of processing what has happened. There’s fear, vulnerability and tension in how they respond to one another, and a painful sense of how trauma can move through a family. Some moments also leave room to wonder about experiences the characters might be carrying already; those felt like questions to read into, rather than answers the film simply handed over.\n\nWatching an eight-year-old navigate that emotional terrain makes this a deeply unsettling kind of coming-of-age story. The young lead is remarkable, and the parents’ performances meet her there. The moments of vulnerability between father and daughter hit especially hard. It’s a difficult, gripping watch that takes hold almost immediately.\n\nViewing note: the Heart arrived roughly 5–10 minutes late, so this reaction covers the portion seen.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-josephine-approved-v20261212.png",
+    "thumbnail": "assets/cards/club-josephine-approved-v20261212.png",
+    "slug": "josephine-club-josephine",
+    "sourceNotes": "Approved December12 owner review and native Canva export. Brain/Heart highlights are editorial condensations, not verbatim testimony. Missing separate Brain commentary was explicitly filled from shared owner notes at the owner’s direction. The Heart missed approximately the opening5–10minutes; the full public review preserves this caveat.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "Approved film identity and original sourced title artwork; https://www.rottentomatoes.com/m/josephine"
+      },
+      "watched": {
+        "value": "2026-12-09",
+        "precision": "day",
+        "verified": true,
+        "source": "Owner-confirmed viewing date/time/venue, December12",
+        "capturedAt": "2026-12-12",
+        "kind": "owner-reported",
+        "independentlyVerified": false,
+        "confirmedAttendance": true
+      }
+    },
+    "screening": {
+      "localTime": "18:15",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Puente Hills",
+      "provenance": "OWNER_CONFIRMED"
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-12",
+      "source": "Direct owner approval of five reviews/posters, followed by explicit request to upload all five to website.",
+      "sourceChat": "01a20990-836a-7c11-ac3f-0efab147af31",
+      "captionSha256": "9f03f964f069aab4221512d7be01d6f0bebd4ffb24bf4a7392f87632e059fce5",
+      "bodySha256": "f7ca4b6560f580b5cbf3c78d8bed359c26598c1c9b218ca0b25e657860e089a2",
+      "originalEditorialStatus": "Owner-approved shared-voice editorial adaptation of authentic notes; short reactions are not presented as verbatim independent testimony."
+    },
+    "genreEvidence": {
+      "source": "https://www.rottentomatoes.com/m/josephine",
+      "sourceGenres": [
+        "Drama",
+        "Thriller"
+      ],
+      "clubGenres": [
+        "Drama",
+        "Thriller"
+      ],
+      "verifiedOn": "2026-12-12",
+      "mapping": "Existing Club palette and owner-approved primary/secondary ordering."
+    }
+  },
+  {
+    "id": "club-the-holiday",
+    "title": "The Holiday",
+    "order": 242,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHdi_gVYQM",
+        "page": 5,
+        "pageID": "PBq4vD3kqv5WsLYq"
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 3.5,
+    "heart": 4,
+    "score": 3.75,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 7.5,
+    "clubScoreScale": 10,
+    "genre": "Romance",
+    "secondaryGenre": "Comedy",
+    "genreConfirmed": true,
+    "primaryColor": "#EC4899",
+    "secondaryColor": "#FFD23F",
+    "stamp": "Pure Vibes",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2006,
+    "director": "Nancy Meyers",
+    "quote": "Two homes, a little possibility, and plenty of holiday charm.",
+    "brainReaction": "Different and rewatchable, with a classic cast.",
+    "heartReaction": "Cheeky, cute, and easy to enjoy for the holidays.",
+    "cardBrainReaction": "Different and rewatchable, with a classic cast.",
+    "cardHeartReaction": "Cheeky and cute. Great characters. Holiday comfort.",
+    "sourcePage": 5,
+    "sourceDesign": "DAHdi_gVYQM",
+    "review": "The Holiday has the kind of premise that can feel made up until you remember people really do swap homes. That little possibility makes it fun to imagine how a change of place could open the door to something unexpected.\n\nThe characters are a big part of the enjoyment. A strong cast makes the whole thing feel cheeky, cute and easy to settle into. It’s a nice, fun holiday movie that gives its familiar pleasures room to work.\n\nIts twentieth-anniversary screening fits the season. Sometimes an enjoyable movie with characters you like is exactly what you want, and The Holiday remains one that feels good to bring around when the holidays return.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-the-holiday-approved-v20261212.png",
+    "thumbnail": "assets/cards/club-the-holiday-approved-v20261212.png",
+    "slug": "the-holiday-club-the-holiday",
+    "sourceNotes": "Approved December12 owner review and native Canva export. Brain/Heart highlights are editorial condensations, not verbatim testimony.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2006",
+        "precision": "year",
+        "verified": true,
+        "source": "Approved film identity and original sourced title artwork; https://www.sonypictures.com/movies/theholiday"
+      },
+      "watched": {
+        "value": "2026-12-11",
+        "precision": "day",
+        "verified": true,
+        "source": "Owner-confirmed viewing date/time/venue, December12",
+        "capturedAt": "2026-12-12",
+        "kind": "owner-reported",
+        "independentlyVerified": false,
+        "confirmedAttendance": true
+      }
+    },
+    "screening": {
+      "localTime": "16:45",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Puente Hills",
+      "provenance": "OWNER_CONFIRMED"
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-12",
+      "source": "Direct owner approval of five reviews/posters, followed by explicit request to upload all five to website.",
+      "sourceChat": "01a20990-836a-7c11-ac3f-0efab147af31",
+      "captionSha256": "a3268fccabdc461545f4afeb42d6ae9e9e5485d037a8b515ac4b4c35685f337f",
+      "bodySha256": "b4d9a7ad2ca32a6b324aa721fa08483ce3f06d5c7bfb150455851c1704e4bcc3",
+      "originalEditorialStatus": "Owner-approved shared-voice editorial adaptation of authentic notes; short reactions are not presented as verbatim independent testimony."
+    },
+    "genreEvidence": {
+      "source": "https://www.sonypictures.com/movies/theholiday",
+      "sourceGenres": [
+        "Romance",
+        "Comedy"
+      ],
+      "clubGenres": [
+        "Romance",
+        "Comedy"
+      ],
+      "verifiedOn": "2026-12-12",
+      "mapping": "Existing Club palette and owner-approved primary/secondary ordering."
+    },
+    "screeningEdition": "20th Anniversary screening of the original2006film"
   }
 ]

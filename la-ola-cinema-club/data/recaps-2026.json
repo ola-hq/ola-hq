@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "asOf": "2026-12-03",
-  "sourceFilmSHA256": "ee4a94de7156d2262f90d2ef0b390931de23dfeca09e40a583f54d52c9259216",
+  "asOf": "2026-12-11",
+  "sourceFilmSHA256": "c70374f2ee4588b338b2f88fa53eac71adfd8b7ba6f95e2d8d624412970aa832",
   "quarters": [
     {
       "id": "2026-q1",
@@ -9,7 +9,7 @@
       "quarter": 1,
       "label": "Q1 2026",
       "title": "The first wave",
-      "period": "January\u2014March 2026",
+      "period": "January—March 2026",
       "count": 38,
       "filmIDs": [
         "cinema2025-298",
@@ -120,7 +120,7 @@
       "quarter": 2,
       "label": "Q2 2026",
       "title": "A full-score night",
-      "period": "April\u2014June 2026",
+      "period": "April—June 2026",
       "count": 23,
       "filmIDs": [
         "cinema2026-49",
@@ -216,7 +216,7 @@
       "quarter": 3,
       "label": "Q3 2026",
       "title": "Different nights",
-      "period": "July\u2014September 2026",
+      "period": "July—September 2026",
       "count": 17,
       "filmIDs": [
         "club-minions-monsters",
@@ -304,10 +304,10 @@
       "id": "2026-q4",
       "year": 2026,
       "quarter": 4,
-      "label": "Q4 2026 \u00b7 SO FAR",
+      "label": "Q4 2026 · SO FAR",
       "title": "The closing chapter",
-      "period": "October\u2014December 3, 2026",
-      "count": 20,
+      "period": "October—December 11, 2026",
+      "count": 25,
       "filmIDs": [
         "cinema2026-30",
         "club-verity",
@@ -328,24 +328,29 @@
         "club-the-hunger-games-sunrise-on-the-reaping",
         "club-focker-in-law",
         "club-i-play-rocky",
-        "club-behemoth"
+        "club-behemoth",
+        "club-november-1963",
+        "club-above-the-below",
+        "club-the-gallerist",
+        "club-josephine",
+        "club-the-holiday"
       ],
       "stats": {
-        "brain": 3.5875,
-        "heart": 3.925,
-        "clubScore": 7.5125
+        "brain": 3.49,
+        "heart": 3.88,
+        "clubScore": 7.37
       },
       "agreement": {
         "same": 9,
         "brainHigher": 2,
-        "heartHigher": 9
+        "heartHigher": 14
       },
       "bands": {
         "duds": 1,
-        "mids": 15,
+        "mids": 20,
         "gems": 4
       },
-      "grade": "A\u2212",
+      "grade": "A−",
       "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
       "highlights": [
         "club-you-can-see-everything",
@@ -354,8 +359,8 @@
       ],
       "bottom": [
         "club-heart-of-the-beast",
-        "club-godzilla-minus-zero",
-        "club-street-fighter"
+        "club-above-the-below",
+        "club-godzilla-minus-zero"
       ],
       "differentTakes": [
         "club-heart-of-the-beast",
@@ -365,8 +370,8 @@
         "brain": [
           0,
           1,
-          1,
-          9,
+          2,
+          13,
           6,
           3
         ],
@@ -374,12 +379,12 @@
           0,
           0,
           0,
-          9,
-          8,
+          11,
+          11,
           3
         ]
       },
-      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. I Play Rocky joins the chapter at 9.0/10 after our December 1 screening: an engaging biopic for the Brain and an inspiring celebration of filmmaking for the Heart.\n\nThis chapter is still open. The live journal now includes viewing dates through December 3; the original visual recap remains the edition published through November 27. The final quarter will get its closing take after December.",
+      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. I Play Rocky joins the chapter at 9.0/10 after our December 1 screening: an engaging biopic for the Brain and an inspiring celebration of filmmaking for the Heart.\n\nThis chapter is still open. The live journal now includes viewing dates through December 11; the original visual recap remains the edition published through November 27. The final quarter will get its closing take after December.",
       "gallery": [
         "assets/recaps/journal76/2026-q4/01.jpg",
         "assets/recaps/journal76/2026-q4/02.jpg",
