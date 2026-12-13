@@ -92,9 +92,9 @@ test('Song details use sourced lyrics and film playback remains separate from th
 });
 
 
-test('Every album has distinct artwork, preserving the four original covers and the original song title',()=>{
+test('Every album has distinct approved artwork, preserving La Ola artwork and the original song title',()=>{
  const {catalog,s}=harness();assert.equal(new Set(catalog.albums.map(a=>a.art)).size,9);
- assert.deepEqual(Array.from(catalog.albums.slice(0,4),a=>a.art),['assets/worlds/la-ola-track-01.png','assets/worlds/oui-si-yes.png','assets/worlds/to-ai-or-not.png','assets/worlds/love-lore.png']);
+ assert.deepEqual(Array.from(catalog.albums.slice(0,4),a=>a.art),['assets/worlds/la-ola-track-01.png','assets/wave26/covers/oui-3754d5dc2c24.webp','assets/wave26/covers/ai-f3069823fd70.webp','assets/wave26/covers/lore-8d837032467b.webp']);
  assert.equal(catalog.albums.find(a=>a.id==='oui').title,'Oui Sí Yes');assert(!JSON.stringify(catalog).includes('We See Yes'));assert.equal(catalog.albums.find(a=>a.id==='ground-control').title,'Purple Wings');assert(catalog.tracks.some(t=>t.title==='Mommy? Daddy? Ground Control.'));
  for(const a of catalog.albums.slice(4)){const bytes=fs.readFileSync(path.join(root,a.art));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<1024*1024)}s.dispose();
 });

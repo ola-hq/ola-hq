@@ -1,6 +1,6 @@
 import {mediaDelivery} from '../shared/media-delivery.js?v=r2-inactive1';
 import {effectDefaults,effectLimits,effectiveEffects,anyEffect,createEffectsRack} from './audio-effects.js?v=wave26-show-20261126';
-import {approvedTracks,bonusTrack} from './catalog.js?v=wave26-source-clips-20261203';
+import {approvedTracks,bonusTrack} from './catalog.js?v=02aba26f5130';
 import {createSoundPads,soundPadNames,recordedHorn,recordedSounds,sampleVersion} from './sound-pads.js?v=wave26-show-20261126';
 
 // One audio element and audible graph for the whole site, independent of room lifecycles.
