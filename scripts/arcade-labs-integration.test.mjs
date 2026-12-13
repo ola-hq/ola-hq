@@ -13,7 +13,7 @@ const entry='studio/arcade/index.html';
 const frozen=[
  ['index.html','9dfb34cff2418a253d6ec4db48dc0ad0689c8adb952773e93a980af2ada4a52b'],
  ['arcade.css','cf6d4ba49e440fc1a77fe20774eb3681f8e4fa3d624b3612b12f99465e0ece52'],
- ['arcade.mjs','3e98469979b2768b7644ba1100cc0c9e2639788ace80aad4ecce7fbf3466f254'],
+ ['arcade.mjs','43a84f74cc48db77a8e57cb60d58d31a5a08b7f414bd1a6bbdde592cbca7c786'],
  ['arcade-core.mjs','e6b254a63eaf125bcb159e64c4beda7a241813b39443779e8c57c200038c1e39'],
  ['icon.svg','859dea53085d42480550835f87c4f16fb6e9a827782ae90df735df7bef3a8f12'],
  ['manifest.webmanifest','5c0de95318845188bee1715e877d737fa9faab8bea0a31270893c8c73e3881b7'],
