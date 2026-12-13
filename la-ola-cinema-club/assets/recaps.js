@@ -1,4 +1,4 @@
-import {initJournalComparison} from './journal-comparison.js?v=20261205-129';
+import {initJournalComparison} from './journal-comparison.js?v=20261213-voices1';
 let journalRoom,roomPromise;
 const panels=[...document.querySelectorAll('[data-edition-panel]')];
 const choices=[...document.querySelectorAll('[data-edition]')];

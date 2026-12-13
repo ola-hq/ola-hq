@@ -1,10 +1,23 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {mascotTiming,upcomingElfShows,viewingReels} from '../la-ola-cinema-club/assets/cinema-mascot.js';
+import {mascotBreakOffset,mascotTiming,hasUpcomingDuneShow,upcomingElfShows,viewingReels} from '../la-ola-cinema-club/assets/cinema-mascot.js';
 
-test('mascot intro, quiet period, and recurring visits are independent',()=>{
-  assert.deepEqual(mascotTiming,{first:5000,introVisible:2000,quiet:180000,visible:5000,interval:60000});
+test('Pip takes one variable 20-second break in each active minute',()=>{
+  assert.deepEqual(mascotTiming,{first:5000,visible:40000,quiet:20000,interval:60000});
+  const starts = [0, .5, .99999].map(mascotBreakOffset);
+  assert.deepEqual(starts,[8000,20000,31999]);
+  for(const start of starts){
+    const tail = mascotTiming.visible-start;
+    assert.ok(tail>=8000);
+    assert.equal(start+tail,40000);
+    assert.equal(start+mascotTiming.quiet+tail,60000);
+  }
+});
+test('the Dune secret expires at December 20 Pacific showtime',()=>{
+  const showtime=Date.parse('2026-12-20T19:00:00-08:00');
+  assert.equal(hasUpcomingDuneShow(showtime-1),true);
+  assert.equal(hasUpcomingDuneShow(showtime),false);
 });
 test('the two Elf ticket links expire independently at Pacific showtime',()=>{
   const at = value => upcomingElfShows(Date.parse(value)).map(([,url])=>new URL(url).pathname);
