@@ -1,3 +1,7 @@
 /* Exact owner-selected Wave02 display face; body copy and complete logos remain separate. */
 @font-face{font-family:"Wave26 Tide Display02";src:url('../brand/type-approved-20261213/Wave26TideDisplay02-BlackItalic-9cbae9023d52.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
 body[data-ola-mobile-world="wave26"] .page-head h1,body[data-ola-mobile-world="wave26"] .section-head h2{font-family:"Wave26 Tide Display02","Bodoni Moda",Georgia,serif;font-weight:400;font-style:italic}
+
+/* Exact requested-correction HQ08; title/display only, never a reconstructed logo. */
+@font-face{font-family:"OLA HQ Tide Display08";src:url("../brand/type-approved-20261213/OLAHQTideDisplay08-Bold-3b6ab54be05a.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+body.entrance-page .world-intro h1,body.entrance-page #worlds-title,.app .world-intro h1,.app #worlds-title,body.entrance-page .world-intro h1 em,.app .world-intro h1 em{font-family:"OLA HQ Tide Display08",Georgia,serif;font-weight:700;font-style:normal}
