@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#26243c"><meta name="description" content="Know what you play. Keep what you win. An Ola Labs arcade credit calculator, visit log, and personal trophy yearbook.">
+<meta name="theme-color" content="#102d50"><meta name="description" content="Know what you play. Keep what you win. An Ola Labs arcade credit calculator, visit log, and personal trophy yearbook.">
 <title>Ola Arcade · Ola Labs</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ola Arcade"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="arcade.css">
+<link rel="icon" href="assets/ola-favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/ola-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ola Arcade"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="arcade.css">
 <script type="module" src="arcade.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead"><a class="brand" href="./" aria-label="Ola Arcade home"><span class="brand-mark" aria-hidden="true">≈</span><span>OLA <b>LABS</b><small>A LITTLE MORE CLARITY.</small></span></a><span class="local-badge"><i></i> Your own little arcade log</span><button class="icon-button" data-action="backup" aria-label="Open backup and storage">↗ <span>My data</span></button></header>
+<header class="masthead"><a class="brand" href="./" aria-label="Ola Arcade home"><img class="brand-globe" src="assets/ola-globe.webp" alt="" width="160" height="160"><span><b>Arcade.</b><small>AN OLA LABS EXPERIMENT</small></span></a><div class="masthead-end"><a class="labs-back" href="https://ola-hq.com/">From OLA HQ <span aria-hidden="true">↗</span></a><button class="icon-button" data-action="backup" aria-label="Open backup and storage">My data <span aria-hidden="true">↗</span></button></div></header>
 <main id="main" tabindex="-1"><div id="app"><p class="loading">Opening your arcade…</p></div></main>
-<footer><span>Made for the fun of it. <b>OLA LABS</b> ≈</span><span id="storage-status">Saved on this browser · Back up in My data</span></footer>
+<footer><span class="footer-brand"><img src="assets/ola-hq-lockup.png" alt="OLA HQ" width="390" height="176"><span><a class="labs-return" href="../">Back to OLA Labs ↗</a><br>Make everyday life better.</span></span><span id="storage-status">Saved on this browser · Back up in My data</span></footer>
 <dialog id="editor" aria-labelledby="dialog-title"></dialog>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <input type="file" id="import-file" accept="application/json,.json" hidden>
