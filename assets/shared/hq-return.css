@@ -1,4 +1,4 @@
-@import url('./hq-identity.css?v=272dba027ba9');
+@import url('./hq-identity.css?v=559ea99a7b85');
 /* The existing HQ globe and Georgia wordmark, scoped to parent-return links. */
 a[data-ola-hq-return="branded"]{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;flex-shrink:0!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;min-height:44px!important;box-sizing:border-box!important;padding:3px 5px!important;white-space:nowrap!important;text-decoration:none!important;vertical-align:middle;max-width:100%}
 a[data-ola-hq-return="branded"]::before,a[data-ola-hq-return="branded"]::after{content:none!important}
