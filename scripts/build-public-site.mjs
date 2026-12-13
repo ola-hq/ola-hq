@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { join, relative, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { finishPublicProjection } from './public-projection.mjs';
+import { projectCinemaVoices } from './public-cinema-voices.mjs';
 import {prepareMediaProjection} from './media-delivery-projection.mjs';
 import { syncAnnouncements } from './festival-updates.mjs';
 import { validateEventsPublicExclusions } from './events-public-exclusions.mjs';
@@ -31,6 +32,7 @@ try {
 } finally { rmSync(archive, {force:true}); }
 validateEventsPublicExclusions(output);
 finishPublicProjection(output);
+projectCinemaVoices(output);
 const cursorPages = addSharedWorldStyle(output, source);
 console.log('Shared world cursor stylesheet added to', cursorPages, 'public HTML pages');
 // Add one shared collector to every published HTML entrypoint, including archival galleries.
