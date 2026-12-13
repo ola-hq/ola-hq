@@ -145,3 +145,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
  .collectibles-mobile-nav a:focus-visible{outline:2px solid #DAA856;outline-offset:-2px}
  .collectibles-mobile-nav[hidden],.collectibles-dialog-open .collectibles-mobile-nav{display:none}
 }
+
+/* PHONE-WIDTH-01: allow existing archive content to wrap without changing its type or dock. */
+@media(max-width:700px){
+ .connected-hero .hero-copy{min-width:0;max-width:100%}
+ .connected-hero .collection-entry-title{overflow-wrap:anywhere}
+ .hero-links{flex-wrap:wrap}
+ footer{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer>*{min-width:0;overflow-wrap:anywhere}
+ .footer-logo img{max-width:100%}
+}
