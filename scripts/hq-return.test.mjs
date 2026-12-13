@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {withHQReturn,withWorldCursor} from './shared-world-style.mjs';
 import {targetHTML} from './frontend-domain-projection.mjs';
-const {homeURL,decorate,mount,MARK}=createRequire(import.meta.url)('../assets/shared/hq-return.js');
+const {homeURL,decorate,mount,MARK,DISPLAY_MARK}=createRequire(import.meta.url)('../assets/shared/hq-return.js');
 const script='https://ola-hq.github.io/ola-hq/assets/shared/hq-return.js?v=revision';
 class E{
  constructor(tag='a',attrs={},text=''){this.tagName=tag.toUpperCase();this.nodeType=1;this.attrs={...attrs};this.textContent=text;this.children=[];this.listeners=[];}
@@ -18,7 +18,7 @@ test('only exact published HQ home destinations qualify; siblings, external, que
 test('branding retains the original relative href, accessible name, target, rel and anchor handler',()=>{
  const a=new E('a',{href:'../../','aria-label':'Return to OLA HQ',target:'_blank',rel:'noopener'},'Return to OLA HQ'),doc=documentFor([a]);const handler=()=>{};a.onclick=handler;
  assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../../');assert.equal(a.getAttribute('aria-label'),'Return to OLA HQ');assert.equal(a.getAttribute('target'),'_blank');assert.equal(a.getAttribute('rel'),'noopener');assert.equal(a.onclick,handler);
- assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children.length,2);assert.equal(a.children[0].width,24);assert.equal(a.children[0].height,24);assert.equal(a.children[1].textContent,'OLA HQ');assert.equal(decorate(a,doc,script),false);
+ assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+DISPLAY_MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children.length,2);assert.equal(a.children[0].width,24);assert.equal(a.children[0].height,24);assert.equal(a.children[1].textContent,'OLA HQ');assert.equal(decorate(a,doc,script),false);
 });
 test('foreign links, download actions, existing marks, viewer/dialog controls and explicit opt-outs remain byte-equivalent objects',()=>{
  const rows=[new E('a',{href:'https://evil.test/'},'OLA HQ'),new E('a',{href:'../../',download:''},'OLA HQ'),new E('a',{href:'../../'},'Open image'),new E('a',{href:'../../','data-ola-hq-return':'off'},'OLA HQ')];
@@ -31,7 +31,7 @@ test('late world-navigation insertion is enhanced once, own mutations do not loo
  const late=new E('a',{href:'../../'},'OLA HQ'),wrapper=new E('nav');wrapper.links=[late];callback([{addedNodes:[{nodeType:3},wrapper]}]);assert.equal(late.children.length,2);const mark=late.children[0];callback([{addedNodes:late.children}]);assert.equal(late.children[0],mark);instance.destroy();assert.equal(disconnected,true);
 });
 test('HQ app iframe base URI and later custom-root publication resolve the same existing mark',()=>{
- const a=new E('a',{href:'../index.html'},'OLA HQ'),doc=documentFor([a],'https://ola-hq.com/gdb-university/media.html'),rootScript='https://ola-hq.com/assets/shared/hq-return.js?v=x';assert.equal(decorate(a,doc,rootScript),true);assert.equal(a.children[0].src,'https://ola-hq.com/'+MARK);assert.equal(a.getAttribute('href'),'../index.html');
+ const a=new E('a',{href:'../index.html'},'OLA HQ'),doc=documentFor([a],'https://ola-hq.com/gdb-university/media.html'),rootScript='https://ola-hq.com/assets/shared/hq-return.js?v=x';assert.equal(decorate(a,doc,rootScript),true);assert.equal(a.children[0].src,'https://ola-hq.com/'+DISPLAY_MARK);assert.equal(a.getAttribute('href'),'../index.html');
 });
 test('public entry injection preserves all authored content, is idempotent, and keeps nested asset paths valid in either target',()=>{
  const source='<!doctype html><html><head><title>Original world</title></head><body><a href="../../">Return to OLA HQ</a><script>const text="OLA HQ";</script></body></html>';

@@ -1,0 +1,11 @@
+/* Approved OLA HQ flat identity; no world or body typography is changed. */
+@font-face{font-family:"OLA HQ Tide Display05";src:url('../brand/hq-approved-20261213/tide-display05-908a9f4f5377.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+.hq-brand-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.entrance-page .home-topbar .globe-lockup{flex-direction:column;gap:3px;min-height:44px;padding:2px}
+.entrance-page .home-topbar .hq-header-mark{display:block;width:190px;height:auto;flex:0 0 auto;background:#102d50;border:1px solid #d3ad61;border-radius:6px;padding:8px}
+.entrance-page .home-topbar .hq-header-mark>img{display:block;width:100%;height:auto;object-fit:contain}
+.entrance-page .home-topbar .globe-lockup .wordmark-text{display:block;text-align:center}
+.entrance-page .home-topbar .wordmark-text>span{display:block;font-size:8px;letter-spacing:.12em;margin-top:0}
+.entrance-page .home-topbar a{min-height:44px;justify-content:center}
+.appbar .brand-globe .hq-approved-app-lockup{display:block;width:142px;height:auto;max-height:44px;object-fit:contain;border-radius:0}
+@media(max-width:760px){.entrance-page .home-topbar .hq-header-mark{width:180px;flex-basis:auto}}
