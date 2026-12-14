@@ -18,7 +18,7 @@ test('only exact published HQ home destinations qualify; siblings, external, que
 test('branding retains the original relative href, accessible name, target, rel and anchor handler',()=>{
  const a=new E('a',{href:'../../','aria-label':'Return to OLA HQ',target:'_blank',rel:'noopener'},'Return to OLA HQ'),doc=documentFor([a]);const handler=()=>{};a.onclick=handler;
  assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../../');assert.equal(a.getAttribute('aria-label'),'Return to OLA HQ');assert.equal(a.getAttribute('target'),'_blank');assert.equal(a.getAttribute('rel'),'noopener');assert.equal(a.onclick,handler);
- assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+DISPLAY_MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children.length,2);assert.equal(a.children[0].width,24);assert.equal(a.children[0].height,24);assert.equal(a.children[1].textContent,'OLA HQ');assert.equal(decorate(a,doc,script),false);
+ assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+DISPLAY_MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children.length,1);assert.equal(a.children[0].width,600);assert.equal(a.children[0].height,170);assert.equal(a.children[0].getAttribute('aria-hidden'),'true');assert.equal(DISPLAY_MARK,'assets/brand/hq-approved-20261213/horizontal-37e3b472dfe7.webp');assert.equal(decorate(a,doc,script),false);
 });
 test('foreign links, download actions, existing marks, viewer/dialog controls and explicit opt-outs remain byte-equivalent objects',()=>{
  const rows=[new E('a',{href:'https://evil.test/'},'OLA HQ'),new E('a',{href:'../../',download:''},'OLA HQ'),new E('a',{href:'../../'},'Open image'),new E('a',{href:'../../','data-ola-hq-return':'off'},'OLA HQ')];
@@ -27,8 +27,8 @@ test('foreign links, download actions, existing marks, viewer/dialog controls an
 });
 test('late world-navigation insertion is enhanced once, own mutations do not loop, destroy disconnects',()=>{
  let callback,disconnected=false;class Observer{constructor(fn){callback=fn;}observe(_node,opts){assert.deepEqual(opts,{childList:true,subtree:true});}disconnect(){disconnected=true;}}
- const first=new E('a',{href:'../../'},'← Return to OLA HQ'),doc=documentFor([first]),instance=mount(doc,script,Observer);assert.equal(first.children.length,2);
- const late=new E('a',{href:'../../'},'OLA HQ'),wrapper=new E('nav');wrapper.links=[late];callback([{addedNodes:[{nodeType:3},wrapper]}]);assert.equal(late.children.length,2);const mark=late.children[0];callback([{addedNodes:late.children}]);assert.equal(late.children[0],mark);instance.destroy();assert.equal(disconnected,true);
+ const first=new E('a',{href:'../../'},'← Return to OLA HQ'),doc=documentFor([first]),instance=mount(doc,script,Observer);assert.equal(first.children.length,1);
+ const late=new E('a',{href:'../../'},'OLA HQ'),wrapper=new E('nav');wrapper.links=[late];callback([{addedNodes:[{nodeType:3},wrapper]}]);assert.equal(late.children.length,1);const mark=late.children[0];callback([{addedNodes:late.children}]);assert.equal(late.children[0],mark);instance.destroy();assert.equal(disconnected,true);
 });
 test('HQ app iframe base URI and later custom-root publication resolve the same existing mark',()=>{
  const a=new E('a',{href:'../index.html'},'OLA HQ'),doc=documentFor([a],'https://ola-hq.com/gdb-university/media.html'),rootScript='https://ola-hq.com/assets/shared/hq-return.js?v=x';assert.equal(decorate(a,doc,rootScript),true);assert.equal(a.children[0].src,'https://ola-hq.com/'+DISPLAY_MARK);assert.equal(a.getAttribute('href'),'../index.html');
@@ -44,11 +44,11 @@ test('redirects, analytics, private Tools documents and existing HQ home identit
  assert.equal(withHQReturn('<html><head><meta http-equiv="refresh" content="0;url=other/"></head><body></body></html>','legacy.html','rev'),'<html><head><meta http-equiv="refresh" content="0;url=other/"></head><body></body></html>');
 });
 
-test('only the one exact official HQ image may compact; world marks, wrappers, extra art and foreign destinations stay untouched',()=>{
+test('only the one exact official HQ image may become the approved complete lockup; world marks, wrappers, extra art and foreign destinations stay untouched',()=>{
  const doc=documentFor([], 'https://ola-hq.github.io/ola-hq/app/');
  const a=new E('a',{href:'../index.html','aria-label':'Return to the OLA HQ website',class:'brand-globe'},'OLA HQ');
  a.artNodes=[new E('img',{src:'../assets/entrances/ola-hq-globe-only-header-20261007.webp'})];const handler=()=>{};a.onclick=handler;
- assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../index.html');assert.equal(a.getAttribute('aria-label'),'Return to the OLA HQ website');assert.equal(a.onclick,handler);assert.equal(a.children.length,2);assert.equal(a.children[0].width,24);
+ assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../index.html');assert.equal(a.getAttribute('aria-label'),'Return to the OLA HQ website');assert.equal(a.onclick,handler);assert.equal(a.children.length,1);assert.equal(a.children[0].width,600);assert.equal(a.children[0].height,170);
  const rows=[
   [new E('img',{src:'../assets/other-brand.webp'})],
   [new E('img',{src:'https://other.test/ola-hq-globe-only-header-20261007.webp'})],
