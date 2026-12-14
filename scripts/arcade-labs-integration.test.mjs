@@ -12,12 +12,12 @@ const root=new URL('../',import.meta.url);
 const entry='studio/arcade/index.html';
 const frozen=[
  [
-  "arcade-core.97579da5062b.mjs",
-  "97579da5062b4917eefa2079f36022a741c48ff95a1f439e9848adf457141738"
+  "arcade-core.4d9f806d0304.mjs",
+  "4d9f806d03046fe242d1ba1bf0b66ee149ff16a0c712233a7f90eda9aa0d9457"
  ],
  [
-  "arcade-core.e29c7f3a15a2.mjs",
-  "e29c7f3a15a27ec61142f290a22a3e854b9bc3d6bf6d1021ba23e1e6afc4de4e"
+  "arcade-core.97579da5062b.mjs",
+  "97579da5062b4917eefa2079f36022a741c48ff95a1f439e9848adf457141738"
  ],
  [
   "arcade-core.e6b254a63eaf.mjs",
@@ -25,11 +25,11 @@ const frozen=[
  ],
  [
   "arcade-core.mjs",
-  "e29c7f3a15a27ec61142f290a22a3e854b9bc3d6bf6d1021ba23e1e6afc4de4e"
+  "4d9f806d03046fe242d1ba1bf0b66ee149ff16a0c712233a7f90eda9aa0d9457"
  ],
  [
-  "arcade-views.8aacb7a265b4.mjs",
-  "8aacb7a265b419f9e762ca9f922665b0e47cf5634d08bf9082960e9ac8dc6d5d"
+  "arcade-views.5be05ae7dfc8.mjs",
+  "5be05ae7dfc8640f3bbeb1215fe5114ad1a3497dee589a190d7cd17666b3011a"
  ],
  [
   "arcade-views.d8bb8b6e4e9c.mjs",
@@ -37,19 +37,19 @@ const frozen=[
  ],
  [
   "arcade-views.mjs",
-  "8aacb7a265b419f9e762ca9f922665b0e47cf5634d08bf9082960e9ac8dc6d5d"
+  "5be05ae7dfc8640f3bbeb1215fe5114ad1a3497dee589a190d7cd17666b3011a"
  ],
  [
   "arcade.01838a7e1968.mjs",
   "01838a7e19681a6e443042390bcce592a0152bf576a48289187ca33f7041c0a6"
  ],
  [
-  "arcade.3027f9ac1f07.mjs",
-  "3027f9ac1f072d60b0031be5875d867c071ac8353a7120f9218c485600b1fadf"
- ],
- [
   "arcade.6b43c4daa176.css",
   "6b43c4daa176801571998700d933c44bf674a4ce6308eaf2364697e88a82c46f"
+ ],
+ [
+  "arcade.91a53b0d4d41.mjs",
+  "91a53b0d4d41fcf5b78e6df083e71fd27480ceba6d6133f458d93d4848cb11ed"
  ],
  [
   "arcade.c04f33c6c83a.css",
@@ -69,7 +69,7 @@ const frozen=[
  ],
  [
   "arcade.mjs",
-  "3027f9ac1f072d60b0031be5875d867c071ac8353a7120f9218c485600b1fadf"
+  "91a53b0d4d41fcf5b78e6df083e71fd27480ceba6d6133f458d93d4848cb11ed"
  ],
  [
   "assets/arcade-night.e21282f2fa24.jpg",
@@ -109,7 +109,7 @@ const frozen=[
  ],
  [
   "index.html",
-  "7b0bf8aedd1a0aaa83089e0251f2d900c4fed516d41b11f3e00afee88c4b12ce"
+  "02f4916c059a5e178ebccdc4a2f8ca723a119b6763238046ecd5ade8c6e3d31d"
  ],
  [
   "manifest.webmanifest",
@@ -117,7 +117,7 @@ const frozen=[
  ],
  [
   "sw.js",
-  "0b7a0260cccbc113f8b0a1c5f85a3df968f0346646e49608e92bb0a07c5da7b9"
+  "f7e54adc411dcfe767e90067d6f46a83e0c819acd986a2ea004dffdf0b5abc2e"
  ]
 ];
 const bytes=name=>readFileSync(new URL('studio/arcade/'+name,root));
