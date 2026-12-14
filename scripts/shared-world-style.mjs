@@ -24,7 +24,7 @@ export function addSharedWorldStyle(output, revision) {
       if (!entry.name.endsWith('.html')) continue;
       const html = readFileSync(file, 'utf8');
       const path=relative(output,file).split('\\').join('/');
-      const next = withHQReturn(withWorldCursor(html,path,revision),path,revision);
+      const next = withWorldTopBar(withHQReturn(withWorldCursor(html,path,revision),path,revision),path);
       if (next !== html) { writeFileSync(file, next); count++; }
     }
   }
@@ -37,4 +37,46 @@ export function withHQReturn(html,path,revision){
     /http-equiv\s*=\s*["']refresh["']/i.test(html)||!/<\/head\s*>/i.test(html)||!/<body\b/i.test(html)||html.includes('data-ola-hq-return-runtime'))return html;
   const asset=name=>relative(dirname(path),'assets/shared/hq-return.'+name).split('\\').join('/');
   return html.replace(/<\/head\s*>/i,`<link rel="stylesheet" data-ola-hq-return-style href="${asset('css')}?v=${revision.slice(0,12)}"><script defer data-ola-hq-return-runtime src="${asset('js')}?v=${revision.slice(0,12)}"></script></head>`);
+}
+
+// A world can have its own menus and mobile dock. This row only navigates
+// between the parent HQ and the current world's front door.
+const worldDoors = [
+  [/^la-ola-cinema-club\//,'La Ola Cinema Club','la-ola-cinema-club/index.html'],
+  [/^wave-26(?:-gifts)?\.html$/,'WAVE26','wave-26.html'],
+  [/^our-polaroid-project\//,'Our Polaroid Wave','our-polaroid-project/index.html'],
+  [/^la-ola-de-amor\//,'La Ola de Amor','la-ola-de-amor/index.html'],
+  [/^collectibles\//,'OLA Collectibles','collectibles/index.html'],
+  [/^fpl-(?:wave|league-hq|publication)\.html$/,'LA OLA FC','fpl-wave.html#club'],
+  [/^arsenal-wave\.html$/,'Arsenal','arsenal-wave.html'],
+  [/^gdb-university\//,'GDB University','gdb-university/index.html'],
+  [/^simulation-wave\//,'Simulation Wave','simulation-wave/index.html'],
+  [/^blockbuster-wave\//,'Blockbuster Wave','blockbuster-wave/index.html'],
+  [/^studio\/index\.html$/,'OLA Labs','studio/index.html'],
+  [/^capybara-wave\.html$/,'Capybara Wave','capybara-wave.html'],
+  [/^offbrand-wave\.html$/,'Offbrand Wave','offbrand-wave.html'],
+  [/^wu-wei-wave\.html$/,'Wu Wei Wave','wu-wei-wave.html'],
+  [/^willpwr-wave\.html$/,'Willpwr Wave','willpwr-wave.html'],
+  [/^what-wave\.html$/,'What’s Your Wave?','what-wave.html']
+];
+export function withWorldTopBar(html,path) {
+  const door=worldDoors.find(([pattern])=>pattern.test(path));
+  if(!door || !html.includes('data-ola-hq-return-style') || html.includes('data-ola-world-top') ||
+     /(?:^|\/)(?:scan|private|embed|draft|preview|screenings)(?:\/|$)|pdf-viewer\.html$/.test(path) ||
+     !/<header\b/i.test(html))return html;
+  const [,name,target]=door;
+  const at=where=>relative(dirname(path),where).split('\\').join('/');
+  const home=at(target);
+  const isHome=path===target.split('#')[0]&&!target.includes('#');
+  const cinemaHome=path==='la-ola-cinema-club/index.html';
+  let brand=name;
+  if(cinemaHome){
+    brand='<picture><img src="assets/brand/la-ola-wordmark-official-v2.webp" width="320" height="107" alt="La Ola Cinema Club"></picture>';
+    // Replace the previous Home/HQ utility row, not the club's section menu.
+    html=html.replace(/<nav class="cinema-home-links"[^>]*>[\s\S]*?<\/nav>/,'');
+    html=html.replace(/(<header class="site-header">)<a class="brand"[^>]*>[\s\S]*?<\/a>/,'$1');
+  }
+  const bar=`<nav class="ola-world-top" data-ola-world-top aria-label="World navigation"><a class="ola-world-top-parent" href="${at('index.html')}" aria-label="Back to OLA HQ">OLA HQ</a><a class="ola-world-top-home" href="${home}"${isHome?' aria-current="page"':''}>Home</a><a class="ola-world-top-brand" href="${home}" aria-label="${name} home">${brand}</a></nav>`;
+  // Keep any skip link first in the focus order.
+  return html.replace(/<header\b/i,bar+'<header');
 }
