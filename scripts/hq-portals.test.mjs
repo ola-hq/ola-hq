@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
+import {targetHTML} from './frontend-domain-projection.mjs';
 const read = p => readFileSync(new URL('../'+p, import.meta.url),'utf8');
 
 test('Labs is a real same-origin app destination and discovery is the last entrance', () => {
@@ -216,4 +217,20 @@ test('homepage pointer movement cannot push stars away even during globe spin',(
  s.listeners.pointermove({clientX:620,clientY:400,pointerType:'mouse'});
  for(let i=1;i<=20;i++)s.frame(i*33);assert.equal(s.arcs[0].x,initial.x);assert.equal(s.arcs[0].y,initial.y);
  s.spin.energy=1;s.spin.phase=.3;s.spin.x=12;for(let i=21;i<=40;i++)s.frame(i*33);assert.ok(Math.abs(s.arcs[0].x-initial.x)<3);assert.equal(s.arcs[0].y,initial.y);assert.ok(s.arcs[0].r>initial.r);
+});
+
+// A fixed same-origin shortcut must preserve callers' collection anchors, never use a caller-supplied destination.
+test('Polaroid pretty shortcut preserves query and fragment on the canonical document family',()=>{
+ const html=read('polaroid/index.html'),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+ const cases=[
+  ['https://ola-hq.com/polaroid/','https://ola-hq.com/our-polaroid-wave/'],
+  ['https://ola-hq.com/polaroid/index.html?photo=A%2FB&x=1#moments','https://ola-hq.com/our-polaroid-wave/?photo=A%2FB&x=1#moments'],
+  ['https://ola-hq.github.io/ola-hq/polaroid/?x=1#photo=abc','https://ola-hq.github.io/ola-hq/our-polaroid-wave/?x=1#photo=abc'],
+  ['https://ola-hq.com/polaroid/?next=https%3A%2F%2Fevil.test%2F#return','https://ola-hq.com/our-polaroid-wave/?next=https%3A%2F%2Fevil.test%2F#return'],
+  ['http://127.0.0.1:8769/ola-hq/polaroid/index.html?x=%26#photo=a%2Fb','http://127.0.0.1:8769/ola-hq/our-polaroid-wave/?x=%26#photo=a%2Fb']
+ ];
+ for(const[start,expected]of cases){const u=new URL(start),replaced=[];vm.runInNewContext(script,{URL,location:{href:u.href,search:u.search,hash:u.hash,replace:value=>replaced.push(value)}});assert.deepEqual(replaced,[expected]);assert.equal(new URL(replaced[0]).origin,u.origin);}
+ assert.match(targetHTML(html,'custom-root'),/rel="canonical" href="https:\/\/ola-hq\.com\/our-polaroid-wave\/"/);
+ assert.match(html,/<meta http-equiv="refresh" content="0; url=\.\.\/our-polaroid-wave\/">/);
+ assert.match(html,/<a href="\.\.\/our-polaroid-wave\/">Our Polaroid Wave<\/a>/);
 });
