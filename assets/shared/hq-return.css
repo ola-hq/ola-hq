@@ -11,3 +11,15 @@ a[data-ola-hq-return="branded"]:focus-visible{outline:3px solid #be9347!importan
 .hq-return:has(>a[data-ola-hq-return="branded"]){align-items:center}
 /* The Arsenal mobile parent control otherwise wins with its two-class grid rule. */
 a.arsenal-parent[data-ola-hq-return="branded"]{display:inline-flex!important;min-width:max-content!important}
+
+/* Equal side tracks keep Home centered regardless of the world mark's width. */
+nav.ola-world-top[data-ola-world-top]{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(4px,1.5vw,16px);box-sizing:border-box;width:100%;max-width:none;margin:0;padding:4px max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));background:#102237;color:#f4eddb;border-bottom:1px solid #ba9857;text-transform:none;font:600 clamp(.75rem,2.8vw,.95rem)/1.2 system-ui,sans-serif}
+nav.ola-world-top>a{position:static;display:flex;align-items:center;box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;margin:0;padding:4px;color:inherit;text-decoration:none;text-transform:none;font:inherit;letter-spacing:normal}
+nav.ola-world-top>a:focus-visible{outline:2px solid #edc878;outline-offset:1px}
+nav.ola-world-top>.ola-world-top-parent{justify-self:start}
+nav.ola-world-top>.ola-world-top-home{justify-self:center;padding-inline:9px}
+nav.ola-world-top>.ola-world-top-brand{justify-self:end;text-align:right;overflow-wrap:anywhere}
+nav.ola-world-top .ola-world-top-brand img{display:block;width:clamp(85px,24vw,146px);max-width:100%;height:auto}
+nav.ola-world-top>a[data-ola-hq-return="branded"]>.ola-hq-return-mark{width:clamp(72px,23vw,120px)!important;max-width:100%!important}
+html[data-ola-app-frame="owned"] nav.ola-world-top[data-ola-world-top]{display:none}
+html:not([data-ola-app-frame="owned"]) header a[data-ola-duplicate-top-return]{display:none!important}

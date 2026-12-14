@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {withHQReturn,withWorldCursor} from './shared-world-style.mjs';
+import {withHQReturn,withWorldCursor,withWorldTopBar} from './shared-world-style.mjs';
 import {targetHTML} from './frontend-domain-projection.mjs';
 const {homeURL,decorate,mount,MARK,DISPLAY_MARK}=createRequire(import.meta.url)('../assets/shared/hq-return.js');
 const script='https://ola-hq.github.io/ola-hq/assets/shared/hq-return.js?v=revision';
@@ -67,4 +67,26 @@ test('official-mark exception resolves nested and custom-root links without chan
   {base:'https://ola-hq.com/gdb-university/media.html',href:'../',image:'../assets/entrances/ola-hq-globe-only-header-20261007.webp',runtime:'https://ola-hq.com/assets/shared/hq-return.js?v=x'}
  ]){const link=new E('a',{href:row.href,class:'wordmark globe-lockup'},'OLA HQ');link.artNodes=[new E('img',{src:row.image})];assert.equal(decorate(link,documentFor([],row.base),row.runtime),true);assert.equal(link.getAttribute('href'),row.href);}
  const html='<html><head></head><body><a class="wordmark globe-lockup" href="index.html">OLA HQ</a></body></html>';assert.equal(withHQReturn(html,'index.html','rev'),html);
+});
+
+test('world top bar orders HQ, world Home, and world identity; deep routes stay relative',()=>{
+ const rev='1234567890ab';
+ const chrome='<html><head></head><body><a class="skip" href="#main">Skip</a><header><nav><a href="#section">A section</a></nav></header></body></html>';
+ for(const [path,back,home,label] of [
+  ['la-ola-cinema-club/films/primate/index.html','../../../index.html','../../index.html','La Ola Cinema Club'],
+  ['wave-26-gifts.html','index.html','wave-26.html','WAVE26'],
+  ['our-polaroid-project/events/index.html','../../index.html','../index.html','Our Polaroid Wave'],
+  ['la-ola-de-amor/index.html','../index.html','index.html','La Ola de Amor'],
+  ['collectibles/index.html','../index.html','index.html','OLA Collectibles']]){
+  const out=withWorldTopBar(withHQReturn(chrome,path,rev),path);
+  const links=[...out.matchAll(/class="ola-world-top-(parent|home|brand)" href="([^"]+)"/g)].map(m=>m.slice(1));
+  assert.deepEqual(links,[['parent',back],['home',home],['brand',home]]);
+  assert.ok(out.includes('aria-label="'+label+' home"'));
+  assert.ok(out.indexOf('class="skip"')<out.indexOf('data-ola-world-top'));
+  assert.ok(out.includes('<header><nav><a href="#section">A section</a>'));
+  assert.equal(withWorldTopBar(out,path),out);
+ }
+ for(const path of ['index.html','studio/arcade/index.html','private-tools/index.html','la-ola-de-amor/scan/app/index.html','la-ola-cinema-club/screenings/index.html']){
+  const out=withHQReturn(chrome,path,rev);assert.equal(withWorldTopBar(out,path),out);
+ }
 });

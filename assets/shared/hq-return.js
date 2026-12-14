@@ -35,7 +35,11 @@
  function mount(doc,scriptURL,Observer=root.MutationObserver){
   mobileNavigation(doc,scriptURL);
   const scan=node=>{if(node.nodeType!==1&&node!==doc)return;if(node.tagName==='A')decorate(node,doc,scriptURL);for(const a of node.querySelectorAll('a[href]'))decorate(a,doc,scriptURL);};
-  scan(doc);const observer=Observer?new Observer(records=>{for(const r of records)for(const node of r.addedNodes)scan(node);}):null;
+  scan(doc);
+  if(doc.querySelector?.('[data-ola-world-top]'))for(const a of doc.querySelectorAll('header a[href]')){
+   try{if(!a.hasAttribute('download')&&!a.closest(EXCLUDED)&&homeURL(new URL(a.getAttribute('href'),doc.baseURI).href,scriptURL))a.setAttribute('data-ola-duplicate-top-return','');}catch{}
+  }
+  const observer=Observer?new Observer(records=>{for(const r of records)for(const node of r.addedNodes)scan(node);}):null;
   observer?.observe(doc.body,{childList:true,subtree:true});return {destroy(){observer?.disconnect();}};
  }
  const api=Object.freeze({MARK,DISPLAY_MARK,homeURL,eligible,decorate,mobileNavigation,mount});if(typeof module!=='undefined')module.exports=api;
