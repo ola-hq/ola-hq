@@ -2,6 +2,52 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const {createHash}=require('node:crypto');
+// Exact seven owner-requested visualizer-derived additions; all old118 recordings stay distinct.
+const originalAudio=new Map(Object.entries({
+  "welcome-to-la-ola-de-amor-original-c6c71710": {
+    "src": "assets/wave26/audio/laola-original-01-welcome-to-la-ola-de-amor-c6c71710e395.m4a",
+    "sha256": "c170c973b45a0c8cd01a82a0b15a0e4854d7c6ce14a6c98d0b8202181176b107",
+    "sourceSHA256": "c6c71710e395e956873808690262256aa920d13175a99ad68c5002982baf7bfc",
+    "position": 1
+  },
+  "come-as-you-are-original-6ee98912": {
+    "src": "assets/wave26/audio/laola-original-02-come-as-you-are-6ee98912d313.m4a",
+    "sha256": "83164b89dec233a97b1648892242e40daf619f3c1ee032f51bddc9d7e4320a52",
+    "sourceSHA256": "6ee98912d3132149fd238b2e99fa8f2ea1bea9297c20f1b2b598e094f9a77a2c",
+    "position": 2
+  },
+  "gates-open-original-6a49e692": {
+    "src": "assets/wave26/audio/laola-original-04-gates-open-6a49e6927cc1.m4a",
+    "sha256": "b39e20e63a67529430d4e832acbbf1b91ffeab7baac832ec4d28530f017c687b",
+    "sourceSHA256": "6a49e6927cc137a257b5141fa20c6a633602afa09b798f4e3a2325124681a70f",
+    "position": 4
+  },
+  "la-ola-original-24665eb7": {
+    "src": "assets/wave26/audio/laola-original-06-la-ola-24665eb7adeb.m4a",
+    "sha256": "b6194feb6da4e71eac72abb71a8729c8813cf38d729b5138507c5d624596dd12",
+    "sourceSHA256": "24665eb7adeb0d86a7b98309788c78ec827946ef47aa013fd1891555fa01f585",
+    "position": 6
+  },
+  "o-l-a-original-eb941cf3": {
+    "src": "assets/wave26/audio/laola-original-08-o-l-a-eb941cf3f5cf.m4a",
+    "sha256": "1014cf45750e0fc711bee9c23846763f31b40e551d7f6b977f5e2022850a2ad7",
+    "sourceSHA256": "eb941cf3f5cff07703ec876a40092bf21950eed7268bec05155ece20b7fb29b4",
+    "position": 8
+  },
+  "leavin-original-82e26c05": {
+    "src": "assets/wave26/audio/laola-original-10-leavin-82e26c05c1d2.m4a",
+    "sha256": "1b354702a75a8781ee56d99c6ea700eac40bc9fe4d56656f031c8b617259a78f",
+    "sourceSHA256": "82e26c05c1d2f2cf398ba672c59b5899a48438a91857c4a1b5f95c4746fe27fc",
+    "position": 10
+  },
+  "love-you-goodnight-original-f47b1a3a": {
+    "src": "assets/wave26/audio/laola-original-11-love-you-goodnight-f47b1a3a2a1f.m4a",
+    "sha256": "657ba7b6fcfe50b7abe16efbb0d8ad344b21bf49a4201e2a966c64a3b003bba1",
+    "sourceSHA256": "f47b1a3a2a1f11b48d6fb94a555346de382605e7d01b7f7895683fab7f6a9329",
+    "position": 11
+  }
+}));
 const root=path.resolve(__dirname,'..'),assets=path.join(root,'assets/wave26');
 const code=n=>fs.readFileSync(path.join(assets,n),'utf8').replace(/^import .*\n/gm,'').replace(/export /g,'');
 function harness(){
@@ -14,14 +60,14 @@ function harness(){
  return{s,audio,catalog,ready,created:()=>created,handlers};
 }
 test('Every supplied recording has a unique real media file',()=>{
- const {catalog,s}=harness();assert.equal(catalog.tracks.length,118);assert.equal(new Set(catalog.tracks.map(t=>t.id)).size,118);assert.equal(new Set(catalog.tracks.map(t=>t.src)).size,118);
- for(const t of catalog.tracks){assert(t.duration>0);assert(t.src.startsWith('assets/wave26/audio/'));const p=path.join(root,t.src),data=fs.readFileSync(p);assert(data.length>100000);assert(data.length<32*1024*1024);assert(data.subarray(0,3).toString()==='ID3'||(data[0]===255&&(data[1]&224)===224));}
+ const {catalog,s}=harness();assert.equal(catalog.tracks.length,125);assert.equal(new Set(catalog.tracks.map(t=>t.id)).size,125);assert.equal(new Set(catalog.tracks.map(t=>t.src)).size,125);assert.equal(catalog.tracks.filter(t=>!originalAudio.has(t.id)).length,118);
+ for(const t of catalog.tracks){assert(t.duration>0);assert(t.src.startsWith('assets/wave26/audio/'));const p=path.join(root,t.src),data=fs.readFileSync(p);assert(data.length>100000);assert(data.length<32*1024*1024);const original=originalAudio.get(t.id);if(original){assert.equal(t.src,original.src);assert.equal(t.sourceSHA256,original.sourceSHA256);assert.equal(t.sourceFormat,'Visualizer-derived WAV');assert.equal(t.trackNumber,original.position);assert.equal(createHash('sha256').update(data).digest('hex'),original.sha256);assert.equal(data.subarray(4,8).toString(),'ftyp');assert(data.includes(Buffer.from('moov'))&&data.includes(Buffer.from('mdat')));}else assert(data.subarray(0,3).toString()==='ID3'||(data[0]===255&&(data[1]&224)===224));}
  s.dispose();
 });
 test('Albums retain complete track order and only real recording associations',()=>{
- const {catalog,s}=harness();assert.deepEqual(Array.from(catalog.albums.slice(0,4),a=>a.tracks.length),[6,8,12,6]);let ready=0;
+ const {catalog,s}=harness();assert.deepEqual(Array.from(catalog.albums.slice(0,4),a=>a.tracks.length),[13,8,12,6]);let ready=0;
  for(const a of catalog.albums.slice(0,4)){assert.equal(a.trackEntries.length,a.tracks.length);a.trackEntries.forEach((t,i)=>{assert.equal(t.title,a.tracks[i]);if(t.recordingId){ready++;assert(catalog.tracks.some(r=>r.id===t.recordingId))}})}
- assert.equal(ready,32);assert.equal(catalog.showAudio.filter(t=>t.recordingId).length,5);assert.equal(catalog.showAudio.find(t=>t.title==='Night Frequency').title,'Night Frequency');assert(catalog.tracks.filter(t=>t.variant).length>=5);s.dispose();
+ assert.equal(ready,39);assert.equal(catalog.showAudio.filter(t=>t.recordingId).length,5);assert.equal(catalog.showAudio.find(t=>t.title==='Night Frequency').title,'Night Frequency');assert(catalog.tracks.filter(t=>t.variant).length>=5);s.dispose();
 });
 test('To AI or Not is complete using existing official WAV masters',()=>{
  const {catalog,s}=harness(),album=catalog.albums.find(a=>a.id==='ai');
@@ -32,7 +78,7 @@ test('To AI or Not is complete using existing official WAV masters',()=>{
  s.dispose();
 });
 test('Title similarities never substitute a different song',()=>{
- const {catalog,s}=harness();const oui=catalog.albums.find(a=>a.id==='oui'),love=catalog.albums.find(a=>a.id==='laola');assert(!oui.tracks.includes('Same Bed, Different Country'));assert(oui.trackEntries.find(t=>t.title==='Same Babe, Different Country').recordingId);assert.equal(oui.tracks[3],'Ya Sé');assert.equal(oui.tracks[6],'No Subtitles');assert(!love.trackEntries.some(t=>t.title==='Welcome to La Ola de Amor'));s.dispose();
+ const {catalog,s}=harness();const oui=catalog.albums.find(a=>a.id==='oui'),love=catalog.albums.find(a=>a.id==='laola');assert(!oui.tracks.includes('Same Bed, Different Country'));assert(oui.trackEntries.find(t=>t.title==='Same Babe, Different Country').recordingId);assert.equal(oui.tracks[3],'Ya Sé');assert.equal(oui.tracks[6],'No Subtitles');assert.equal(love.trackEntries.find(t=>t.title==='Welcome to La Ola de Amor').recordingId,'welcome-to-la-ola-de-amor-original-c6c71710');for(const[id,binding]of originalAudio){const slot=love.trackEntries.find(t=>t.recordingId===id);assert(slot);assert.equal(slot.originalTrackNumber,binding.position);}s.dispose();
 });
 test('One quiet audio element serves every source selection',async()=>{
  const {s,audio,ready,created}=harness();assert(audio.paused);assert(!s.state().wantPlaying);
@@ -65,7 +111,7 @@ test('Public songbook and album entries all have playable recordings',()=>{
  const ready=new Set(catalog.tracks.flatMap(t=>[t.title,...(t.aliases||[])].map(normalize)));
  assert(catalog.songbook.every(title=>ready.has(normalize(title))));
  assert(catalog.albums.every(a=>a.trackEntries.every(t=>catalog.tracks.some(r=>r.id===t.recordingId))));
- assert.deepEqual(Array.from(catalog.albums.find(a=>a.id==='laola').trackEntries,t=>t.originalTrackNumber),[3,5,7,9,12,13]);
+ assert.deepEqual(Array.from(catalog.albums.find(a=>a.id==='laola').trackEntries,t=>t.originalTrackNumber),[1,2,3,4,5,6,7,8,9,10,11,12,13]);
  assert.equal(catalog.rawVersions.length,0);s.dispose();
 });
 test('Latest additions contain fourteen distinct published Suno sources',()=>{
@@ -100,9 +146,9 @@ test('Every album has distinct approved artwork, preserving La Ola artwork and t
 });
 
 
-test('Every recording has optimized song images while album artwork and version IDs remain separate',()=>{
+test('Existing optimized song images remain distinct; seven visualizer additions use the sourced album fallback',()=>{
  const {catalog,s}=harness(),art=new Set(),thumbs=new Set();
- for(const t of catalog.tracks){if(t.title==='Obviously, I Do'){assert.equal(t.songArt,t.cover);}else{assert(t.songArt?.startsWith('assets/wave26/song-art/'));assert.notEqual(t.songArt,t.cover);}assert(t.songThumbnail?.startsWith('assets/wave26/song-art/'));art.add(t.songArt);thumbs.add(t.songThumbnail);
+ for(const t of catalog.tracks){if(originalAudio.has(t.id)){assert.equal(t.cover,'assets/worlds/la-ola-track-01.png');assert.equal(t.songArt,undefined);assert.equal(t.songThumbnail,undefined);const fallback=fs.readFileSync(path.join(root,t.cover));assert.equal(fallback.subarray(1,4).toString(),'PNG');continue;}if(t.title==='Obviously, I Do'){assert.equal(t.songArt,t.cover);}else{assert(t.songArt?.startsWith('assets/wave26/song-art/'));assert.notEqual(t.songArt,t.cover);}assert(t.songThumbnail?.startsWith('assets/wave26/song-art/'));art.add(t.songArt);thumbs.add(t.songThumbnail);
   for(const [file,max] of [[t.songArt,t.title==='Obviously, I Do'?1000000:400000],[t.songThumbnail,65000]]){const bytes=fs.readFileSync(path.join(root,file));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<max,file);}
  }
  assert.equal(art.size,109);assert.equal(thumbs.size,109);
