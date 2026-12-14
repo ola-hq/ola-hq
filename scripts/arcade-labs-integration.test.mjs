@@ -4,29 +4,101 @@ import vm from 'node:vm';
 import {readFileSync,writeFileSync,mkdirSync,rmSync,readdirSync,existsSync,mkdtempSync} from 'node:fs';
 import {join,dirname,relative} from 'node:path';
 import {tmpdir} from 'node:os';
-import {createHash} from 'node:crypto';
+import {createHash,webcrypto} from 'node:crypto';
 import {withWorldCursor,withHQReturn} from './shared-world-style.mjs';
 import {finishFrontendTarget} from './frontend-domain-projection.mjs';
 const source=readFileSync(new URL('./build-public-site.mjs',import.meta.url),'utf8');
 const root=new URL('../',import.meta.url);
 const entry='studio/arcade/index.html';
 const frozen=[
- ['arcade-core.e6b254a63eaf.mjs','e6b254a63eaf125bcb159e64c4beda7a241813b39443779e8c57c200038c1e39'],
- ['arcade-core.mjs','e6b254a63eaf125bcb159e64c4beda7a241813b39443779e8c57c200038c1e39'],
- ['arcade.01838a7e1968.mjs','01838a7e19681a6e443042390bcce592a0152bf576a48289187ca33f7041c0a6'],
- ['arcade.c04f33c6c83a.css','c04f33c6c83a1e8e8c4987e581f73168c87743a70b057a5ce4cc67b11a7fbec9'],
- ['arcade.css','c04f33c6c83a1e8e8c4987e581f73168c87743a70b057a5ce4cc67b11a7fbec9'],
- ['arcade.mjs','01838a7e19681a6e443042390bcce592a0152bf576a48289187ca33f7041c0a6'],
- ['assets/ola-favicon.png','1f9757f4f69c1763b742468528bd648a1ea93a52bd6810ee642f25f993ef630e'],
- ['assets/ola-globe.webp','110b14d7a2f8dfaf16e7fd64028bbf03494a3e2a9b7e303bce45ac43c2d91f7f'],
- ['assets/ola-hq-lockup.png','3236ba05c413261c2e8701870bdbf8cb8a956ee9c3e96880debca5373891e6af'],
- ['assets/ola-touch-icon.png','d17ac96451ddc2a1a35ef31d5d5d6e94075cd80688f1cd0326df3cc6a9cc7fcc'],
- ['icon-192.png','9a03376c553ac3dfa119f676d00a88e6ecdf4ede7c173d502788d40e4331f144'],
- ['icon-512.png','72ab6b30e61d47301e22dacc3a3574266b4140438c6321dbaeca19092a8cd402'],
- ['icon.svg','826d325c9314129f87fa8d20fa9fa31e10d9a606e62d9e4e7489fb64c654e4dd'],
- ['index.html','4cd538325cb2bd0404a860e225cad9ec290bbc9546f83b24c599771f3926e232'],
- ['manifest.webmanifest','dbce79b0f6555688dd93377effcf3e66a8c3e2d422b89390fd8ab4e2f024fffa'],
- ['sw.js','5fbda85859da8e77438ddbbbc8c6a7f32977eff297a8d1377c9b1eaf4d94c9cf']
+ [
+  "arcade-core.97579da5062b.mjs",
+  "97579da5062b4917eefa2079f36022a741c48ff95a1f439e9848adf457141738"
+ ],
+ [
+  "arcade-core.e6b254a63eaf.mjs",
+  "e6b254a63eaf125bcb159e64c4beda7a241813b39443779e8c57c200038c1e39"
+ ],
+ [
+  "arcade-core.mjs",
+  "97579da5062b4917eefa2079f36022a741c48ff95a1f439e9848adf457141738"
+ ],
+ [
+  "arcade-views.d8bb8b6e4e9c.mjs",
+  "d8bb8b6e4e9c33203c520c0f0ad8fa2e2c1de523f827be325b9f6182e4627d11"
+ ],
+ [
+  "arcade-views.mjs",
+  "d8bb8b6e4e9c33203c520c0f0ad8fa2e2c1de523f827be325b9f6182e4627d11"
+ ],
+ [
+  "arcade.01838a7e1968.mjs",
+  "01838a7e19681a6e443042390bcce592a0152bf576a48289187ca33f7041c0a6"
+ ],
+ [
+  "arcade.c04f33c6c83a.css",
+  "c04f33c6c83a1e8e8c4987e581f73168c87743a70b057a5ce4cc67b11a7fbec9"
+ ],
+ [
+  "arcade.css",
+  "d1cf4335f7cd1613616c33e020591025c00d8778bc76c2e22c5226b7679bccbd"
+ ],
+ [
+  "arcade.d1cf4335f7cd.css",
+  "d1cf4335f7cd1613616c33e020591025c00d8778bc76c2e22c5226b7679bccbd"
+ ],
+ [
+  "arcade.d3d90300dbf5.mjs",
+  "d3d90300dbf52d9be6fcbc07c5007f3a549d95cd85788ef31e44eed15b1d745b"
+ ],
+ [
+  "arcade.mjs",
+  "d3d90300dbf52d9be6fcbc07c5007f3a549d95cd85788ef31e44eed15b1d745b"
+ ],
+ [
+  "assets/hq-horizontal.9e9211ae87e4.webp",
+  "9e9211ae87e401588e2afdccecb2a5ea817d268efef70a1efe7887bc768128eb"
+ ],
+ [
+  "assets/ola-favicon.png",
+  "1f9757f4f69c1763b742468528bd648a1ea93a52bd6810ee642f25f993ef630e"
+ ],
+ [
+  "assets/ola-globe.webp",
+  "110b14d7a2f8dfaf16e7fd64028bbf03494a3e2a9b7e303bce45ac43c2d91f7f"
+ ],
+ [
+  "assets/ola-hq-lockup.png",
+  "3236ba05c413261c2e8701870bdbf8cb8a956ee9c3e96880debca5373891e6af"
+ ],
+ [
+  "assets/ola-touch-icon.png",
+  "d17ac96451ddc2a1a35ef31d5d5d6e94075cd80688f1cd0326df3cc6a9cc7fcc"
+ ],
+ [
+  "icon-192.png",
+  "9a03376c553ac3dfa119f676d00a88e6ecdf4ede7c173d502788d40e4331f144"
+ ],
+ [
+  "icon-512.png",
+  "72ab6b30e61d47301e22dacc3a3574266b4140438c6321dbaeca19092a8cd402"
+ ],
+ [
+  "icon.svg",
+  "826d325c9314129f87fa8d20fa9fa31e10d9a606e62d9e4e7489fb64c654e4dd"
+ ],
+ [
+  "index.html",
+  "5dd04f4eaa0eac6692635b0c6e46d924666a58d5edec0b27254a2a40516e41dc"
+ ],
+ [
+  "manifest.webmanifest",
+  "dbce79b0f6555688dd93377effcf3e66a8c3e2d422b89390fd8ab4e2f024fffa"
+ ],
+ [
+  "sw.js",
+  "cc79d7de462518a8efffbf9ba24bda53d09978c06d3cf73e6d52f58dad5f204c"
+ ]
 ];
 const bytes=name=>readFileSync(new URL('studio/arcade/'+name,root));
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -49,11 +121,11 @@ for(const target of ['custom-root','github-project'])test(`actual compiler excep
  }finally{f.close();}
 });
 test('absent exact entry does not create one or exempt a lookalike',()=>{const f=fixture(),ctx=compilerFunctions();try{f.put('studio/arcade-extra/index.html','<html><head></head><body>Neighbor</body></html>');ctx.output=f.dir;ctx.addAnalytics(f.dir);assert.equal(existsSync(join(f.dir,entry)),false);assert.match(readFileSync(join(f.dir,'studio/arcade-extra/index.html'),'utf8'),/analytics\.js/);}finally{f.close();}});
-test('sixteen frozen upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
+test('twenty-two reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
  const list=(url,prefix='')=>readdirSync(url,{withFileTypes:true}).flatMap(e=>e.isDirectory()?list(new URL(e.name+'/',url),prefix+e.name+'/'):[prefix+e.name]);const names=list(new URL('studio/arcade/',root)).sort();assert.deepEqual(names,frozen.map(x=>x[0]).sort());
  for(const [name,hash]of frozen)assert.equal(digest(bytes(name)),hash,name);
  const html=bytes('index.html').toString();for(const [,url]of html.matchAll(/(?:href|src)="([^"]+)"/g)){if(url.startsWith('#')||url==='./'||url==='../'||url==='https://ola-hq.com/')continue;assert.ok(names.includes(url),url);}
- const code=bytes('arcade.mjs').toString();assert.match(code,/indexedDB\.open\('ola-arcade', 1\)/);assert.doesNotMatch(code,/\bfetch\s*\(|https?:\/\/|sendBeacon|XMLHttpRequest|analytics/i);
+ const code=bytes('arcade.mjs').toString();assert.match(code,/indexedDB\.open\('ola-arcade',\s*1\)/);assert.doesNotMatch(code,/\bfetch\s*\(|https?:\/\/|sendBeacon|XMLHttpRequest|analytics/i);
  assert.doesNotMatch(html,/analytics|assets\/shared|<(?:script|iframe)[^>]+https?:/i);
  const external=[...html.matchAll(/(?:href|src)="(https?:[^"]+)"/g)].map(x=>x[1]);assert.deepEqual(external,['https://ola-hq.com/']);
  for(const name of frozen.map(x=>x[0]))assert.ok(source.includes("'"+name+"'"));assert.match(source,/protectedPaths\.push\(\.\.\.\[.*\.map\(path=>'studio\/arcade\/'\+path\)\)/);
@@ -61,15 +133,25 @@ test('sixteen frozen upgrade-safe runtime files and native relative closure cont
 test('manifest paths resolve under canonical and project subpaths without claiming project-host offline support',()=>{
  const manifest=JSON.parse(bytes('manifest.webmanifest'));assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');
  for(const base of ['https://ola-hq.com/studio/arcade/','https://ola-hq.github.io/ola-hq/studio/arcade/']){assert.equal(new URL(manifest.scope,base).href,base);for(const icon of manifest.icons){assert.ok(frozen.some(x=>x[0]===icon.src));assert.ok(new URL(icon.src,base).href.startsWith(base));}}
- const controller=bytes('arcade.mjs').toString();assert.match(controller,/pathname === '\/studio\/arcade\/'/);assert.match(controller,/register\('\.\/sw\.js', \{ scope: '\.\/'/);
+ const controller=bytes('arcade.mjs').toString();assert.match(controller,/pathname\s*===\s*'\/studio\/arcade\/'/);assert.match(controller,/register\('\.\/sw\.js',\s*\{\s*scope:\s*'\.\/'/);
 });
-test('actual worker serves only enumerated own GET requests; refuses APIs, query URLs, photos, parent paths and wrong production scope',async()=>{
- const worker=bytes('sw.js').toString();
- for(const scope of ['https://ola-hq.com/studio/arcade/','https://ola-hq.com/studio/other/','https://ola-hq.github.io/ola-hq/studio/arcade/']){
-  const listeners={},network=[],puts=[];let unregistered=false;const cache={addAll:async x=>puts.push(...x),put:async()=>{},match:async()=>undefined};
-  const ctx={URL,Set,Promise,Request,self:{registration:{scope,unregister:async()=>{unregistered=true;}},addEventListener:(n,fn)=>listeners[n]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}},caches:{open:async()=>cache,keys:async()=>[],match:async()=>undefined,delete:async()=>true},fetch:async (req,options)=>{assert.equal(options.cache,'reload');network.push(req.url);return {ok:true,clone(){return this;}}}};
-  vm.createContext(ctx);vm.runInContext(worker,ctx);let waits=[];listeners.install({waitUntil:x=>waits.push(x)});await Promise.all(waits);
-  const allowed=scope==='https://ola-hq.com/studio/arcade/';assert.equal(unregistered,!allowed);assert.equal(puts.length,allowed?16:0);if(allowed)assert.ok(puts.every(x=>x instanceof Request&&x.url.startsWith(scope)&&x.cache==='reload'));
-  for(const [method,url,should]of [['GET',scope+'arcade.css',allowed],['GET',scope+'index.html',allowed],['GET',scope+'index.html#main',allowed],['GET',scope+'assets/ola-globe.webp',allowed],['GET',scope+'assets/ola-touch-icon.png',allowed],['GET',scope+'assets/ola-favicon.png',allowed],['GET',scope+'assets/ola-hq-lockup.png',allowed],['GET',scope+'arcade.c04f33c6c83a.css',allowed],['GET',scope+'arcade.01838a7e1968.mjs',allowed],['GET',scope+'arcade-core.e6b254a63eaf.mjs',allowed],['GET',scope+'arcade.css?private=x',false],['POST',scope+'index.html',false],['GET',new URL('../../analytics/',scope).href,false],['GET',scope+'photos/user.png',false],['GET','https://api.example.test/records',false]]){let handled=false;const pending=[];listeners.fetch({request:{method,url},respondWith:p=>{handled=true;pending.push(p);},waitUntil:p=>pending.push(p)});await Promise.all(pending);assert.equal(handled,should,method+' '+url);}
+test('actual reviewed worker verifies immutable bytes and preserves exact scope, private-request and fresh-entry guards',async()=>{
+ const source=bytes('sw.js').toString(),scope='https://ola-hq.com/studio/arcade/';
+ const bodies=new Map(frozen.map(([p])=>[new URL(p,scope).href,bytes(p)]));bodies.set(scope,bytes('index.html'));
+ function environment(registrationScope=scope){
+  const handlers={},buckets=new Map(),calls=[];let offline=false,bad=false,unregistered=false;
+  const caches={open:async key=>{if(!buckets.has(key))buckets.set(key,new Map());const b=buckets.get(key);return{match:async url=>b.get(url)?.clone(),put:async(url,response)=>b.set(url,response.clone())};},keys:async()=>[...buckets.keys()],delete:async key=>buckets.delete(key)};
+  const ctx={URL,Request,Response,crypto:webcrypto,caches,self:{registration:{scope:registrationScope,unregister:async()=>{unregistered=true;}},skipWaiting:async()=>{},clients:{claim:async()=>{}},addEventListener:(n,f)=>handlers[n]=f},fetch:async(req,opts)=>{const url=typeof req==='string'?req:req.url;calls.push({url,cache:opts?.cache??req.cache});if(offline)throw Error('Offline fixture');return new Response(bad?'WRONG':bodies.get(url),{status:bodies.has(url)?200:404});}};
+  vm.runInNewContext(source,ctx);
+  const lifecycle=async name=>{const work=[];handlers[name]({waitUntil:p=>work.push(p)});await Promise.all(work);};
+  const request=async(url,method='GET')=>{const work=[];let handled=false,response;handlers.fetch({request:new Request(url,{method}),respondWith:p=>{handled=true;response=p;},waitUntil:p=>work.push(p)});const r=handled?await response:undefined;await Promise.all(work);return{handled,response:r};};
+  return{buckets,calls,lifecycle,request,setOffline:v=>offline=v,setBad:v=>bad=v,get unregistered(){return unregistered;}};
  }
+ const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,22);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
+ const pinned=scope+'arcade-core.97579da5062b.mjs',before=e.calls.length;assert.equal((await e.request(pinned)).response.status,200);assert.equal(e.calls.length,before,'immutable reads use current verified cache');await e.request(scope+'index.html');assert.equal(e.calls.length,before+1,'mutable entry still checks the network');
+ e.setOffline(true);const result=await e.request(scope+'index.html#main');assert.deepEqual(Buffer.from(await result.response.arrayBuffer()),bytes('index.html'));e.setOffline(false);
+ for(const url of [scope+'?x=1',scope+'index.html?x=1',scope+'photos/user.png',scope+'backup.json',scope+'api/',new URL('../',scope).href,'https://foreign.invalid/studio/arcade/'])assert.equal((await e.request(url)).handled,false,url);
+ assert.equal((await e.request(scope+'index.html','POST')).handled,false);
+ for(const wrongScope of ['https://ola-hq.com/studio/other/','https://ola-hq.github.io/ola-hq/studio/arcade/']){const wrong=environment(wrongScope);await wrong.lifecycle('install');assert(wrong.unregistered);assert.equal((await wrong.request(scope)).handled,false);}
+ const broken=environment();broken.setBad(true);await assert.rejects(broken.lifecycle('install'),/hash mismatch/);
 });
