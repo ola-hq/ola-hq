@@ -1,0 +1,22 @@
+/* Exact owner-selected Wave02 display face; body copy and complete logos remain separate. */
+@font-face{font-family:"Wave26 Tide Display02";src:url('../brand/type-approved-20261213/Wave26TideDisplay02-BlackItalic-9cbae9023d52.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
+body[data-ola-mobile-world="wave26"] .page-head h1,body[data-ola-mobile-world="wave26"] .section-head h2,body[data-ola-mobile-world="wave26"] .library-door-copy strong,body[data-ola-mobile-world="wave26"] .vault-entrance strong,body[data-ola-mobile-world="wave26"] .album-copy h2,body[data-ola-mobile-world="wave26"] .album-detail h2,body[data-ola-mobile-world="wave26"] .project h3,body[data-ola-mobile-world="wave26"] .story-dialog h2,body[data-ola-mobile-world="wave26"] .wave26-gift-entry strong{font-family:"Wave26 Tide Display02","Bodoni Moda",Georgia,serif;font-weight:400;font-style:italic;font-synthesis:none;letter-spacing:normal;line-height:1.05}
+
+/* Exact requested-correction HQ08; title/display only, never a reconstructed logo. */
+@font-face{font-family:"OLA HQ Tide Display08";src:url("../brand/type-approved-20261213/OLAHQTideDisplay08-Bold-3b6ab54be05a.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+body.entrance-page #hq-intro-title,body.entrance-page #hq-intro-title em,body.entrance-page .world-intro h1,body.entrance-page #worlds-title,.app .world-intro h1,.app #worlds-title,body.entrance-page .world-intro h1 em,.app .world-intro h1 em{font-family:"OLA HQ Tide Display08",Georgia,serif;font-weight:700;font-style:normal}
+
+/* Complete Wave assets use their own proportions; gift entry remains ordinary navigation. */
+body :is(.room-copy,.world-card-copy)>.launcher-brand-title>img.launcher-brand-mark--wave26{max-width:100%}
+body #world-label.has-world-brand>img.active-world-brand-mark--wave26{max-width:100%}
+body[data-ola-mobile-world="wave26"] .wave26-gift-entry{display:grid;gap:8px;margin:24px 0 12px;padding:24px;border:1px solid var(--navy);background:var(--white);color:var(--navy);text-decoration:none;min-height:44px}
+body[data-ola-mobile-world="wave26"] .wave26-gift-entry strong{font-size:clamp(32px,4vw,52px)}
+body[data-ola-mobile-world="wave26"] .wave26-gift-entry>span{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.06em}
+body[data-ola-mobile-world="wave26"] .wave26-gift-entry:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+
+/* Keep all three header destinations usable when the complete HQ logo shares a narrow screen. */
+@media(max-width:620px){body[data-ola-mobile-world="wave26"]>header{height:auto;min-height:62px;flex-wrap:wrap;gap:8px 14px;padding-top:8px;padding-bottom:8px}body[data-ola-mobile-world="wave26"]>header>.topnav{flex:1 1 220px;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px}body[data-ola-mobile-world="wave26"]>header>.topnav a,body[data-ola-mobile-world="wave26"]>header>.wordmark{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}}
+
+body[data-ola-mobile-world="wave26"] .hero-image>img.wave26-approved-hero{aspect-ratio:1500/420;max-width:1100px;height:auto;object-fit:contain}
+
+body[data-ola-mobile-world="wave26"]>header>.topnav a,body[data-ola-mobile-world="wave26"]>header>.wordmark{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}

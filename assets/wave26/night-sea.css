@@ -46,3 +46,13 @@ body.wave26-sea-page{--paper:#f7edda;--white:#fff9eb;--ink:#13395c;--navy:#0b365
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.wave26-night-sea::before{transform:none;will-change:auto}.wave26-sea-page .door{transition:none;transform:none!important}}
 @media(prefers-contrast:more){.wave26-night-sea::before{opacity:.3}.wave26-sea-page .page-head,.wave26-sea-page .great-wave-banner .library-brand-copy{background:#fff8e8}.wave26-sea-page .album-detail-grid>div,.wave26-sea-page .library-intro,.wave26-sea-page .lib-section{background:#fffaf0;border-color:#13395c}}
 @media(forced-colors:active){.wave26-night-sea{display:none}.wave26-sea-page .page-head,.wave26-sea-page .page-head .back,.wave26-sea-page>footer{color:CanvasText;text-shadow:none}}
+
+/* Approved Wave26 artwork: a complete header and six existing album covers. */
+.wave26-sea-page .hero-image img{aspect-ratio:3/1;height:auto;max-height:none;object-fit:contain}
+.wave26-sea-page .hero-image::after{position:static;display:block;width:fit-content;margin:10px auto;transform:none;letter-spacing:.04em}
+.wave26-sea-page .hero-caption{align-items:center}
+.wave26-artist-badge{display:inline-flex;align-items:center;gap:10px;min-width:0;min-height:48px;color:inherit;text-decoration:none}
+.wave26-artist-badge img{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid #13395c}
+.wave26-sea-page .album-collage{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wave26-sea-page .album-collage img{height:auto;aspect-ratio:1;object-fit:contain}
+@media(max-width:620px){.wave26-sea-page .hero-caption{flex-wrap:wrap}.wave26-sea-page .album-collage{gap:8px}.wave26-artist-badge{font-size:10px;gap:8px}}

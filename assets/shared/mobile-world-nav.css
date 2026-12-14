@@ -1,0 +1,18 @@
+/* Mobile world actions borrow the existing Cinema dock hierarchy. */
+.ola-world-mobile-nav{display:none}
+@media(max-width:760px){
+ body[data-ola-mobile-world]{--ola-world-dock-space:calc(80px + env(safe-area-inset-bottom,0px));padding-bottom:var(--ola-world-dock-space)}
+ html:has(body[data-ola-mobile-world]){scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ body[data-ola-mobile-world] .ola-world-mobile-nav,body[data-ola-mobile-world] .collectibles-mobile-nav{position:fixed;z-index:70;inset:auto 0 0;display:grid;grid-template-columns:repeat(var(--ola-world-nav-count,4),minmax(0,1fr));gap:3px;box-sizing:border-box;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:#102237f5;border-top:1px solid #d3ad6180;color:#f4eddb;backdrop-filter:blur(16px)}
+ body[data-ola-mobile-world] .ola-world-mobile-nav a,body[data-ola-mobile-world] .ola-world-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:48px;box-sizing:border-box;padding:4px 2px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:center;text-decoration:none;font:600 11px/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+ .ola-world-mobile-nav [aria-hidden=true]{font-size:18px;line-height:20px}
+ .ola-world-mobile-nav [aria-current=page]{background:#d3ad6126;color:#fff6df}
+ .ola-world-mobile-nav :is(a,button):focus-visible{outline:2px solid #d3ad61;outline-offset:-2px}
+ body[data-ola-mobile-world] .ola-world-mobile-nav[hidden],body[data-ola-world-dialog-open] .ola-world-mobile-nav,body[data-ola-world-editing] .ola-world-mobile-nav,body[data-ola-world-dialog-open] .collectibles-mobile-nav,body[data-ola-world-editing] .collectibles-mobile-nav{display:none}
+ body[data-ola-mobile-world=wave26] .wave26-dock{bottom:calc(var(--ola-world-dock-space) + 12px)}
+ body[data-ola-mobile-world=wave26]:has(.wave26-dock:not([hidden])) main{padding-bottom:calc(var(--ola-world-dock-space) + 100px)}
+ body[data-ola-world-editing] .wave26-dock,body[data-ola-world-dialog-open] .wave26-dock{display:none}
+}
+body[data-ola-mobile-world=wave26] header>.wordmark{display:inline-flex;align-items:center;min-height:44px}
+body[data-ola-mobile-world=wave26] header>.wordmark>img{display:block;width:142px;height:auto;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.ola-world-mobile-nav{scroll-behavior:auto}}
