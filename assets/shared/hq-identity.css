@@ -1,0 +1,22 @@
+/* Approved OLA HQ flat identity; no world or body typography is changed. */
+@font-face{font-family:"OLA HQ Tide Display05";src:url('../brand/hq-approved-20261213/tide-display05-908a9f4f5377.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+.hq-brand-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+/* Complete approved horizontal assets; no reconstructed visible brand lettering. */
+.entrance-page .home-topbar .globe-lockup{gap:0;min-height:44px;padding:2px}
+.entrance-page .home-topbar .hq-header-mark{display:block;width:190px;height:auto;flex:0 0 auto;padding:0;border:0;background:transparent}
+.entrance-page .home-topbar .hq-header-mark>img{display:block;width:100%;height:auto;object-fit:contain}
+.entrance-page .home-topbar a{min-width:44px;min-height:44px;justify-content:center}
+.appbar .brand-globe .hq-approved-app-lockup{display:block;width:142px;height:auto;max-height:44px;object-fit:contain;border-radius:0}
+.appbar .appbar-action{min-width:44px;min-height:44px}
+a.hq-approved-authored-header,a.hq-approved-authored-return{display:inline-flex;align-items:center;gap:0;min-width:44px;min-height:44px;text-decoration:none}
+a.globe-lockup.hq-approved-authored-header>img.hq-approved-complete-horizontal{display:block;width:170px;max-width:100%;height:auto;flex:none;object-fit:contain}
+a.hq-approved-authored-return>img.hq-approved-complete-horizontal{display:block;width:120px;max-width:100%;height:auto;flex:none;object-fit:contain}
+header:has(>a.hq-approved-authored-header) nav a,.hq-return:has(>a.hq-approved-authored-return)>a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+@media(max-width:760px){
+ .entrance-page .home-topbar .hq-header-mark{width:44px;height:44px;flex-basis:44px;padding:0;border:0;background:transparent}
+ .entrance-page .home-topbar .hq-header-mark>img{width:100%;height:100%;object-fit:contain}
+ .home-topbar:has(>a.hq-approved-authored-header){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;height:auto}
+ .home-topbar>a.hq-approved-authored-header{grid-column:1/-1;grid-row:1;justify-self:center}
+ .home-topbar:has(>a.hq-approved-authored-header)>.topbar-left{grid-column:1;grid-row:2}
+ .home-topbar:has(>a.hq-approved-authored-header)>.topbar-right{grid-column:2;grid-row:2;justify-content:flex-end}
+}

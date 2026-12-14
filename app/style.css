@@ -315,3 +315,9 @@ body.cinema-card-stage #world-frame{height:100%;min-height:0}
 #world-label.has-world-brand>img.active-world-emblem[hidden]{display:none}
 #world-label.has-world-brand>img.active-world-brand-mark{min-width:0;max-width:calc(100% - 32px);height:auto;max-height:30px;flex:0 1 auto;margin:0;padding:0;border:0;border-radius:0;background:none}
 #world-label.has-world-brand>span{font-size:12px;line-height:1.2;letter-spacing:0;white-space:normal}
+
+/* Active worlds use the toolbar Up action; avoid stacking the launcher header above it. */
+body.world-experience-active .appbar{display:none}
+body.world-experience-active #experience{height:100dvh;min-height:0}
+body.world-experience-active .world-toolbar{padding-top:calc(7px + env(safe-area-inset-top,0px));box-sizing:border-box}
+.world-toolbar .up-button,#open-alone{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
