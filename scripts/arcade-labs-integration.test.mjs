@@ -16,12 +16,20 @@ const frozen=[
   "97579da5062b4917eefa2079f36022a741c48ff95a1f439e9848adf457141738"
  ],
  [
+  "arcade-core.e29c7f3a15a2.mjs",
+  "e29c7f3a15a27ec61142f290a22a3e854b9bc3d6bf6d1021ba23e1e6afc4de4e"
+ ],
+ [
   "arcade-core.e6b254a63eaf.mjs",
   "e6b254a63eaf125bcb159e64c4beda7a241813b39443779e8c57c200038c1e39"
  ],
  [
   "arcade-core.mjs",
-  "97579da5062b4917eefa2079f36022a741c48ff95a1f439e9848adf457141738"
+  "e29c7f3a15a27ec61142f290a22a3e854b9bc3d6bf6d1021ba23e1e6afc4de4e"
+ ],
+ [
+  "arcade-views.8aacb7a265b4.mjs",
+  "8aacb7a265b419f9e762ca9f922665b0e47cf5634d08bf9082960e9ac8dc6d5d"
  ],
  [
   "arcade-views.d8bb8b6e4e9c.mjs",
@@ -29,11 +37,19 @@ const frozen=[
  ],
  [
   "arcade-views.mjs",
-  "d8bb8b6e4e9c33203c520c0f0ad8fa2e2c1de523f827be325b9f6182e4627d11"
+  "8aacb7a265b419f9e762ca9f922665b0e47cf5634d08bf9082960e9ac8dc6d5d"
  ],
  [
   "arcade.01838a7e1968.mjs",
   "01838a7e19681a6e443042390bcce592a0152bf576a48289187ca33f7041c0a6"
+ ],
+ [
+  "arcade.3027f9ac1f07.mjs",
+  "3027f9ac1f072d60b0031be5875d867c071ac8353a7120f9218c485600b1fadf"
+ ],
+ [
+  "arcade.6b43c4daa176.css",
+  "6b43c4daa176801571998700d933c44bf674a4ce6308eaf2364697e88a82c46f"
  ],
  [
   "arcade.c04f33c6c83a.css",
@@ -41,7 +57,7 @@ const frozen=[
  ],
  [
   "arcade.css",
-  "d1cf4335f7cd1613616c33e020591025c00d8778bc76c2e22c5226b7679bccbd"
+  "6b43c4daa176801571998700d933c44bf674a4ce6308eaf2364697e88a82c46f"
  ],
  [
   "arcade.d1cf4335f7cd.css",
@@ -53,7 +69,11 @@ const frozen=[
  ],
  [
   "arcade.mjs",
-  "d3d90300dbf52d9be6fcbc07c5007f3a549d95cd85788ef31e44eed15b1d745b"
+  "3027f9ac1f072d60b0031be5875d867c071ac8353a7120f9218c485600b1fadf"
+ ],
+ [
+  "assets/arcade-night.e21282f2fa24.jpg",
+  "e21282f2fa2484ba5999c0fdcaa2309c1fa2311fef43a864bb59e5cde0b64fff"
  ],
  [
   "assets/hq-horizontal.9e9211ae87e4.webp",
@@ -89,15 +109,15 @@ const frozen=[
  ],
  [
   "index.html",
-  "5dd04f4eaa0eac6692635b0c6e46d924666a58d5edec0b27254a2a40516e41dc"
+  "7b0bf8aedd1a0aaa83089e0251f2d900c4fed516d41b11f3e00afee88c4b12ce"
  ],
  [
   "manifest.webmanifest",
-  "dbce79b0f6555688dd93377effcf3e66a8c3e2d422b89390fd8ab4e2f024fffa"
+  "d492ff35a4192054cf9268bbf5eba80594d7dc3c91279ca118204a9207ea592b"
  ],
  [
   "sw.js",
-  "cc79d7de462518a8efffbf9ba24bda53d09978c06d3cf73e6d52f58dad5f204c"
+  "0b7a0260cccbc113f8b0a1c5f85a3df968f0346646e49608e92bb0a07c5da7b9"
  ]
 ];
 const bytes=name=>readFileSync(new URL('studio/arcade/'+name,root));
@@ -121,7 +141,7 @@ for(const target of ['custom-root','github-project'])test(`actual compiler excep
  }finally{f.close();}
 });
 test('absent exact entry does not create one or exempt a lookalike',()=>{const f=fixture(),ctx=compilerFunctions();try{f.put('studio/arcade-extra/index.html','<html><head></head><body>Neighbor</body></html>');ctx.output=f.dir;ctx.addAnalytics(f.dir);assert.equal(existsSync(join(f.dir,entry)),false);assert.match(readFileSync(join(f.dir,'studio/arcade-extra/index.html'),'utf8'),/analytics\.js/);}finally{f.close();}});
-test('twenty-two reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
+test('twenty-seven reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
  const list=(url,prefix='')=>readdirSync(url,{withFileTypes:true}).flatMap(e=>e.isDirectory()?list(new URL(e.name+'/',url),prefix+e.name+'/'):[prefix+e.name]);const names=list(new URL('studio/arcade/',root)).sort();assert.deepEqual(names,frozen.map(x=>x[0]).sort());
  for(const [name,hash]of frozen)assert.equal(digest(bytes(name)),hash,name);
  const html=bytes('index.html').toString();for(const [,url]of html.matchAll(/(?:href|src)="([^"]+)"/g)){if(url.startsWith('#')||url==='./'||url==='../'||url==='https://ola-hq.com/')continue;assert.ok(names.includes(url),url);}
@@ -147,7 +167,7 @@ test('actual reviewed worker verifies immutable bytes and preserves exact scope,
   const request=async(url,method='GET')=>{const work=[];let handled=false,response;handlers.fetch({request:new Request(url,{method}),respondWith:p=>{handled=true;response=p;},waitUntil:p=>work.push(p)});const r=handled?await response:undefined;await Promise.all(work);return{handled,response:r};};
   return{buckets,calls,lifecycle,request,setOffline:v=>offline=v,setBad:v=>bad=v,get unregistered(){return unregistered;}};
  }
- const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,22);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
+ const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,27);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
  const pinned=scope+'arcade-core.97579da5062b.mjs',before=e.calls.length;assert.equal((await e.request(pinned)).response.status,200);assert.equal(e.calls.length,before,'immutable reads use current verified cache');await e.request(scope+'index.html');assert.equal(e.calls.length,before+1,'mutable entry still checks the network');
  e.setOffline(true);const result=await e.request(scope+'index.html#main');assert.deepEqual(Buffer.from(await result.response.arrayBuffer()),bytes('index.html'));e.setOffline(false);
  for(const url of [scope+'?x=1',scope+'index.html?x=1',scope+'photos/user.png',scope+'backup.json',scope+'api/',new URL('../',scope).href,'https://foreign.invalid/studio/arcade/'])assert.equal((await e.request(url)).handled,false,url);
