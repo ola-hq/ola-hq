@@ -56,6 +56,10 @@ const frozen=[
   "2c267e59136813541f613810f45049b4f92d53c62e42391c368dbdf77f41c3e9"
  ],
  [
+  "arcade.36300bce9858.mjs",
+  "36300bce9858679b614bc31e32fb92934a3c76d890b171d81cb782b91552ca47"
+ ],
+ [
   "arcade.413c730d692e.mjs",
   "413c730d692ecaf6b0cd18ded4f6fb81f7403335c77607d436e7a15d7a6b8f8f"
  ],
@@ -81,7 +85,7 @@ const frozen=[
  ],
  [
   "arcade.mjs",
-  "b1b6d373b804bf40eeac209333a7001832b956a721e1bb24157346b13c129438"
+  "36300bce9858679b614bc31e32fb92934a3c76d890b171d81cb782b91552ca47"
  ],
  [
   "assets/arcade-starter.b35891ac41c0.jpg",
@@ -121,7 +125,7 @@ const frozen=[
  ],
  [
   "index.html",
-  "9f02cdf78a93ce6a4d290b17c796655d91cdb45e0061c8071b8eb2cea902d8ae"
+  "f3d4a2732df79d29b099eec89093992e8b5a2ffce3cb0d5ec5520f770692bd14"
  ],
  [
   "manifest.webmanifest",
@@ -129,7 +133,7 @@ const frozen=[
  ],
  [
   "sw.js",
-  "347c94f328af62054a49eb46152f41df2162c6e4f37c3f352d11c6ebb33aa841"
+  "6ef2792c94ea19ac0a719e33a030a4ce31d68757a6e98566dccbd25bb604a1fb"
  ]
 ];
 const bytes=name=>readFileSync(new URL('studio/arcade/'+name,root));
@@ -153,21 +157,21 @@ for(const target of ['custom-root','github-project'])test(`actual compiler excep
  }finally{f.close();}
 });
 test('absent exact entry does not create one or exempt a lookalike',()=>{const f=fixture(),ctx=compilerFunctions();try{f.put('studio/arcade-extra/index.html','<html><head></head><body>Neighbor</body></html>');ctx.output=f.dir;ctx.addAnalytics(f.dir);assert.equal(existsSync(join(f.dir,entry)),false);assert.match(readFileSync(join(f.dir,'studio/arcade-extra/index.html'),'utf8'),/analytics\.js/);}finally{f.close();}});
-test('thirty reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
+test('thirty-one reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
  const list=(url,prefix='')=>readdirSync(url,{withFileTypes:true}).flatMap(e=>e.isDirectory()?list(new URL(e.name+'/',url),prefix+e.name+'/'):[prefix+e.name]);const names=list(new URL('studio/arcade/',root)).sort();assert.deepEqual(names,frozen.map(x=>x[0]).sort());
  for(const [name,hash]of frozen)assert.equal(digest(bytes(name)),hash,name);
- const html=bytes('index.html').toString();for(const [,url]of html.matchAll(/(?:href|src)="([^"]+)"/g)){if(url.startsWith('#')||url==='./'||url==='../'||url==='https://ola-hq.com/'||url==='https://unsplash.com/photos/a-vending-machine-filled-with-lots-of-stuffed-animals-Jmrq81QJe18')continue;assert.ok(names.includes(url),url);}
+ const html=bytes('index.html').toString();for(const [,url]of html.matchAll(/(?:href|src)="([^"]+)"/g)){if(url.startsWith('#')||url==='./'||url==='../'||url==='https://ola-hq.com/'||url==='https://ola-hq.com/lab/arcade/'||url==='https://unsplash.com/photos/a-vending-machine-filled-with-lots-of-stuffed-animals-Jmrq81QJe18')continue;assert.ok(names.includes(url),url);}
  const code=bytes('arcade.mjs').toString();assert.match(code,/indexedDB\.open\('ola-arcade',\s*1\)/);assert.doesNotMatch(code,/\bfetch\s*\(|https?:\/\/|sendBeacon|XMLHttpRequest|analytics/i);
  assert.doesNotMatch(html,/analytics|assets\/shared|<(?:script|iframe)[^>]+https?:/i);
- const external=[...html.matchAll(/(?:href|src)="(https?:[^"]+)"/g)].map(x=>x[1]);assert.deepEqual(external,['https://ola-hq.com/','https://unsplash.com/photos/a-vending-machine-filled-with-lots-of-stuffed-animals-Jmrq81QJe18']);
- assert.doesNotMatch(html,/<(?:img|source|link|script|iframe)\b[^>]+\b(?:href|src)="https?:/i);
+ const external=[...html.matchAll(/(?:href|src)="(https?:[^"]+)"/g)].map(x=>x[1]);assert.deepEqual(external,['https://ola-hq.com/lab/arcade/','https://ola-hq.com/','https://unsplash.com/photos/a-vending-machine-filled-with-lots-of-stuffed-animals-Jmrq81QJe18']);
+ assert.doesNotMatch(html.replace('<link rel="canonical" href="https://ola-hq.com/lab/arcade/">',''),/<(?:img|source|link|script|iframe)\b[^>]+\b(?:href|src)="https?:/i);
  assert.match(html,/<a class="photo-credit"[^>]+target="_blank" rel="noopener noreferrer">Starter photo: Joshua Ferrer \/ Unsplash/);
  for(const name of frozen.map(x=>x[0]))assert.ok(source.includes("'"+name+"'"));assert.match(source,/protectedPaths\.push\(\.\.\.\[.*\.map\(path=>'studio\/arcade\/'\+path\)\)/);
 });
 test('manifest paths resolve under canonical and project subpaths without claiming project-host offline support',()=>{
  const manifest=JSON.parse(bytes('manifest.webmanifest'));assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');
  for(const base of ['https://ola-hq.com/studio/arcade/','https://ola-hq.github.io/ola-hq/studio/arcade/']){assert.equal(new URL(manifest.scope,base).href,base);for(const icon of manifest.icons){assert.ok(frozen.some(x=>x[0]===icon.src));assert.ok(new URL(icon.src,base).href.startsWith(base));}}
- const controller=bytes('arcade.mjs').toString();assert.match(controller,/pathname\s*===\s*'\/studio\/arcade\/'/);assert.match(controller,/register\('\.\/sw\.js',\s*\{\s*scope:\s*'\.\/'/);
+ const controller=bytes('arcade.mjs').toString();assert(controller.includes("'/lab/arcade/'")&&controller.includes("'/studio/arcade/'"));assert.match(controller,/register\('\.\/sw\.js',\s*\{\s*scope:\s*'\.\/'/);
 });
 test('actual reviewed worker verifies immutable bytes and preserves exact scope, private-request and fresh-entry guards',async()=>{
  const source=bytes('sw.js').toString(),scope='https://ola-hq.com/studio/arcade/';
@@ -181,7 +185,7 @@ test('actual reviewed worker verifies immutable bytes and preserves exact scope,
   const request=async(url,method='GET')=>{const work=[];let handled=false,response;handlers.fetch({request:new Request(url,{method}),respondWith:p=>{handled=true;response=p;},waitUntil:p=>work.push(p)});const r=handled?await response:undefined;await Promise.all(work);return{handled,response:r};};
   return{buckets,calls,lifecycle,request,setOffline:v=>offline=v,setBad:v=>bad=v,get unregistered(){return unregistered;}};
  }
- const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,30);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
+ const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,31);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
  const pinned=scope+'arcade-core.97579da5062b.mjs',before=e.calls.length;assert.equal((await e.request(pinned)).response.status,200);assert.equal(e.calls.length,before,'immutable reads use current verified cache');await e.request(scope+'index.html');assert.equal(e.calls.length,before+1,'mutable entry still checks the network');
  e.setOffline(true);const result=await e.request(scope+'index.html#main');assert.deepEqual(Buffer.from(await result.response.arrayBuffer()),bytes('index.html'));e.setOffline(false);
  for(const url of [scope+'?x=1',scope+'index.html?x=1',scope+'photos/user.png',scope+'backup.json',scope+'api/',new URL('../',scope).href,'https://foreign.invalid/studio/arcade/'])assert.equal((await e.request(url)).handled,false,url);
