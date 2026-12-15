@@ -50,6 +50,31 @@ const originalAudio=new Map(Object.entries({
 }));
 const root=path.resolve(__dirname,'..'),assets=path.join(root,'assets/wave26');
 const code=n=>fs.readFileSync(path.join(assets,n),'utf8').replace(/^import .*\n/gm,'').replace(/export /g,'');
+// Dec15 owner-approved public recording cover assignments. Exact IDs, never title aliases.
+const approvedRecordingCovers=new Map(Object.entries({
+  "a8d7c279-22b2-4019-bff2-990fee3f0eef": "assets/wave26/covers/lore-8d837032467b.webp",
+  "9f746871-6495-4d79-b289-d0b7742fcd77": "assets/wave26/covers/lore-8d837032467b.webp",
+  "2b4dc22a-e40d-446b-b44f-757960b891f3": "assets/wave26/covers/lore-8d837032467b.webp",
+  "59cfe294-5e38-4987-81c0-49d3ff205bb2": "assets/wave26/covers/lore-8d837032467b.webp",
+  "a9179825-33ef-4675-80fb-e920c85ea689": "assets/wave26/covers/ai-f3069823fd70.webp",
+  "b4960d6d-7c29-438e-b872-66e26f3bd088": "assets/wave26/covers/ai-f3069823fd70.webp",
+  "8fcc9fcc-75c0-46dd-b244-165182fe65c0": "assets/wave26/covers/oui-3754d5dc2c24.webp",
+  "a04711b3-de24-4443-91a4-e06b078056bc": "assets/wave26/covers/oui-3754d5dc2c24.webp",
+  "97415e3e-a63f-44c8-a17a-e91167c27a58": "assets/wave26/covers/oui-3754d5dc2c24.webp",
+  "6dc5ef78-e8f5-4a79-9857-9c5043273939": "assets/wave26/covers/ground-control-2718e036b627.webp",
+  "80089a0d-7dad-4f57-957a-1e3924514d74": "assets/wave26/covers/ground-control-2718e036b627.webp",
+  "929f85a1-8217-4c4e-8693-5c9b9f17ae5a": "assets/wave26/covers/ground-control-2718e036b627.webp",
+  "32db7fe1-2a47-423a-a166-3718770a30c6": "assets/wave26/covers/ground-control-2718e036b627.webp",
+  "cfa31177-8097-40ad-b738-e194c41ed33d": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+  "19823bbe-294d-4940-9952-694b012348f1": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+  "5a518304-3ddc-414a-9429-cd1415932b68": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+  "22737265-7e32-4355-aa0d-f62585092794": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+  "248882f4-f44b-4c3d-8192-75ef999e1e92": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+  "9d210a85-7501-4db0-bed8-2db7ca15358b": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+  "add697c9-15e2-4bee-8ab1-6d7cb4410c01": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp",
+  "f9b499a6-54d0-4f86-8e10-2ea293cf6092": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp",
+  "24287bdf-c273-4246-9570-a3941045a188": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp"
+}));
 function harness(){
  let created=0,serial=0;const timers=new Map(),handlers={};
  class Audio{constructor(){this.listeners={};this.paused=true;this.ended=false;this.duration=NaN;this.currentTime=0;this.readyState=0;this.seekable={length:0,start:()=>0,end:()=>this.duration};}addEventListener(k,f){this.listeners[k]=f}removeEventListener(k){delete this.listeners[k]}emit(type){this.listeners[type]?.({type})}set src(v){this._src=v;this.duration=NaN;this.currentTime=0;this.readyState=0;this.ended=false}get src(){return this._src}getAttribute(k){return k==='src'?this._src:null}load(){}play(){this.paused=false;this.ended=false;this.emit('play');return Promise.resolve()}pause(){this.paused=true;this.emit('pause')}removeAttribute(){}remove(){}}
@@ -146,12 +171,19 @@ test('Every album has distinct approved artwork, preserving La Ola artwork and t
 });
 
 
-test('Existing optimized song images remain distinct; seven visualizer additions use the sourced album fallback',()=>{
+test('Existing custom images remain distinct; exact public recordings use approved album covers',()=>{
  const {catalog,s}=harness(),art=new Set(),thumbs=new Set();
- for(const t of catalog.tracks){if(originalAudio.has(t.id)){assert.equal(t.cover,'assets/worlds/la-ola-track-01.png');assert.equal(t.songArt,undefined);assert.equal(t.songThumbnail,undefined);const fallback=fs.readFileSync(path.join(root,t.cover));assert.equal(fallback.subarray(1,4).toString(),'PNG');continue;}if(t.title==='Obviously, I Do'){assert.equal(t.songArt,t.cover);}else{assert(t.songArt?.startsWith('assets/wave26/song-art/'));assert.notEqual(t.songArt,t.cover);}assert(t.songThumbnail?.startsWith('assets/wave26/song-art/'));art.add(t.songArt);thumbs.add(t.songThumbnail);
-  for(const [file,max] of [[t.songArt,t.title==='Obviously, I Do'?1000000:400000],[t.songThumbnail,65000]]){const bytes=fs.readFileSync(path.join(root,file));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<max,file);}
+ for(const t of catalog.tracks){if(originalAudio.has(t.id)){assert.equal(t.cover,'assets/worlds/la-ola-track-01.png');assert.equal(t.songArt,undefined);assert.equal(t.songThumbnail,undefined);const fallback=fs.readFileSync(path.join(root,t.cover));assert.equal(fallback.subarray(1,4).toString(),'PNG');continue;}if(approvedRecordingCovers.has(t.sunoId)){assert.equal(t.sourceUrl,'https://suno.com/song/'+t.sunoId);assert.equal(t.songArt,approvedRecordingCovers.get(t.sunoId));assert.equal(t.songThumbnail,t.songArt);}else if(t.title==='Obviously, I Do'){assert.equal(t.songArt,t.cover);}else{assert(t.songArt?.startsWith('assets/wave26/song-art/'));assert.notEqual(t.songArt,t.cover);}assert(approvedRecordingCovers.has(t.sunoId)||t.songThumbnail?.startsWith('assets/wave26/song-art/'));art.add(t.songArt);thumbs.add(t.songThumbnail);
+  for(const [file,max] of [[t.songArt,t.title==='Obviously, I Do'?1000000:400000],[t.songThumbnail,approvedRecordingCovers.has(t.sunoId)?400000:65000]]){const bytes=fs.readFileSync(path.join(root,file));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<max,file);}
  }
- assert.equal(art.size,109);assert.equal(thumbs.size,109);
+ assert.equal(art.size,102);assert.equal(thumbs.size,102);
  const timeMachine=catalog.tracks.filter(t=>t.title==='La Máquina del Tiempo');assert.equal(timeMachine.length,2);assert.notEqual(timeMachine[0].songArt,timeMachine[1].songArt);assert.notEqual(timeMachine[0].id,timeMachine[1].id);
  assert.equal(new Set(catalog.albums.map(a=>a.art)).size,9);s.dispose();
+});
+
+
+test('Dec15 artwork assignments require exact public recording identity and keep unmatched IDs absent',()=>{
+ const context={};vm.createContext(context);vm.runInContext(code('catalog.js')+';globalThis.data=catalog',context);const data=context.data;let matched=0,gaps=0;
+ for(const [id,art] of approvedRecordingCovers){const rows=data.tracks.filter(t=>t.sunoId===id);if(!rows.length){gaps++;continue;}assert.equal(rows.length,1);const t=rows[0];assert.equal(t.sourceUrl,'https://suno.com/song/'+id);assert.equal(t.songArt,art);assert.equal(t.songThumbnail,art);assert.equal(t.cover,art);const b=fs.readFileSync(path.join(root,art));assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP');matched++;}
+ assert.equal(matched,16);assert.equal(gaps,6);assert.equal(data.tracks.length,125);
 });

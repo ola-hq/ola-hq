@@ -392,8 +392,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/f9b499a6-54d0-4f86-8e10-2ea293cf6092",
-      "songArt": "assets/wave26/song-art/iknowaplace-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/iknowaplace-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp",
+      "songThumbnail": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp"
     },
     {
       "id": "i-m-not-fine-d66cb425",
@@ -626,8 +626,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/6dc5ef78-e8f5-4a79-9857-9c5043273939",
-      "songArt": "assets/wave26/song-art/mommydaddygroundcontrol-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/mommydaddygroundcontrol-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/ground-control-2718e036b627.webp",
+      "songThumbnail": "assets/wave26/covers/ground-control-2718e036b627.webp"
     },
     {
       "id": "m-chichis-9346b138",
@@ -694,8 +694,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/97415e3e-a63f-44c8-a17a-e91167c27a58",
-      "songArt": "assets/wave26/song-art/nosubtitles-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/nosubtitles-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/oui-3754d5dc2c24.webp",
+      "songThumbnail": "assets/wave26/covers/oui-3754d5dc2c24.webp"
     },
     {
       "id": "obviously-i-do-fab52e7c",
@@ -766,8 +766,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/22737265-7e32-4355-aa0d-f62585092794",
-      "songArt": "assets/wave26/song-art/onemoreplacebeforehome-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/onemoreplacebeforehome-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+      "songThumbnail": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp"
     },
     {
       "id": "one-quick-question-4b527791",
@@ -849,8 +849,8 @@ export const catalog = {
       "aliases": [
         "Perdón Pardon Sorry"
       ],
-      "songArt": "assets/wave26/song-art/perdonpardonsorry-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/perdonpardonsorry-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/oui-3754d5dc2c24.webp",
+      "songThumbnail": "assets/wave26/covers/oui-3754d5dc2c24.webp"
     },
     {
       "id": "perreo-paraiso-cf8b5861",
@@ -1080,8 +1080,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/24287bdf-c273-4246-9570-a3941045a188",
-      "songArt": "assets/wave26/song-art/sixstepprogram-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/sixstepprogram-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp",
+      "songThumbnail": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp"
     },
     {
       "id": "six-step-program-b-3e486e22",
@@ -1191,8 +1191,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/5a518304-3ddc-414a-9429-cd1415932b68",
-      "songArt": "assets/wave26/song-art/themusicthatraisedus-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/themusicthatraisedus-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+      "songThumbnail": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp"
     },
     {
       "id": "the-night-talks-back-af989f75",
@@ -1219,8 +1219,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/32db7fe1-2a47-423a-a166-3718770a30c6",
-      "songArt": "assets/wave26/song-art/theones-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/theones-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/ground-control-2718e036b627.webp",
+      "songThumbnail": "assets/wave26/covers/ground-control-2718e036b627.webp"
     },
     {
       "id": "the-people-you-keep-1e649ab7",
@@ -1259,8 +1259,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/a9179825-33ef-4675-80fb-e920c85ea689",
-      "songArt": "assets/wave26/song-art/theshapeoffire-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/theshapeoffire-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/ai-f3069823fd70.webp",
+      "songThumbnail": "assets/wave26/covers/ai-f3069823fd70.webp"
     },
     {
       "id": "the-spreadsheet-says-yes-f3155dfa",
@@ -1413,8 +1413,8 @@ export const catalog = {
       "lyricsExcerpt": true,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/b4960d6d-7c29-438e-b872-66e26f3bd088",
-      "songArt": "assets/wave26/song-art/untilitsoundslikeus-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/untilitsoundslikeus-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/ai-f3069823fd70.webp",
+      "songThumbnail": "assets/wave26/covers/ai-f3069823fd70.webp"
     },
     {
       "id": "waiting-for-an-adult-341007ce",
@@ -1431,8 +1431,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/248882f4-f44b-4c3d-8192-75ef999e1e92",
-      "songArt": "assets/wave26/song-art/waitingforanadult-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/waitingforanadult-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+      "songThumbnail": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp"
     },
     {
       "id": "we-don-t-know-shit-0c89bcfc",
@@ -1589,8 +1589,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/19823bbe-294d-4940-9952-694b012348f1",
-      "songArt": "assets/wave26/song-art/whenthehouseisours-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/whenthehouseisours-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+      "songThumbnail": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp"
     },
     {
       "id": "when-the-house-is-ours-copy-2-73618f62",
@@ -1673,8 +1673,8 @@ export const catalog = {
       "aliases": [
         "Ya sé"
       ],
-      "songArt": "assets/wave26/song-art/yase-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/yase-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/oui-3754d5dc2c24.webp",
+      "songThumbnail": "assets/wave26/covers/oui-3754d5dc2c24.webp"
     },
     {
       "id": "yellow-m-ms-6bc63be6",
@@ -1755,8 +1755,8 @@ export const catalog = {
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
       "sourceUrl": "https://suno.com/song/9d210a85-7501-4db0-bed8-2db7ca15358b",
-      "songArt": "assets/wave26/song-art/youwererighttowriteit-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/youwererighttowriteit-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+      "songThumbnail": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp"
     },
     {
       "id": "you-ve-always-been-that-girl-a124c0ba",
@@ -2076,8 +2076,8 @@ export const catalog = {
       "lyrics": "[Intro — 8 bars, deep pulsing bass, minimal percussion]\n\n[Soft, intimate vocals]\n\nYou good?\n\nYeah.\n\nYou sure?\n\nI'm fine.\n\n[Instrumental — 8 bars]\n\n[Verse 1 — Smooth, syncopated spoken-sung delivery]\n\nThree in the morning.\nMiddle of the crowd.\n\nOne shoe missing.\nMusic too loud.\n\nEyes half closed.\nCovered in dust.\n\nSays he's doing great.\nWe don't make a fuss.\n\n[Instrumental — 4 bars]\n\nNeed some water?\n\nI'm fine.\n\nNeed to sit?\n\nI'm fine.\n\nYou know where you are?\n\nYeah.\n\nWhere?\n\n...Outside.\n\n[Pre-Drop — 4 bars, bass filters out]\n\nYou good?\n\nI'm fine.\n\nYou sure?\n\nI'm fine.\n\n[Drop 1 — 16 bars, deep rubbery bassline]\n\nI'm fine.\n\nI'm fine.\n\nI'm fine, I'm fine.\n\n[Instrumental — 8 bars]\n\nYou have one shoe and no pants.\n\nI'm fine.\n\n[Instrumental — 8 bars]\n\n[Verse 2 — Same rhythmic pocket, playful restraint]\n\nFound a girl.\nBy the gate.\n\nSays she's leaving.\nCan't find her mates.\n\nPhone is dead.\nNo idea where.\n\nGlitter everywhere.\nCapybara in her hair.\n\n[Instrumental — 4 bars]\n\nNeed some help?\n\nI'm fine.\n\nNeed a charger?\n\nI'm fine.\n\nKnow where you're going?\n\nYeah.\n\nWhere?\n\n...That way.\n\n[Pre-Drop — 4 bars]\n\nYou good?\n\nI'm fine.\n\nYou sure?\n\nI'm fine.\n\n[Drop 2 — 16 bars, deeper rolling groove]\n\nI'm fine.\n\nI'm fine.\n\nI'm fine, I'm fine.\n\n[Instrumental — 8 bars]\n\nWhich way?\n\n...That way.\n\n[Instrumental — 8 bars]\n\n[Breakdown — 8 bars, warm pads, stripped percussion]\n\n[Soft vocals, genuine warmth]\n\nSometimes fine\nMeans leave me alone.\n\nSometimes fine\nMeans I wanna go home.\n\nSometimes fine\nMeans I don't know.\n\nSometimes fine...\n\nMeans please don't go.\n\n[Instrumental — 8 bars]\n\n[Verse 3 — Gentle, intimate delivery]\n\nNo big speech.\nNo grand plan.\n\nJust some water.\nAnd a helping hand.\n\nFind a seat.\nTake your time.\n\nYou don't have to\nSay you're fine.\n\n[Instrumental — 4 bars]\n\nNeed a minute?\n\n...Yeah.\n\nWant some company?\n\n...Yeah.\n\nYou good?\n\nNot really.\n\nThat's okay.\n\n[Build — 8 bars, percussion gradually returns]\n\nYou good?\n\nI'm fine.\n\nYou sure?\n\nI'm fine.\n\n[Short silence]\n\nYou don't have to be.\n\n[Final Drop — 32 bars, hypnotic rolling bass]\n\nI'm fine.\n\nI'm fine.\n\nI'm fine, I'm fine.\n\n[Instrumental — 8 bars]\n\nYou don't have to be. \n\n[Instrumental — 8 bars]\n\nI'm fine.\n\n[Instrumental — 8 bars]\n\n[Outro — 8 bars, bass slowly filters away]\n\nYou good?\n\n...Getting there.\n\nNeed anything?\n\n...Maybe some water.\n\nYou got it.",
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
-      "songArt": "assets/wave26/song-art/imfine-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/imfine-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/ground-control-2718e036b627.webp",
+      "songThumbnail": "assets/wave26/covers/ground-control-2718e036b627.webp"
     },
     {
       "id": "htfdydt-798bbe12",
@@ -2095,8 +2095,8 @@ export const catalog = {
       "lyrics": "[Intro — Deep funky bassline, minimal percussion]\n\n[Man voice] Who'd you get paired with?\n\n[Female voice] Moth.\n\n[Man voice] Oh.\n\n[Female voice] What?\n\n[Man voice] Nothing.\n\n[Man voice] Just...\n\n[Man voice] Try to keep up.\n\n[Instrumental groove]\n\n[Verse 1 — sexy, rhythmic spoken vocals]\n\nThere's a headliner down by the rail,\nSweating hard and looking pale.\n\nI start calling in to find a chair,\nMoth's already kneeling there.\n\nFeeds them water like a baby bird,\nGets them talking, gets them heard.\n\nLess than five and they're standing flat.\n\nWhat?!\n\n[Pre-Drop — Bass filters out]\n\nHow the fuck did you do that?\n\nHow the fuck did you do that?\n\n[Drop 1 — Funky rolling tech-house bass]\n\nHow the fuck did you do that?\n\nHow the fuck did you do that?\n\n[Extended instrumental groove]\n\nYou did that?!\n\nWhat the actual fuck...\n\n[Verse 2 — sexy, confident delivery]\n\nI was looking for a gap,\nMoth was looking at the map.\n\nEDC was all a haze,\nTwo medics trapped inside a maze.\n\nSitting ducks, no path in sight,\nWrong side of the Speedway, running out of time.\n\nEverybody stressing,\nAnxiety high.\n\nThen Moth says...\n\nI know the route. Let's fly.\n\n[Instrumental — Bassline becomes more playful]\n\nRound the trailer, through the lane,\nLeft where no one knows the name.\n\nPast the tunnel and out the back,\nHad the venue fucking cracked.\n\nMedics gone without delay,\nExactly where they need to slay.\n\nI was along for the whole damn ride,\nHat flew off, but no turning back.\n\n[Pre-Drop — Minimal percussion]\n\nHow the fuck did you do that?\n\nHow the fuck did you do that?\n\n[Drop 2 — Heavier funky bassline]\n\nHow the fuck did you do that?\n\nHow the fuck did you do that?\n\n[Extended instrumental — Chopped vocal fragments use your judgement, i trust you]\n\nHow the fuck did you do that?\n\nHow the fuck did you do that?\n\nHow the fuck did you do that?\n\n[Breakdown — Darker, more intimate]\n\nNo cape.\n\nNo flash.\n\nJust a radio and bag.\n\nNo speech.\n\nNo pause.\n\nJust confidence and calm.\n\nI saw the whole thing happen.\n\nStill can't tell you how he did it.\n\n[Build — Percussion returns]\n\nHow the fuck did you do that?\n\nHe's THE GUY! That's how he did that.\n\n[Drop 3 — Deep rolling bass]\n\nHow the fuck did you do that?!\n\n[Extended instrumental groove]\n\n[Verse 3 — Restrained, serious, sexy, delivery]\n\nBen looks once and doesn't leave,\nSomething there he doesn't believe.\n\nFriends keep saying, \"He's all right.\"\n\nBen says, \"Yeah, that's fine. We'll wait all night.\"\n\nChecks again, the answer shifts,\nOne small sign that someone missed.\n\nRed lights up, no wasted breath,\nSuddenly it's life or death.\n\nRadios blaring through the crowd,\nMedical is moving now.\n\nEverybody clears the track,\nBen is calm and at his back.\n\nLater someone yells, \"Nice catch!\"\nLike he found a missing pash.\n\nI watched a life come running back.\n\n[Final Build — Bass drops away]\n\nHow the fuck did you do that?\n\nHow the fuck did you do that?\n\n[Final Drop — Full funky tech-house groove]\n\nHow the fuck did you do that?\n\nHow the fuck did you do that?\n\n[Extended instrumental — Hypnotic vocal chops]\n\nDo that.\n\nDo that.\n\nHow the fuck...\n\n[Outro — Bassline slowly filters down]\n\nNo cape.\n\nNo flash.\n\nNo red carpet.\n\nNo grand applause.\n\nJust another night.\n\nwait, what? now How the fuck did I do that?!",
       "lyricsExcerpt": false,
       "lyricsSource": "Suno song lyrics",
-      "songArt": "assets/wave26/song-art/htfdydt-20261202.webp",
-      "songThumbnail": "assets/wave26/song-art/htfdydt-20261202-thumb.webp"
+      "songArt": "assets/wave26/covers/ground-control-2718e036b627.webp",
+      "songThumbnail": "assets/wave26/covers/ground-control-2718e036b627.webp"
     },
     {
       "id": "welcome-to-la-ola-de-amor-original-c6c71710",
