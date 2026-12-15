@@ -1,5 +1,5 @@
 """Exercise the actual inline publisher verification with no network or real sleeps."""
-import contextlib,hashlib,io,json,os,textwrap,unittest,urllib.error
+import contextlib,hashlib,io,json,os,textwrap,unittest,urllib.error,concurrent.futures
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -10,6 +10,17 @@ STAMP='2026-12-01T00:00:00Z'
 BODY=b'exact reviewed public bytes'
 FPL=json.dumps({'meta':{'fetched_at':STAMP}}).encode()
 BASE='https://example.invalid/ola-hq/'
+
+class DirectExecutor:
+    """Keep existing request-policy cases deterministic; real-pool tests are separate."""
+    def __init__(self,*args,**kwargs): pass
+    def __enter__(self): return self
+    def __exit__(self,*args): return False
+    def submit(self,fn,*args):
+        future=concurrent.futures.Future()
+        try: future.set_result(fn(*args))
+        except BaseException as error: future.set_exception(error)
+        return future
 
 class RetryTests(unittest.TestCase):
     def execute(self,events,*,source='verified-source',protected=None,fpl_stamp=STAMP):
@@ -27,7 +38,7 @@ class RetryTests(unittest.TestCase):
             self.assertEqual(path,'/tmp/ola-release.json')
             return io.StringIO(json.dumps(release))
         self.namespace['open']=fake_open
-        with patch('urllib.request.urlopen',side_effect=request),patch('time.sleep',side_effect=self.sleeps.append),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123'}),contextlib.redirect_stdout(io.StringIO()):
+        with patch('concurrent.futures.ThreadPoolExecutor',DirectExecutor),patch('urllib.request.urlopen',side_effect=request),patch('time.sleep',side_effect=self.sleeps.append),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123'}),contextlib.redirect_stdout(io.StringIO()):
             exec(compile(code,'actual-publisher-inline-verification','exec'),self.namespace)
         self.assertFalse(events,'Unconsumed response implies an unexpected early pass')
 
@@ -99,7 +110,7 @@ class RemoteBindingTests(unittest.TestCase):
             value.geturl=lambda:final_url or target
             return value
         namespace={'open':lambda path:io.StringIO(json.dumps(release))}
-        with patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry for a bad binding')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123','FRONTEND_ORIGIN':frontend_origin}),contextlib.redirect_stdout(io.StringIO()):
+        with patch('concurrent.futures.ThreadPoolExecutor',DirectExecutor),patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry for a bad binding')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123','FRONTEND_ORIGIN':frontend_origin}),contextlib.redirect_stdout(io.StringIO()):
             exec(compile(code,'actual-publisher-inline-verification','exec'),namespace)
 
     def test_exact_remote_and_local_protected_bodies_both_remain_required(self):
@@ -174,7 +185,7 @@ class ExactCardBindingTests(unittest.TestCase):
                 value=io.BytesIO(exact if body is None else body);value.headers={'Content-Type':mime or selected['mime'],'Access-Control-Allow-Origin':cors or target.get_header('Origin')};value.geturl=lambda:url;return value
             self.assertTrue(url.startswith(BASE+'data/fpl/'));return io.BytesIO(FPL)
         namespace={'open':lambda path:io.StringIO(json.dumps(release))}
-        with patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry of card mismatch')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123'}),contextlib.redirect_stdout(io.StringIO()):
+        with patch('concurrent.futures.ThreadPoolExecutor',DirectExecutor),patch('urllib.request.urlopen',side_effect=request),patch('urllib.request.build_opener',return_value=SimpleNamespace(open=request)),patch('time.sleep',side_effect=AssertionError('No retry of card mismatch')),patch('time.time',return_value=1796169600),patch.dict(os.environ,{'SOURCE_SHA':'verified-source','SITE_URL':BASE,'GITHUB_RUN_ID':'123'}),contextlib.redirect_stdout(io.StringIO()):
             exec(compile(code,'actual-publisher-exact704-card-verification','exec'),namespace)
     def test_exact704_set_keeps_actual_source_body_mime_origin_agent_and_fpl_checks(self):
         self.execute();self.assertEqual(len(self.calls),2)
