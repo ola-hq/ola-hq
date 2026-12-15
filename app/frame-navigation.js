@@ -1,7 +1,7 @@
 /* Same-origin app frame chrome ownership; never touches page data or destinations. */
 (function(root){'use strict';
  const CINEMA_TABS=/^la-ola-cinema-club\/(?:index\.html|(?:reviews|find-your-next-watch|recaps|about)\/(?:index\.html)?)?$/;
- const CINEMA_STYLE='la-ola-cinema-club/assets/app-frame-navigation.css?v=017b095327b8';
+ const CINEMA_STYLE='la-ola-cinema-club/assets/app-frame-navigation.css?v=08db1cbbf41d';
  const STYLE='html[data-ola-app-frame] [data-ola-app-parent-return]{display:none!important}';
  function isParentReturn(a,doc,home){
   try{if(a.tagName!=='A'||!a.hasAttribute('href')||a.hasAttribute('download')||a.closest('dialog,[role="dialog"],[data-ola-hq-return="off"]'))return false;const u=new URL(a.getAttribute('href'),doc.baseURI),h=new URL(home);return !u.username&&!u.password&&!u.search&&!u.hash&&u.origin===h.origin&&(u.pathname===h.pathname||u.pathname===h.pathname+'index.html')&&/\bOLA\s+HQ\b/i.test(a.getAttribute('aria-label')||a.textContent||'');}catch{return false;}

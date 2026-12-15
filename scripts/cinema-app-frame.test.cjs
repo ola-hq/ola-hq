@@ -15,7 +15,7 @@ test('Only the five public Cinema tab documents receive owned chrome, with root/
   class Observer{observe(){} disconnect(){stopped++;}}
   const bridge=frame.install(doc,root,Observer,'blockbuster');
   assert.equal(doc.documentElement.getAttribute('data-ola-app-frame'),'owned');assert.equal(doc.head.children.length,2);
-  const css=doc.head.children[1];assert.equal(css.rel,'stylesheet');assert.equal(css.href,root+'la-ola-cinema-club/assets/app-frame-navigation.css?v=017b095327b8');
+  const css=doc.head.children[1];assert.equal(css.rel,'stylesheet');assert.equal(css.href,root+'la-ola-cinema-club/assets/app-frame-navigation.css?v=08db1cbbf41d');
   assert.equal(css.getAttribute('data-ola-cinema-app-frame-style'),'');assert.equal(doc.URL,before);
   bridge.destroy();assert.equal(stopped,1);assert.equal(doc.head.children.length,0);assert.equal(doc.documentElement.getAttribute('data-ola-app-frame'),null);assert.equal(doc.URL,before);
  }
