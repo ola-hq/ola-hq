@@ -78,6 +78,34 @@ protectedPaths.push('assets/shared/photo-view.js','our-polaroid-project/portfoli
 protectedPaths.push('assets/wave26/engagement.js','assets/wave26/play-meter.js','analytics-privacy.html');
 protectedPaths.push('wave-26.html','assets/wave26/catalog.js','assets/wave26/player.js','assets/wave26/audio-session.js','assets/wave26/player.css');
 protectedPaths.push('assets/wave26/library.js',...['purple-wings','too-much-lore','lore-runs-deep','la-ola-archive','singles-side-roads'].map(name=>'assets/wave26/covers/'+name+'-20261201.webp'));
+// Retain the prior recording images for already-open and cached listening pages.
+const cachedWave26Artwork=[
+  "assets/wave26/song-art/htfdydt-20261202-thumb.webp",
+  "assets/wave26/song-art/htfdydt-20261202.webp",
+  "assets/wave26/song-art/imfine-20261202-thumb.webp",
+  "assets/wave26/song-art/imfine-20261202.webp",
+  "assets/wave26/song-art/mommydaddygroundcontrol-20261202-thumb.webp",
+  "assets/wave26/song-art/mommydaddygroundcontrol-20261202.webp",
+  "assets/wave26/song-art/nosubtitles-20261202-thumb.webp",
+  "assets/wave26/song-art/nosubtitles-20261202.webp",
+  "assets/wave26/song-art/onemoreplacebeforehome-20261202-thumb.webp",
+  "assets/wave26/song-art/onemoreplacebeforehome-20261202.webp",
+  "assets/wave26/song-art/perdonpardonsorry-20261202-thumb.webp",
+  "assets/wave26/song-art/perdonpardonsorry-20261202.webp",
+  "assets/wave26/song-art/themusicthatraisedus-20261202-thumb.webp",
+  "assets/wave26/song-art/themusicthatraisedus-20261202.webp",
+  "assets/wave26/song-art/theshapeoffire-20261202-thumb.webp",
+  "assets/wave26/song-art/theshapeoffire-20261202.webp",
+  "assets/wave26/song-art/untilitsoundslikeus-20261202-thumb.webp",
+  "assets/wave26/song-art/untilitsoundslikeus-20261202.webp",
+  "assets/wave26/song-art/waitingforanadult-20261202-thumb.webp",
+  "assets/wave26/song-art/waitingforanadult-20261202.webp",
+  "assets/wave26/song-art/yase-20261202-thumb.webp",
+  "assets/wave26/song-art/yase-20261202.webp",
+  "assets/wave26/song-art/youwererighttowriteit-20261202-thumb.webp",
+  "assets/wave26/song-art/youwererighttowriteit-20261202.webp"
+];
+protectedPaths.push(...cachedWave26Artwork);
 // Song images are reviewed and bound to the same publication as their recording IDs.
 const waveCatalogSource=readFileSync(join(output,'assets/wave26/catalog.js'),'utf8');
 const waveCatalog=JSON.parse(waveCatalogSource.slice(waveCatalogSource.indexOf('{'),waveCatalogSource.lastIndexOf('};')+1));
