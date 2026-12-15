@@ -327,3 +327,4 @@ body.world-experience-active .world-toolbar{padding-top:calc(7px + env(safe-area
 .world-toolbar:has(#world-label[data-world="blockbuster"]){gap:8px}
 .world-toolbar:has(#world-label[data-world="blockbuster"]) .up-button{flex:none;padding-inline:9px;font-size:12px}
 #world-label[data-world="blockbuster"]:focus-visible{outline:2px solid var(--cream);outline-offset:2px;border-radius:6px}
+.world-toolbar:has(#world-label[data-world="blockbuster"]) #open-alone{min-width:44px}
