@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { join, relative, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { finishPublicProjection } from './public-projection.mjs';
+import {projectLabDocuments,verifyLabStandalone,verifyLabNavigation} from './lab-document-projection.mjs';
 import { projectCinemaVoices } from './public-cinema-voices.mjs';
 import {prepareMediaProjection} from './media-delivery-projection.mjs';
 import { syncAnnouncements } from './festival-updates.mjs';
@@ -32,6 +33,7 @@ try {
 } finally { rmSync(archive, {force:true}); }
 validateEventsPublicExclusions(output);
 finishPublicProjection(output);
+const labProjection=projectLabDocuments(output,frontend.site);
 projectCinemaVoices(output);
 const cursorPages = addSharedWorldStyle(output, source);
 console.log('Shared world cursor stylesheet added to', cursorPages, 'public HTML pages');
@@ -43,7 +45,7 @@ function addAnalytics(folder) {
     if(entry.isDirectory()){addAnalytics(file);continue;}
     if(!entry.name.endsWith('.html'))continue;
     const path=relative(output,file).split('\\').join('/');
-    if(path==='studio/arcade/index.html'||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
+    if(['studio/arcade/index.html','lab/arcade/index.html'].includes(path)||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
     const html=readFileSync(file,'utf8').replace(/(<script\b[^>]*\bsrc=["'])([^"']+)(["'])/gi,(full,prefix,value,quote)=>{
       let resolved;try{resolved=new URL(value,'https://projection.invalid/'+path).pathname.replace(/^\/ola-hq(?=\/)/,'');}catch{return full;}
       return ['/our-polaroid-project/portfolio.js','/shared/gallery/gallery.js','/our-polaroid-project/events/curated-memory.js'].includes(resolved)?prefix+value.split('?')[0]+'?v='+source.slice(0,12)+quote:full;
@@ -118,13 +120,16 @@ for(const path of [...polaroidDocuments,...['document-routes.json','document-roo
 protectedPaths.push('assets/brand-entries/cinema-emblem-white.png','our-polaroid-project/assets/brand16/wordmark-white.svg');
 for(const path of ["assets/brand-entries/wave26-wave-only.png", "assets/brand-entries/amor-sunmoon.png", "assets/brand-entries/polaroid-wordmark-white.svg", "assets/brand-entries/la-ola-fc-crest-02.png", "assets/brand-entries/la-ola-fc-wordmark-navy.svg", "assets/brand-entries/la-ola-fc-wordmark-white.svg", "assets/wave26/lettering/wave26-inline-white.svg", "assets/entrances/ola-hq-floating-header-20261007.webp", "our-polaroid-project/assets/brand16/wordmark-blue.svg", "our-polaroid-project/assets/brand16/crest-512.png", "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp", "la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp", "collectibles/assets/brand/current/ola-wordmark-light.svg", "collectibles/assets/brand/current/ola-wordmark-dark.svg", "collectibles/assets/brand/current/wave-emblem.webp", "la-ola-de-amor/assets/loda-wordmark-navy.svg", "la-ola-de-amor/assets/loda-wordmark-cream.svg", "studio/assets/labs-workshop-wide.webp", "app/style.css"])if(!protectedPaths.includes(path))protectedPaths.push(path);
 // Bind the standalone Arcade shell to the same normal release verification.
-protectedPaths.push(...['arcade-core.4d9f806d0304.mjs','arcade-core.97579da5062b.mjs','arcade-core.e6b254a63eaf.mjs','arcade-core.mjs','arcade-views.197f16d4b79b.mjs','arcade-views.d8bb8b6e4e9c.mjs','arcade-views.f2fca1c7390e.mjs','arcade-views.mjs','arcade.01838a7e1968.mjs','arcade.030614316cd2.css','arcade.2c267e591368.css','arcade.413c730d692e.mjs','arcade.b1b6d373b804.mjs','arcade.c04f33c6c83a.css','arcade.css','arcade.d1cf4335f7cd.css','arcade.d3d90300dbf5.mjs','arcade.mjs','assets/arcade-starter.b35891ac41c0.jpg','assets/hq-horizontal.9e9211ae87e4.webp','assets/ola-favicon.png','assets/ola-globe.webp','assets/ola-hq-lockup.png','assets/ola-touch-icon.png','icon-192.png','icon-512.png','icon.svg','index.html','manifest.webmanifest','sw.js'].map(path=>'studio/arcade/'+path));
+protectedPaths.push(...['arcade-core.4d9f806d0304.mjs','arcade-core.97579da5062b.mjs','arcade-core.e6b254a63eaf.mjs','arcade-core.mjs','arcade-views.197f16d4b79b.mjs','arcade-views.d8bb8b6e4e9c.mjs','arcade-views.f2fca1c7390e.mjs','arcade-views.mjs','arcade.01838a7e1968.mjs','arcade.030614316cd2.css','arcade.2c267e591368.css','arcade.36300bce9858.mjs','arcade.413c730d692e.mjs','arcade.b1b6d373b804.mjs','arcade.c04f33c6c83a.css','arcade.css','arcade.d1cf4335f7cd.css','arcade.d3d90300dbf5.mjs','arcade.mjs','assets/arcade-starter.b35891ac41c0.jpg','assets/hq-horizontal.9e9211ae87e4.webp','assets/ola-favicon.png','assets/ola-globe.webp','assets/ola-hq-lockup.png','assets/ola-touch-icon.png','icon-192.png','icon-512.png','icon.svg','index.html','manifest.webmanifest','sw.js'].map(path=>'studio/arcade/'+path));
 protectedPaths.push('studio/index.html','studio/hub.css','studio/hub.mjs','studio/assets/ola-favicon.png','studio/assets/ola-globe.webp','studio/assets/ola-hq-lockup.png','studio/assets/ola-touch-icon.png');
 // Bind the reviewed responsive navigation and approved Wave26 family assets.
 protectedPaths.push('app/frame-navigation.js','assets/shared/mobile-world-nav.js','assets/shared/mobile-world-nav.css','assets/wave26/brand/family03/wave26-05-horizontal-navy.svg','assets/wave26/brand/family03/wave26-05-horizontal-white.svg','assets/wave26/brand/family03/wave26-01-compact-navy.svg','our-polaroid-project/index.html','assets/brand/type-approved-20261213/Wave26TideDisplay02-BlackItalic-9cbae9023d52.woff','assets/brand/type-approved-20261213/Wave26-OFL.txt','assets/shared/brand-display-type.css','assets/brand/type-approved-20261213/OLAHQTideDisplay08-Bold-3b6ab54be05a.woff','assets/brand/type-approved-20261213/HQ-OFL.txt');
 protectedPaths.push('cinema/index.html','wave-26-gifts.html','assets/wave26/gifts/gifts.css','assets/wave26/brand/family03/wave26-01-compact-navy-bb4ebe37369f.png','assets/wave26/brand/family03/wave26-01-compact-white.svg');
 protectedPaths.push('assets/wave26/audio/laola-original-01-welcome-to-la-ola-de-amor-c6c71710e395.m4a','assets/wave26/audio/laola-original-02-come-as-you-are-6ee98912d313.m4a','assets/wave26/audio/laola-original-04-gates-open-6a49e6927cc1.m4a','assets/wave26/audio/laola-original-06-la-ola-24665eb7adeb.m4a','assets/wave26/audio/laola-original-08-o-l-a-eb941cf3f5cf.m4a','assets/wave26/audio/laola-original-10-leavin-82e26c05c1d2.m4a','assets/wave26/audio/laola-original-11-love-you-goodnight-f47b1a3a2a1f.m4a');
 protectedPaths.push('polaroid/index.html');
+verifyLabStandalone(output,labProjection.standaloneHashes);
+console.log('Canonical Lab navigation checked in',verifyLabNavigation(output),'compiled HTML documents');
+protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));

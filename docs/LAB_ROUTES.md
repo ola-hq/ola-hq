@@ -1,0 +1,33 @@
+# OLA Labs routes
+
+The public name is **OLA Labs**. Its canonical URL is **https://ola-hq.com/lab/** (singular `lab`). Current public navigation uses this family.
+
+| Document | Canonical URL | Existing URL behavior |
+| --- | --- | --- |
+| Labs hub | `/lab/` | `/studio/` and `/studio/index.html` redirect to Lab |
+| Between Worlds study | `/lab/001/` | `/studio/001/` and its index redirect to the Lab study |
+| Arcade | `/lab/arcade/` | `/studio/arcade/` and its index remain functional app documents |
+
+Hub and study redirects preserve the query string and fragment through `location.replace`. A static refresh and visible link provide the fixed destination without JavaScript; dynamic query/fragment forwarding without JavaScript is not claimed. Ordinary directory handling supplies the trailing slash. The Arcade compatibility entry is not redirected, preserving existing bookmarks, open tabs and installed shortcuts.
+
+## Build and future changes
+
+The source directory remains `studio/` to preserve published assets and historical references. `scripts/lab-routes.json` is the closed public-file/document contract. `scripts/lab-document-projection.mjs` creates actual Lab documents/assets from that source after private/test/documentation pruning, creates the two legacy redirects, and rewrites known document navigation attributes throughout the published HTML. It refuses unknown/missing public files, symlinks and a preexisting Lab output directory. Add new public Lab files deliberately to this contract and its tests.
+
+Only known hub, study and Arcade document URLs are canonicalized. External destinations, private tools, API/backup paths, downloads, asset source URLs, scripts and historical immutable files are retained. The unrelated plural `/labs/lore-preview/` namespace is unchanged. The HQ launcher registry uses `lab/`; existing `?path=studio/` hub launch links resolve to Lab. Legacy child routes stay usable.
+
+Exactly `lab/arcade/index.html` and `studio/arcade/index.html` are excluded from shared cursor, HQ return, analytics and frontend HTML transformations. Similar names and nested documents do not inherit this exemption. All 31 reviewed Arcade runtime files remain byte-identical on both routes after compilation, and both closures are protected in the release manifest. Never publish QA seeds, private records, test scripts or review documents with them.
+
+## Data and offline compatibility
+
+Both app entries run on the same HTTPS origin. They use the existing IndexedDB database `ola-arcade`, version 1, store `log`, key `main`, with unchanged version-3 data and backup validation. There is no copy, clear, rekey or schema migration. The existing atomic disk-signature check rejects stale-tab writes across both routes. Changing scheme, hostname or port would change the storage origin and is not a data migration.
+
+Controller and worker gates allow only the exact `/lab/arcade/` and `/studio/arcade/` production paths, with the retained loopback QA exception. Registration, manifest start URL and manifest scope remain relative `./`. There is no root-, Lab- or Studio-wide worker. The Lab cache family `ola-arcade-lab-shell-` is disjoint from the published legacy family `ola-arcade-shell-`; each worker cleans only its own family. Preserve all previously published immutable aliases and their exact hashes. Private/query/API/non-GET/foreign requests remain outside interception.
+
+The unchanged relative manifest has no explicit ID. Existing installed shortcuts keep their functional legacy target; no automatic installed-identity upgrade or physical Safari/install acceptance is inferred. Native sharing remains a separate optional user action; its prior automated PermissionDenied is not retried by this migration.
+
+## Verification and release
+
+Focused source tests cover the closed projection, known-document URL boundaries, query/fragment preservation, exact two-entry privacy exceptions and immutable app-byte guards. Combined disposable-origin browser QA must check an old legacy installation, shared synthetic data/photo, current controllers and disjoint caches, stale-tab refusal, offline root/index entries and responsive canonical pages. Source/VM checks alone do not establish actual browser, installation or live acceptance.
+
+Normal current-head CI, publication and protected served-file/FPL verification govern release. Saved migration receipts record the actual commit, review, browser outcomes and production run. Earlier failed contexts and historical release evidence remain historical, not acceptance of a later candidate.

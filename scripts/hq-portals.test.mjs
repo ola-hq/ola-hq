@@ -11,7 +11,7 @@ test('Labs is a real same-origin app destination and discovery is the last entra
   const functions=js.slice(js.indexOf('const urlFor ='),js.indexOf('function isWorldHome'));
   for(const root of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/']) {
     const api=new Function('location',"const ROOT=new URL('../',location.href);let current=null;"+registry+"const rootPath=ROOT.pathname;"+functions+'return {isAllowed,matchWorld,urlFor};')({href:root+'app/'});
-    assert.equal(api.urlFor('labs').href,root+'studio/');
+    assert.equal(api.urlFor('labs').href,root+'lab/');
     assert.equal(api.matchWorld(root+'studio/001/#threshold'),'labs');
     assert.equal(api.isAllowed('https://elsewhere.example/studio/'),false);
   }

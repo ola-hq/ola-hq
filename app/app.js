@@ -21,7 +21,7 @@ const worlds = {
   willpwr: { name: 'Willpwr Wave', path: 'willpwr-wave.html', parent: null },
   offbrand: { name: 'Offbrand Wave', path: 'offbrand-wave.html', parent: null },
   capybara: { name: 'Capybara Wave', path: 'capybara-wave.html', parent: null },
-  labs: { name: 'OLA Labs Beta', path: 'studio/', parent: null },
+  labs: { name: 'OLA Labs Beta', path: 'lab/', parent: null },
   'what-wave': { name: "What's Your Wave?", path: 'what-wave.html', parent: null }
 };
 const rootPath = ROOT.pathname;
@@ -58,7 +58,7 @@ function matchWorld(url) {
   if (/^blockbuster-wave\//.test(path)) return 'blockbuster';
   if (/^our-polaroid-(?:project|wave)\//.test(path)) return 'polaroid';
   if (/^collectibles\//.test(path)) return 'collectibles';
-  if (/^studio\//.test(path)) return 'labs';
+  if (/^(?:lab|studio)(?:\/|$)/.test(path)) return 'labs';
   if (/^worlds-beta\//.test(path)) return 'worlds';
   if (/^simulation-wave\//.test(path) || path === 'simulation-wave.html') return 'simulation';
   if (/^gdb-university\//.test(path) || path === 'gdb-wave.html') return 'gdb';
@@ -154,11 +154,16 @@ function showHome(push = true) {
   document.title = 'OLA HQ · Our Waves, One Home';
   scrollTo({top:0,behavior:'instant'});
 }
+function canonicalWorldURL(world, href) {
+  const destination = new URL(href, ROOT);
+  if (world === 'labs' && isAllowed(destination.href) && /^studio(?:\/(?:index\.html)?)?$/.test(destination.pathname.substring(rootPath.length))) destination.pathname = rootPath + 'lab/';
+  return destination.href;
+}
 function openWorld(world, href = urlFor(world).href, push = true) {
   if (!worlds[world] || !isAllowed(href)) return;
   document.body.classList.add('world-experience-active');
   document.body.classList.remove('cinema-card-stage');
-  const absolute = new URL(href, ROOT).href;
+  const absolute = canonicalWorldURL(world, href);
   current = {world, url:absolute};
   universe.hidden = true;
   experience.hidden = false;

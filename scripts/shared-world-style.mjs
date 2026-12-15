@@ -7,7 +7,7 @@ const {familyForPath}=createRequire(import.meta.url)('../assets/shared/world-cur
 // iframe documents, receive the same assets. Redirects and analytics do not.
 // The owner-approved My Tools shell opts in; its embedded private documents do not.
 export function withWorldCursor(html, path, revision) {
-  if (path==='studio/arcade/index.html' || /^analytics\//.test(path) || (path.startsWith('private-tools/')&&path!=='private-tools/index.html') ||
+  if (['studio/arcade/index.html','lab/arcade/index.html'].includes(path) || /^analytics\//.test(path) || (path.startsWith('private-tools/')&&path!=='private-tools/index.html') ||
       /http-equiv\s*=\s*["']refresh["']/i.test(html) ||
       !/<\/head\s*>/i.test(html) || html.includes('data-ola-world-cursor')) return html;
   const href = relative(dirname(path), 'assets/shared/world-cursor.css').split('\\').join('/');
@@ -33,7 +33,7 @@ export function addSharedWorldStyle(output, revision) {
 }
 
 export function withHQReturn(html,path,revision){
-  if(path==='studio/arcade/index.html'||path==='index.html'||/^analytics\//.test(path)||path.startsWith('private-tools/')||
+  if(['studio/arcade/index.html','lab/arcade/index.html'].includes(path)||path==='index.html'||/^analytics\//.test(path)||path.startsWith('private-tools/')||
     /http-equiv\s*=\s*["']refresh["']/i.test(html)||!/<\/head\s*>/i.test(html)||!/<body\b/i.test(html)||html.includes('data-ola-hq-return-runtime'))return html;
   const asset=name=>relative(dirname(path),'assets/shared/hq-return.'+name).split('\\').join('/');
   return html.replace(/<\/head\s*>/i,`<link rel="stylesheet" data-ola-hq-return-style href="${asset('css')}?v=${revision.slice(0,12)}"><script defer data-ola-hq-return-runtime src="${asset('js')}?v=${revision.slice(0,12)}"></script></head>`);
@@ -52,7 +52,7 @@ const worldDoors = [
   [/^gdb-university\//,'GDB University','gdb-university/index.html'],
   [/^simulation-wave\//,'Simulation Wave','simulation-wave/index.html'],
   [/^blockbuster-wave\//,'Blockbuster Wave','blockbuster-wave/index.html'],
-  [/^studio\/index\.html$/,'OLA Labs','studio/index.html'],
+  [/^(?:lab|studio)\/index\.html$/,'OLA Labs','lab/index.html'],
   [/^capybara-wave\.html$/,'Capybara Wave','capybara-wave.html'],
   [/^offbrand-wave\.html$/,'Offbrand Wave','offbrand-wave.html'],
   [/^wu-wei-wave\.html$/,'Wu Wei Wave','wu-wei-wave.html'],
