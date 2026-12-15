@@ -71,6 +71,7 @@ jobs:
           python3 scripts/sync-letterboxd.py --self-test
           python3 scripts/verify-workflows.py
           python3 scripts/test-live-protected-retry.py
+          python3 scripts/test-live-protected-concurrency.py
           node --test scripts/gdb-classroom.test.mjs scripts/gdb-classroom-input.test.mjs scripts/gdb-classroom-library.test.mjs
           node --test scripts/pages-frontend-target.test.mjs scripts/frontend-remote-origin.test.mjs
           node --test scripts/hq-return.test.mjs
@@ -144,11 +145,14 @@ jobs:
           curl --fail --retry 3 --max-time 30 -sS "${SITE_URL}release.json?run=${GITHUB_RUN_ID}" -o /tmp/ola-release.json
           python3 - <<'PY'
           import hashlib,json,os,re,time,urllib.request,urllib.error,urllib.parse
+          import concurrent.futures,threading
           from datetime import datetime
           from email.utils import parsedate_to_datetime
           frontend_origin=os.environ.get('FRONTEND_ORIGIN','https://ola-hq.github.io')
           assert frontend_origin in ('https://ola-hq.github.io','https://ola-hq.com'), 'Unsupported frontend Origin'
           retry_wait_seconds=0
+          retry_wait_lock=threading.Lock()
+          verification_stopped=threading.Event()
           class NoRemoteRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl): return None
           def read_live_bytes(path):
@@ -164,6 +168,7 @@ jobs:
                   assert binding['sha256']==release['protected_sha256'][path] and binding['bytes']>0, 'Unbound remote media hash'
               url=binding['url'] if binding else os.environ['SITE_URL']+path+'?run='+os.environ['GITHUB_RUN_ID']
               for attempt in range(1,4):
+                  if verification_stopped.is_set(): raise RuntimeError('Protected verification stopped after an earlier failure')
                   try:
                       request=urllib.request.build_opener(NoRemoteRedirect()).open if binding else urllib.request.urlopen
                       target=urllib.request.Request(url,headers={'Origin':frontend_origin,'User-Agent':'OLA-HQ-ReleaseVerifier/1.0'}) if binding else url
@@ -198,19 +203,66 @@ jobs:
                           except (ValueError,TypeError,OverflowError) as invalid:
                               raise RuntimeError('Invalid Retry-After: '+path) from invalid
                           delay=max(delay,requested)
-                      if retry_wait_seconds+delay>15:
-                          raise RuntimeError('Live503 retry wait budget exceeded: '+path) from error
-                      retry_wait_seconds+=delay
-                      print(f'Retrying same live URL in{delay}s; total retry wait{retry_wait_seconds}/15s',flush=True)
+                      with retry_wait_lock:
+                          if verification_stopped.is_set(): raise RuntimeError('Protected verification stopped after an earlier failure')
+                          if retry_wait_seconds+delay>15:
+                              raise RuntimeError('Live503 retry wait budget exceeded: '+path) from error
+                          retry_wait_seconds+=delay
+                          retry_total=retry_wait_seconds
+                      print(f'Retrying same live URL in{delay}s; total retry wait{retry_total}/15s',flush=True)
                       time.sleep(delay)
           release=json.load(open('/tmp/ola-release.json'))
           assert release['source_sha']==os.environ['SOURCE_SHA'], 'Live revision mismatch'
           card_delivery_paths=sorted(path for path in release.get('media_delivery',{}) if path.startswith('collectibles/'))
           if card_delivery_paths:
               assert len(card_delivery_paths)==711 and hashlib.sha256('\n'.join(card_delivery_paths).encode()).hexdigest()=='392a69b6913c51e340de4dccf575d278ad7ce59b53ecc6e7b70fd5ae76a1e209', 'Unreviewed exact card delivery set'
-          for path,expected in release['protected_sha256'].items():
-              actual=hashlib.sha256(read_live_bytes(path)).hexdigest()
-              assert actual==expected, 'Live byte mismatch: '+path
+          def verify_protected_assets(items):
+              workers=4
+              # Four outstanding reads at most. Never enqueue the whole manifest.
+              items=list(items)
+              entries=iter(items)
+              first_error=[]
+              outcome_lock=threading.Lock()
+              completed=0
+              def verify_one(item):
+                  nonlocal completed
+                  if verification_stopped.is_set(): return False
+                  path,expected=item
+                  print('Checking live protected:',path,flush=True)
+                  try:
+                      actual=hashlib.sha256(read_live_bytes(path)).hexdigest()
+                      assert actual==expected, 'Live byte mismatch: '+path
+                  except BaseException as error:
+                      with outcome_lock:
+                          if not first_error: first_error.append(error)
+                          verification_stopped.set()
+                      raise
+                  with outcome_lock:
+                      completed+=1
+                      print(f'Verified live protected {completed}/{len(items)}: {path}',flush=True)
+                  return True
+              with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                  pending=set()
+                  def fill():
+                      while len(pending)<workers and not verification_stopped.is_set():
+                          try: item=next(entries)
+                          except StopIteration: break
+                          pending.add(pool.submit(verify_one,item))
+                  try:
+                      fill()
+                      while pending:
+                          done,pending=concurrent.futures.wait(pending,return_when=concurrent.futures.FIRST_COMPLETED)
+                          for future in done: future.result()
+                          if first_error: raise first_error[0]
+                          fill()
+                  except BaseException:
+                      verification_stopped.set()
+                      for future in pending: future.cancel()
+                      # Keep the first actual failure, not a sibling's abort signal.
+                      if first_error: raise first_error[0]
+                      raise
+              assert completed==len(items), 'Incomplete live protected-file coverage'
+          verify_protected_assets(release['protected_sha256'].items())
           fpl=json.loads(read_live_bytes('data/fpl/league-18767.json'))
           assert fpl['meta']['fetched_at']==release['fpl_fetched_at'], 'Live FPL snapshot mismatch'
           age=time.time()-datetime.fromisoformat(fpl['meta']['fetched_at'].replace('Z','+00:00')).timestamp()
