@@ -10,6 +10,7 @@ const documents=new Map(routeMap.documents.flatMap(name=>{
  return [[old,target],[folder,target],[folder.replace(/\/$/,''),target]];
 }));
 const standalone=new Set(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html']);
+const publicGames=routeMap.publicGames??{};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function verifyLabStandalone(output,expected){
  for(const [name,sha]of Object.entries(expected))if(digest(readFileSync(join(output,name)))!==sha)throw Error('Standalone Lab bytes changed: '+name);
@@ -34,7 +35,7 @@ export function canonicalLabHref(value,sourcePath){
  if(!next)next='.';return next+'/'+tail;
 }
 export function rewriteLabLinks(html,sourcePath){
- if(standalone.has(sourcePath)||sourcePath.startsWith('private-tools/'))return html;
+ if(standalone.has(sourcePath)||Object.hasOwn(publicGames,sourcePath)||sourcePath.startsWith('private-tools/'))return html;
  return html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>|<(?:[^>"']|"[^"]*"|'[^']*')+>/gi,(chunk,raw)=>{
   if(raw||chunk.startsWith('<!--'))return chunk;
   const anchor=/^<a\b/i.test(chunk);if(anchor&&/\sdownload(?:\s|=|>)/i.test(chunk))return chunk;
@@ -67,7 +68,7 @@ export function projectLabDocuments(output,site='https://ola-hq.com/'){
  if(actual.length!==expected.size||actual.some(name=>!expected.has(name)))throw Error('Unmapped or missing public Lab source file');
  // This new release has no Studio alias. Move only the validated package
  // in the build output, preserving the literal press.html filename.
- const standaloneHashes={};
+ const standaloneHashes={},gameHashes={};
  mkdirSync(canonicalRoot);
  renameSync(join(output,'studio/musica-axolotl'),join(canonicalRoot,'musica-axolotl'));
  for(const name of expected){
@@ -80,9 +81,12 @@ export function projectLabDocuments(output,site='https://ola-hq.com/'){
   mkdirSync(dirname(target),{recursive:true});copyFileSync(join(output,'studio',name),target);
   if(name.startsWith('arcade/')){const sha=digest(readFileSync(target));standaloneHashes['studio/'+name]=sha;standaloneHashes['lab/'+name]=sha;}
  }
+ for(const [canonical,binding]of Object.entries(publicGames)){
+  const bytes=readFileSync(join(output,canonical));if(canonical!=='lab/'+binding.source||bytes.length!==binding.bytes||digest(bytes)!==binding.sha256)throw Error('Unbound public game bytes: '+canonical);gameHashes[canonical]=binding.sha256;
+ }
  for(const name of routeMap.documents){
   const canonical='lab/'+name,file=join(output,canonical);
-  if(!standalone.has(canonical))writeFileSync(file,canonicalTag(readFileSync(file,'utf8'),new URL(canonical.replace(/index\.html$/,''),site).href));
+  if(!standalone.has(canonical)&&!Object.hasOwn(publicGames,canonical))writeFileSync(file,canonicalTag(readFileSync(file,'utf8'),new URL(canonical.replace(/index\.html$/,''),site).href));
   if(name!=='arcade/index.html')writeFileSync(join(output,'studio',name),legacyLabRedirect('studio/'+name,site));
  }
  let changed=0;
@@ -91,7 +95,7 @@ export function projectLabDocuments(output,site='https://ola-hq.com/'){
   const path=relative(output,file).split('\\').join('/'),before=readFileSync(file,'utf8'),after=rewriteLabLinks(before,path);
   if(after!==before){writeFileSync(file,after);changed++;}
  }}rewrite(output);
- return {canonical:'lab/',legacy:'studio/',documents:routeMap.documents.length,rewrittenHTML:changed,publicPaths:[...expected].map(name=>'lab/'+name),standaloneHashes};
+ return {canonical:'lab/',legacy:'studio/',documents:routeMap.documents.length,rewrittenHTML:changed,publicPaths:[...expected].map(name=>'lab/'+name),standaloneHashes,gameHashes};
 }
 
 export function verifyLabNavigation(output){
@@ -101,4 +105,9 @@ export function verifyLabNavigation(output){
   const path=relative(output,file).split('\\').join('/'),html=readFileSync(file,'utf8');
   if(rewriteLabLinks(html,path)!==html)throw Error('Legacy Studio navigation in compiled document: '+path);checked++;
  }}visit(output);return checked;
+}
+
+export function verifyPublicGames(output,expected){
+ for(const [name,sha]of Object.entries(expected))if(digest(readFileSync(join(output,name)))!==sha)throw Error('Public game bytes changed: '+name);
+ return Object.keys(expected).length;
 }
