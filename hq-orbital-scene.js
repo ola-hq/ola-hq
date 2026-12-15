@@ -1,7 +1,7 @@
 /* Local orbital flight study. Procedural 3D geometry; no progress, storage or network writes. */
 (function(root){'use strict';
  const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
- const RING_RADII=Object.freeze([1.6,1.85,2.1]),GLOBE_MASK_RADIUS=1/.77;
+ const RING_RADII=Object.freeze([1.45,1.67,1.88]),GLOBE_MASK_RADIUS=1/.77;
  const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  function flight(phase=0,span=1){
   const t=phase*.9-2.3,position=[2.05*span*Math.cos(t),.45-1.4*Math.sin(t),1.45*Math.sin(t+.7)];
@@ -10,7 +10,7 @@
   return {position,basis:[...forward,...u,...s]};
  }
  function ringBasis(index,phase){
-  const tilt=[.35,.52,-.65][index],azimuth=-phase*.58+index*TAU/3,c=Math.cos(azimuth),s=Math.sin(azimuth),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const tilt=[.62,1.12,-.92][index],azimuth=-phase*.58+index*TAU/3,c=Math.cos(azimuth),s=Math.sin(azimuth),ct=Math.cos(tilt),st=Math.sin(tilt);
   return [c,s,0,-s*ct,c*ct,st,s*st,-c*st,ct];
  }
  function growth(index,phase,reduced=false){return reduced?1:clamp(phase*1.35-index*.78)}
