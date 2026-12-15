@@ -54,7 +54,7 @@ test('late old identity failure cannot erase a newer selection; current failure 
   render('wave26');assert.equal(label.children.length,1);const current=label.children[0];assert.equal(current.alt,'Wave26');assert.match(current.src,/wave26-05-horizontal-white\.svg$/);assert.equal(current.width,1500);assert.equal(current.height,420);old.events.error();assert.equal(label.children[0],current);
   current.events.error();assert.equal(label.text,'Wave26');render('wave26');const staleWhole=label.children[0];render('fpl');const newer=label.children[1];staleWhole.events.error();assert.equal(label.children[1],newer);
   render('fpl');assert.equal(label.children[1].alt,'LA OLA FC');assert.match(label.children[1].src,/la-ola-fc-wordmark-white.svg$/);
-  render('blockbuster');assert.match(label.children[0].src,/cinema-emblem-white.png$/);assert.equal(label.children[1].alt,'La Ola Cinema Club');
+  render('blockbuster');assert.match(label.children[0].src,/la-ola-cinema-club\/assets\/brand\/la-ola-emblem-v2\.webp$/);assert.equal(label.children[1].alt,'La Ola Cinema Club');
 });
 
 test('all existing worlds retain matching artwork in website and app without losing community', () => {

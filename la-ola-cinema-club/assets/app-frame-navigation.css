@@ -1,0 +1,74 @@
+/* Loaded by the app bridge only for its five owned Cinema tabs.
+   Standalone pages are unchanged when the ownership marker is absent. */
+html[data-ola-app-frame="owned"] body > [data-ola-world-top],
+html[data-ola-app-frame="owned"] body > .cinema-entry-links,
+html[data-ola-app-frame="owned"] body > .site-header > .brand,
+html[data-ola-app-frame="owned"] body > .site-header > .site-nav,
+html[data-ola-app-frame="owned"] body > .site-header > .cinema-home-links {
+  display: none !important;
+}
+
+/* Home's header also reserves the moon/wave scene's building position.
+   Keep that box and its existing responsive height; only hide its controls.
+   The other tabs use their headers solely for the redundant navigation. */
+html[data-ola-app-frame="owned"] body:not(.cinema-home) > .site-header {
+  display: none !important;
+}
+
+/* The existing five-tab dock is phone-only in discovery-home.css.
+   Reuse those same links in owned desktop frames after the inner header is
+   removed. Keep phone rules unchanged and clear the fixed dock from content. */
+@media (min-width: 701px) {
+  html[data-ola-app-frame="owned"] body {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+
+  html[data-ola-app-frame="owned"] body > .cinema-mobile-nav {
+    position: fixed;
+    z-index: 70;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: #091827f5;
+    border-top: 1px solid #e9bf6d66;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 -8px 30px #0005;
+  }
+
+  html[data-ola-app-frame="owned"] .cinema-mobile-nav a {
+    display: grid;
+    place-items: center;
+    gap: 2px;
+    min-height: 48px;
+    color: #bfc9d3;
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 12px;
+  }
+
+  html[data-ola-app-frame="owned"] .cinema-mobile-nav a span {
+    font-size: 23px;
+    line-height: 1.1;
+  }
+
+  html[data-ola-app-frame="owned"] .cinema-mobile-nav a[aria-current="page"] {
+    color: #f4cc77;
+    background: #e9bf6d14;
+  }
+
+  html[data-ola-app-frame="owned"] .cinema-mobile-nav a:focus-visible {
+    outline: 2px solid #f4cc77;
+    outline-offset: 2px;
+  }
+
+  html[data-ola-app-frame="owned"] body.cinema-room-open > .cinema-mobile-nav {
+    display: none !important;
+  }
+
+  html[data-ola-app-frame="owned"] body.cinema-room-open {
+    padding-bottom: 0;
+  }
+}

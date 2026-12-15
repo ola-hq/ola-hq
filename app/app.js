@@ -36,7 +36,7 @@ const heroWorldJump = document.querySelector('#hero-world-jump');
 let current = null;
 let deferredInstall = null;
 let frameNavBridge = null;
-function bindFrameChrome(){frameNavBridge?.destroy();frameNavBridge=null;if(!current||experience.hidden||!['fpl','polaroid','wave26','la-ola','collectibles'].includes(current.world))return;try{const doc=frame.contentDocument,nav=window.OLAAppFrameNavigation;if(nav?.canOwnDocument(doc?.URL,ROOT.href,current.world))frameNavBridge=nav.install(doc,ROOT.href);}catch{}}
+function bindFrameChrome(){frameNavBridge?.destroy();frameNavBridge=null;if(!current||experience.hidden||!['fpl','polaroid','wave26','la-ola','collectibles','blockbuster'].includes(current.world))return;try{const doc=frame.contentDocument,nav=window.OLAAppFrameNavigation;if(nav?.canOwnDocument(doc?.URL,ROOT.href,current.world))frameNavBridge=nav.install(doc,ROOT.href,undefined,current.world);}catch{}}
 let frameTimer = null;
 let frameNavigating = false;
 
@@ -77,12 +77,12 @@ function isWorldHome(url, world) {
   return u.pathname.replace(/\/$/, '') === canonical.pathname.replace(/\/$/, '') && !u.search && !u.hash;
 }
 function upTarget() {
-  if (!current) return null;
+  if (!current || current.world === 'blockbuster') return null;
   if (!isWorldHome(current.url, current.world)) return current.world;
   return worlds[current.world]?.parent || null;
 }
 const WORLD_BRAND_MARKS = Object.freeze({
-  'blockbuster': { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753, emblem: 'assets/brand-entries/cinema-emblem-white.png', emblemWidth: 256, emblemHeight: 256 },
+  'blockbuster': { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753, emblem: 'la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp', emblemWidth: 1254, emblemHeight: 1254 },
   'polaroid': { path: 'assets/brand-entries/polaroid-wordmark-white.svg', width: 718, height: 160, emblem: 'our-polaroid-project/assets/brand16/crest-512.png', emblemWidth: 512, emblemHeight: 512 },
   'wave26': { path: 'assets/wave26/brand/family03/wave26-05-horizontal-white.svg', width: 1500, height: 420, whole: true },
   'la-ola': { path: 'la-ola-de-amor/assets/loda-wordmark-cream.svg', width: 1920, height: 337, emblem: 'assets/brand-entries/amor-sunmoon.png', emblemWidth: 256, emblemHeight: 194 },
@@ -129,6 +129,13 @@ function renderNav() {
   up.setAttribute('aria-label', target ? 'Return to ' + worlds[target].name + ' home' : 'Return to OLA HQ app home');
   renderWorldIdentity(world);
   label.dataset.world = world;
+  if (world === 'blockbuster') {
+    label.href = urlFor(world).href;
+    label.setAttribute('aria-label', 'La Ola Cinema Club home');
+  } else {
+    label.removeAttribute('href');
+    label.removeAttribute('aria-label');
+  }
   document.title = worlds[world].name + ' · OLA HQ';
   frame.title = worlds[world].name + ' inside OLA HQ';
   openAlone.href = current.url;
@@ -273,6 +280,11 @@ function quickScrollToWaves(event) {
   globeJumpAnimation = requestAnimationFrame(step);
 }
 heroWorldJump?.addEventListener('click', quickScrollToWaves);
+label.addEventListener('click', event => {
+  if (current?.world !== 'blockbuster' || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openWorld('blockbuster');
+});
 up.addEventListener('click', () => {
   const target = upTarget();
   if (target) openWorld(target);
