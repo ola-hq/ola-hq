@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import test from 'node:test';import {fileURLToPath} from 'node:url';
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),text=f=>fs.readFileSync(path.join(repo,f),'utf8');
-test('App frame ownership, native world navigation and conservative orbital clearance',()=>{const groups=[];
+test('App frame ownership, native world navigation and spatial orbital clearance',()=>{const groups=[];
 function load(source,extras={}){const ctx={module:{exports:{}},URL,Math,queueMicrotask:f=>f(),...extras};vm.runInNewContext(source,ctx);return{api:ctx.module.exports,ctx}}
 class Node{constructor(tag,attrs={}){this.tagName=tag.toUpperCase();this.attrs={...attrs};this.children=[];this.textContent='';this.hidden=false;this.dataset={};this.style={setProperty:(n,v)=>{this.attrs[n]=v}};this.outside=false;this.classList={contains:x=>(this.attrs.class||'').split(/\s/).includes(x)};}hasAttribute(n){return Object.hasOwn(this.attrs,n)}getAttribute(n){return this.attrs[n]??null}setAttribute(n,v){this.attrs[n]=v}removeAttribute(n){delete this.attrs[n]}toggleAttribute(n,v){if(v)this.attrs[n]='';else delete this.attrs[n]}closest(){return this.outside?{}:null}append(...nodes){for(const n of nodes){this.children.push(n);n.parent=this}}remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)}querySelectorAll(){return this.children}focus(){this.focused=true}}
 let disconnected=0;class Observer{constructor(cb){this.cb=cb}observe(){}disconnect(){disconnected++}}
@@ -25,6 +25,40 @@ const staticPage=makePage('https://site.test/our-polaroid-project/');const exist
 const repoPage=makePage('https://site.test/repo/our-polaroid-project/events/');assert(shared.mobileNavigation(repoPage,'https://site.test/repo/assets/shared/hq-return.js?v=def'));assert(mobile.ensurePolaroidDock(repoPage,'https://site.test/repo/'));assert.equal(repoPage.body.children[0].children[2].href,'https://site.test/repo/our-polaroid-project/favorites/');
 groups.push({name:'Actual public Polaroid multi-document loader/dock destinations, revision propagation, subpath deployment, optout/idempotence and unrelated/private-route refusals; actual frame-document guard',status:'PASS'});
 
-const orbit=load(text('hq-orbital-scene.js')).api;assert(orbit.flight(0).position.every(Number.isFinite));let minimum=Infinity,maxOrthError=0;const bounds=[];for(let i=0;i<3;i++){const R=orbit.ringRadii[i],b=orbit.ringBasis(i,0),cos=Math.hypot(b[3],b[4]),sin=Math.abs(b[5]),lower=(R-.04)*cos/(1+(R+.04)*sin*.07);assert(lower>orbit.globeMaskRadius+.08,JSON.stringify({i,lower,mask:orbit.globeMaskRadius}));bounds.push({ring:i,conservativeProjectedLower:lower,mask:orbit.globeMaskRadius});for(let phase=0;phase<=Math.PI*2/.58;phase+=.09){const basis=orbit.ringBasis(i,phase);for(let k=0;k<3;k++)maxOrthError=Math.max(maxOrthError,Math.abs(Math.hypot(...basis.slice(k*3,k*3+3))-1));for(let u=0;u<Math.PI*2;u+=.04)for(let v=0;v<Math.PI*2;v+=Math.PI/4){const r=R+Math.cos(v)*.04,p=[Math.cos(u)*r,Math.sin(u)*r,Math.sin(v)*.04],q=[0,1,2].map(k=>basis[k]*p[0]+basis[k+3]*p[1]+basis[k+6]*p[2]),distance=Math.hypot(q[0],q[1])/(1-q[2]*.07);minimum=Math.min(minimum,distance);assert(distance>orbit.globeMaskRadius+.08);}}}assert(maxOrthError<1e-12);assert.equal(orbit.growth(0,7,true),1);groups.push({name:'Actual orbit basis/radii conservative projection clearance across complete azimuth and tube/glow bounds; reduced-motion growth and finite flight retained',status:'PASS'});
+// Tilted rings cross the globe in projection. Clearance belongs in 3D;
+// requiring every projected point outside the globe flattens the atom silhouette.
+const orbit=load(text('hq-orbital-scene.js')).api;
+assert(orbit.flight(0).position.every(Number.isFinite));
+const modelBytes=fs.readFileSync(path.join(repo,'assets/models/ola-hq-sculpted-globe-v7.glb'));
+const model=load(text('hq-globe-model.js'),{TextDecoder}).api.decode(modelBytes.buffer.slice(modelBytes.byteOffset,modelBytes.byteOffset+modelBytes.byteLength));
+assert.equal(model.json.extras.radius,.87);
+assert(Math.abs(orbit.globeMaskRadius*.77-model.json.extras.radius)<1e-12,'Depth mask matches the rendered solid-body scale');
+const body=model.primitives.find(p=>p.material===0);assert(body);
+for(const n of new Set(body.indices))assert(Math.abs(Math.hypot(...body.positions.slice(n*3,n*3+3))-.87)<1e-6,'Use indexed solid-body vertices, not shared decorative vertex bounds');
+let maxOrthError=0,totalNear=0,totalFar=0;
+for(let i=0;i<3;i++){
+ const R=orbit.ringRadii[i];let near=0,far=0;
+ assert(R-.04>orbit.globeMaskRadius+.08,'Solid tube plus glow clears the globe in 3D');
+ for(let phase=0;phase<=Math.PI*2/.58;phase+=.09){
+  const basis=orbit.ringBasis(i,phase);
+  for(let k=0;k<3;k++)maxOrthError=Math.max(maxOrthError,Math.abs(Math.hypot(...basis.slice(k*3,k*3+3))-1));
+  for(let u=0;u<Math.PI*2;u+=.04)for(let v=0;v<Math.PI*2;v+=Math.PI/4){
+   const r=R+Math.cos(v)*.04,p=[Math.cos(u)*r,Math.sin(u)*r,Math.sin(v)*.04];
+   const q=[0,1,2].map(k=>basis[k]*p[0]+basis[k+3]*p[1]+basis[k+6]*p[2]);
+   assert(Math.hypot(...q)>orbit.globeMaskRadius+.08);
+   const distance=Math.hypot(q[0],q[1])/(1-q[2]*.07);
+   if(distance<orbit.globeMaskRadius){
+    const maskDepth=Math.sqrt(orbit.globeMaskRadius**2-distance**2);
+    if(q[2]>0){assert(q[2]>maskDepth,'Near crossing remains ahead of the corrected depth mask');near++;}
+    else{assert(q[2]<maskDepth,'Far crossing is occluded by the globe');far++;}
+   }
+  }
+ }
+ totalNear+=near;totalFar+=far; // Outer planes may legitimately clear the body in projection.
+}
+assert(totalNear>0&&totalFar>0,'Tilted system includes both visible near and occluded far crossings');
+assert(maxOrthError<1e-12);assert.equal(orbit.growth(0,7,true),1);
+groups.push({name:'Full precession/tube/glow 3D clearance with near-visible/far-occluded crossings and reduced motion',status:'PASS'});
+
 assert.equal(groups.length,5);
 });
