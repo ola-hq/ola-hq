@@ -2,9 +2,17 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-13T22:55:20.052177Z",
+  "checkedAt": "2026-12-15T03:45:45.718170Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "Taxi",
+      "year": "2004",
+      "score": 4.0,
+      "watchedDate": "2026-12-13",
+      "activityDate": "2026-12-14",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/taxi-2004/"
+    },
     {
       "title": "Bad Day",
       "year": "2026",
@@ -364,14 +372,6 @@
       "watchedDate": "2026-09-01",
       "activityDate": "2026-09-02",
       "url": "https://letterboxd.com/ourpolaroidproj/film/ladies-first-2026/"
-    },
-    {
-      "title": "Idiots",
-      "year": "2026",
-      "score": 4.5,
-      "watchedDate": "2026-08-27",
-      "activityDate": "2026-08-29",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/idiots-2026/"
     }
   ],
   "totalEntries": 46
