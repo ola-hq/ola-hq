@@ -6,17 +6,18 @@ The public name is **OLA Labs**. Its canonical URL is **https://ola-hq.com/lab/*
 | --- | --- | --- |
 | Labs hub | `/lab/` | `/studio/` and `/studio/index.html` redirect to Lab |
 | Between Worlds study | `/lab/001/` | `/studio/001/` and its index redirect to the Lab study |
+| Wave Relay | `/lab/wave-relay/` | `/studio/wave-relay/` redirects to the canonical game |
 | Arcade | `/lab/arcade/` | `/studio/arcade/` and its index remain functional app documents |
 
 Hub and study redirects preserve the query string and fragment through `location.replace`. A static refresh and visible link provide the fixed destination without JavaScript; dynamic query/fragment forwarding without JavaScript is not claimed. Ordinary directory handling supplies the trailing slash. The Arcade compatibility entry is not redirected, preserving existing bookmarks, open tabs and installed shortcuts.
 
 ## Build and future changes
 
-The source directory remains `studio/` to preserve published assets and historical references. `scripts/lab-routes.json` is the closed public-file/document contract. `scripts/lab-document-projection.mjs` creates actual Lab documents/assets from that source after private/test/documentation pruning, creates the two legacy redirects, and rewrites known document navigation attributes throughout the published HTML. It refuses unknown/missing public files, symlinks and a preexisting Lab output directory. Add new public Lab files deliberately to this contract and its tests.
+The source directory remains `studio/` to preserve published assets and historical references. `scripts/lab-routes.json` is the closed public-file/document contract. `scripts/lab-document-projection.mjs` creates actual Lab documents/assets from that source after private/test/documentation pruning, creates the legacy redirects, and rewrites known document navigation attributes throughout the published HTML. It refuses unknown/missing public files, symlinks and a preexisting Lab output directory. Add new public Lab files deliberately to this contract and its tests.
 
 Only known hub, study and Arcade document URLs are canonicalized. External destinations, private tools, API/backup paths, downloads, asset source URLs, scripts and historical immutable files are retained. The unrelated plural `/labs/lore-preview/` namespace is unchanged. The HQ launcher registry uses `lab/`; existing `?path=studio/` hub launch links resolve to Lab. Legacy child routes stay usable.
 
-Exactly `lab/arcade/index.html` and `studio/arcade/index.html` are excluded from shared cursor, HQ return, analytics and frontend HTML transformations. Similar names and nested documents do not inherit this exemption. All 31 reviewed Arcade runtime files remain byte-identical on both routes after compilation, and both closures are protected in the release manifest. Never publish QA seeds, private records, test scripts or review documents with them.
+Exactly `lab/arcade/index.html` and `studio/arcade/index.html` are excluded from shared cursor, HQ return, analytics and frontend HTML transformations. Similar names and nested documents do not inherit this exemption. All 33 reviewed Arcade runtime files remain byte-identical on both routes after compilation, and both closures are protected in the release manifest. Never publish QA seeds, private records, test scripts or review documents with them.
 
 ## Data and offline compatibility
 
@@ -31,3 +32,11 @@ The unchanged relative manifest has no explicit ID. Existing installed shortcuts
 Focused source tests cover the closed projection, known-document URL boundaries, query/fragment preservation, exact two-entry privacy exceptions and immutable app-byte guards. Combined disposable-origin browser QA must check an old legacy installation, shared synthetic data/photo, current controllers and disjoint caches, stale-tab refusal, offline root/index entries and responsive canonical pages. Source/VM checks alone do not establish actual browser, installation or live acceptance.
 
 Normal current-head CI, publication and protected served-file/FPL verification govern release. Saved migration receipts record the actual commit, review, browser outcomes and production run. Earlier failed contexts and historical release evidence remain historical, not acceptance of a later candidate.
+
+## Wave Relay public game
+
+Wave Relay is an optional separate game linked from Arcade Play by the same-window native `../../lab/wave-relay/` URL. Its canonical child is `/lab/wave-relay/`, outside both Arcade worker scopes. It is never in either Arcade static cache/allowlist and has no access to the journal database. Browser Back or the visible `../arcade/` link returns to the canonical journal.
+
+The exact single public HTML is source-bound in `lab-routes.json`; its inline artwork, script and style stay unchanged through compilation. Only that canonical game document is separately excluded from shared cursor/HQ/analytics/frontend injection. This does not broaden the two Arcade app classifiers; lookalikes receive ordinary transforms. `verifyPublicGames` fails if any compiled game byte changes. The legacy game alias is a fixed redirect.
+
+The only game storage is the local best-score key `ola.wave.relay.v3`. A completed run offers user-chosen local SVG medal and JSON replay downloads. It has no account, uploads, journal data, email/win notification, physical-prize entitlement or fulfillment backend. Its digital keepsake message is not a merchandise promise. The game is online-only; Arcade offline acceptance does not imply offline game availability.

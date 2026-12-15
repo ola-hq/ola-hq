@@ -28,6 +28,10 @@ const frozen=[
   "4d9f806d03046fe242d1ba1bf0b66ee149ff16a0c712233a7f90eda9aa0d9457"
  ],
  [
+  "arcade-views.102ef0a311aa.mjs",
+  "102ef0a311aaab6ed298e810555c9f46364abaec26a740bc4a346a4b4c3bf67b"
+ ],
+ [
   "arcade-views.197f16d4b79b.mjs",
   "197f16d4b79bb86a78669d97b698975dac61c8c2e6d470bcb3dbcf063f7ea23e"
  ],
@@ -41,7 +45,7 @@ const frozen=[
  ],
  [
   "arcade-views.mjs",
-  "197f16d4b79bb86a78669d97b698975dac61c8c2e6d470bcb3dbcf063f7ea23e"
+  "102ef0a311aaab6ed298e810555c9f46364abaec26a740bc4a346a4b4c3bf67b"
  ],
  [
   "arcade.01838a7e1968.mjs",
@@ -62,6 +66,10 @@ const frozen=[
  [
   "arcade.413c730d692e.mjs",
   "413c730d692ecaf6b0cd18ded4f6fb81f7403335c77607d436e7a15d7a6b8f8f"
+ ],
+ [
+  "arcade.ace41fa9212e.mjs",
+  "ace41fa9212e7e75195a071bd53d6cc2d0cf7efdab60c1310304bc6eff332321"
  ],
  [
   "arcade.b1b6d373b804.mjs",
@@ -85,7 +93,7 @@ const frozen=[
  ],
  [
   "arcade.mjs",
-  "36300bce9858679b614bc31e32fb92934a3c76d890b171d81cb782b91552ca47"
+  "ace41fa9212e7e75195a071bd53d6cc2d0cf7efdab60c1310304bc6eff332321"
  ],
  [
   "assets/arcade-starter.b35891ac41c0.jpg",
@@ -125,7 +133,7 @@ const frozen=[
  ],
  [
   "index.html",
-  "f3d4a2732df79d29b099eec89093992e8b5a2ffce3cb0d5ec5520f770692bd14"
+  "d0007cb8cbc57dbfb1c5c9d92a17acec08b9934ad03979c3f0eb910da504d9d6"
  ],
  [
   "manifest.webmanifest",
@@ -133,7 +141,7 @@ const frozen=[
  ],
  [
   "sw.js",
-  "6ef2792c94ea19ac0a719e33a030a4ce31d68757a6e98566dccbd25bb604a1fb"
+  "21daae9279be35aa3643765231808a6b51e995074a0d3ad49d1beac9700b775e"
  ]
 ];
 const bytes=name=>readFileSync(new URL('studio/arcade/'+name,root));
@@ -157,7 +165,7 @@ for(const target of ['custom-root','github-project'])test(`actual compiler excep
  }finally{f.close();}
 });
 test('absent exact entry does not create one or exempt a lookalike',()=>{const f=fixture(),ctx=compilerFunctions();try{f.put('studio/arcade-extra/index.html','<html><head></head><body>Neighbor</body></html>');ctx.output=f.dir;ctx.addAnalytics(f.dir);assert.equal(existsSync(join(f.dir,entry)),false);assert.match(readFileSync(join(f.dir,'studio/arcade-extra/index.html'),'utf8'),/analytics\.js/);}finally{f.close();}});
-test('thirty-one reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
+test('thirty-three reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
  const list=(url,prefix='')=>readdirSync(url,{withFileTypes:true}).flatMap(e=>e.isDirectory()?list(new URL(e.name+'/',url),prefix+e.name+'/'):[prefix+e.name]);const names=list(new URL('studio/arcade/',root)).sort();assert.deepEqual(names,frozen.map(x=>x[0]).sort());
  for(const [name,hash]of frozen)assert.equal(digest(bytes(name)),hash,name);
  const html=bytes('index.html').toString();for(const [,url]of html.matchAll(/(?:href|src)="([^"]+)"/g)){if(url.startsWith('#')||url==='./'||url==='../'||url==='https://ola-hq.com/'||url==='https://ola-hq.com/lab/arcade/'||url==='https://unsplash.com/photos/a-vending-machine-filled-with-lots-of-stuffed-animals-Jmrq81QJe18')continue;assert.ok(names.includes(url),url);}
@@ -185,10 +193,10 @@ test('actual reviewed worker verifies immutable bytes and preserves exact scope,
   const request=async(url,method='GET')=>{const work=[];let handled=false,response;handlers.fetch({request:new Request(url,{method}),respondWith:p=>{handled=true;response=p;},waitUntil:p=>work.push(p)});const r=handled?await response:undefined;await Promise.all(work);return{handled,response:r};};
   return{buckets,calls,lifecycle,request,setOffline:v=>offline=v,setBad:v=>bad=v,get unregistered(){return unregistered;}};
  }
- const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,31);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
+ const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,33);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
  const pinned=scope+'arcade-core.97579da5062b.mjs',before=e.calls.length;assert.equal((await e.request(pinned)).response.status,200);assert.equal(e.calls.length,before,'immutable reads use current verified cache');await e.request(scope+'index.html');assert.equal(e.calls.length,before+1,'mutable entry still checks the network');
  e.setOffline(true);const result=await e.request(scope+'index.html#main');assert.deepEqual(Buffer.from(await result.response.arrayBuffer()),bytes('index.html'));e.setOffline(false);
- for(const url of [scope+'?x=1',scope+'index.html?x=1',scope+'photos/user.png',scope+'backup.json',scope+'api/',new URL('../',scope).href,'https://foreign.invalid/studio/arcade/'])assert.equal((await e.request(url)).handled,false,url);
+ for(const url of [scope+'?x=1',scope+'index.html?x=1',scope+'photos/user.png',scope+'backup.json',scope+'api/',new URL('../',scope).href,'https://foreign.invalid/studio/arcade/','https://ola-hq.com/lab/wave-relay/','https://ola-hq.com/lab/wave-relay/index.html','https://ola-hq.com/studio/wave-relay/'])assert.equal((await e.request(url)).handled,false,url);
  assert.equal((await e.request(scope+'index.html','POST')).handled,false);
  for(const wrongScope of ['https://ola-hq.com/studio/other/','https://ola-hq.github.io/ola-hq/studio/arcade/']){const wrong=environment(wrongScope);await wrong.lifecycle('install');assert(wrong.unregistered);assert.equal((await wrong.request(scope)).handled,false);}
  const broken=environment();broken.setBad(true);await assert.rejects(broken.lifecycle('install'),/hash mismatch/);

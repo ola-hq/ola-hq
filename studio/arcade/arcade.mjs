@@ -1,5 +1,5 @@
 import {freshState,summarize,validateState,addArcade,addLoad,startVisit,addWin,addActivity,addCheckpoint,finishVisit,updatePrize,updateArcade,updatePreferences,undoLast,selectStatistics,achievements,METRICS,addOpening,saveHistory,addFlexiblePlay,makeShelfSnapshot,validateShelfSnapshot,addFriendShelf,removeFriendShelf,patterns} from './arcade-core.4d9f806d0304.mjs';
-import {renderApp,prizeDetail,escape,idAttribute,idFromAttribute,icon,field,purposeFields,arcadeOptions,count,cash,money} from './arcade-views.197f16d4b79b.mjs';
+import {renderApp,prizeDetail,escape,idAttribute,idFromAttribute,icon,field,purposeFields,arcadeOptions,count,cash,money} from './arcade-views.102ef0a311aa.mjs';
 const $=(selector,root=document)=>root.querySelector(selector),$$=(selector,root=document)=>[...root.querySelectorAll(selector)];
 const app=$('#app'),editor=$('#editor'),ui={view:'play',filtersOpen:false,arcadeId:undefined,venueId:null,year:null,purposes:[],search:'',disposition:'all',shelfLimit:24,visitLimit:24,looseLimit:12,playLimit:24,shelfMode:'mine',friendId:null};
 let pendingFriend=null;
