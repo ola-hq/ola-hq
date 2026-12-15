@@ -1,0 +1,16 @@
+/* Loaded by the app bridge only for its five owned Cinema tabs.
+   Standalone pages are unchanged when the ownership marker is absent. */
+html[data-ola-app-frame="owned"] body > [data-ola-world-top],
+html[data-ola-app-frame="owned"] body > .cinema-entry-links,
+html[data-ola-app-frame="owned"] body > .site-header > .brand,
+html[data-ola-app-frame="owned"] body > .site-header > .site-nav,
+html[data-ola-app-frame="owned"] body > .site-header > .cinema-home-links {
+  display: none !important;
+}
+
+/* Home's header also reserves the moon/wave scene's building position.
+   Keep that box and its existing responsive height; only hide its controls.
+   The other tabs use their headers solely for the redundant navigation. */
+html[data-ola-app-frame="owned"] body:not(.cinema-home) > .site-header {
+  display: none !important;
+}

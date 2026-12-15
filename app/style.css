@@ -321,3 +321,9 @@ body.world-experience-active .appbar{display:none}
 body.world-experience-active #experience{height:100dvh;min-height:0}
 body.world-experience-active .world-toolbar{padding-top:calc(7px + env(safe-area-inset-top,0px));box-sizing:border-box}
 .world-toolbar .up-button,#open-alone{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+
+/* Cinema's app toolbar owns the five public tab headers; child art stays intact. */
+#world-label[data-world="blockbuster"]{display:flex;min-height:44px;height:44px;text-decoration:none;color:inherit;flex:1 1 140px;max-width:190px}
+.world-toolbar:has(#world-label[data-world="blockbuster"]){gap:8px}
+.world-toolbar:has(#world-label[data-world="blockbuster"]) .up-button{flex:none;padding-inline:9px;font-size:12px}
+#world-label[data-world="blockbuster"]:focus-visible{outline:2px solid var(--cream);outline-offset:2px;border-radius:6px}
