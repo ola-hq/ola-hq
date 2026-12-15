@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,readdirSync,lstatSync,mkdirSync,copyFileSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,readdirSync,lstatSync,mkdirSync,renameSync,copyFileSync,existsSync} from 'node:fs';
 import {join,dirname,relative,posix} from 'node:path';
 import {createHash} from 'node:crypto';
 const routeMap=JSON.parse(readFileSync(new URL('./lab-routes.json',import.meta.url),'utf8'));
@@ -9,10 +9,10 @@ const documents=new Map(routeMap.documents.flatMap(name=>{
  const target='lab/'+name.replace(/index\.html$/,'');
  return [[old,target],[folder,target],[folder.replace(/\/$/,''),target]];
 }));
-const standalone=new Set(['studio/arcade/index.html','lab/arcade/index.html']);
+const standalone=new Set(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html']);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function verifyLabStandalone(output,expected){
- for(const [name,sha]of Object.entries(expected))if(digest(readFileSync(join(output,name)))!==sha)throw Error('Standalone Arcade bytes changed: '+name);
+ for(const [name,sha]of Object.entries(expected))if(digest(readFileSync(join(output,name)))!==sha)throw Error('Standalone Lab bytes changed: '+name);
  return Object.keys(expected).length;
 }
 export function canonicalLabHref(value,sourcePath){
@@ -65,10 +65,19 @@ export function projectLabDocuments(output,site='https://ola-hq.com/'){
  }}
  collect(join(output,'studio'));
  if(actual.length!==expected.size||actual.some(name=>!expected.has(name)))throw Error('Unmapped or missing public Lab source file');
+ // This new release has no Studio alias. Move only the validated package
+ // in the build output, preserving the literal press.html filename.
  const standaloneHashes={};
+ mkdirSync(canonicalRoot);
+ renameSync(join(output,'studio/musica-axolotl'),join(canonicalRoot,'musica-axolotl'));
  for(const name of expected){
   if(name.startsWith('/')||name.split('/').includes('..')||/(?:^|\/)(?:private|tests?|docs?|outputs?)(?:\/|$)/i.test(name))throw Error('Unsafe Lab public source');
-  const target=join(canonicalRoot,name);mkdirSync(dirname(target),{recursive:true});copyFileSync(join(output,'studio',name),target);
+  const target=join(canonicalRoot,name);
+  if(name.startsWith('musica-axolotl/')){
+   standaloneHashes['lab/'+name]=digest(readFileSync(target));
+   continue;
+  }
+  mkdirSync(dirname(target),{recursive:true});copyFileSync(join(output,'studio',name),target);
   if(name.startsWith('arcade/')){const sha=digest(readFileSync(target));standaloneHashes['studio/'+name]=sha;standaloneHashes['lab/'+name]=sha;}
  }
  for(const name of routeMap.documents){

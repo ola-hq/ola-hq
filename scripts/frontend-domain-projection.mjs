@@ -55,7 +55,7 @@ export function finishFrontendTarget(output,target='github-project'){
   const file=join(folder,item.name);if(item.isDirectory()){visit(file);continue;}
   const path=relative(output,file).split('\\').join('/');
   // Embedded private documents and admin wrappers have independent routing contracts.
-  if(['studio/arcade/index.html','lab/arcade/index.html'].includes(path)||path.startsWith('private-tools/'))continue;
+  if(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html'].includes(path)||path.startsWith('private-tools/'))continue;
   const kind=item.name.endsWith('.html')?'html':item.name.endsWith('.css')?'css':null;
   if(kind){const before=readFileSync(file,'utf8'),after=kind==='html'?targetHTML(before,target):targetCSS(before,target);if(after!==before){writeFileSync(file,after);result[kind]++;}}
   else if(path==='app/manifest.webmanifest'){const before=JSON.parse(readFileSync(file,'utf8'));writeFileSync(file,JSON.stringify(targetHQManifest(before,target),null,2)+'\n');result.manifests++;}

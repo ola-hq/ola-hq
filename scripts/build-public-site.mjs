@@ -45,7 +45,7 @@ function addAnalytics(folder) {
     if(entry.isDirectory()){addAnalytics(file);continue;}
     if(!entry.name.endsWith('.html'))continue;
     const path=relative(output,file).split('\\').join('/');
-    if(['studio/arcade/index.html','lab/arcade/index.html'].includes(path)||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
+    if(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html'].includes(path)||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
     const html=readFileSync(file,'utf8').replace(/(<script\b[^>]*\bsrc=["'])([^"']+)(["'])/gi,(full,prefix,value,quote)=>{
       let resolved;try{resolved=new URL(value,'https://projection.invalid/'+path).pathname.replace(/^\/ola-hq(?=\/)/,'');}catch{return full;}
       return ['/our-polaroid-project/portfolio.js','/shared/gallery/gallery.js','/our-polaroid-project/events/curated-memory.js'].includes(resolved)?prefix+value.split('?')[0]+'?v='+source.slice(0,12)+quote:full;
