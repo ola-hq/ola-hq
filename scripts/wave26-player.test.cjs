@@ -187,3 +187,11 @@ test('Dec15 artwork assignments require exact public recording identity and keep
  for(const [id,art] of approvedRecordingCovers){const rows=data.tracks.filter(t=>t.sunoId===id);if(!rows.length){gaps++;continue;}assert.equal(rows.length,1);const t=rows[0];assert.equal(t.sourceUrl,'https://suno.com/song/'+id);assert.equal(t.songArt,art);assert.equal(t.songThumbnail,art);assert.equal(t.cover,art);const b=fs.readFileSync(path.join(root,art));assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP');matched++;}
  assert.equal(matched,16);assert.equal(gaps,6);assert.equal(data.tracks.length,125);
 });
+
+
+test('Previous recording artwork stays in the protected publication set for cached pages',()=>{
+ const source=fs.readFileSync(path.join(root,'scripts/build-public-site.mjs'),'utf8');const block=source.match(/const cachedWave26Artwork=(\[[\s\S]*?\]);\nprotectedPaths\.push\(\.\.\.cachedWave26Artwork\);/);assert(block);const retained=JSON.parse(block[1]);assert.equal(retained.length,24);assert.equal(new Set(retained).size,24);
+ const expectedStems=["htfdydt-20261202", "imfine-20261202", "mommydaddygroundcontrol-20261202", "nosubtitles-20261202", "onemoreplacebeforehome-20261202", "perdonpardonsorry-20261202", "themusicthatraisedus-20261202", "theshapeoffire-20261202", "untilitsoundslikeus-20261202", "waitingforanadult-20261202", "yase-20261202", "youwererighttowriteit-20261202"];
+ for(const stem of expectedStems)for(const suffix of ['.webp','-thumb.webp'])assert(retained.includes('assets/wave26/song-art/'+stem+suffix));
+ assert(source.includes('waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail].filter(Boolean))'));
+});
