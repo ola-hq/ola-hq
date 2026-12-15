@@ -30,7 +30,7 @@ groups.push({name:'Actual public Polaroid multi-document loader/dock destination
 const orbit=load(text('hq-orbital-scene.js')).api;
 assert(orbit.flight(0).position.every(Number.isFinite));
 const modelBytes=fs.readFileSync(path.join(repo,'assets/models/ola-hq-sculpted-globe-v7.glb'));
-const model=load(text('hq-globe-model.js')).api.decode(modelBytes.buffer.slice(modelBytes.byteOffset,modelBytes.byteOffset+modelBytes.byteLength));
+const model=load(text('hq-globe-model.js'),{TextDecoder}).api.decode(modelBytes.buffer.slice(modelBytes.byteOffset,modelBytes.byteOffset+modelBytes.byteLength));
 assert.equal(model.json.extras.radius,.87);
 assert(Math.abs(orbit.globeMaskRadius*.77-model.json.extras.radius)<1e-12,'Depth mask matches the rendered solid-body scale');
 const body=model.primitives.find(p=>p.material===0);assert(body);
