@@ -1,7 +1,7 @@
 /* Local orbital flight study. Procedural 3D geometry; no progress, storage or network writes. */
 (function(root){'use strict';
  const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
- const RING_RADII=Object.freeze([1.45,1.67,1.88]),GLOBE_MASK_RADIUS=1/.77;
+ const RING_RADII=Object.freeze([1.45,1.67,1.88]),GLOBE_MASK_RADIUS=.87/.77;
  const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  function flight(phase=0,span=1){
   const t=phase*.9-2.3,position=[2.05*span*Math.cos(t),.45-1.4*Math.sin(t),1.45*Math.sin(t+.7)];

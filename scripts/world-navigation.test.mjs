@@ -29,7 +29,13 @@ groups.push({name:'Actual public Polaroid multi-document loader/dock destination
 // requiring every projected point outside the globe flattens the atom silhouette.
 const orbit=load(text('hq-orbital-scene.js')).api;
 assert(orbit.flight(0).position.every(Number.isFinite));
-let maxOrthError=0;
+const modelBytes=fs.readFileSync(path.join(repo,'assets/models/ola-hq-sculpted-globe-v7.glb'));
+const model=load(text('hq-globe-model.js')).api.decode(modelBytes.buffer.slice(modelBytes.byteOffset,modelBytes.byteOffset+modelBytes.byteLength));
+assert.equal(model.json.extras.radius,.87);
+assert(Math.abs(orbit.globeMaskRadius*.77-model.json.extras.radius)<1e-12,'Depth mask matches the rendered solid-body scale');
+const body=model.primitives.find(p=>p.material===0);assert(body);
+for(const n of new Set(body.indices))assert(Math.abs(Math.hypot(...body.positions.slice(n*3,n*3+3))-.87)<1e-6,'Use indexed solid-body vertices, not shared decorative vertex bounds');
+let maxOrthError=0,totalNear=0,totalFar=0;
 for(let i=0;i<3;i++){
  const R=orbit.ringRadii[i];let near=0,far=0;
  assert(R-.04>orbit.globeMaskRadius+.08,'Solid tube plus glow clears the globe in 3D');
@@ -48,8 +54,9 @@ for(let i=0;i<3;i++){
    }
   }
  }
- assert(near>0&&far>0,'Each tilted ring has real near/far crossings, not an outside halo');
+ totalNear+=near;totalFar+=far; // Outer planes may legitimately clear the body in projection.
 }
+assert(totalNear>0&&totalFar>0,'Tilted system includes both visible near and occluded far crossings');
 assert(maxOrthError<1e-12);assert.equal(orbit.growth(0,7,true),1);
 groups.push({name:'Full precession/tube/glow 3D clearance with near-visible/far-occluded crossings and reduced motion',status:'PASS'});
 
