@@ -22,21 +22,25 @@ test('HTML projection changes only navigation attributes, preserving scripts, pr
 test('closed public projection creates real Lab documents, exact app closure and only two legacy redirects',()=>{
  for(const site of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/']){const root=fixture();try{
   const app=readFileSync(join(root,'studio/arcade/index.html'));const result=projectLabDocuments(root,site);assert.equal(result.publicPaths.length,LAB_ROUTES.publicFiles.length);assert.equal(result.documents,3);
-  assert.deepEqual(readFileSync(join(root,'lab/arcade/index.html')),app);assert.deepEqual(readFileSync(join(root,'studio/arcade/index.html')),app);assert.equal(verifyLabStandalone(root,result.standaloneHashes),62);
+  assert.deepEqual(readFileSync(join(root,'lab/arcade/index.html')),app);assert.deepEqual(readFileSync(join(root,'studio/arcade/index.html')),app);assert.equal(verifyLabStandalone(root,result.standaloneHashes),76);
+  assert.equal(Object.keys(result.standaloneHashes).filter(p=>p.includes('/arcade/')).length,62);
+  assert.equal(result.publicPaths.filter(p=>p.startsWith('lab/musica-axolotl/')).length,14);
+  assert(!readdirSync(join(root,'studio')).includes('musica-axolotl'));
+  for(const doc of ['index.html','press.html'])assert.equal(readFileSync(join(root,'lab/musica-axolotl',doc),'utf8'),html);
   assert.match(readFileSync(join(root,'lab/index.html'),'utf8'),/rel="canonical"/);assert.match(readFileSync(join(root,'studio/index.html'),'utf8'),/http-equiv="refresh"/);assert.match(readFileSync(join(root,'studio/001/index.html'),'utf8'),/location\.replace/);
   for(const file of ['studio/index.html','studio/001/index.html'])for(const origin of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/','http://127.0.0.1:8769/']){
    const source=legacyLabRedirect(file,site),script=source.match(/<script>([\s\S]*?)<\/script>/)[1],u=new URL(file,origin);u.search='?show=experience&next=https%3A%2F%2Fforeign.invalid';u.hash='#threshold';let target;vm.runInNewContext(script,{URL,location:{href:u.href,search:u.search,hash:u.hash,replace:v=>{target=new URL(v);}}});assert.equal(target.origin,u.origin);assert.equal(target.search,u.search);assert.equal(target.hash,u.hash);assert(target.pathname.includes('/lab/'));assert(!target.pathname.includes('/studio/'));
   }
   assert(verifyLabNavigation(root)>0);writeFileSync(join(root,'rogue.html'),'<a href="/studio/001/#work">Old</a>');assert.throws(()=>verifyLabNavigation(root),/Legacy Studio navigation/);rmSync(join(root,'rogue.html'));
-  writeFileSync(join(root,'lab/arcade/index.html'),'changed');assert.throws(()=>verifyLabStandalone(root,result.standaloneHashes),/Standalone Arcade bytes changed/);
+  writeFileSync(join(root,'lab/arcade/index.html'),'changed');assert.throws(()=>verifyLabStandalone(root,result.standaloneHashes),/Standalone Lab bytes changed/);
  }finally{rmSync(root,{recursive:true,force:true});}}
 });
 test('unknown source, destination collisions and unsupported origins fail closed',()=>{
  const root=fixture();try{writeFileSync(join(root,'studio/unmapped.html'),html);assert.throws(()=>projectLabDocuments(root),/Unmapped/);rmSync(join(root,'studio/unmapped.html'));mkdirSync(join(root,'lab'));assert.throws(()=>projectLabDocuments(root),/collision/);rmSync(join(root,'lab'),{recursive:true});assert.throws(()=>projectLabDocuments(root,'https://foreign.invalid/'),/Unsupported/);assert.throws(()=>legacyLabRedirect('studio/arcade/index.html','https://ola-hq.com/'),/Not a redirect/);}finally{rmSync(root,{recursive:true,force:true});}
 });
-test('actual compiler preserves exactly both app entries while lookalikes get ordinary transforms',()=>{
+test('actual compiler preserves Arcade and the two artist documents while lookalikes get ordinary transforms',()=>{
  const root=mkdtempSync(join(tmpdir(),'ola-lab-privacy-')),body='<html><head><link rel="canonical" href="https://ola-hq.github.io/ola-hq/studio/"></head><body>Fixture</body></html>';
- const entries=['studio/arcade/index.html','lab/arcade/index.html'],others=['lab/index.html','lab/arcade-extra/index.html','lab/arcade/nested/index.html','lab/arcade/index.html.html'];
+ const entries=['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html'],others=['lab/musica-axolotl/other.html','lab/musica-axolotl-extra/index.html','lab/index.html','lab/arcade-extra/index.html','lab/arcade/nested/index.html','lab/arcade/index.html.html'];
  assert.match(withHQReturn(withWorldCursor(body,'lab/Arcade/index.html','a'.repeat(40)),'lab/Arcade/index.html','a'.repeat(40)),/data-ola-hq-return-runtime/);
  try{for(const p of [...entries,...others]){mkdirSync(dirname(join(root,p)),{recursive:true});writeFileSync(join(root,p),withHQReturn(withWorldCursor(body,p,'a'.repeat(40)),p,'a'.repeat(40)));}
   const source=readFileSync(new URL('./build-public-site.mjs',import.meta.url),'utf8'),fn=source.slice(source.indexOf('function addAnalytics('),source.indexOf('\naddAnalytics(output);'));
