@@ -538,3 +538,5 @@ body.brand-refinement #history .section-head-brand{margin-inline:auto}
 body.brand-refinement .footer-example-banner>img.original-kit-footer{width:min(100%,421px)}
 body.brand-refinement .event-types .grid>div:nth-child(2) .service-photo>img{object-position:50% 32%}
 body.brand-refinement .event-types .grid>div:nth-child(3) .service-photo>img{object-position:50% 30%}
+
+body.brand-refinement .site-header .language-state{color:#142B49}
