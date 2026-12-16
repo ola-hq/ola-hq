@@ -511,3 +511,30 @@ body.brand-refinement .archive-original-banner>img{display:block;width:min(100%,
 
 /* Large desktop application of the original native kit image; source pixels stay unchanged. */
 @media(min-width:761px){body.brand-refinement .brand-wide-window{width:min(100%,724px)}}
+
+/* Requested placements keep artwork inside its card and use documentary photographs. */
+body.brand-refinement .history-entry{padding:24px}
+body.brand-refinement .history-entry>.history-illustration{position:static;display:block;float:none;inset:auto;width:min(100%,260px);height:174px;max-width:100%;object-fit:contain;margin:0 auto 20px}
+body.brand-refinement #gallery .archive-branding{justify-content:flex-start;margin:0 0 18px}
+body.brand-refinement .event-types .grid>div::before{content:none;display:none}
+body.brand-refinement .service-photo{margin:0 0 18px}
+body.brand-refinement .service-photo>img{display:block;width:100%;height:190px;object-fit:cover;object-position:center;border:1px solid #C7A15B;border-radius:3px}
+body.brand-refinement .service-photo figcaption{padding:8px 0 0;font-size:11px;line-height:1.5;color:#45576c}
+body.brand-refinement .brand-footer{position:relative;inset:auto;clear:both}
+
+/* Original navy lettering stays on light page areas without changing the artwork. */
+body.brand-refinement .site-header{background:var(--paper);background-image:none;color:#142B49}
+body.brand-refinement .site-header #site-navigation{background:var(--paper);color:#142B49}
+body.brand-refinement .site-header #site-navigation a{color:#142B49}
+body.brand-refinement .site-header .brand-subline{color:#77501E}
+body.brand-refinement .site-header a:focus-visible,body.brand-refinement .site-header button:focus-visible{outline-color:#932d59}
+body.brand-refinement .stage-signature-band{width:min(100%,340px);margin:24px auto;text-align:center}
+body.brand-refinement #history>.section-head{background:var(--paper);color:#142B49;padding:24px;margin-bottom:30px}
+body.brand-refinement #history>.section-head h2{color:#142B49}
+body.brand-refinement #history>.section-head .eyebrow{color:#932d59}
+body.brand-refinement #history>.section-head p{color:#45576c}
+body.brand-refinement #history .section-head-brand{margin-inline:auto}
+
+body.brand-refinement .footer-example-banner>img.original-kit-footer{width:min(100%,421px)}
+body.brand-refinement .event-types .grid>div:nth-child(2) .service-photo>img{object-position:50% 32%}
+body.brand-refinement .event-types .grid>div:nth-child(3) .service-photo>img{object-position:50% 30%}
