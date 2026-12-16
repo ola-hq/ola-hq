@@ -1,34 +1,39 @@
-import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {LAB_ROUTES,canonicalLabHref} from './lab-document-projection.mjs';
-const bytes=readFileSync(new URL('../studio/wave-relay/index.html',import.meta.url)),html=bytes.toString(),sha=b=>createHash('sha256').update(b).digest('hex');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {LAB_ROUTES,canonicalLabHref} from './lab-document-projection.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+const bytes=read('studio/wave-relay/index.html'),html=bytes.toString(),sha=b=>createHash('sha256').update(b).digest('hex');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
-test('public game is the exact reviewed one-file child with the exact complete HQ image',()=>{
- assert.equal(bytes.length,78937);assert.equal(sha(bytes),'26b25f084cd7bee767259838e8b256b2e63dc716c9014c7fd30d4e7bfaa25c02');
+test('Classic is the exact original-game derivative with the complete approved HQ image',()=>{
+ assert.equal(bytes.length,952967);assert.equal(sha(bytes),'5296172633b1f1b1d7114103be791dc14e2c42e6b0cf1bcf0e967a6b987f9a96');
  const binding=LAB_ROUTES.publicGames['lab/wave-relay/index.html'];assert.equal(binding.source,'wave-relay/index.html');assert.equal(binding.bytes,bytes.length);assert.equal(binding.sha256,sha(bytes));
- const match=html.match(/<img src="data:image\/webp;base64,([A-Za-z0-9+/=]+)" width="600" height="170" alt="OLA HQ">/);assert(match);assert.equal(sha(Buffer.from(match[1],'base64')),'9e9211ae87e401588e2afdccecb2a5ea817d268efef70a1efe7887bc768128eb');
+ const images=[...html.matchAll(/<img\b[^>]+>/g)];assert.equal(images.length,1);const data=images[0][0].match(/data:image\/webp;base64,([^"\s]+)/);assert(data);assert.equal(sha(Buffer.from(data[1],'base64')),'cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee');assert.match(images[0][0],/width="2526" height="680"/);
  assert.equal([...html.matchAll(/<script\b/g)].length,1);assert.equal([...html.matchAll(/<style\b/g)].length,1);assert.doesNotMatch(html,/<(?:script|link|iframe|form)\b[^>]*(?:src|href|action)=/i);assert.doesNotThrow(()=>new vm.Script(script));
 });
-test('producer WR4 source binds mandatory ordered worlds and level checkpoint starts',()=>{
- assert.equal(sha(script),'213ef236e9004d00331e5e41e8e7aed6a1cc76e839a7627ba014a728f0f4733e');
- assert.doesNotMatch(script,/\b(?:selected|choose)\b/);assert.doesNotMatch(html,/id="(?:picker|prev|next)"/);
- assert.match(script,/index=stage;lane=position=tick=0/);
- assert.match(script,/if\(state==='menu'\)\{stage=0;enter\(1\)\}/);
- assert.match(script,/else if\(state==='lost'\)\{stage=checkpoint;enter\(2\)\}/);
- assert.match(script,/r\.version!=='WR4' \|\| r\.start!==0/);
- assert.match(script,/LEVEL '\+\(1\+\(shown>>2\)\)\+'\/4   WORLD '\+\(1\+shown%4\)\+'\/4/);
- const worlds=vm.runInNewContext(script.match(/const worlds=(\[[^;]+\]);/)[1]);
- assert.equal(worlds.length,16);assert.equal(new Set(worlds).size,16);
- assert.equal(worlds[4],'LA OLA FC');assert.equal(worlds[7],'GDB University');assert.equal(worlds[3],'WAVE26');
+test('the reviewed Classic campaign exposes bottom powers, deliberate progression and local personal bests',()=>{
+ assert.equal(sha(script),'1b68b125d3bae1a09cc08d5327fb8db3d548c74943f5946087c83ff60978c97c');
+ for(const id of ['go','scores','hearts','fire','burstLabel','cells','refill','west','east','hold','resume'])assert(html.includes('id="'+id+'"'));
+ const order=vm.runInNewContext(script.match(/const themeOrder=(\[[^;]+\]);/)[1]);assert.equal(order.length,16);assert.equal(new Set(order).size,16);assert.equal(order[0],14);
+ assert.match(script,/WR-Classic-2/);assert.match(script,/const scoreKey='ola\.wave\.relay\.classic2\.best5'/);assert.match(script,/function pause\(/);
 });
-test('public game has local-score/digital-download semantics and no journal, service or private payload',()=>{
- assert.doesNotMatch(script,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|indexedDB|serviceWorker)\b/);assert.deepEqual([...script.matchAll(/localStorage\.(?:getItem|setItem)\('([^']+)'/g)].map(m=>m[1]),['ola.wave.relay.v3','ola.wave.relay.v3']);
- assert.match(script,/URL\.createObjectURL\(new Blob/);assert.match(script,/URL\.revokeObjectURL/);assert.match(html,/Digital keepsake only · No prize claim or upload/);assert.doesNotMatch(html,/\/Users\/|file:\/\/|mailto:|owner-test|intake\.json|PUBLIC-MANIFEST/);
- assert.doesNotMatch(html,/user-scalable\s*=\s*no/);assert.match(html,/button,\.back-arcade\{min-width:44px;min-height:44px\}/);assert.match(html,/body\{touch-action:auto\}#c\{touch-action:none\}/);
-});
-test('game native return and Arcade launch destinations resolve at both public app routes and project bases',()=>{
- assert.match(html,/<a class="back-arcade" href="\.\.\/arcade\/" aria-label="Back to OLA Arcade">/);
- for(const root of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/']){
-  for(const app of ['lab/arcade/','studio/arcade/','lab/arcade/index.html','studio/arcade/index.html'])assert.equal(new URL('../../lab/wave-relay/',root+app).href,root+'lab/wave-relay/');
-  assert.equal(new URL('../arcade/',root+'lab/wave-relay/').href,root+'lab/arcade/');assert.equal(canonicalLabHref(root+'studio/wave-relay/?x=1#main','index.html'),root+'lab/wave-relay/?x=1#main');
+test('Classic and the five original games keep browser-only scores and have no journal or remote code access',()=>{
+ for(const s of [script,read('studio/games/cabinet.js').toString()]){
+  assert.doesNotMatch(s,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|indexedDB|serviceWorker)\b/);
+  assert.doesNotMatch(s,/\/Users\/|\/Volumes\/|file:\/\/|owner-test|intake\.json|PUBLIC-MANIFEST/);
  }
- const worker=readFileSync(new URL('../studio/arcade/sw.js',import.meta.url),'utf8');assert.doesNotMatch(worker,/wave-relay/);const view=readFileSync(new URL('../studio/arcade/arcade-views.mjs',import.meta.url),'utf8');assert.equal([...view.matchAll(/href="\.\.\/\.\.\/lab\/wave-relay\/"/g)].length,1);assert.match(view,/Play Wave Relay/);
+ assert.match(script,/URL\.createObjectURL\(new Blob/);assert.match(script,/URL\.revokeObjectURL/);assert.doesNotMatch(html,/user-scalable\s*=\s*no/);
+ assert.equal(sha(read('studio/games/cabinet.js')),'b46b3517c24d7ed5d9ea2fdf37cc1af322940f552defc251aa724414d96d0184');assert.equal(sha(read('studio/games/hq.webp')),'cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee');
+ const cabinet=read('studio/games/index.html').toString();assert.match(cabinet,/src="cabinet\.js\?v=b46b3517c24d"/);assert.match(cabinet,/Scores stay in this browser/);
+});
+test('the cabinet, original Classic and preserved journal resolve independently on both public hosts',()=>{
+ assert.match(html,/<a class="back-arcade" href="\.\.\/games\/" aria-label="Back to OLA Arcade">/);
+ const cabinet=read('studio/games/index.html').toString();assert.match(cabinet,/href="\.\.\/wave-relay\/index\.html"/);assert.match(cabinet,/href="\.\.\/\.\.\/index\.html" aria-label="OLA HQ home"/);
+ for(const root of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/']){
+  for(const app of ['lab/arcade/','studio/arcade/','lab/arcade/index.html','studio/arcade/index.html'])assert.equal(new URL('../../lab/games/',root+app).href,root+'lab/games/');
+  assert.equal(new URL('../games/',root+'lab/wave-relay/').href,root+'lab/games/');assert.equal(new URL('../wave-relay/index.html',root+'lab/games/').href,root+'lab/wave-relay/index.html');assert.equal(canonicalLabHref(root+'studio/games/?x=1#main','index.html'),root+'lab/games/?x=1#main');
+ }
+ const worker=read('studio/arcade/sw.js').toString(),assets=JSON.parse(worker.match(/const ASSETS = (\[[^\n]+\]);/)[1]);for(const scope of ['https://ola-hq.com/lab/arcade/','https://ola-hq.com/studio/arcade/'])for(const item of assets)assert(new URL(item,scope).href.startsWith(scope),'The journal cache stays inside its own scope');assert(!Object.hasOwn(LAB_ROUTES.publicGames,'lab/arcade/index.html'));
 });

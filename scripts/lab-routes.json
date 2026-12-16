@@ -6,7 +6,8 @@
     "index.html",
     "001/index.html",
     "arcade/index.html",
-    "wave-relay/index.html"
+    "wave-relay/index.html",
+    "games/index.html"
   ],
   "publicFiles": [
     "001/index.html",
@@ -68,6 +69,9 @@
     "assets/practice-pavilion-wide.webp",
     "assets/threshold-glass-detail.webp",
     "assets/threshold-passage-wide.webp",
+    "games/cabinet.js",
+    "games/hq.webp",
+    "games/index.html",
     "hub.css",
     "hub.mjs",
     "index.html",
@@ -123,9 +127,25 @@
   "publicGames": {
     "lab/wave-relay/index.html": {
       "source": "wave-relay/index.html",
-      "bytes": 946634,
-      "sha256": "2a95a974c82f4059ca3fa9b2a7d5ee729009bcc659e1c737118fc6aabef29238",
-      "privacy": "Exact self-contained public game; no injected tracking/shared runtime; outside Arcade worker/cache; local score and user-chosen digital downloads only."
+      "bytes": 952967,
+      "sha256": "5296172633b1f1b1d7114103be791dc14e2c42e6b0cf1bcf0e967a6b987f9a96",
+      "privacy": "Exact original Classic lane-game derivative; no injected tracking/shared runtime or app cache. Device-only scores and user-chosen downloads; Back returns to the separate games cabinet."
+    },
+    "lab/games/index.html": {
+      "source": "games/index.html",
+      "bytes": 6307,
+      "sha256": "58eb9d482ff49dff25d119f02e474ad817287eeff6908f17f154fd8147b17c85",
+      "privacy": "Exact six-game cabinet outside the journal worker/cache; five original Canvas games and the original Classic link. Device-only scores; no tracking/shared injection, ROMs or remote game code.",
+      "assets": {
+        "cabinet.js": {
+          "bytes": 17319,
+          "sha256": "b46b3517c24d7ed5d9ea2fdf37cc1af322940f552defc251aa724414d96d0184"
+        },
+        "hq.webp": {
+          "bytes": 682566,
+          "sha256": "cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee"
+        }
+      }
     }
   }
 }
