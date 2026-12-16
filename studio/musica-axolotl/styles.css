@@ -508,3 +508,6 @@ body.brand-refinement .footer-example-banner{display:flex;justify-content:center
 body.brand-refinement .footer-example-banner>img.original-kit-footer{display:block;width:min(100%,476px);max-width:100%;height:auto;flex:none;object-fit:contain;filter:none;opacity:1;border-radius:0;clip-path:none}
 body.brand-refinement .archive-original-banner{display:flex;justify-content:center;margin:0 0 24px}
 body.brand-refinement .archive-original-banner>img{display:block;width:min(100%,446px);max-width:100%;height:auto;object-fit:contain;filter:none;opacity:1}
+
+/* Large desktop application of the original native kit image; source pixels stay unchanged. */
+@media(min-width:761px){body.brand-refinement .brand-wide-window{width:min(100%,724px)}}
