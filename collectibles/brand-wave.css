@@ -166,3 +166,36 @@ body.collectibles-has-mobile-nav .site-head nav .archive-nav:not(.active){font-w
  footer>*{min-width:0;overflow-wrap:anywhere}
  .footer-logo img{max-width:100%}
 }
+
+/* Official files are used intact. Dark plates provide contrast for white lettering. */
+.navigation-category .category-visual.sport-reference .logo-plate{
+ background:#102d4d;border-color:#b99251;box-shadow:inset 0 0 0 4px #0b233e;
+}
+.navigation-category .category-visual.sport-reference .logo-plate img{
+ width:100%;height:100%;max-width:208px;max-height:128px;padding:12px 16px;
+ object-fit:contain;mix-blend-mode:normal;filter:none;transform:none;opacity:1;
+}
+.navigation-category .category-visual.sport-reference[data-sport-mark="golf"] .logo-plate{
+ background:#f7f1e4;box-shadow:inset 0 0 0 4px #fffdf8;
+}
+.navigation-category .category-visual.sport-reference[data-sport-mark="golf"] .logo-plate img{
+ width:36px;height:48px;padding:0;
+}
+
+/* The app toolbar already provides a return. Keep the desktop showroom routes. */
+html[data-ola-app-frame="owned"] body.collectibles-has-mobile-nav > .site-head > a.worlds-link{display:none!important}
+
+/* Standalone phones keep the real Collectibles home link and the HQ return together.
+   Retain the shared links if the dock or either replacement control is absent. */
+@media(max-width:760px){
+ html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > .preview-strip,
+ html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > nav.ola-world-top[data-ola-world-top]:has(+ .site-head > a.logo[href="#discover"]):has(+ .site-head > a.worlds-link[href]){display:none}
+ html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > .site-head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;
+  padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));min-height:60px;
+ }
+ html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > .site-head > nav{display:none}
+ html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > .site-head > a.logo{min-width:0;min-height:44px;flex:0 1 156px}
+ html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > .site-head > a.logo img.brand-wordmark{width:100%;height:auto}
+ html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > .site-head > a.worlds-link[href]{display:inline-flex!important;align-items:center;min-height:44px;flex-shrink:0}
+}

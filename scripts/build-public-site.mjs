@@ -171,6 +171,14 @@ protectedPaths.push(...["assets/brand/collectibles-approved-20261215/collectible
 protectedPaths.push(...['studio/arcade/arcade-views.d95be7e33691.mjs', 'lab/arcade/arcade-views.d95be7e33691.mjs', 'studio/arcade/arcade.5e9f3e8fb297.mjs', 'lab/arcade/arcade.5e9f3e8fb297.mjs', 'studio/arcade/arcade.eda61fad82cc.css', 'lab/arcade/arcade.eda61fad82cc.css', 'studio/arcade/assets/wave-relay-gameplay.15c5e997e350.png', 'lab/arcade/assets/wave-relay-gameplay.15c5e997e350.png']);
 // New immutable aliases of the exact reviewed R9.12 component; retain every older path.
 protectedPaths.push(...['studio/arcade/arcade-views.0a1c1c628d26.mjs', 'lab/arcade/arcade-views.0a1c1c628d26.mjs', 'studio/arcade/arcade.5d6baaf63416.css', 'lab/arcade/arcade.5d6baaf63416.css', 'studio/arcade/arcade.d77c0327c1b4.mjs', 'lab/arcade/arcade.d77c0327c1b4.mjs']);
+// Exact first-party sports category marks; retain all prior protected artwork.
+protectedPaths.push(...[
+ 'collectibles/assets/navigation/organization/fifa-f946d8250871.png',
+ 'collectibles/assets/navigation/organization/golf-6b48599db057.svg',
+ 'collectibles/assets/navigation/organization/mlb-8eb13f1aee1e.svg',
+ 'collectibles/assets/navigation/organization/nfl-6b8162747a0a.png',
+ 'collectibles/assets/navigation/organization/premier-197e2195bb39.svg'
+]);
 protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
