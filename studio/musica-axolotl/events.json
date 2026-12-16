@@ -1,5 +1,336 @@
 {
   "schemaVersion": 1,
   "updatedAt": null,
-  "events": []
+  "events": [
+    {
+      "id": "posada-fandango-frets-2026-12-11",
+      "title": {
+        "es": "Posada y Fandango en Fret’s",
+        "en": "Posada y Fandango at Fret’s"
+      },
+      "description": {
+        "es": "Posada y fandango con convivencia de traje. El cartel invita a llevar algo para compartir, instrumentos y zapatos para bailar.",
+        "en": "Posada and fandango with a potluck. The flyer invites food to share, instruments, and dancing shoes."
+      },
+      "startsAt": "2026-12-11T19:00:00-08:00",
+      "endsAt": null,
+      "timeZone": "America/Los_Angeles",
+      "venue": "Fret’s Music · 7207 Arlington Ave.",
+      "city": "Riverside, CA 92503",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "11 de diciembre de 2026 · 7 p. m.",
+        "en": "December 11, 2026 · 7 p.m."
+      },
+      "venueContext": {
+        "es": "El anuncio invita a llevar instrumentos y zapatos para bailar: un encuentro participativo alrededor del son y el fandango.",
+        "en": "The announcement invites instruments and dancing shoes: a participatory gathering around son jarocho and fandango."
+      },
+      "venueUrl": null
+    },
+    {
+      "id": "las-posadas-cheech-december-6",
+      "title": {
+        "es": "Las Posadas · The Cheech y Riverside Art Museum",
+        "en": "Las Posadas · The Cheech and Riverside Art Museum"
+      },
+      "description": {
+        "es": "Cultura Con Llantas presenta Las Posadas. El cartel anuncia una introducción a la tradición con Axolotl y una procesión musical hacia Riverside Art Museum.",
+        "en": "Cultura Con Llantas presents Las Posadas. The flyer announces an introduction to the tradition with Axolotl and a musical procession to Riverside Art Museum."
+      },
+      "startsAt": null,
+      "endsAt": null,
+      "timeZone": null,
+      "venue": "The Cheech · 3581 Mission Inn Ave. → Riverside Art Museum",
+      "city": "Riverside, CA",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "6 de diciembre · 12 p. m. · año no indicado",
+        "en": "December 6 · noon · year not stated"
+      },
+      "venueContext": {
+        "es": "The Cheech reúne exposiciones y la colección de arte chicano de Cheech Marin. Su galería comunitaria presenta artistas y curadores del Inland Empire.",
+        "en": "The Cheech presents exhibitions and Cheech Marin’s Chicano art collection. Its community gallery features Inland Empire artists and curators."
+      },
+      "venueUrl": "https://riversideartmuseum.org/visit/the-cheech/"
+    },
+    {
+      "id": "manos-a-la-obra-november-28",
+      "title": {
+        "es": "Manos a la Obra · encuentro comunitario",
+        "en": "Manos a la Obra · community gathering"
+      },
+      "description": {
+        "es": "Anuncio de Insight Therapy e IE Tamalera compartido en el perfil de Axolotl: un encuentro comunitario y recaudación de fondos para familias afectadas por ICE.",
+        "en": "Announcement by Insight Therapy and IE Tamalera shared on Axolotl’s profile: a community gathering and fundraiser for families affected by ICE."
+      },
+      "startsAt": null,
+      "endsAt": null,
+      "timeZone": null,
+      "venue": "12321 Magnolia Ave.",
+      "city": "Riverside, CA",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "28 de noviembre · 5–7 p. m. · año no indicado",
+        "en": "November 28 · 5–7 p.m. · year not stated"
+      },
+      "venueContext": {
+        "es": "El cartel anuncia presentaciones locales y la inauguración de un mural. Consulta el anuncio original para el programa.",
+        "en": "The flyer announces local performances and a mural unveiling. Check the original announcement for the program."
+      },
+      "venueUrl": null
+    },
+    {
+      "id": "fandango-frets-october-30",
+      "title": {
+        "es": "Fandango en Fret’s",
+        "en": "Fandango at Fret’s"
+      },
+      "description": {
+        "es": "El cartel invita a llevar instrumentos y zapatos para bailar a una celebración de Día de Muertos.",
+        "en": "The flyer invites instruments and dancing shoes to a Día de Muertos celebration."
+      },
+      "startsAt": null,
+      "endsAt": null,
+      "timeZone": null,
+      "venue": "Fret’s Music · 7207 Arlington Ave.",
+      "city": "Riverside, CA",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "30 de octubre · 7 p. m. · año no indicado",
+        "en": "October 30 · 7 p.m. · year not stated"
+      },
+      "venueContext": {
+        "es": "El anuncio invita a llevar instrumentos y zapatos para bailar: un encuentro participativo alrededor del son y el fandango.",
+        "en": "The announcement invites instruments and dancing shoes: a participatory gathering around son jarocho and fandango."
+      },
+      "venueUrl": null
+    },
+    {
+      "id": "trunk-treat-october-25",
+      "title": {
+        "es": "Trunk or Treat · arte, música y comunidad",
+        "en": "Trunk or Treat · art, music and community"
+      },
+      "description": {
+        "es": "El cartel anuncia una recaudación para familias afectadas por ICE e incluye una presentación de Axolotl Musicians.",
+        "en": "The flyer announces a fundraiser for families affected by ICE and includes an Axolotl Musicians performance."
+      },
+      "startsAt": null,
+      "endsAt": null,
+      "timeZone": null,
+      "venue": "395 N E Street, Suite 106",
+      "city": "San Bernardino, CA 92401",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "25 de octubre · 5–9 p. m. · año no indicado",
+        "en": "October 25 · 5–9 p.m. · year not stated"
+      },
+      "venueContext": {
+        "es": "El programa del cartel incluye narración, arte RISO para colorear, Trunk or Treat, piñata y concurso de disfraces.",
+        "en": "The flyer’s program includes storytelling, RISO art coloring, Trunk or Treat, a piñata, and a costume contest."
+      },
+      "venueUrl": null
+    },
+    {
+      "id": "fandango-frets-2026-09-18",
+      "title": {
+        "es": "Fandango en Fret’s",
+        "en": "Fandango at Fret’s"
+      },
+      "description": {
+        "es": "El anuncio invita a compartir música y baile, llevando instrumentos y zapatos para bailar.",
+        "en": "The announcement invites shared music and dance, with instruments and dancing shoes."
+      },
+      "startsAt": "2026-09-18T19:00:00-07:00",
+      "endsAt": null,
+      "timeZone": "America/Los_Angeles",
+      "venue": "Fret’s Music · 7207 Arlington Ave.",
+      "city": "Riverside, CA 92503",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "18 de septiembre de 2026 · 7 p. m.",
+        "en": "September 18, 2026 · 7 p.m."
+      },
+      "venueContext": {
+        "es": "El anuncio invita a llevar instrumentos y zapatos para bailar: un encuentro participativo alrededor del son y el fandango.",
+        "en": "The announcement invites instruments and dancing shoes: a participatory gathering around son jarocho and fandango."
+      },
+      "venueUrl": null
+    },
+    {
+      "id": "fandango-frets-june-13",
+      "title": {
+        "es": "Fandango en Fret’s",
+        "en": "Fandango at Fret’s"
+      },
+      "description": {
+        "es": "Fandango anunciado en el perfil de Axolotl. El cartel invita a llevar instrumentos y zapatos para bailar.",
+        "en": "Fandango announced on Axolotl’s profile. The flyer invites instruments and dancing shoes."
+      },
+      "startsAt": null,
+      "endsAt": null,
+      "timeZone": null,
+      "venue": "Fret’s Music · 7207 Arlington Ave.",
+      "city": "Riverside, CA",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "13 de junio · 7–11 p. m. · año no indicado",
+        "en": "June 13 · 7–11 p.m. · year not stated"
+      },
+      "venueContext": {
+        "es": "El anuncio invita a llevar instrumentos y zapatos para bailar: un encuentro participativo alrededor del son y el fandango.",
+        "en": "The announcement invites instruments and dancing shoes: a participatory gathering around son jarocho and fandango."
+      },
+      "venueUrl": null
+    },
+    {
+      "id": "antiwar-market-january-24",
+      "title": {
+        "es": "Mercado y exposición fotográfica de Riverside4Palestine",
+        "en": "Riverside4Palestine market and photo exhibit"
+      },
+      "description": {
+        "es": "El cartel anuncia un mercado y exposición fotográfica e incluye a Axolotl, son jarocho de Riverside.",
+        "en": "The flyer announces a market and photo exhibit and includes Axolotl, son jarocho from Riverside."
+      },
+      "startsAt": null,
+      "endsAt": null,
+      "timeZone": null,
+      "venue": "Harriet Tubman Center · 528 W Pico Blvd.",
+      "city": "Los Angeles, CA 90015",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "24 de enero · 5–10 p. m. · año no indicado",
+        "en": "January 24 · 5–10 p.m. · year not stated"
+      },
+      "venueContext": {
+        "es": "El anuncio reúne fotografía, música y puestos de comida; consulta el programa original para los participantes y detalles.",
+        "en": "The announcement brings together photography, music, and food vendors; see the original program for participants and details."
+      },
+      "venueUrl": null
+    },
+    {
+      "id": "unstrung-profile-announcement",
+      "title": {
+        "es": "Unstrung · anuncio del archivo",
+        "en": "Unstrung · archived announcement"
+      },
+      "description": {
+        "es": "Encuentro musical anunciado en el perfil de Axolotl, con UCR Latin Ensemble.",
+        "en": "Music gathering announced on Axolotl’s profile, with UCR Latin Ensemble."
+      },
+      "startsAt": null,
+      "endsAt": null,
+      "timeZone": null,
+      "venue": "",
+      "city": "",
+      "url": "https://www.instagram.com/musica_axolotl/",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "Fecha no documentada",
+        "en": "Date not documented"
+      },
+      "venueContext": {
+        "es": "Un encuentro musical anunciado por la banda. Consulta el perfil original para el programa completo.",
+        "en": "A music gathering announced by the band. See the original profile for the full program."
+      },
+      "venueUrl": null
+    },
+    {
+      "id": "rcc-uprising-poesia-2026-09-30",
+      "title": {
+        "es": "Uprising: Poesía de la Gente",
+        "en": "Uprising: Poesía de la Gente"
+      },
+      "description": {
+        "es": "Encuentro de poesía, narración y expresión creativa con Stephanie Berenice, dentro de Nuestra Gente Heritage Month 2026 de Riverside City College.",
+        "en": "Poetry, storytelling, and creative expression with Stephanie Berenice, part of Riverside City College’s Nuestra Gente Heritage Month 2026."
+      },
+      "startsAt": "2026-09-30T14:00:00-07:00",
+      "endsAt": "2026-09-30T16:00:00-07:00",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Riverside City College · CIS-114A",
+      "city": "Riverside, CA",
+      "url": "https://www.rcc.edu/life-at-rcc/events/hispanic-heritage-month-2026.html",
+      "poster": null,
+      "posterAlt": {
+        "es": "",
+        "en": ""
+      },
+      "status": "announced",
+      "archiveOnly": true,
+      "dateLabel": {
+        "es": "30 de septiembre de 2026 · 2–4 p. m.",
+        "en": "September 30, 2026 · 2–4 p.m."
+      },
+      "venueContext": {
+        "es": "El programa Nuestra Gente reúne arte, música, conversaciones y encuentros que celebran la cultura y las contribuciones de las comunidades hispanas y latinas.",
+        "en": "The Nuestra Gente programme brings together art, music, conversations, and gatherings celebrating Hispanic and Latinx culture and contributions."
+      },
+      "venueUrl": "https://www.rcc.edu/life-at-rcc/events/hispanic-heritage-month-2026.html"
+    }
+  ]
 }

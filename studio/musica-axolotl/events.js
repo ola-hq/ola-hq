@@ -36,7 +36,7 @@
     if (!raw || raw.schemaVersion!==1 || !Array.isArray(raw.events) || raw.events.length>100 || Object.keys(raw).some(k=>!['schemaVersion','updatedAt','events'].includes(k))) throw new Error('event-feed');
     const updatedAt=date(raw.updatedAt,'updated-at');
     const ids=new Set();
-    const allowed=['id','title','description','startsAt','endsAt','timeZone','venue','city','url','poster','posterAlt','status'];
+    const allowed=['id','title','description','startsAt','endsAt','timeZone','venue','city','url','poster','posterAlt','status','archiveOnly','dateLabel','venueContext','venueUrl'];
     const events=raw.events.map(event=>{
       if (!event || typeof event!=='object' || Array.isArray(event) || Object.keys(event).some(k=>!allowed.includes(k))) throw new Error('event-fields');
       const id=text(event.id,80,'event-id');
@@ -50,6 +50,11 @@
         new Intl.DateTimeFormat('en',{timeZone}).format(new Date(startsAt));
       } else if (event.timeZone!=null) throw new Error('time-zone-without-date');
       if (endsAt && (!startsAt || Date.parse(endsAt)<Date.parse(startsAt))) throw new Error('end-date');
+      if (event.archiveOnly!==undefined && typeof event.archiveOnly!=='boolean') throw new Error('archive-only');
+      const archiveOnly=event.archiveOnly===true;
+      const dateLabel=bilingual(event.dateLabel,180,'date-label',event.dateLabel==null);
+      const venueContext=bilingual(event.venueContext,700,'venue-context',event.venueContext==null);
+      const venueUrl=publicURL(event.venueUrl);
       const status=event.status;
       if (!['announced','postponed','cancelled'].includes(status)) throw new Error('event-status');
       let poster=null;
@@ -57,26 +62,41 @@
         if (typeof event.poster!=='string' || !/^assets\/[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:png|jpe?g|webp)$/.test(event.poster)) throw new Error('poster-path');
         poster=event.poster;
       }
-      return {id,title:bilingual(event.title,140,'event-title'),description:bilingual(event.description,700,'event-description',true),startsAt,endsAt,timeZone,venue:text(event.venue,160,'venue',true),city:text(event.city,120,'city',true),url:publicURL(event.url),poster,posterAlt:bilingual(event.posterAlt,220,'poster-alt',!poster),status};
+      return {archiveOnly,dateLabel,venueContext,venueUrl,id,title:bilingual(event.title,140,'event-title'),description:bilingual(event.description,700,'event-description',true),startsAt,endsAt,timeZone,venue:text(event.venue,160,'venue',true),city:text(event.city,120,'city',true),url:publicURL(event.url),poster,posterAlt:bilingual(event.posterAlt,220,'poster-alt',!poster),status};
     });
     return {schemaVersion:1,updatedAt,events};
   }
   function localDay(value,timeZone) {
-    return new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
+    const parts=new Intl.DateTimeFormat('en',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));
+    const field=name=>parts.find(part=>part.type===name).value;
+    return `${field('year')}-${field('month')}-${field('day')}`;
   }
   function partitionEvents(events, now=Date.now()) {
     const upcoming=[],archive=[];
     for (const event of events) {
-      const future=!event.startsAt || (event.endsAt ? Date.parse(event.endsAt)>=now : Date.parse(event.startsAt)>=now || localDay(event.startsAt,event.timeZone)===localDay(now,event.timeZone));
+      const future=!event.archiveOnly && (!event.startsAt || (event.endsAt ? Date.parse(event.endsAt)>=now : Date.parse(event.startsAt)>=now || localDay(event.startsAt,event.timeZone)===localDay(now,event.timeZone)));
       (future?upcoming:archive).push(event);
     }
     upcoming.sort((a,b)=>(a.startsAt?Date.parse(a.startsAt):Infinity)-(b.startsAt?Date.parse(b.startsAt):Infinity));
-    archive.sort((a,b)=>Date.parse(b.startsAt)-Date.parse(a.startsAt));
+    archive.sort((a,b)=>(b.startsAt?Date.parse(b.startsAt):-Infinity)-(a.startsAt?Date.parse(a.startsAt):-Infinity));
     return {upcoming,archive};
   }
   function eventDate(event,language) {
     const lang=language==='en'?'en':'es';
-    return event.startsAt ? new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{timeZone:event.timeZone,dateStyle:'long',timeStyle:'short'}).format(new Date(event.startsAt)) : COPY[lang].pending;
+    return event.startsAt ? new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{timeZone:event.timeZone,dateStyle:'long',timeStyle:'short'}).format(new Date(event.startsAt)) : event.dateLabel?.[lang] || COPY[lang].pending;
+  }
+  function monthShift(month,delta) {
+    const [year,number]=month.split('-').map(Number), instant=new Date(Date.UTC(year,number-1+delta,1));
+    return `${instant.getUTCFullYear()}-${String(instant.getUTCMonth()+1).padStart(2,'0')}`;
+  }
+  function calendarMonth(events,month) {
+    if (!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(month))throw new Error('calendar-month');
+    const [year,number]=month.split('-').map(Number);
+    const days=new Date(Date.UTC(year,number,0)).getUTCDate(),offset=(new Date(Date.UTC(year,number-1,1)).getUTCDay()+6)%7;
+    return {month,offset,days:Array.from({length:days},(_,index)=>{
+      const date=`${month}-${String(index+1).padStart(2,'0')}`;
+      return {date,number:index+1,events:events.filter(event=>event.startsAt && localDay(event.startsAt,event.timeZone)===date)};
+    })};
   }
   function eventLabel(event, language, archived=false) {
     const copy=COPY[language==='en'?'en':'es'];
@@ -94,15 +114,26 @@
       const tabs=[doc.getElementById('events-upcoming-tab'),doc.getElementById('events-archive-tab')];
       const panels=[doc.getElementById('events-upcoming-panel'),doc.getElementById('events-archive-panel')];
       const status=doc.getElementById('events-status');
-      let selected=0,feed={events:[]},loadState='loading';
+      let selected=0,feed={events:[]},loadState='loading',month=localDay(Date.now(),'America/Los_Angeles').slice(0,7);
+      const UI={
+        es:{previous:'Mes anterior',next:'Mes siguiente',today:'Este mes',calendar:'Calendario cultural',undated:'Más encuentros del archivo',undatedNote:'Anuncios que conservamos sin asignarles un año que no está documentado.',details:'Explorar encuentro',back:'Volver al calendario',when:'Cuándo',where:'Dónde',about:'El encuentro',culture:'El lugar y su cultura',venue:'Explorar el lugar',emptyMonth:'No hay fechas documentadas en este mes.',week:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],day:n=>`${n} encuentro${n===1?'':'s'}`},
+        en:{previous:'Previous month',next:'Next month',today:'This month',calendar:'Cultural calendar',undated:'More gatherings from the archive',undatedNote:'Announcements kept without assigning a year that has not been documented.',details:'Explore gathering',back:'Back to calendar',when:'When',where:'Where',about:'The gathering',culture:'The place and its culture',venue:'Explore the venue',emptyMonth:'No documented dates in this month.',week:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],day:n=>`${n} gathering${n===1?'':'s'}`}
+      };
       function add(parent,tag,className,value) {
         const element=doc.createElement(tag);
         if (className) element.className=className;
         if (value!==undefined) element.textContent=value;
         parent.append(element);return element;
       }
+      function button(parent,className,label,action) {
+        const item=add(parent,'button',className,label);item.type='button';item.addEventListener('click',action);return item;
+      }
+      function link(parent,label,url) {
+        if (!url)return;
+        const item=add(parent,'a','pill',label+' ↗');item.href=url;item.target='_blank';item.rel='noopener noreferrer';
+      }
       function draw() {
-        const lang=doc.documentElement.lang==='en'?'en':'es',copy=COPY[lang];
+        const lang=doc.documentElement.lang==='en'?'en':'es',copy=COPY[lang],ui=UI[lang];
         const groups=partitionEvents(feed.events);
         tabs.forEach((tab,index)=>{
           tab.textContent=index?copy.archive:copy.upcoming;
@@ -110,43 +141,79 @@
           panels[index].hidden=index!==selected;
           const panel=panels[index],events=loadState==='ready'?(index?groups.archive:groups.upcoming):[];
           panel.replaceChildren();
-          if (!events.length) add(panel,'p','events-empty',feedStateText(loadState,lang,index===1));
-          const grid=add(panel,'div','event-bulletin-grid');
-          for (const event of events) {
-            const article=add(grid,'article','event-announcement');article.dataset.eventId=event.id;
-            if (event.poster) {
-              const image=add(article,'img','event-poster');image.src=event.poster;image.alt=event.posterAlt[lang];image.loading='lazy';image.decoding='async';
-            }
-            add(article,'span','event-status',eventLabel(event,lang,index===1));
-            add(article,'h3','',event.title[lang]);
-            const when=add(article,'time','event-date',eventDate(event,lang));if(event.startsAt)when.dateTime=event.startsAt;
-            add(article,'p','event-place',[event.venue,event.city].filter(Boolean).join(' · ')||copy.venue);
-            if (event.description[lang]) add(article,'p','event-description',event.description[lang]);
-            if (event.url) {const link=add(article,'a','pill',copy.details+' ↗');link.href=event.url;link.target='_blank';link.rel='noopener noreferrer';}
+          if (loadState!=='ready' || !events.length) {add(panel,'p','events-empty',feedStateText(loadState,lang,index===1));return;}
+          const calendar=add(panel,'section','cultural-calendar');calendar.setAttribute('aria-label',ui.calendar);
+          const controls=add(calendar,'div','calendar-controls');
+          const move=(delta,focusClass)=>{month=monthShift(month,delta);draw();panel.querySelector('.'+focusClass)?.focus();};
+          button(controls,'calendar-prev', '←',()=>move(-1,'calendar-prev')).setAttribute('aria-label',ui.previous);
+          const heading=add(controls,'h3','calendar-month',new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(month+'-01T12:00:00Z')));heading.setAttribute('aria-live','polite');
+          button(controls,'calendar-next','→',()=>move(1,'calendar-next')).setAttribute('aria-label',ui.next);
+          button(controls,'calendar-today',ui.today,()=>{month=localDay(Date.now(),'America/Los_Angeles').slice(0,7);draw();panel.querySelector('.calendar-today')?.focus();});
+          const weekdays=add(calendar,'div','calendar-weekdays');weekdays.setAttribute('aria-hidden','true');ui.week.forEach(day=>add(weekdays,'span','',day));
+          const grid=add(calendar,'div','calendar-grid'),model=calendarMonth(events,month),dateButtons=new Map(),detailsById=new Map();
+          for(let blank=0;blank<model.offset;blank++){const cell=add(grid,'div','calendar-day calendar-blank');cell.setAttribute('aria-hidden','true');}
+          for(const day of model.days){
+            const cell=add(grid,'div','calendar-day'+(day.events.length?' has-events':''));
+            if(day.date===localDay(Date.now(),'America/Los_Angeles'))cell.setAttribute('aria-current','date');
+            if(!day.events.length){add(cell,'span','calendar-date-number',String(day.number));continue;}
+            const item=button(cell,'calendar-day-button','',()=>{
+              const target=detailsById.get(day.events[0].id);if(!target)return;
+              target.details.open=true;target.summary.focus();target.details.scrollIntoView?.({block:'nearest',behavior:'auto'});
+            });
+            item.setAttribute('aria-label',day.date+' · '+day.events.map(event=>event.title[lang]).join(' · '));
+            add(item,'span','calendar-date-number',String(day.number));
+            const mascot=add(item,'img','calendar-mascot');mascot.src='assets/axolotl-face-original-study04.png';mascot.alt='';mascot.setAttribute('aria-hidden','true');mascot.width=52;mascot.height=28;
+            add(item,'span','calendar-day-title',day.events[0].title[lang]);
+            if(day.events.length>1)add(item,'span','calendar-event-count','+'+(day.events.length-1));
+            day.events.forEach(event=>dateButtons.set(event.id,item));
           }
+          const dated=events.filter(event=>event.startsAt&&localDay(event.startsAt,event.timeZone).slice(0,7)===month),undated=events.filter(event=>!event.startsAt);
+          if(!dated.length)add(calendar,'p','calendar-empty-month',ui.emptyMonth);
+          function cards(items,parent){
+            const list=add(parent,'div','event-bulletin-grid');
+            for(const event of items){
+              const article=add(list,'article','event-announcement');article.dataset.eventId=event.id;
+              if(event.poster){const image=add(article,'img','event-poster');image.src=event.poster;image.alt=event.posterAlt[lang];image.loading='lazy';image.decoding='async';}
+              add(article,'span','event-status',eventLabel(event,lang,index===1));
+              add(article,'h3','',event.title[lang]);
+              const when=add(article,'time','event-date',eventDate(event,lang));if(event.startsAt)when.dateTime=event.startsAt;
+              add(article,'p','event-place',[event.venue,event.city].filter(Boolean).join(' · ')||copy.venue);
+              const details=add(article,'details','event-details'),summary=add(details,'summary','event-details-toggle',ui.details);
+              const body=add(details,'div','event-details-body');
+              add(body,'h4','',ui.when);add(body,'p','',eventDate(event,lang));
+              add(body,'h4','',ui.where);add(body,'p','',[event.venue,event.city].filter(Boolean).join(' · ')||copy.venue);
+              if(event.description[lang]){add(body,'h4','',ui.about);add(body,'p','',event.description[lang]);}
+              if(event.venueContext?.[lang]){add(body,'h4','',ui.culture);add(body,'p','',event.venueContext[lang]);}
+              link(body,copy.details,event.url);link(body,ui.venue,event.venueUrl);
+              button(body,'event-calendar-back',ui.back,()=>{details.open=false;(dateButtons.get(event.id)||summary).focus();});
+              detailsById.set(event.id,{details,summary});
+            }
+          }
+          cards(dated,calendar);
+          if(undated.length){const section=add(panel,'section','calendar-undated');add(section,'h3','',ui.undated);add(section,'p','calendar-undated-note',ui.undatedNote);cards(undated,section);}
         });
         status.textContent=loadState==='ready'?copy.count((selected?groups.archive:groups.upcoming).length):loadState==='loading'?copy.loading:copy.unavailableStatus;
       }
       tabs.forEach((tab,index)=>{
         tab.addEventListener('click',()=>{selected=index;draw();});
         tab.addEventListener('keydown',event=>{
-          if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+          if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
           event.preventDefault();selected=event.key==='Home'?0:event.key==='End'?1:1-selected;draw();tabs[selected].focus();
         });
       });
       doc.addEventListener('axolotl:language',draw);
-      doc.getElementById('events-tabs').hidden=false;
-      draw();
-      try {
-        const url=new URL('events.json',doc.baseURI);
-        if (url.origin!==doc.location.origin) throw new Error('same-origin-events');
-        const response=await fetch(url.href,{credentials:'omit',cache:'no-cache'});
-        if (!response.ok) throw new Error('event-load');
-        feed=validateFeed(await response.json());loadState='ready';
-      } catch (_) { loadState='unavailable';feed={events:[]}; }
+      doc.getElementById('events-tabs').hidden=false;draw();
+      try{
+        const url=new URL('events.json',doc.baseURI);if(url.origin!==doc.location.origin)throw new Error('same-origin-events');
+        const response=await fetch(url.href,{credentials:'omit',cache:'no-cache'});if(!response.ok)throw new Error('event-load');
+        feed=validateFeed(await response.json());loadState='ready';const groups=partitionEvents(feed.events);
+        if(!groups.upcoming.length&&groups.archive.length)selected=1;
+        const anchor=(selected?groups.archive:groups.upcoming).find(event=>event.startsAt);
+        if(anchor)month=localDay(anchor.startsAt,anchor.timeZone).slice(0,7);
+      }catch(_){loadState='unavailable';feed={events:[]};}
       draw();
     };
-    if (doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();
+    if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();
   }
-  return {validateFeed,partitionEvents,eventDate,eventLabel,feedStateText,publicURL,mount};
+  return {validateFeed,partitionEvents,eventDate,eventLabel,feedStateText,publicURL,localDay,monthShift,calendarMonth,mount};
 });
