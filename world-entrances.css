@@ -180,3 +180,6 @@
 .home-topbar .hq-header-mark>img{display:block;width:100%;height:100%;object-fit:contain}
 .home-topbar .globe-lockup{min-height:44px}
 @media(max-width:760px){.home-topbar .hq-header-mark{width:72px;height:72px;flex-basis:72px}.home-topbar .globe-lockup .wordmark-text{display:none}}
+
+/* Source-derived whole Collectibles horizontal revision, with no separate emblem track. */
+.home-six-waves .launcher-brand-title>img.launcher-brand-mark--collectibles{width:min(100%,250px);max-width:100%;height:auto;max-height:none;aspect-ratio:9/4;object-fit:contain}
