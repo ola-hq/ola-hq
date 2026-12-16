@@ -89,6 +89,17 @@
     const [year,number]=month.split('-').map(Number), instant=new Date(Date.UTC(year,number-1+delta,1));
     return `${instant.getUTCFullYear()}-${String(instant.getUTCMonth()+1).padStart(2,'0')}`;
   }
+  function populatedMonths(events) {
+    return [...new Set(events.filter(event=>event.startsAt).map(event=>localDay(event.startsAt,event.timeZone).slice(0,7)))].sort();
+  }
+  function selectMonth(months,preferred) {
+    return months.includes(preferred)?preferred:months[months.length-1]||null;
+  }
+  function monthStep(months,current,delta) {
+    if(!months.length)return null;
+    const index=months.indexOf(selectMonth(months,current));
+    return months[Math.max(0,Math.min(months.length-1,index+Math.sign(delta)))];
+  }
   function calendarMonth(events,month) {
     if (!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(month))throw new Error('calendar-month');
     const [year,number]=month.split('-').map(Number);
@@ -116,8 +127,8 @@
       const status=doc.getElementById('events-status');
       let selected=0,feed={events:[]},loadState='loading',month=localDay(Date.now(),'America/Los_Angeles').slice(0,7);
       const UI={
-        es:{previous:'Mes anterior',next:'Mes siguiente',today:'Este mes',calendar:'Calendario cultural',undated:'Más encuentros del archivo',undatedNote:'Anuncios que conservamos sin asignarles un año que no está documentado.',details:'Explorar encuentro',back:'Volver al calendario',when:'Cuándo',where:'Dónde',about:'El encuentro',culture:'El lugar y su cultura',venue:'Explorar el lugar',emptyMonth:'No hay fechas documentadas en este mes.',week:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],day:n=>`${n} encuentro${n===1?'':'s'}`},
-        en:{previous:'Previous month',next:'Next month',today:'This month',calendar:'Cultural calendar',undated:'More gatherings from the archive',undatedNote:'Announcements kept without assigning a year that has not been documented.',details:'Explore gathering',back:'Back to calendar',when:'When',where:'Where',about:'The gathering',culture:'The place and its culture',venue:'Explore the venue',emptyMonth:'No documented dates in this month.',week:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],day:n=>`${n} gathering${n===1?'':'s'}`}
+        es:{previous:'Mes anterior',next:'Mes siguiente',today:'Más reciente',calendar:'Calendario cultural',undated:'Más encuentros del archivo',undatedNote:'Estos anuncios aparecen aquí, fuera del calendario, porque su año o fecha completa no está confirmado.',details:'Explorar encuentro',back:'Volver al calendario',when:'Cuándo',where:'Dónde',about:'El encuentro',culture:'El lugar y su cultura',venue:'Explorar el lugar',emptyMonth:'No hay fechas documentadas en este mes.',week:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],coverage:(dated,undated)=>`${dated} ${dated===1?'fecha confirmada en el calendario':'fechas confirmadas en el calendario'}${undated?` · ${undated} anuncios con fecha incompleta, debajo`:''}`,day:n=>`${n} encuentro${n===1?'':'s'}`},
+        en:{previous:'Previous month',next:'Next month',today:'Latest',calendar:'Cultural calendar',undated:'More gatherings from the archive',undatedNote:'These announcements appear here, outside the calendar, because their year or full date is not confirmed.',details:'Explore gathering',back:'Back to calendar',when:'When',where:'Where',about:'The gathering',culture:'The place and its culture',venue:'Explore the venue',emptyMonth:'No documented dates in this month.',week:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],coverage:(dated,undated)=>`${dated} confirmed calendar ${dated===1?'date':'dates'}${undated?` · ${undated} announcements with incomplete dates below`:''}`,day:n=>`${n} gathering${n===1?'':'s'}`}
       };
       function add(parent,tag,className,value) {
         const element=doc.createElement(tag);
@@ -142,15 +153,22 @@
           const panel=panels[index],events=loadState==='ready'?(index?groups.archive:groups.upcoming):[];
           panel.replaceChildren();
           if (loadState!=='ready' || !events.length) {add(panel,'p','events-empty',feedStateText(loadState,lang,index===1));return;}
+          const months=populatedMonths(events),visibleMonth=selectMonth(months,month);
+          if(index===selected && visibleMonth)month=visibleMonth;
           const calendar=add(panel,'section','cultural-calendar');calendar.setAttribute('aria-label',ui.calendar);
+          calendar.hidden=!visibleMonth;
           const controls=add(calendar,'div','calendar-controls');
-          const move=(delta,focusClass)=>{month=monthShift(month,delta);draw();panel.querySelector('.'+focusClass)?.focus();};
-          button(controls,'calendar-prev', '←',()=>move(-1,'calendar-prev')).setAttribute('aria-label',ui.previous);
-          const heading=add(controls,'h3','calendar-month',new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(month+'-01T12:00:00Z')));heading.setAttribute('aria-live','polite');
-          button(controls,'calendar-next','→',()=>move(1,'calendar-next')).setAttribute('aria-label',ui.next);
-          button(controls,'calendar-today',ui.today,()=>{month=localDay(Date.now(),'America/Los_Angeles').slice(0,7);draw();panel.querySelector('.calendar-today')?.focus();});
+          const move=(delta,focusClass)=>{
+            month=monthStep(months,visibleMonth,delta);draw();
+            const control=panel.querySelector('.'+focusClass);
+            (control&&!control.disabled?control:panel.querySelector('.calendar-month'))?.focus();
+          };
+          const previous=button(controls,'calendar-prev','←',()=>move(-1,'calendar-prev'));previous.setAttribute('aria-label',ui.previous);previous.disabled=!visibleMonth||visibleMonth===months[0];
+          const heading=add(controls,'h3','calendar-month',visibleMonth?new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(visibleMonth+'-01T12:00:00Z')):ui.undated);heading.setAttribute('aria-live','polite');heading.tabIndex=-1;
+          const next=button(controls,'calendar-next','→',()=>move(1,'calendar-next'));next.setAttribute('aria-label',ui.next);next.disabled=!visibleMonth||visibleMonth===months[months.length-1];
+          const latest=button(controls,'calendar-today',ui.today,()=>{month=months[months.length-1];draw();panel.querySelector('.calendar-today')?.focus();});latest.disabled=!visibleMonth;
           const weekdays=add(calendar,'div','calendar-weekdays');weekdays.setAttribute('aria-hidden','true');ui.week.forEach(day=>add(weekdays,'span','',day));
-          const grid=add(calendar,'div','calendar-grid'),model=calendarMonth(events,month),dateButtons=new Map(),detailsById=new Map();
+          const grid=add(calendar,'div','calendar-grid'),model=calendarMonth(events,visibleMonth||month),dateButtons=new Map(),detailsById=new Map();
           for(let blank=0;blank<model.offset;blank++){const cell=add(grid,'div','calendar-day calendar-blank');cell.setAttribute('aria-hidden','true');}
           for(const day of model.days){
             const cell=add(grid,'div','calendar-day'+(day.events.length?' has-events':''));
@@ -167,7 +185,7 @@
             if(day.events.length>1)add(item,'span','calendar-event-count','+'+(day.events.length-1));
             day.events.forEach(event=>dateButtons.set(event.id,item));
           }
-          const dated=events.filter(event=>event.startsAt&&localDay(event.startsAt,event.timeZone).slice(0,7)===month),undated=events.filter(event=>!event.startsAt);
+          const dated=events.filter(event=>event.startsAt&&localDay(event.startsAt,event.timeZone).slice(0,7)===visibleMonth),undated=events.filter(event=>!event.startsAt);
           if(!dated.length)add(calendar,'p','calendar-empty-month',ui.emptyMonth);
           function cards(items,parent){
             const list=add(parent,'div','event-bulletin-grid');
@@ -192,7 +210,8 @@
           cards(dated,calendar);
           if(undated.length){const section=add(panel,'section','calendar-undated');add(section,'h3','',ui.undated);add(section,'p','calendar-undated-note',ui.undatedNote);cards(undated,section);}
         });
-        status.textContent=loadState==='ready'?copy.count((selected?groups.archive:groups.upcoming).length):loadState==='loading'?copy.loading:copy.unavailableStatus;
+        const selectedEvents=selected?groups.archive:groups.upcoming;
+        status.textContent=loadState==='ready'?ui.coverage(selectedEvents.filter(event=>event.startsAt).length,selectedEvents.filter(event=>!event.startsAt).length):loadState==='loading'?copy.loading:copy.unavailableStatus;
       }
       tabs.forEach((tab,index)=>{
         tab.addEventListener('click',()=>{selected=index;draw();});
@@ -215,5 +234,5 @@
     };
     if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();
   }
-  return {validateFeed,partitionEvents,eventDate,eventLabel,feedStateText,publicURL,localDay,monthShift,calendarMonth,mount};
+  return {validateFeed,partitionEvents,eventDate,eventLabel,feedStateText,publicURL,localDay,monthShift,populatedMonths,selectMonth,monthStep,calendarMonth,mount};
 });
