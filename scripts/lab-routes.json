@@ -103,7 +103,15 @@
     "worlds.css",
     "arcade/arcade-views.0a1c1c628d26.mjs",
     "arcade/arcade.5d6baaf63416.css",
-    "arcade/arcade.d77c0327c1b4.mjs"
+    "arcade/arcade.d77c0327c1b4.mjs",
+    "musica-axolotl/events.js",
+    "musica-axolotl/events.json",
+    "musica-axolotl/assets/kit-01-horizontal-original-study04.png",
+    "musica-axolotl/assets/kit-03-wide-header-original-study04.png",
+    "musica-axolotl/assets/kit-04-compact-original-study04.png",
+    "musica-axolotl/assets/kit-06-circular-original-study04.png",
+    "musica-axolotl/assets/kit-footer-header-example-original-study04.png",
+    "musica-axolotl/assets/kit-banner-poster-original-study04.png"
   ],
   "arcadeManifestSHA256": "2e00af3044600d6f1234cf0632abc15ae9cbd030925ccc8acdea0e309dd63547",
   "policy": "Canonical Lab; legacy hub/study redirects, functional legacy Arcade; no private/test/docs export; exact app bytes on both routes.",
