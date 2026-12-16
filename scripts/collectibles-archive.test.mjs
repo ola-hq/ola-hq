@@ -28,8 +28,8 @@ async function runtime(items = [], hash = '#discover') {
 }
 
 test('release gate protects the original full Archive identity and public boundary',()=>assert.equal(verifyCollectiblesArchive(),true));
-test('real controller renders the full Collection Archive home with original wave imagery',async()=>{
-  const r=await runtime();assert.match(r.main.innerHTML,/COLLECTION.*ARCHIVE/s);assert.match(r.main.innerHTML,/Open Collection Archive/);assert.match(r.main.innerHTML,/wave-emblem.webp/);assert.match(r.main.innerHTML,/YOUR CLUB/);assert.match(r.main.innerHTML,/No public exhibits are approved yet/);assert.equal(r.requests.length,1);
+test('real controller renders the full Collection Archive home with the reviewed whole horizontal identity',async()=>{
+  const r=await runtime();assert.match(r.main.innerHTML,/COLLECTION.*ARCHIVE/s);assert.match(r.main.innerHTML,/Open Collection Archive/);assert.match(r.main.innerHTML,/collectibles-horizontal-on-dark-79c74d7eff52\.png/);assert.match(r.main.innerHTML,/width="1800" height="800" alt="OLA Collectibles"/);assert.match(r.main.innerHTML,/YOUR CLUB/);assert.match(r.main.innerHTML,/No public exhibits are approved yet/);assert.equal(r.requests.length,1);
 });
 test('empty approved catalog never falls back to private inventory on any public route',async()=>{
   const r=await runtime();for(const route of ['#explore?view=players','#nations','#featured','#player/Unpublished','#card/UNPUBLISHED']){const html=await r.route(route);assert.doesNotMatch(html,/THE ARCHIVE<br>IS RESTING|Owner Desk|Review private cost|1782|1,782/);assert.match(html,/CURATED|TAKING SHAPE/);}

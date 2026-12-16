@@ -23,3 +23,6 @@ nav.ola-world-top .ola-world-top-brand img{display:block;width:clamp(85px,24vw,1
 nav.ola-world-top>a[data-ola-hq-return="branded"]>.ola-hq-return-mark{width:clamp(72px,23vw,120px)!important;max-width:100%!important}
 html[data-ola-app-frame="owned"] nav.ola-world-top[data-ola-world-top]{display:none}
 html:not([data-ola-app-frame="owned"]) header a[data-ola-duplicate-top-return]{display:none!important}
+
+/* Whole horizontal Collectibles identity in the standalone shared brand slot. */
+nav.ola-world-top .ola-world-top-brand img[data-ola-brand="collectibles"]{width:clamp(100px,24vw,180px);height:auto;aspect-ratio:9/4;object-fit:contain;filter:none}
