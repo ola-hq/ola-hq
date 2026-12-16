@@ -134,12 +134,12 @@
     "lab/games/index.html": {
       "source": "games/index.html",
       "bytes": 6307,
-      "sha256": "58eb9d482ff49dff25d119f02e474ad817287eeff6908f17f154fd8147b17c85",
+      "sha256": "dbb62f9967ee404fbed72c7a525d466597010f0a0d8788a1ecc9ff6f9e9bdcdc",
       "privacy": "Exact six-game cabinet outside the journal worker/cache; five original Canvas games and the original Classic link. Device-only scores; no tracking/shared injection, ROMs or remote game code.",
       "assets": {
         "cabinet.js": {
-          "bytes": 17319,
-          "sha256": "b46b3517c24d7ed5d9ea2fdf37cc1af322940f552defc251aa724414d96d0184"
+          "bytes": 17453,
+          "sha256": "f2a92732bf25109f4785a4600e11271ed9940d8e0d92db076434100d88cae97d"
         },
         "hq.webp": {
           "bytes": 682566,

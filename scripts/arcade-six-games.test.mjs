@@ -15,7 +15,7 @@ function run(script,blocked=false){
  const canvas=new Proxy({},{get:()=>()=>canvas}),els={}
  function el(id){return els[id]??={style:canvas,children:[{style:canvas},{style:canvas},{style:canvas}],getContext:()=>canvas,getBoundingClientRect:()=>({width:1280,height:720}),clientHeight:720,offsetHeight:80,
  classList:canvas,addEventListener(){},setAttribute(){},append(){},appendChild(){},replaceChildren(){},focus(){},firstChild:{getContext:()=>canvas}}}
- const env=vm.createContext({performance:{now:()=>0},requestAnimationFrame(){},document:{getElementById:el,createElement:el,querySelector:el,addEventListener(){}},HTMLButtonElement:class{},matchMedia:()=>({matches:false}),addEventListener(){},console,assert,innerWidth:1280,localStorage:{getItem(k){if(blocked)throw Error('no storage');return store[k]},setItem(k,v){if(blocked)throw Error('no storage');store[k]=v}}})
+ const env=vm.createContext({performance:{now:()=>0},requestAnimationFrame(){},document:{getElementById:el,createElement:el,querySelector:el,addEventListener(){}},HTMLButtonElement:class{},matchMedia:()=>({matches:false}),addEventListener(){},console,assert,innerWidth:1280,localStorage:{getItem(k){if(blocked===true||blocked.read)throw Error('no storage');return Object.hasOwn(store,k)?store[k]:null},setItem(k,v){if(blocked===true||blocked.write)throw Error('no storage');store[k]=v}}})
  env.window=env;env.globalThis=env;vm.runInContext(script,env)
  return s=>vm.runInContext(s,env,{timeout:14000})
 }
@@ -74,6 +74,22 @@ results
 `)
 assert.equal(run(cab)('bestScores(0)[0]'),report.rounds[0].points)
 assert.ok(run(cab,true)("openGame(4);begin();s.points=150;end('done');bestScores(4)[0]===150"))
+// Browsers may allow reads while quota/privacy policy rejects writes.
+delete store['ola.arcade.six.v1.0'];
+const emptyWriteFailure=run(cab,{write:true});
+emptyWriteFailure("openGame(0);begin();s.points=150;end('done');assert.deepEqual(bestScores(0),[150]);assert.equal(saved,false);begin();s.points=220;end('done');assert.deepEqual(bestScores(0),[220,150]);");
+assert.equal(store['ola.arcade.six.v1.0'],undefined);
+store['ola.arcade.six.v1.2']='[900,600,300]';
+const classicBefore=store['ola.wave.relay.classic2.best5'],policy={write:true};
+const existingWriteFailure=run(cab,policy);
+existingWriteFailure("openGame(2);begin();s.points=700;end('done');assert.deepEqual(bestScores(2),[900,700,600,300]);begin();s.points=950;end('done');assert.deepEqual(bestScores(2),[950,900,700,600,300]);");
+assert.equal(store['ola.arcade.six.v1.2'],'[900,600,300]');
+assert.equal(store['ola.wave.relay.classic2.best5'],classicBefore);
+policy.write=false;
+existingWriteFailure("begin();s.points=960;end('done');assert.deepEqual(bestScores(2),[960,950,900,700,600]);");
+assert.deepEqual(JSON.parse(store['ola.arcade.six.v1.2']),[960,950,900,700,600]);
+store['ola.arcade.six.v1.2']='[9999]';
+assert.equal(existingWriteFailure('bestScores(2)[0]'),9999);
 for(const p of files.filter(x=>!x.endsWith('webp')))assert.doesNotMatch(read(p).toString(),/\/Users\/|\/Volumes\/|file:\/\/|\b(fetch|XMLHttpRequest|sendBeacon|serviceWorker|indexedDB|WebSocket)\b/)
 })
 

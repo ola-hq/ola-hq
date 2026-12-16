@@ -46,7 +46,8 @@ function cover(i,canvas){
 }
 let id=-1,s,mode='lobby',keys=new Set(),audio,sound=false,temp={},saved=true;
 function tone(freq=440){if(!sound||!audio)return;let osc=audio.createOscillator(),g=audio.createGain();osc.type='triangle';g.gain.value=.095;osc.frequency.value=freq;g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.16);osc.connect(g);g.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.17)}
-function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{saved=false;return temp[k]||[]}}
+const failedWrites=new Set();
+function read(k){if(failedWrites.has(k)&&Object.hasOwn(temp,k))return temp[k];try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{saved=false;return temp[k]||[]}}
 function bestScores(i){
  let v=read(i<0?'ola.wave.relay.classic2.best5':'ola.arcade.six.v1.'+i);
  return Array.isArray(v)?v.map(x=>i<0?x?.score:x).filter(x=>Number.isSafeInteger(x)&&x>0&&x<1000000).sort((a,b)=>b-a).slice(0,5):[]
@@ -54,7 +55,7 @@ function bestScores(i){
 function save(){
  let k='ola.arcade.six.v1.'+id;
  const v=bestScores(id).concat(s.points).filter(x=>x>0).sort((a,b)=>b-a).slice(0,5);
- temp[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{saved=false}
+ temp[k]=v;try{localStorage.setItem(k,JSON.stringify(v));failedWrites.delete(k)}catch{saved=false;failedWrites.add(k)}
 }
 function button(parent,title,fn,cls=''){let b=document.createElement('button');b.textContent=title;b.className=cls;b.onclick=fn;parent.append(b);return b}
 function lobby(){

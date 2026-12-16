@@ -25,8 +25,8 @@ test('Classic and the five original games keep browser-only scores and have no j
   assert.doesNotMatch(s,/\/Users\/|\/Volumes\/|file:\/\/|owner-test|intake\.json|PUBLIC-MANIFEST/);
  }
  assert.match(script,/URL\.createObjectURL\(new Blob/);assert.match(script,/URL\.revokeObjectURL/);assert.doesNotMatch(html,/user-scalable\s*=\s*no/);
- assert.equal(sha(read('studio/games/cabinet.js')),'b46b3517c24d7ed5d9ea2fdf37cc1af322940f552defc251aa724414d96d0184');assert.equal(sha(read('studio/games/hq.webp')),'cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee');
- const cabinet=read('studio/games/index.html').toString();assert.match(cabinet,/src="cabinet\.js\?v=b46b3517c24d"/);assert.match(cabinet,/Scores stay in this browser/);
+ assert.equal(sha(read('studio/games/cabinet.js')),'f2a92732bf25109f4785a4600e11271ed9940d8e0d92db076434100d88cae97d');assert.equal(sha(read('studio/games/hq.webp')),'cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee');
+ const cabinet=read('studio/games/index.html').toString();assert.match(cabinet,/src="cabinet\.js\?v=f2a92732bf25"/);assert.match(cabinet,/Scores stay in this browser/);
 });
 test('the cabinet, original Classic and preserved journal resolve independently on both public hosts',()=>{
  assert.match(html,/<a class="back-arcade" href="\.\.\/games\/" aria-label="Back to OLA Arcade">/);
