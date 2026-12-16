@@ -117,7 +117,18 @@ const sportMarks=Object.freeze({
  american_football:{label:'NFL',file:'nfl-6b8162747a0a.png'},
  golf:{label:'PGA TOUR',file:'golf-6b48599db057.svg'}
 });
+// OLA category artwork and the competition emblem are navigation aids only.
+const collectionBadges=Object.freeze({
+ basketball:'basketball-1fa48e0a2322.svg',
+ world_cup:'world-cup-95ef95ab475b.svg',
+ club_world:'club-world-cup-3d77f55744b6.jpg'
+});
 function categoryVisual(art,name){
+ if(!A.owner&&Object.hasOwn(collectionBadges,art)){
+  const club=art==='club_world';
+  const label=club?'FIFA Club World Cup 2025 emblem':`OLA ${name} category badge`;
+  return {html:`<div class="category-visual ${club?'club-world-emblem':'ola-category-badge'}" data-image-role="${club?'organization-reference':'navigation'}"><div class="logo-plate"><img src="assets/navigation/ola-20261215/${collectionBadges[art]}" alt="${e(label)}" loading="lazy" decoding="async"></div></div>`,credit:''};
+ }
  if(!A.owner&&Object.hasOwn(sportMarks,art)){
   const {label,file}=sportMarks[art];
   return {html:`<div class="category-visual category-official sport-reference" data-image-role="organization-reference" data-sport-mark="${e(art)}"><div class="logo-plate"><img src="assets/navigation/organization/${e(file)}" alt="${e(label)} logo" loading="lazy" decoding="async"></div></div>`,credit:''};

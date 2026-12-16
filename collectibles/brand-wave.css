@@ -199,3 +199,14 @@ html[data-ola-app-frame="owned"] body.collectibles-has-mobile-nav > .site-head >
  html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > .site-head > a.logo img.brand-wordmark{width:100%;height:auto}
  html:not([data-ola-app-frame="owned"]) body.collectibles-has-mobile-nav:has(> .collectibles-mobile-nav) > .site-head > a.worlds-link[href]{display:inline-flex!important;align-items:center;min-height:44px;flex-shrink:0}
 }
+
+/* Preserve the full gold emblem. Only black side margins fall outside the square. */
+.navigation-category .category-visual.club-world-emblem .logo-plate{
+ background:#000;border-color:#b99251;box-shadow:inset 0 0 0 4px #000;
+}
+.navigation-category .category-visual:is(.club-world-emblem,.ola-category-badge) .logo-plate img{
+ width:min(100%,124px);height:auto;aspect-ratio:1;padding:0;object-fit:contain;
+}
+.navigation-category .category-visual.club-world-emblem .logo-plate img{
+ object-fit:cover;object-position:center;
+}

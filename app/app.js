@@ -93,7 +93,36 @@ function renderWorldIdentity(world) {
   const brand = Object.prototype.hasOwnProperty.call(WORLD_BRAND_MARKS, world) ? WORLD_BRAND_MARKS[world] : null;
   label.classList.toggle('has-world-brand', Boolean(brand));
   if (!brand) { label.textContent = worlds[world].name; return; }
-  if(brand.whole){const image=document.createElement('img');image.className='active-world-brand-mark active-world-brand-mark--'+world;image.src=new URL(brand.path,ROOT).href;image.alt=worlds[world].name;image.width=brand.width;image.height=brand.height;image.addEventListener('error',()=>{if(image.parentNode===label){label.classList.remove('has-world-brand');label.textContent=worlds[world].name;}},{once:true});label.replaceChildren(image);return;}
+  if (brand.whole) {
+    const image = document.createElement('img');
+    image.className = 'active-world-brand-mark active-world-brand-mark--' + world;
+    image.src = new URL(brand.path, ROOT).href;
+    image.alt = worlds[world].name;
+    image.width = brand.width;
+    image.height = brand.height;
+    if (world === 'collectibles') {
+      const home = document.createElement('a');
+      home.className = 'active-world-home';
+      home.href = urlFor(world).href;
+      home.setAttribute('aria-label', 'Collectibles home');
+      home.append(image);
+      home.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openWorld('collectibles');
+      });
+      image.addEventListener('error', () => {
+        if (home.parentNode === label && image.parentNode === home) home.textContent = worlds[world].name;
+      }, { once: true });
+      label.replaceChildren(home);
+    } else {
+      image.addEventListener('error', () => {
+        if (image.parentNode === label) { label.classList.remove('has-world-brand'); label.textContent = worlds[world].name; }
+      }, { once: true });
+      label.replaceChildren(image);
+    }
+    return;
+  }
   const emblem = document.createElement('img');
   emblem.className = 'active-world-emblem';
   emblem.src = new URL(brand.emblem, ROOT).href;
@@ -124,7 +153,7 @@ function renderWorldIdentity(world) {
 function renderNav() {
   const world = current?.world;
   if (!world) return;
-  const target = upTarget();
+  const target = world === 'collectibles' ? null : upTarget();
   upLabel.textContent = target ? worlds[target].name : 'OLA HQ';
   up.setAttribute('aria-label', target ? 'Return to ' + worlds[target].name + ' home' : 'Return to OLA HQ app home');
   renderWorldIdentity(world);
@@ -274,6 +303,7 @@ function quickScrollToWaves(event) {
 }
 heroWorldJump?.addEventListener('click', quickScrollToWaves);
 up.addEventListener('click', () => {
+  if (current?.world === 'collectibles') return showHome();
   const target = upTarget();
   if (target) openWorld(target);
   else showHome();
