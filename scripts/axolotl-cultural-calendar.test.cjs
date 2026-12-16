@@ -2,6 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const api=require('../studio/musica-axolotl/events.js');
+const actualNow=Date.now;Date.now=()=>Date.parse('2026-12-16T06:00:00Z');test.after(()=>{Date.now=actualNow;});
 const source=JSON.parse(fs.readFileSync(__dirname+'/../studio/musica-axolotl/events.json','utf8'));
 test('primary announcements remain archived without invented years',()=>{
  const feed=api.validateFeed(source),groups=api.partitionEvents(feed.events,Date.parse('2026-12-16T05:40:00Z'));
@@ -62,8 +63,13 @@ test('mounted calendar defaults to past, opens details, restores focus and chang
   const day=panel.querySelector('.calendar-day-button');day.fire('click');
   const details=panel.querySelector('.event-details');assert.equal(details.open,true);assert.equal(doc.activeElement.tagName,'summary');
   details.querySelector('.event-calendar-back').fire('click');assert.equal(details.open,false);assert.equal(doc.activeElement,day);
-  panel.querySelector('.calendar-prev').fire('click');assert.equal(panel.querySelector('.calendar-month').textContent,'noviembre de 2026');assert.equal(doc.activeElement.className,'calendar-prev');
-  assert.equal(panel.querySelector('.calendar-day-button'),null);assert.equal(descendants(panel).filter(e=>e.tagName==='article').length,7);
+  assert.equal(panel.querySelector('.calendar-next').disabled,true);
+  assert.match(doc.ids['events-status'].textContent,/3 fechas confirmadas.*7 anuncios/);
+  assert.match(panel.querySelector('.calendar-day-button').attrs['aria-label'],/^2026-12-11/);
+  assert.equal(panel.querySelector('.calendar-day-button').querySelector('img').className,'calendar-mascot');
+  panel.querySelector('.calendar-prev').fire('click');assert.equal(panel.querySelector('.calendar-month').textContent,'septiembre de 2026');assert.equal(doc.activeElement.className,'calendar-month');
+  assert.equal(panel.querySelector('.calendar-prev').disabled,true);assert.equal(descendants(panel).filter(e=>e.className==='calendar-day-button').length,2);assert.equal(descendants(panel).filter(e=>e.tagName==='article').length,9);
+  panel.querySelector('.calendar-prev').fire('click');assert.equal(panel.querySelector('.calendar-month').textContent,'septiembre de 2026');
   panel.querySelector('.calendar-next').fire('click');doc.documentElement.lang='en';doc.fire('axolotl:language');
   assert.equal(panel.querySelector('.calendar-month').textContent,'December 2026');assert.equal(panel.querySelector('.event-details-toggle').textContent,'Explore gathering');
   let prevented=false;doc.ids['events-archive-tab'].fire('keydown',{key:'Home',preventDefault(){prevented=true;}});assert.equal(prevented,true);assert.equal(doc.activeElement,doc.ids['events-upcoming-tab']);
@@ -73,4 +79,44 @@ test('mounted calendar defaults to past, opens details, restores focus and chang
 test('network failure stays distinct from an empty confirmed feed',async()=>{
  const doc=documentFixture(),before=global.fetch;global.fetch=async()=>({ok:false});
  try{api.mount(doc);await new Promise(resolve=>setImmediate(resolve));assert.match(doc.ids['events-upcoming-panel'].children[0].textContent,/no está disponible/);assert.equal(doc.ids['events-status'].textContent,'Consulta los anuncios en Instagram');}finally{global.fetch=before;}
+});
+
+test('populated-month navigation skips gaps and clamps both boundaries',()=>{
+ const feed=api.validateFeed(source),months=api.populatedMonths(feed.events);
+ assert.deepEqual(months,['2026-09','2026-12']);
+ assert.equal(api.monthStep(months,'2026-12',-1),'2026-09');
+ assert.equal(api.monthStep(months,'2026-09',1),'2026-12');
+ assert.equal(api.monthStep(months,'2026-09',-1),'2026-09');
+ assert.equal(api.monthStep(months,'2026-12',1),'2026-12');
+ assert.equal(api.selectMonth(months,'1990-01'),'2026-12');
+ assert.equal(api.monthStep([],'2026-12',1),null);
+ assert.deepEqual(api.populatedMonths([{startsAt:'2027-01-01T01:00:00Z',timeZone:'America/Los_Angeles'}]),['2026-12']);
+ assert.deepEqual(api.populatedMonths(feed.events.filter(e=>!e.startsAt)),[]);
+});
+test('unknown-year-only archive has no visible empty calendar and remains readable in both languages',async()=>{
+ const doc=documentFixture(),before=global.fetch;
+ global.fetch=async()=>({ok:true,json:async()=>({...source,events:source.events.filter(e=>!e.startsAt)})});
+ try{
+  api.mount(doc);await new Promise(resolve=>setImmediate(resolve));
+  const panel=doc.ids['events-archive-panel'];
+  assert.equal(panel.querySelector('.cultural-calendar').hidden,true);
+  assert.equal(descendants(panel).filter(e=>e.tagName==='article').length,7);
+  assert.match(panel.querySelector('.calendar-undated-note').textContent,/fuera del calendario/);
+  doc.documentElement.lang='en';doc.fire('axolotl:language');
+  assert.equal(panel.querySelector('.cultural-calendar').hidden,true);
+  assert.match(panel.querySelector('.calendar-undated-note').textContent,/outside the calendar/);
+  assert.match(doc.ids['events-status'].textContent,/0 confirmed calendar dates.*7 announcements/);
+ }finally{global.fetch=before;}
+});
+test('latest control returns to December and tab switches retain a populated month',async()=>{
+ const doc=documentFixture(),before=global.fetch;global.fetch=async()=>({ok:true,json:async()=>source});
+ try{
+  api.mount(doc);await new Promise(resolve=>setImmediate(resolve));const panel=doc.ids['events-archive-panel'];
+  panel.querySelector('.calendar-prev').fire('click');
+  doc.ids['events-upcoming-tab'].fire('click');doc.ids['events-archive-tab'].fire('click');
+  assert.equal(panel.querySelector('.calendar-month').textContent,'septiembre de 2026');
+  panel.querySelector('.calendar-today').fire('click');
+  assert.equal(panel.querySelector('.calendar-month').textContent,'diciembre de 2026');
+  assert.equal(doc.activeElement.className,'calendar-today');assert.equal(panel.querySelector('.calendar-next').disabled,true);
+ }finally{global.fetch=before;}
 });
