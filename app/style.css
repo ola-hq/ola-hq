@@ -335,3 +335,15 @@ body.world-experience-active .world-toolbar{padding-top:calc(7px + env(safe-area
 /* Approved whole Collectibles mark, with no space reserved for a separate emblem. */
 .world-card-copy>.launcher-brand-title>img.launcher-brand-mark--collectibles{width:min(100%,250px);height:auto;max-height:none;max-width:100%;object-fit:contain;filter:none}
 #world-label.has-world-brand>img.active-world-brand-mark--collectibles{max-width:100%;height:auto;max-height:40px;object-fit:contain;filter:none}
+
+/* Back only Cinema's navy lettering. Keep the adjacent reel on its original field. */
+.world-card-copy>.launcher-brand-title>img.launcher-brand-mark--cinema,
+#world-label.has-world-brand>img.active-world-brand-mark--blockbuster{
+  background:#f4eddb;
+  border-radius:5px;
+  padding:3px 6px;
+}
+#world-label.has-world-brand>img.active-world-brand-mark--blockbuster{
+  max-height:32px;
+  padding:2px 5px;
+}
