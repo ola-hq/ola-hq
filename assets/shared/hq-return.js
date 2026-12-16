@@ -1,7 +1,7 @@
 /* Shared parent identity only: existing links retain their destinations and handlers. */
 (function(root){'use strict';
  const MARK='assets/entrances/ola-hq-globe-only-header-20261007.webp';
- const DISPLAY_MARK='assets/brand/hq-approved-20261213/horizontal-37e3b472dfe7.webp';
+ const DISPLAY_MARK='assets/brand/hq-approved-20261215/horizontal-cc708d747cc1.webp';
  const EXCLUDED='dialog,[role="dialog"],[data-ola-hq-return="off"]';
  function homeURL(value,base){
   try{const u=new URL(value,base),homes=[new URL('../../',base),new URL('https://ola-hq.github.io/ola-hq/'),new URL('https://ola-hq.com/')];
@@ -20,7 +20,7 @@
  function decorate(a,doc,scriptURL){
   let ok=false;try{ok=eligible(a,doc,scriptURL);}catch{}if(!ok)return false;
   const label=a.getAttribute('aria-label')||a.textContent.trim().replace(/\s+/g,' ');
-  const mark=doc.createElement('img');mark.className='ola-hq-return-mark';mark.src=new URL('../../'+DISPLAY_MARK,scriptURL).href;mark.alt='';mark.width=600;mark.height=170;mark.setAttribute('aria-hidden','true');mark.addEventListener('error',()=>{mark.hidden=true;const fallback=doc.createElement('span');fallback.className='ola-hq-return-fallback';fallback.textContent='Home';a.append(fallback);},{once:true});
+  const mark=doc.createElement('img');mark.className='ola-hq-return-mark';mark.src=new URL('../../'+DISPLAY_MARK,scriptURL).href;mark.alt='';mark.width=2526;mark.height=680;mark.setAttribute('aria-hidden','true');mark.addEventListener('error',()=>{mark.hidden=true;const fallback=doc.createElement('span');fallback.className='ola-hq-return-fallback';fallback.textContent='Home';a.append(fallback);},{once:true});
   a.setAttribute('data-ola-hq-return','branded');a.setAttribute('aria-label',label);a.replaceChildren(mark);return true;
  }
  // Only these existing public Polaroid entries share the five-action dock.

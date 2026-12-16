@@ -10,9 +10,9 @@
   "theme_color": "#0c203b",
   "icons": [
     {
-      "src": "assets/heart-transparent.png",
-      "sizes": "1500x1500",
-      "type": "image/png",
+      "src": "../assets/brand/approved-20261215/amor-01-9b05142ab9fc.webp",
+      "sizes": "720x720",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]

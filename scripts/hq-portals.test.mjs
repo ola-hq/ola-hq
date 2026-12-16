@@ -28,20 +28,20 @@ test('core banners keep authored identities and a single semantic name; Wave26 u
     const headings=[...html.matchAll(new RegExp('<'+tag+' class="launcher-brand-title">([\\s\\S]*?)</'+tag+'>','g'))];
     assert.equal(headings.length,5);
     for(const [,body] of headings) {
-      if(body.includes('launcher-brand-mark--wave26')){assert.equal((body.match(/<img\b/g)||[]).length,1);assert.equal((body.match(/class="launcher-brand-emblem"/g)||[]).length,0);assert.match(body,/wave26-05-horizontal-(?:navy|white)\.svg/);assert.match(body,/width="1500" height="420"/);}else assert.equal((body.match(/class="launcher-brand-emblem"/g)||[]).length,1);
+      if(body.includes('launcher-brand-mark--wave26')){assert.equal((body.match(/<img\b/g)||[]).length,1);assert.equal((body.match(/class="launcher-brand-emblem"/g)||[]).length,0);assert.match(body,/wave26-05-horizontal-(?:navy|white)\.svg/);assert.match(body,/width="1500" height="420"/);}else if(body.includes('launcher-brand-mark--amor')){assert.equal((body.match(/<img\b/g)||[]).length,1);assert.match(body,/amor-05(?:-light)?-[a-f0-9]{12}\.webp/);assert.match(body,/width="1800" height="500"/);}else assert.equal((body.match(/class="launcher-brand-emblem"/g)||[]).length,1);
       assert.equal((body.match(/class="launcher-brand-name"/g)||[]).length,1);
       for(const image of body.matchAll(/<img[^>]*>/g))assert.match(image[0],/alt="" aria-hidden="true"/);
     }
     const fc=html.match(new RegExp('<'+tag+' class="club-cover-name">([\\s\\S]*?)</'+tag+'>'))[1];
-    assert.equal((fc.match(/class="club-cover-mark"/g)||[]).length,1);
+    assert.equal((fc.match(/<img\b/g)||[]).length,1);assert.match(fc,/fc-05(?:-light)?-[a-f0-9]{12}\.webp/);assert.match(fc,/width="1600" height="430"/);
     assert.equal(fc.replace(/<[^>]+>/g,''),'LA OLA FC');
     assert.ok(!html.includes('la-ola-fc-crest-transparent.png'));
   }
-  assert.ok(read('app/style.css').includes('filter:brightness(0) invert(1)'));
-  assert.ok(read('app/index.html').includes('src="../assets/brand-entries/cinema-emblem-white.png"'));
+  assert.doesNotMatch(read('app/style.css'),/active-world-brand-mark--blockbuster\{filter:brightness/);
+  assert.ok(read('app/index.html').includes('src="../la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp"'));
   assert.ok(!read('app/style.css').includes('padding:5px 8px;background:#F6EFE2'));
-  assert.match(read('index.html'),/<source media="\(max-width:760px\)" srcset="assets\/brand\/hq-approved-20261213\/hq-globe-587fa1c3f47a.webp">/);
-  assert.match(read('index.html'),/<img src="assets\/brand\/hq-approved-20261213\/horizontal-37e3b472dfe7\.webp" width="600" height="170" alt="">/);
+  assert.match(read('index.html'),/<source media="\(max-width:760px\)" srcset="assets\/brand\/approved-20261215\/hq-01-0a2b499f6500.webp">/);
+  assert.match(read('index.html'),/<img src="assets\/brand\/hq-approved-20261215\/horizontal-cc708d747cc1\.webp" width="2526" height="680" alt="">/);
 });
 
 test('late old identity failure cannot erase a newer selection; current failure keeps its accessible name', () => {
@@ -52,9 +52,9 @@ test('late old identity failure cannot erase a newer selection; current failure 
   const render=new Function('label','document','ROOT','worlds',body+'return renderWorldIdentity;')(label,document,new URL('https://ola-hq.com/'),{polaroid:{name:'Our Polaroid Wave'},wave26:{name:'Wave26'},fpl:{name:'LA OLA FC'},blockbuster:{name:'La Ola Cinema Club'}});
   render('polaroid');const old=label.children[1];assert.equal(old.alt,'Our Polaroid Wave');
   render('wave26');assert.equal(label.children.length,1);const current=label.children[0];assert.equal(current.alt,'Wave26');assert.match(current.src,/wave26-05-horizontal-white\.svg$/);assert.equal(current.width,1500);assert.equal(current.height,420);old.events.error();assert.equal(label.children[0],current);
-  current.events.error();assert.equal(label.text,'Wave26');render('wave26');const staleWhole=label.children[0];render('fpl');const newer=label.children[1];staleWhole.events.error();assert.equal(label.children[1],newer);
-  render('fpl');assert.equal(label.children[1].alt,'LA OLA FC');assert.match(label.children[1].src,/la-ola-fc-wordmark-white.svg$/);
-  render('blockbuster');assert.match(label.children[0].src,/cinema-emblem-white.png$/);assert.equal(label.children[1].alt,'La Ola Cinema Club');
+  current.events.error();assert.equal(label.text,'Wave26');render('wave26');const staleWhole=label.children[0];render('fpl');const newer=label.children[0];staleWhole.events.error();assert.equal(label.children[0],newer);
+  render('fpl');assert.equal(label.children.length,1);assert.equal(label.children[0].alt,'LA OLA FC');assert.match(label.children[0].src,/fc-05-c87e4a454338.webp$/);
+  render('blockbuster');assert.match(label.children[0].src,/la-ola-emblem-v2.webp$/);assert.equal(label.children[1].alt,'La Ola Cinema Club');
 });
 
 test('all existing worlds retain matching artwork in website and app without losing community', () => {
