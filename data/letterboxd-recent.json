@@ -2,9 +2,25 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-16T04:53:42.189934Z",
+  "checkedAt": "2026-12-16T18:03:16.161807Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "Dear Santa",
+      "year": "2024",
+      "score": 4.0,
+      "watchedDate": "2026-12-15",
+      "activityDate": "2026-12-17",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/dear-santa-2024/"
+    },
+    {
+      "title": "Bobby Lee: Finally",
+      "year": "2026",
+      "score": 3.5,
+      "watchedDate": "2026-12-15",
+      "activityDate": "2026-12-17",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/bobby-lee-finally/"
+    },
     {
       "title": "Taxi",
       "year": "2004",
@@ -356,22 +372,6 @@
       "watchedDate": "2026-10-20",
       "activityDate": "2026-10-22",
       "url": "https://letterboxd.com/ourpolaroidproj/film/twilight-2008/"
-    },
-    {
-      "title": "Practical Magic",
-      "year": "1998",
-      "score": 3.5,
-      "watchedDate": "2026-09-01",
-      "activityDate": "2026-09-02",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/practical-magic/"
-    },
-    {
-      "title": "Ladies First",
-      "year": "2026",
-      "score": 2.0,
-      "watchedDate": "2026-09-01",
-      "activityDate": "2026-09-02",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/ladies-first-2026/"
     }
   ],
   "totalEntries": 46
