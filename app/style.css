@@ -331,3 +331,7 @@ body.world-experience-active .world-toolbar{padding-top:calc(7px + env(safe-area
 
 #world-label.has-world-brand>img.active-world-brand-mark--fpl,#world-label.has-world-brand>img.active-world-brand-mark--la-ola,#world-label.has-world-brand>img.active-world-brand-mark--wave26{max-width:100%;object-fit:contain;filter:none}
 .world-card-copy>.launcher-brand-title>img.launcher-brand-mark--wave26{max-width:100%;object-fit:contain;filter:none}
+
+/* Approved whole Collectibles mark, with no space reserved for a separate emblem. */
+.world-card-copy>.launcher-brand-title>img.launcher-brand-mark--collectibles{width:min(100%,250px);height:auto;max-height:none;max-width:100%;object-fit:contain;filter:none}
+#world-label.has-world-brand>img.active-world-brand-mark--collectibles{max-width:100%;height:auto;max-height:40px;object-fit:contain;filter:none}

@@ -86,7 +86,7 @@ const WORLD_BRAND_MARKS = Object.freeze({
   'polaroid': { path: 'assets/brand-entries/polaroid-wordmark-white.svg', width: 718, height: 160, emblem: 'our-polaroid-project/assets/brand16/crest-512.png', emblemWidth: 512, emblemHeight: 512 },
   'wave26': { path: 'assets/wave26/brand/family03/wave26-05-horizontal-white.svg', width: 1500, height: 420, whole: true },
   'la-ola': { path: 'assets/brand/approved-20261215/amor-05-8b8ee64874f5.webp', width: 1800, height: 500, whole: true },
-  'collectibles': { path: 'collectibles/assets/brand/current/ola-wordmark-dark.svg', width: 680, height: 210, emblem: 'collectibles/assets/brand/current/wave-emblem.webp', emblemWidth: 768, emblemHeight: 768 },
+  'collectibles': { path: 'assets/brand/collectibles-approved-20261215/collectibles-05-horizontal-on-dark-9dc653f165a38582.svg', width: 1800, height: 600, whole: true },
   fpl: { path: 'assets/brand/approved-20261215/fc-05-c87e4a454338.webp', width: 1600, height: 430, whole: true }
 });
 function renderWorldIdentity(world) {

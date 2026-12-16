@@ -2,7 +2,7 @@
 @font-face{font-family:OLACinzel;src:url('assets/brand/current/fonts/Cinzel[wght].ttf') format('truetype');font-weight:400 900;font-display:swap}
 :root{--ink:#081522;--panel:#0d2134;--paper:#F7F1E4;--muted:#b0c2ce;--blue:#90cfe0;--warm:#DAA856;--line:#365063}
 .site-head{background:#081F38;border-bottom:1px solid #DAA85655;gap:22px}
-.site-head .logo .brand-wordmark{width:210px;height:60px;object-fit:contain;max-width:100%}
+.site-head .logo img.brand-wordmark{width:210px;height:auto;object-fit:contain;max-width:100%}
 .preview-strip{background:#071624;color:#D8C9A4;border-color:#DAA85633}
 .site-head nav a.active:after{background:#DAA856}.site-head nav a:hover{color:#DAA856}
 .connected-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;padding:clamp(30px,5vw,76px) 4vw;background:#081F38;min-height:570px;align-items:center;overflow:hidden;border-bottom:1px solid #DAA85655}
@@ -22,7 +22,7 @@
 .footer-logo{display:flex;flex-direction:column;align-items:flex-start;gap:14px}.footer-logo img{width:215px;height:auto}.footer-logo small{font:9px/1.6 Manrope,sans-serif;letter-spacing:.16em;color:#DAA856}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:#edc991}
 @media(max-width:1000px){.site-head{flex-wrap:wrap;padding-block:16px}.site-head nav{gap:20px;order:3;width:100%;justify-content:center}.connected-hero{min-height:0}.hero-cover img{max-height:350px}.connected-hero h1{font-size:70px}}
-@media(max-width:700px){.site-head{gap:12px}.site-head .logo .brand-wordmark{width:175px;height:49px}.site-head nav{justify-content:flex-start;overflow-x:auto;gap:20px}.site-head nav a{white-space:nowrap;min-height:44px;padding:12px 0}.connected-hero{display:flex;flex-direction:column;padding:32px 20px;gap:24px}.connected-hero:before{background:linear-gradient(#081522e8,#08152250),url('assets/brand/current/wave-cover.webp') 60% center/cover}.connected-hero .hero-copy{width:100%}.connected-hero h1{font-size:69px;margin-top:16px}.connected-hero h1 em{font-size:23px;letter-spacing:.12em}.connected-hero .brand-tagline{font-size:9px;letter-spacing:.12em}.hero-cover{max-width:235px!important}.hero-cover img{max-height:235px}.hero-cover figcaption{font-size:8px}.search{width:100%}.footer-logo img{width:180px}.awaiting-wave{height:160px}.ribbon{font-size:8px}}
+@media(max-width:700px){.site-head{gap:12px}.site-head .logo img.brand-wordmark{width:175px;height:auto}.site-head nav{justify-content:flex-start;overflow-x:auto;gap:20px}.site-head nav a{white-space:nowrap;min-height:44px;padding:12px 0}.connected-hero{display:flex;flex-direction:column;padding:32px 20px;gap:24px}.connected-hero:before{background:linear-gradient(#081522e8,#08152250),url('assets/brand/current/wave-cover.webp') 60% center/cover}.connected-hero .hero-copy{width:100%}.connected-hero h1{font-size:69px;margin-top:16px}.connected-hero h1 em{font-size:23px;letter-spacing:.12em}.connected-hero .brand-tagline{font-size:9px;letter-spacing:.12em}.hero-cover{max-width:235px!important}.hero-cover img{max-height:235px}.hero-cover figcaption{font-size:8px}.search{width:100%}.footer-logo img{width:180px}.awaiting-wave{height:160px}.ribbon{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 /* BRAND-DEPTH-01 — warm ivory matting and layered surfaces; showroom only. */
@@ -135,15 +135,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .curation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px;margin-top:30px}
 @media(max-width:600px){.public-curation{padding-block:26px}.public-curation h1{font-size:38px}.curation-actions{align-items:flex-start;flex-direction:column;gap:18px}.curation-actions .button{min-height:44px}}
 
-/* MOB-001: existing route anchors, with room for phone safe areas and modal overlays. */
-.collectibles-mobile-nav{display:none}
-@media(max-width:700px){
+/* Public child only. The frame owns identity and return controls, never standalone pages. */
+html[data-ola-app-frame="owned"] body.collectibles-has-mobile-nav > .preview-strip,
+html[data-ola-app-frame="owned"] body.collectibles-has-mobile-nav > .site-head > .logo{display:none}
+html[data-ola-app-frame="owned"] body.collectibles-has-mobile-nav > .site-head{justify-content:center;min-height:56px}
+body.collectibles-has-mobile-nav .site-head nav .archive-nav:not(.active){font-weight:600;color:#b8c4d8}
+.collectibles-mobile-nav{display:none;--ola-world-nav-count:5}
+.collectibles-mobile-nav [hidden],body[data-ola-mobile-world] .collectibles-mobile-nav[hidden]{display:none}
+@media(max-width:760px){
+ html[data-ola-app-frame="owned"] body.collectibles-has-mobile-nav > .site-head{display:none}
  body.collectibles-has-mobile-nav{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
- .collectibles-mobile-nav{position:fixed;z-index:70;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:#102237f5;border-top:1px solid #DAA85666;color:#f7f1e4}
- .collectibles-mobile-nav a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;padding:4px;font:600 12px/1.2 Manrope,sans-serif;color:#b8c4d8;text-decoration:none;border-radius:8px;box-sizing:border-box}
- .collectibles-mobile-nav a[aria-current=page]{color:#f7f1e4;background:#DAA85624}
- .collectibles-mobile-nav a:focus-visible{outline:2px solid #DAA856;outline-offset:-2px}
- .collectibles-mobile-nav[hidden],.collectibles-dialog-open .collectibles-mobile-nav{display:none}
+ .collectibles-mobile-nav{position:fixed;z-index:70;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:#102237f5;border-top:1px solid #DAA85666;color:#f7f1e4}
+ .collectibles-mobile-nav :is(a,button){position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;box-sizing:border-box;padding:6px 1px;border:0;border-radius:9px;background:transparent;color:#c2d1e3;text-decoration:none;text-align:center;font:600 clamp(11px,3.2vw,13px)/1.25 Manrope,sans-serif;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}
+ .collectibles-mobile-nav :is(a[aria-current=page],.has-current){color:#fff6df;background:#DAA85624;font-weight:800}
+ .collectibles-mobile-nav > a[aria-current=page]::before{content:"";position:absolute;top:4px;width:18px;height:2px;border-radius:2px;background:#eac077}
+ .collectibles-mobile-nav .collectibles-more::before{content:"";position:absolute;top:6px;width:6px;height:6px;box-sizing:border-box;border-top:1.5px solid #eac077;border-left:1.5px solid #eac077;transform:rotate(45deg)}
+ .collectibles-mobile-nav .collectibles-more[aria-expanded=true]::before{transform:rotate(225deg);top:4px}
+ .collectibles-mobile-nav :is(a,button):focus-visible{outline:2px solid #eac077;outline-offset:-2px}
+ #collectibles-extra{position:absolute;right:max(8px,env(safe-area-inset-right,0px));bottom:calc(100% + 6px);width:min(220px,86vw);max-height:calc(100dvh - 96px - env(safe-area-inset-bottom,0px));overflow:auto;box-sizing:border-box;padding:6px;border:1px solid #daa85680;border-radius:14px;background:#102237;box-shadow:0 8px 28px #0006}
+ #collectibles-extra a{justify-content:space-between;padding-inline:16px;font-size:14px}
+ #collectibles-extra a[aria-current=page]::after{content:"";width:7px;height:7px;border-radius:50%;background:#eac077}
 }
 
 /* PHONE-WIDTH-01: allow existing archive content to wrap without changing its type or dock. */
