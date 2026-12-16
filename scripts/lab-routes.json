@@ -133,19 +133,19 @@
   "publicGames": {
     "lab/wave-relay/index.html": {
       "source": "wave-relay/index.html",
-      "bytes": 946634,
-      "sha256": "2a95a974c82f4059ca3fa9b2a7d5ee729009bcc659e1c737118fc6aabef29238",
-      "privacy": "Exact currently published original game, unchanged gameplay, Back destination and score key. No injected tracking/shared runtime or journal caching; tracker Games tab returns to the separate cabinet."
+      "bytes": 1188302,
+      "sha256": "4cbe1e7ebb30e5f19ff731f66c5c505636f515bf7076168e89961ee39a1c7319",
+      "privacy": "Exact original Classic revision with real HQ vessel projections, continuous worlds and device-only Classic scores/progress; Back returns to games, Flight remains separate. No injected shared runtime or journal caching."
     },
     "lab/games/index.html": {
       "source": "games/index.html",
       "bytes": 7554,
-      "sha256": "772f04fe494b15b75cc986e673c3e9aff78fd0554b7886bb81e97c5db7aa9ccf",
+      "sha256": "05de68109849f055ba34a1b96df97b1296ebdbf8782712573d8dbe208be4e592",
       "privacy": "Exact six-game cabinet outside the journal worker/cache; five original Canvas games and the original Classic link. Device-only scores; no tracking/shared injection, ROMs or remote game code.",
       "assets": {
         "cabinet.js": {
-          "bytes": 17494,
-          "sha256": "afdaaaf03e7030c9543e422e0f3eba70ba2c9061e5ff35cf881367e1a6b1fd72"
+          "bytes": 17648,
+          "sha256": "ea4b7d24765344d1c4d4dd9a825a4924ec2c6f01d4919a98b83fb45f50ffc3c5"
         },
         "hq.webp": {
           "bytes": 682566,
