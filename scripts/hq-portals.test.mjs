@@ -49,11 +49,12 @@ test('late old identity failure cannot erase a newer selection; current failure 
   const body=js.slice(js.indexOf('const WORLD_BRAND_MARKS'),js.indexOf('function renderNav'));
   const label={children:[],classList:{toggle(){},remove(){}},replaceChildren(...items){this.children.forEach(n=>n.parentNode=null);this.children=items;items.forEach(n=>n.parentNode=this)},set textContent(value){this.replaceChildren();this.text=value}};
   const document={createElement(){return {parentNode:null,events:{},setAttribute(){},addEventListener(type,fn){this.events[type]=fn}}}};
-  const render=new Function('label','document','ROOT','worlds',body+'return renderWorldIdentity;')(label,document,new URL('https://ola-hq.com/'),{polaroid:{name:'Our Polaroid Wave'},wave26:{name:'Wave26'},fpl:{name:'LA OLA FC'},blockbuster:{name:'La Ola Cinema Club'}});
+  const render=new Function('label','document','ROOT','worlds',body+'return renderWorldIdentity;')(label,document,new URL('https://ola-hq.com/'),{polaroid:{name:'Our Polaroid Wave'},wave26:{name:'Wave26'},fpl:{name:'LA OLA FC'},blockbuster:{name:'La Ola Cinema Club'},'la-ola':{name:'La Ola de Amor'}});
   render('polaroid');const old=label.children[1];assert.equal(old.alt,'Our Polaroid Wave');
   render('wave26');assert.equal(label.children.length,1);const current=label.children[0];assert.equal(current.alt,'Wave26');assert.match(current.src,/wave26-05-horizontal-white\.svg$/);assert.equal(current.width,1500);assert.equal(current.height,420);old.events.error();assert.equal(label.children[0],current);
   current.events.error();assert.equal(label.text,'Wave26');render('wave26');const staleWhole=label.children[0];render('fpl');const newer=label.children[0];staleWhole.events.error();assert.equal(label.children[0],newer);
   render('fpl');assert.equal(label.children.length,1);assert.equal(label.children[0].alt,'LA OLA FC');assert.match(label.children[0].src,/fc-05-c87e4a454338.webp$/);
+  const oldFC=label.children[0];render('la-ola');assert.equal(label.children.length,1);const amor=label.children[0];assert.equal(amor.alt,'La Ola de Amor');assert.match(amor.src,/amor-05-8b8ee64874f5.webp$/);oldFC.events.error();assert.equal(label.children[0],amor);amor.events.error();assert.equal(label.text,'La Ola de Amor');
   render('blockbuster');assert.match(label.children[0].src,/la-ola-emblem-v2.webp$/);assert.equal(label.children[1].alt,'La Ola Cinema Club');
 });
 
