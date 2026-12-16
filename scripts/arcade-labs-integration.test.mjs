@@ -48,12 +48,16 @@ const frozen=[
   "d8bb8b6e4e9c33203c520c0f0ad8fa2e2c1de523f827be325b9f6182e4627d11"
  ],
  [
+  "arcade-views.d95be7e33691.mjs",
+  "d95be7e3369147db7dcb033d893f3134d6210faf6508b8a9047bd1ef7a90697d"
+ ],
+ [
   "arcade-views.f2fca1c7390e.mjs",
   "f2fca1c7390e96a96b09ab68cecc09c9d0ce7c3dd6701d3b1667810660c58e42"
  ],
  [
   "arcade-views.mjs",
-  "0a1c1c628d26043203aa7b2e6a521df56005b91bc9c2c4a9621a3108017a84f9"
+  "d95be7e3369147db7dcb033d893f3134d6210faf6508b8a9047bd1ef7a90697d"
  ],
  [
   "arcade.01838a7e1968.mjs",
@@ -80,6 +84,10 @@ const frozen=[
   "5d6baaf6341650fd1e3cc9bebc8948cbf49506290dff6e62dba8ce1ea16c49a1"
  ],
  [
+  "arcade.5e9f3e8fb297.mjs",
+  "5e9f3e8fb29771f64b12461444fc75828138ad619b89b005db665b140b839ab8"
+ ],
+ [
   "arcade.918d4f685275.mjs",
   "918d4f685275b9f9f20805eac20faa474177d4469ee085bdbb82d2c0d3ebfc86"
  ],
@@ -97,7 +105,7 @@ const frozen=[
  ],
  [
   "arcade.css",
-  "5d6baaf6341650fd1e3cc9bebc8948cbf49506290dff6e62dba8ce1ea16c49a1"
+  "eda61fad82ccf0f02dee7d34d7c56fe6443eca685579e3d0234d6955d98c5f20"
  ],
  [
   "arcade.d1cf4335f7cd.css",
@@ -112,8 +120,12 @@ const frozen=[
   "d77c0327c1b4e19aeab958055ff80d373f9a098557342d0536f7c621b9d8f837"
  ],
  [
+  "arcade.eda61fad82cc.css",
+  "eda61fad82ccf0f02dee7d34d7c56fe6443eca685579e3d0234d6955d98c5f20"
+ ],
+ [
   "arcade.mjs",
-  "d77c0327c1b4e19aeab958055ff80d373f9a098557342d0536f7c621b9d8f837"
+  "5e9f3e8fb29771f64b12461444fc75828138ad619b89b005db665b140b839ab8"
  ],
  [
   "assets/arcade-starter.b35891ac41c0.jpg",
@@ -160,6 +172,10 @@ const frozen=[
   "d17ac96451ddc2a1a35ef31d5d5d6e94075cd80688f1cd0326df3cc6a9cc7fcc"
  ],
  [
+  "assets/wave-relay-gameplay.15c5e997e350.png",
+  "15c5e997e350361389577169eae4ba24a45ab52d7bd07e2fe3f83176603d7fc4"
+ ],
+ [
   "icon-192.png",
   "9a03376c553ac3dfa119f676d00a88e6ecdf4ede7c173d502788d40e4331f144"
  ],
@@ -173,7 +189,7 @@ const frozen=[
  ],
  [
   "index.html",
-  "94d7a595187800406bd9aefe1671eefef62ba1cd5ea37748bb75bd143df881be"
+  "5ba9abfa0a9919df7c7fa65d6b2a4af37604254bc63e6efc23fb08e04185a0ed"
  ],
  [
   "manifest.webmanifest",
@@ -181,7 +197,7 @@ const frozen=[
  ],
  [
   "sw.js",
-  "0a75a85c12aab1a748840468d0a47e732a491d25506dd1ec359b5593fc6ca464"
+  "19aae1355dbceffdede12e52b71e363cde1789bac32a4944cca19a42eeb6f264"
  ]
 ];
 const bytes=name=>readFileSync(new URL('studio/arcade/'+name,root));
@@ -205,7 +221,7 @@ for(const target of ['custom-root','github-project'])test(`actual compiler excep
  }finally{f.close();}
 });
 test('absent exact entry does not create one or exempt a lookalike',()=>{const f=fixture(),ctx=compilerFunctions();try{f.put('studio/arcade-extra/index.html','<html><head></head><body>Neighbor</body></html>');ctx.output=f.dir;ctx.addAnalytics(f.dir);assert.equal(existsSync(join(f.dir,entry)),false);assert.match(readFileSync(join(f.dir,'studio/arcade-extra/index.html'),'utf8'),/analytics\.js/);}finally{f.close();}});
-test('forty-three reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
+test('forty-seven reviewed upgrade-safe runtime files and native relative closure contain no public records or extra package files',()=>{
  const list=(url,prefix='')=>readdirSync(url,{withFileTypes:true}).flatMap(e=>e.isDirectory()?list(new URL(e.name+'/',url),prefix+e.name+'/'):[prefix+e.name]);const names=list(new URL('studio/arcade/',root)).sort();assert.deepEqual(names,frozen.map(x=>x[0]).sort());
  for(const [name,hash]of frozen)assert.equal(digest(bytes(name)),hash,name);
  const html=bytes('index.html').toString();for(const [,url]of html.matchAll(/(?:href|src)="([^"]+)"/g)){if(url.startsWith('#')||url==='./'||url==='../'||url==='https://ola-hq.com/'||url==='https://ola-hq.com/lab/arcade/'||url==='https://unsplash.com/photos/a-vending-machine-filled-with-lots-of-stuffed-animals-Jmrq81QJe18')continue;assert.ok(names.includes(url),url);}
@@ -233,7 +249,7 @@ test('actual reviewed worker verifies immutable bytes and preserves exact scope,
   const request=async(url,method='GET')=>{const work=[];let handled=false,response;handlers.fetch({request:new Request(url,{method}),respondWith:p=>{handled=true;response=p;},waitUntil:p=>work.push(p)});const r=handled?await response:undefined;await Promise.all(work);return{handled,response:r};};
   return{buckets,calls,lifecycle,request,setOffline:v=>offline=v,setBad:v=>bad=v,get unregistered(){return unregistered;}};
  }
- const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,43);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
+ const e=environment();await e.lifecycle('install');await e.lifecycle('activate');const bucket=[...e.buckets.values()][0];assert.equal(bucket.size,47);for(const[url,response]of bucket)assert.equal(digest(Buffer.from(await response.clone().arrayBuffer())),digest(bodies.get(url)));assert(e.calls.every(c=>c.cache==='reload'));
  const pinned=scope+'arcade-core.97579da5062b.mjs',before=e.calls.length;assert.equal((await e.request(pinned)).response.status,200);assert.equal(e.calls.length,before,'immutable reads use current verified cache');await e.request(scope+'index.html');assert.equal(e.calls.length,before+1,'mutable entry still checks the network');
  e.setOffline(true);const result=await e.request(scope+'index.html#main');assert.deepEqual(Buffer.from(await result.response.arrayBuffer()),bytes('index.html'));e.setOffline(false);
  for(const url of [scope+'?x=1',scope+'index.html?x=1',scope+'photos/user.png',scope+'backup.json',scope+'api/',new URL('../',scope).href,'https://foreign.invalid/studio/arcade/','https://ola-hq.com/lab/wave-relay/','https://ola-hq.com/lab/wave-relay/index.html','https://ola-hq.com/studio/wave-relay/'])assert.equal((await e.request(url)).handled,false,url);
