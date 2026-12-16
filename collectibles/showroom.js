@@ -19,27 +19,81 @@ function navigationGroup(route){
 }
 function updateNavigation(route){
  const group=navigationGroup(route);
- for(const selector of ['.site-head nav a','.collectibles-mobile-nav a'])document.querySelectorAll(selector).forEach(a=>{
-  const target=selector==='.collectibles-mobile-nav a'&&group==='featured'?'explore':group;
-  const active=a.getAttribute('href')==='#'+target;
+ for(const a of document.querySelectorAll('.site-head nav a,.collectibles-mobile-nav a')){
+  const active=a.getAttribute('href')==='#'+group;
   a.classList.toggle('active',active);
   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- });
+ }
+ const more=$('.collectibles-more');
+ if(more){
+  const selected=$('#collectibles-extra a[aria-current="page"]')?.textContent;
+  const label=selected||'More';
+  if(more.textContent!==label)more.textContent=label;
+  more.classList.toggle('has-current',Boolean(selected));
+  more.setAttribute('aria-label',selected?selected+' selected, more destinations':'More destinations');
+ }
 }
 function initMobileNavigation(){
  if(A.owner||!document.body||document.querySelector('.collectibles-mobile-nav'))return;
- const nav=document.createElement('nav');nav.className='collectibles-mobile-nav';nav.setAttribute('aria-label','Collectibles navigation');
- for(const [label,route]of [['Discover','discover'],['Collection','explore'],['Nations','nations'],['Lounge','lounge']]){
-  const a=document.createElement('a');a.href='#'+route;a.textContent=label;nav.append(a);
+ const nav=document.createElement('nav');
+ nav.className='collectibles-mobile-nav';
+ nav.setAttribute('aria-label','Collectibles navigation');
+ const more=document.createElement('button'),extra=document.createElement('div');
+ more.type='button';more.className='collectibles-more';more.textContent='More';
+ extra.id='collectibles-extra';extra.hidden=true;
+ more.setAttribute('aria-controls',extra.id);more.setAttribute('aria-expanded','false');
+ for(const [label,route,container] of [
+  ['Discover','discover',nav],['Archive','explore',nav],['Nations','nations',nav],
+  ['Shop','shop',nav],['Lounge','lounge',extra],['Featured','featured',extra]
+ ]){
+  const a=document.createElement('a');a.href='#'+route;a.textContent=label;
+  if(route==='explore')a.setAttribute('aria-label','Collection Archive');
+  container.append(a);
  }
+ nav.append(more,extra);
+ function close(restore=false){
+  if(extra.hidden)return;
+  extra.hidden=true;more.setAttribute('aria-expanded','false');
+  if(restore)more.focus({preventScroll:true});
+ }
+ more.addEventListener('click',()=>{
+  if(!extra.hidden){close(true);return;}
+  extra.hidden=false;more.setAttribute('aria-expanded','true');
+  (extra.querySelector('[aria-current="page"]')||extra.querySelector('a')).focus({preventScroll:true});
+ });
+ nav.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!extra.hidden){event.preventDefault();close(true);return;}
+  // The shared helper includes hidden anchors. Keep its traversal inside the visible row when closed.
+  if(!extra.hidden||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  const row=[...nav.children].filter(el=>el!==extra),at=row.indexOf(event.target);
+  if(at<0)return;
+  const next=event.key==='Home'?0:event.key==='End'?row.length-1:
+   (at+(event.key==='ArrowRight'?1:-1)+row.length)%row.length;
+  event.preventDefault();event.stopPropagation();row[next].focus({preventScroll:true});
+ });
  nav.addEventListener('click',event=>{
   const a=event.target.closest('a[href^="#"]');
-  if(a&&!event.defaultPrevented&&(event.button??0)===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&normalHash(location.hash)===a.getAttribute('href'))event.preventDefault();
+  if(!a||event.defaultPrevented||(event.button??0)!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(normalHash(location.hash)===a.getAttribute('href'))event.preventDefault();
+  close(extra.contains(a));
  });
- document.body.append(nav);document.body.classList.add('collectibles-has-mobile-nav');
- const sync=()=>{const open=Boolean(document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]:not([hidden]):not([aria-hidden="true"])'));if(nav.hidden!==open)nav.hidden=open;document.body.classList.toggle('collectibles-dialog-open',open);};
+ const dismiss=event=>{if(!nav.contains(event.target))close();};
+ document.addEventListener('click',dismiss);
+ document.addEventListener('focusin',dismiss);
+ window.addEventListener('blur',()=>close());
+ window.addEventListener('hashchange',()=>{close();updateNavigation(C.parse(location.hash).route);});
+ const phone=window.matchMedia?.('(max-width:760px)');
+ phone?.addEventListener?.('change',()=>close());
+ const sync=()=>{
+  const open=Boolean(document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]:not([hidden]):not([aria-hidden="true"])'));
+  if(open)close();
+  if(nav.hidden!==open)nav.hidden=open;
+  document.body.classList.toggle('collectibles-dialog-open',open);
+ };
+ document.body.append(nav);
  if(typeof MutationObserver!=='undefined')new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','aria-hidden','aria-modal']});
  sync();updateNavigation(C.parse(location.hash).route);
+ document.body.classList.add('collectibles-has-mobile-nav');
 }
 async function publicCatalog(){if(catalog)return catalog;const response=await fetch(new URL('catalog.json?v=5844fe166501',document.baseURI),{cache:'no-cache'});if(!response.ok)throw Error('Approved archive feed unavailable');const d=await response.json();if(d.schema!=='ola-public-collection-v1'||!Array.isArray(d.items))throw Error('Unrecognized approved feed');catalog=d;return d;}
 const publicAdapter={owner:false,hq:document.documentElement.dataset.hqHref||'hq/',overview:async()=>{const d=await publicCatalog();return {total:d.items.length,sports:Object.fromEntries(C.facets(d.items).sport.map(s=>[s,d.items.filter(x=>x.sport===s).length])),countries:Object.fromEntries(C.facets(d.items).country.map(s=>[s,d.items.filter(x=>x.country===s).length])),counts:{},pc:{},priced:d.items.filter(x=>C.current(x)).length}},browse:async q=>{const d=await publicCatalog(),items=C.filter(d.items,q),page=Math.max(1,Number(q.page)||1),limit=Number(q.limit)||24;return {total:items.length,card_count:items.length,player_count:C.playerGroups(d.items,items).length,page,limit,items:items.slice((page-1)*limit,page*limit),facets:Object.fromEntries(Object.entries(C.facets(items)).map(([k,v])=>[k,v.map(value=>({value,count:items.filter(r=>String(C.value(r,k))===value).length}))]))}},detail:async id=>(await publicCatalog()).items.find(x=>x.public_id===id)};

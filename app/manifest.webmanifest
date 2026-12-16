@@ -10,13 +10,13 @@
   "theme_color": "#06152b",
   "icons": [
   {
-    "src": "../assets/brand/hq-approved-20261213/icon-192-587fa1c3f47a.png",
+    "src": "../assets/brand/approved-20261215/hq-icon-192-fb3ef949e5fc.png",
     "sizes": "192x192",
     "type": "image/png",
     "purpose": "any"
   },
   {
-    "src": "../assets/brand/hq-approved-20261213/icon-512-587fa1c3f47a.png",
+    "src": "../assets/brand/approved-20261215/hq-icon-512-2a24195be17f.png",
     "sizes": "512x512",
     "type": "image/png",
     "purpose": "any"

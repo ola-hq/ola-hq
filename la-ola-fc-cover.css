@@ -12,3 +12,9 @@ body.lafc .club-lockup .club-header-wordmark{display:block;width:145px;height:au
 body.lafc #club .club-page-wordmark{display:block;width:min(100%,400px);height:auto;object-fit:contain}
 body.lafc .club-brand-text{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){body.lafc .club-lockup .club-header-wordmark{width:122px}}
+
+/* Selected FC11: intact horizontal05, never a rebuilt crest/name combination. */
+.club-lockup:has(>.club-approved-horizontal),.league-brand:has(>.club-approved-horizontal){display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.club-lockup>.club-approved-horizontal,.league-brand>.club-approved-horizontal{display:block;width:190px;max-width:100%;height:auto;object-fit:contain;filter:none}
+.club-lockup>.club-approved-horizontal+small,.league-brand>.club-approved-horizontal+small{font-size:9px;letter-spacing:.1em;line-height:1.4}
+@media(max-width:760px){.club-lockup>.club-approved-horizontal,.league-brand>.club-approved-horizontal{width:160px}}

@@ -20,3 +20,13 @@ header:has(>a.hq-approved-authored-header) nav a,.hq-return:has(>a.hq-approved-a
  .home-topbar:has(>a.hq-approved-authored-header)>.topbar-left{grid-column:1;grid-row:2}
  .home-topbar:has(>a.hq-approved-authored-header)>.topbar-right{grid-column:2;grid-row:2;justify-content:flex-end}
 }
+
+/* Current selected complete marks; image pixels and surrounding world art are unchanged. */
+.launcher-brand-title>.launcher-brand-mark--amor{max-width:100%;object-fit:contain;filter:none}
+.club-cover-name>.club-cover-wordmark{display:block;width:min(100%,280px);height:auto;object-fit:contain;filter:none}
+
+.home-six-waves .launcher-brand-title>img.launcher-brand-mark--amor{width:min(100%,270px);height:auto;max-height:none;max-width:100%;object-fit:contain;filter:none}
+.home-six-waves .club-cover-name>.club-cover-wordmark{width:min(100%,270px);height:auto;max-height:none;max-width:100%;object-fit:contain;filter:none}
+
+/* The approved whole Collectibles identity uses the full white-card title slot. */
+.home-six-waves .launcher-brand-title>img.launcher-brand-mark--collectibles{width:min(100%,270px);height:auto;max-height:none;max-width:100%;object-fit:contain;filter:none}

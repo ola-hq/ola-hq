@@ -18,7 +18,7 @@ test('only exact published HQ home destinations qualify; siblings, external, que
 test('branding retains the original relative href, accessible name, target, rel and anchor handler',()=>{
  const a=new E('a',{href:'../../','aria-label':'Return to OLA HQ',target:'_blank',rel:'noopener'},'Return to OLA HQ'),doc=documentFor([a]);const handler=()=>{};a.onclick=handler;
  assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../../');assert.equal(a.getAttribute('aria-label'),'Return to OLA HQ');assert.equal(a.getAttribute('target'),'_blank');assert.equal(a.getAttribute('rel'),'noopener');assert.equal(a.onclick,handler);
- assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+DISPLAY_MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children.length,1);assert.equal(a.children[0].width,600);assert.equal(a.children[0].height,170);assert.equal(a.children[0].getAttribute('aria-hidden'),'true');assert.equal(DISPLAY_MARK,'assets/brand/hq-approved-20261213/horizontal-37e3b472dfe7.webp');assert.equal(decorate(a,doc,script),false);
+ assert.equal(a.children[0].src,'https://ola-hq.github.io/ola-hq/'+DISPLAY_MARK);assert.equal(a.children[0].alt,'');assert.equal(a.children.length,1);assert.equal(a.children[0].width,2526);assert.equal(a.children[0].height,680);assert.equal(a.children[0].getAttribute('aria-hidden'),'true');assert.equal(DISPLAY_MARK,'assets/brand/hq-approved-20261215/horizontal-cc708d747cc1.webp');assert.equal(decorate(a,doc,script),false);
 });
 test('foreign links, download actions, existing marks, viewer/dialog controls and explicit opt-outs remain byte-equivalent objects',()=>{
  const rows=[new E('a',{href:'https://evil.test/'},'OLA HQ'),new E('a',{href:'../../',download:''},'OLA HQ'),new E('a',{href:'../../'},'Open image'),new E('a',{href:'../../','data-ola-hq-return':'off'},'OLA HQ')];
@@ -48,7 +48,7 @@ test('only the one exact official HQ image may become the approved complete lock
  const doc=documentFor([], 'https://ola-hq.github.io/ola-hq/app/');
  const a=new E('a',{href:'../index.html','aria-label':'Return to the OLA HQ website',class:'brand-globe'},'OLA HQ');
  a.artNodes=[new E('img',{src:'../assets/entrances/ola-hq-globe-only-header-20261007.webp'})];const handler=()=>{};a.onclick=handler;
- assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../index.html');assert.equal(a.getAttribute('aria-label'),'Return to the OLA HQ website');assert.equal(a.onclick,handler);assert.equal(a.children.length,1);assert.equal(a.children[0].width,600);assert.equal(a.children[0].height,170);
+ assert.equal(decorate(a,doc,script),true);assert.equal(a.getAttribute('href'),'../index.html');assert.equal(a.getAttribute('aria-label'),'Return to the OLA HQ website');assert.equal(a.onclick,handler);assert.equal(a.children.length,1);assert.equal(a.children[0].width,2526);assert.equal(a.children[0].height,680);
  const rows=[
   [new E('img',{src:'../assets/other-brand.webp'})],
   [new E('img',{src:'https://other.test/ola-hq-globe-only-header-20261007.webp'})],

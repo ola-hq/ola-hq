@@ -16,6 +16,7 @@
     "arcade/arcade-core.mjs",
     "arcade/arcade-views.102ef0a311aa.mjs",
     "arcade/arcade-views.197f16d4b79b.mjs",
+    "arcade/arcade-views.c426cc20b655.mjs",
     "arcade/arcade-views.d8bb8b6e4e9c.mjs",
     "arcade/arcade-views.f2fca1c7390e.mjs",
     "arcade/arcade-views.mjs",
@@ -24,6 +25,7 @@
     "arcade/arcade.2c267e591368.css",
     "arcade/arcade.36300bce9858.mjs",
     "arcade/arcade.413c730d692e.mjs",
+    "arcade/arcade.918d4f685275.mjs",
     "arcade/arcade.ace41fa9212e.mjs",
     "arcade/arcade.b1b6d373b804.mjs",
     "arcade/arcade.c04f33c6c83a.css",
@@ -32,7 +34,12 @@
     "arcade/arcade.d3d90300dbf5.mjs",
     "arcade/arcade.mjs",
     "arcade/assets/arcade-starter.b35891ac41c0.jpg",
+    "arcade/assets/brand/approved-20261215/hq-icon-180-0d141cf9c553.png",
+    "arcade/assets/brand/approved-20261215/hq-icon-192-fb3ef949e5fc.png",
+    "arcade/assets/brand/approved-20261215/hq-icon-32-07cd9f415c5c.png",
+    "arcade/assets/brand/approved-20261215/hq-icon-512-2a24195be17f.png",
     "arcade/assets/hq-horizontal.9e9211ae87e4.webp",
+    "arcade/assets/hq-horizontal.cc708d747cc1.webp",
     "arcade/assets/ola-favicon.png",
     "arcade/assets/ola-globe.webp",
     "arcade/assets/ola-hq-lockup.png",
@@ -93,15 +100,18 @@
     "musica-axolotl/inquiry.js",
     "wave-relay/index.html",
     "world-routes.mjs",
-    "worlds.css"
+    "worlds.css",
+    "arcade/arcade-views.0a1c1c628d26.mjs",
+    "arcade/arcade.5d6baaf63416.css",
+    "arcade/arcade.d77c0327c1b4.mjs"
   ],
-  "arcadeManifestSHA256": "42bda684c15ae875b09d585e7a1aeeedd6b8ab048552f720126ab00c834a924c",
+  "arcadeManifestSHA256": "2e00af3044600d6f1234cf0632abc15ae9cbd030925ccc8acdea0e309dd63547",
   "policy": "Canonical Lab; legacy hub/study redirects, functional legacy Arcade; no private/test/docs export; exact app bytes on both routes.",
   "publicGames": {
     "lab/wave-relay/index.html": {
       "source": "wave-relay/index.html",
-      "bytes": 78937,
-      "sha256": "26b25f084cd7bee767259838e8b256b2e63dc716c9014c7fd30d4e7bfaa25c02",
+      "bytes": 946634,
+      "sha256": "2a95a974c82f4059ca3fa9b2a7d5ee729009bcc659e1c737118fc6aabef29238",
       "privacy": "Exact self-contained public game; no injected tracking/shared runtime; outside Arcade worker/cache; local score and user-chosen digital downloads only."
     }
   }
