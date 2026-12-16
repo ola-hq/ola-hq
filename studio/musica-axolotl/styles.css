@@ -540,3 +540,71 @@ body.brand-refinement .event-types .grid>div:nth-child(2) .service-photo>img{obj
 body.brand-refinement .event-types .grid>div:nth-child(3) .service-photo>img{object-position:50% 30%}
 
 body.brand-refinement .site-header .language-state{color:#142B49}
+
+/* Archive mark shares the eyebrow row; all documentary prints keep white paper. */
+body.brand-refinement #gallery .archive-heading-copy{position:relative;min-width:0}
+body.brand-refinement #gallery .archive-heading-copy>.archive-branding{position:absolute;top:0;right:0;margin:0;line-height:0}
+body.brand-refinement #gallery .archive-heading-copy>.eyebrow{padding-right:82px;min-height:72px;display:flex;align-items:center}
+body.brand-refinement #gallery .archive-heading-copy .band-seal{width:70px;max-width:70px;height:auto}
+body.brand-refinement #gallery .photo-gallery figure{background:#fff;color:#142B49;padding:8px 8px 0;border:1px solid #C7A15B;align-self:stretch}
+body.brand-refinement #gallery .photo-gallery .gallery-open{display:block;aspect-ratio:1;overflow:hidden;background:#fff}
+body.brand-refinement #gallery .photo-gallery .gallery-open img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 35%;transform:none}
+body.brand-refinement #gallery .photo-gallery .gallery-open[data-gallery-index="4"] img{object-position:57% 40%;transform:scale(1.65);transform-origin:57% 40%}
+body.brand-refinement #gallery .photo-gallery .gallery-open[data-gallery-index="5"] img{object-fit:contain;object-position:center}
+body.brand-refinement #gallery .photo-gallery figcaption{color:#142B49;padding:14px 10px 18px}
+body.brand-refinement #gallery .photo-gallery .photo-credit a{color:#932d59}
+/* Only the source banner's empty white last pixel-row is clipped; PNG bytes stay exact. */
+body.brand-refinement .archive-original-banner>img{clip-path:inset(0 0 .7% 0)}
+body.brand-refinement .press-heading{display:flex;align-items:center;gap:14px}
+body.brand-refinement .press-heading>img{display:block;width:52px;height:auto;flex:none;object-fit:contain}
+body.brand-refinement .press-heading>span{min-width:0}
+@media(max-width:760px){body.brand-refinement #gallery .archive-heading-copy>.eyebrow{min-height:58px;padding-right:68px}body.brand-refinement #gallery .archive-heading-copy .band-seal{width:56px;max-width:56px}}
+
+/* Dated gatherings and the undated archive share the original cultural calendar. */
+body.brand-refinement #gallery .archive-heading-copy{padding-right:82px}
+body.brand-refinement #gallery .archive-heading-copy>.eyebrow{min-height:0;padding-right:0}
+body.brand-refinement .cultural-calendar{color:#142B49;min-width:0}
+body.brand-refinement .cultural-calendar .calendar-controls{display:grid;grid-template-columns:48px minmax(0,1fr) 48px auto;align-items:center;gap:12px;margin:24px 0}
+body.brand-refinement .cultural-calendar .calendar-month{font:clamp(24px,3vw,38px)/1.2 Georgia,serif;text-align:center;margin:0;text-transform:capitalize}
+body.brand-refinement .cultural-calendar .calendar-controls button,body.brand-refinement .event-details .event-calendar-back{position:relative;min-width:44px;min-height:44px;padding:10px 14px;border:1px solid #C7A15B;border-radius:6px;background:#142B49;color:#FDFBF7;font:inherit;letter-spacing:0;transform:none}
+body.brand-refinement .cultural-calendar .calendar-controls button::after,body.brand-refinement .event-details .event-calendar-back::after{content:none}
+body.brand-refinement .cultural-calendar .calendar-weekdays,body.brand-refinement .cultural-calendar .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+body.brand-refinement .cultural-calendar .calendar-weekdays{font-size:12px;text-align:center;color:#72521E;margin-bottom:8px}
+body.brand-refinement .cultural-calendar .calendar-day{position:relative;min-width:0;min-height:86px;padding:10px;border:1px solid #C7A15B66;border-radius:8px;background:#F3EDDF}
+body.brand-refinement .cultural-calendar .calendar-blank{visibility:hidden}
+body.brand-refinement .cultural-calendar .calendar-date-number{display:block;font:22px/1 Georgia,serif}
+body.brand-refinement .cultural-calendar .calendar-day[aria-current="date"]{box-shadow:inset 0 0 0 2px #932D59}
+body.brand-refinement .cultural-calendar .calendar-day.has-events{padding:0;border-color:#932D59;background:#F2D9E2;box-shadow:0 3px 0 #C7A15B}
+body.brand-refinement .cultural-calendar .calendar-day-button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;min-height:120px;height:100%;margin:0;padding:10px 6px;border:0;border-radius:8px;background:transparent;color:#142B49;font:inherit;letter-spacing:0;text-align:center;transform:none}
+body.brand-refinement .cultural-calendar .calendar-day-button::after{content:none}
+body.brand-refinement .cultural-calendar .calendar-mascot{display:block;width:52px;max-width:100%;height:auto;object-fit:contain}
+body.brand-refinement .cultural-calendar .calendar-day-title{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+body.brand-refinement .cultural-calendar .calendar-day-button:hover{background:#EAC3D2;transform:none}
+body.brand-refinement .cultural-calendar button:focus-visible,body.brand-refinement .event-details summary:focus-visible{outline:3px solid #932D59;outline-offset:3px}
+body.brand-refinement .calendar-empty-month,body.brand-refinement .calendar-undated-note{font-size:14px;color:#45576C}
+body.brand-refinement .cultural-calendar>.event-bulletin-grid{margin-top:24px}
+body.brand-refinement .calendar-undated{margin-top:36px;padding-top:28px;border-top:1px solid #C7A15B}
+body.brand-refinement .event-bulletin .event-announcement{border-radius:6px;border-top:5px solid #932D59;background:#FFFDF8}
+body.brand-refinement .event-bulletin .event-announcement:nth-child(even){border-top-color:#C7A15B}
+body.brand-refinement .event-bulletin .event-status{display:inline-block;padding:4px 9px;border:1px solid #C7A15B;border-radius:20px;font-size:11px;color:#72521E}
+body.brand-refinement .event-details{border-top:1px solid #C7A15B;margin-top:16px;padding-top:4px}
+body.brand-refinement .event-details .event-details-toggle{cursor:pointer;min-height:48px;padding:12px 0;color:#932D59;font-weight:600}
+body.brand-refinement .event-details .event-details-body{padding-top:12px}
+body.brand-refinement .event-details h4{font:20px/1.3 Georgia,serif;margin:18px 0 6px}
+body.brand-refinement .event-details p{font-size:14px;line-height:1.6}
+body.brand-refinement .event-details .pill{margin:0 8px 12px 0;max-width:100%;white-space:normal}
+@media(max-width:760px){
+ body.brand-refinement #gallery .archive-heading-copy{padding-right:68px}
+ body.brand-refinement #gallery .archive-heading-copy>.eyebrow{min-height:0;padding-right:0}
+ body.brand-refinement .event-bulletin{padding:12px}
+ body.brand-refinement .cultural-calendar .calendar-controls{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+ body.brand-refinement .cultural-calendar .calendar-today{grid-column:1/-1;justify-self:center}
+ body.brand-refinement .cultural-calendar .calendar-weekdays,body.brand-refinement .cultural-calendar .calendar-grid{gap:3px}
+ body.brand-refinement .cultural-calendar .calendar-weekdays{font-size:10px}
+ body.brand-refinement .cultural-calendar .calendar-day{min-height:52px;padding:6px 3px}
+ body.brand-refinement .cultural-calendar .calendar-day-button{min-height:62px;padding:6px 2px;gap:4px}
+ body.brand-refinement .cultural-calendar .calendar-date-number{font-size:18px}
+ body.brand-refinement .cultural-calendar .calendar-day-title{display:none}
+ body.brand-refinement .cultural-calendar .calendar-mascot{width:34px}
+ body.brand-refinement .event-bulletin .event-announcement{padding:16px}
+}
