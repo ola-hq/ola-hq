@@ -7,3 +7,14 @@
 .project-entry{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}.project-entry:focus-visible{outline-offset:-4px}.project-action{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12px}.preview-credit{margin:0;padding:0 22px 14px;font-size:9px;line-height:1.6;color:var(--muted)}.preview-credit a{display:inline-block;min-height:44px;padding:12px 0;text-underline-offset:3px}.game-art{height:185px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy);color:var(--paper);gap:10px}.game-art img{display:block;width:min(230px,70%);height:auto;margin-bottom:3px}.game-art strong{font:italic 34px/1 Georgia,serif;letter-spacing:-.04em}.game-art>span{font-size:9px;letter-spacing:.12em;color:var(--gold)}.project-study{grid-column:1/-1}.project-study .project-copy{padding:28px}.project-study h3{font-size:clamp(34px,4vw,48px)}.project-study .rendering-intro{margin-top:8px}.study-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}.study-mode{min-width:0}.study-mode h4{margin:0;font:400 27px/1.1 Georgia,serif;letter-spacing:-.04em}.study-mode>p{margin:9px 0 19px;min-height:44px}.study-images{display:grid;gap:20px}.project-study .render-link{display:block;margin:0;padding:0;border:0;color:inherit;text-decoration:none}.render-link img{display:block;width:100%;height:auto}.render-action{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 0;font-size:11px;text-decoration:underline;text-underline-offset:4px}.study-images figcaption{font-size:9px;line-height:1.5;color:var(--muted)}.project-study .mode-open{min-height:44px;align-items:center;margin-top:20px}.project-study .study-open{max-width:360px;min-height:44px;align-items:center;margin-top:30px}
 @media(max-width:950px){.study-modes{gap:18px}.project-study .project-copy{padding:22px}.study-mode h4{font-size:24px}}
 @media(max-width:650px){.study-modes{grid-template-columns:1fr;gap:36px}.project-study .project-copy{padding:25px 22px}.study-mode h4{font-size:29px}.study-mode>p{min-height:0}.study-images{gap:20px}.render-action{font-size:12px}.study-images figcaption{font-size:10px}.project-study .mode-open{margin-top:17px}.preview-credit{font-size:10px}}
+
+/* Keep the original cream-gold HQ signature legible against the paper footer. */
+footer>a[aria-label="OLA HQ home"]{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:6px 8px;
+  border-radius:6px;
+  background:var(--navy);
+  color:var(--paper);
+}
