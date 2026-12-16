@@ -185,7 +185,7 @@ protectedPaths.push(...[
  'collectibles/assets/navigation/ola-20261215/club-world-cup-3d77f55744b6.jpg',
  'collectibles/assets/navigation/ola-20261215/world-cup-95ef95ab475b.svg'
 ]);
-protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html');
+protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html','studio/games/index.html');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
