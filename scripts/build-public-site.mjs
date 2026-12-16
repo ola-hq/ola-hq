@@ -45,7 +45,7 @@ function addAnalytics(folder) {
     if(entry.isDirectory()){addAnalytics(file);continue;}
     if(!entry.name.endsWith('.html'))continue;
     const path=relative(output,file).split('\\').join('/');
-    if(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html'].includes(path)||(path==='lab/wave-relay/index.html'||path==='lab/games/index.html')||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
+    if(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html'].includes(path)||(path==='lab/wave-relay/index.html'||path==='lab/games/index.html'||path==='lab/flight/index.html')||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
     const html=readFileSync(file,'utf8').replace(/(<script\b[^>]*\bsrc=["'])([^"']+)(["'])/gi,(full,prefix,value,quote)=>{
       let resolved;try{resolved=new URL(value,'https://projection.invalid/'+path).pathname.replace(/^\/ola-hq(?=\/)/,'');}catch{return full;}
       return ['/our-polaroid-project/portfolio.js','/shared/gallery/gallery.js','/our-polaroid-project/events/curated-memory.js'].includes(resolved)?prefix+value.split('?')[0]+'?v='+source.slice(0,12)+quote:full;
@@ -185,7 +185,7 @@ protectedPaths.push(...[
  'collectibles/assets/navigation/ola-20261215/club-world-cup-3d77f55744b6.jpg',
  'collectibles/assets/navigation/ola-20261215/world-cup-95ef95ab475b.svg'
 ]);
-protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html','studio/games/index.html');
+protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html','studio/games/index.html','studio/flight/index.html');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));

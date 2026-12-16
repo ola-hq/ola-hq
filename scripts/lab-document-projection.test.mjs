@@ -23,13 +23,13 @@ test('HTML projection changes only navigation attributes, preserving scripts, pr
 });
 test('closed public projection creates real Lab documents, exact app/game closure and legacy redirects',()=>{
  for(const site of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/']){const root=fixture();try{
-  const app=readFileSync(join(root,'studio/arcade/index.html'));const result=projectLabDocuments(root,site);assert.equal(result.publicPaths.length,LAB_ROUTES.publicFiles.length);assert.equal(result.documents,5);
+  const app=readFileSync(join(root,'studio/arcade/index.html'));const result=projectLabDocuments(root,site);assert.equal(result.publicPaths.length,LAB_ROUTES.publicFiles.length);assert.equal(result.documents,6);
   assert.deepEqual(readFileSync(join(root,'lab/arcade/index.html')),app);assert.deepEqual(readFileSync(join(root,'studio/arcade/index.html')),app);assert.equal(verifyLabStandalone(root,result.standaloneHashes),136);
   assert.equal(Object.keys(result.standaloneHashes).filter(p=>p.includes('/arcade/')).length,94);
   assert.equal(result.publicPaths.filter(p=>p.startsWith('lab/musica-axolotl/')).length,42);
   assert(!readdirSync(join(root,'studio')).includes('musica-axolotl'));
   for(const doc of ['index.html','press.html'])assert.equal(readFileSync(join(root,'lab/musica-axolotl',doc),'utf8'),html);
-  assert.deepEqual(readFileSync(join(root,'lab/wave-relay/index.html')),game);assert.equal(verifyPublicGames(root,result.gameHashes),4);
+  assert.deepEqual(readFileSync(join(root,'lab/wave-relay/index.html')),game);assert.equal(verifyPublicGames(root,result.gameHashes),5);
   assert.match(readFileSync(join(root,'lab/index.html'),'utf8'),/rel="canonical"/);assert.match(readFileSync(join(root,'studio/index.html'),'utf8'),/http-equiv="refresh"/);assert.match(readFileSync(join(root,'studio/001/index.html'),'utf8'),/location\.replace/);
   for(const file of ['studio/index.html','studio/001/index.html','studio/wave-relay/index.html'])for(const origin of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/','http://127.0.0.1:8769/']){
    const source=legacyLabRedirect(file,site),script=source.match(/<script>([\s\S]*?)<\/script>/)[1],u=new URL(file,origin);u.search='?show=experience&next=https%3A%2F%2Fforeign.invalid';u.hash='#threshold';let target;vm.runInNewContext(script,{URL,location:{href:u.href,search:u.search,hash:u.hash,replace:v=>{target=new URL(v);}}});assert.equal(target.origin,u.origin);assert.equal(target.search,u.search);assert.equal(target.hash,u.hash);assert(target.pathname.includes('/lab/'));assert(!target.pathname.includes('/studio/'));
@@ -45,7 +45,7 @@ test('unknown source, destination collisions and unsupported origins fail closed
 });
 test('actual compiler preserves exact Arcade, artist documents and isolated game while lookalikes get ordinary transforms',()=>{
  const root=mkdtempSync(join(tmpdir(),'ola-lab-privacy-')),body='<html><head><link rel="canonical" href="https://ola-hq.github.io/ola-hq/studio/"></head><body>Fixture</body></html>';
- const entries=['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html','lab/wave-relay/index.html','lab/games/index.html'],others=['lab/musica-axolotl/other.html','lab/musica-axolotl-extra/index.html','lab/index.html','lab/arcade-extra/index.html','lab/arcade/nested/index.html','lab/arcade/index.html.html','lab/wave-relay-extra/index.html','lab/wave-relay/nested/index.html','lab/wave-relay/index.html.html','lab/games-extra/index.html','lab/games/nested/index.html','lab/games/index.html.html'];
+ const entries=['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html','lab/wave-relay/index.html','lab/games/index.html','lab/flight/index.html'],others=['lab/musica-axolotl/other.html','lab/musica-axolotl-extra/index.html','lab/index.html','lab/arcade-extra/index.html','lab/arcade/nested/index.html','lab/arcade/index.html.html','lab/wave-relay-extra/index.html','lab/wave-relay/nested/index.html','lab/wave-relay/index.html.html','lab/games-extra/index.html','lab/games/nested/index.html','lab/games/index.html.html','lab/flight-extra/index.html','lab/flight/nested/index.html','lab/flight/index.html.html'];
  assert.match(withHQReturn(withWorldCursor(body,'lab/Arcade/index.html','a'.repeat(40)),'lab/Arcade/index.html','a'.repeat(40)),/data-ola-hq-return-runtime/);
  assert.match(withHQReturn(withWorldCursor(body,'lab/Wave-Relay/index.html','a'.repeat(40)),'lab/Wave-Relay/index.html','a'.repeat(40)),/data-ola-hq-return-runtime/);
  try{for(const p of [...entries,...others]){mkdirSync(dirname(join(root,p)),{recursive:true});writeFileSync(join(root,p),withHQReturn(withWorldCursor(body,p,'a'.repeat(40)),p,'a'.repeat(40)));}
