@@ -6,7 +6,9 @@
     "index.html",
     "001/index.html",
     "arcade/index.html",
-    "wave-relay/index.html"
+    "wave-relay/index.html",
+    "games/index.html",
+    "flight/index.html"
   ],
   "publicFiles": [
     "001/index.html",
@@ -17,6 +19,7 @@
     "arcade/arcade-views.0a1c1c628d26.mjs",
     "arcade/arcade-views.102ef0a311aa.mjs",
     "arcade/arcade-views.197f16d4b79b.mjs",
+    "arcade/arcade-views.8188cde8d4d7.mjs",
     "arcade/arcade-views.c426cc20b655.mjs",
     "arcade/arcade-views.d8bb8b6e4e9c.mjs",
     "arcade/arcade-views.d95be7e33691.mjs",
@@ -27,6 +30,7 @@
     "arcade/arcade.2c267e591368.css",
     "arcade/arcade.36300bce9858.mjs",
     "arcade/arcade.413c730d692e.mjs",
+    "arcade/arcade.5b50e33455ba.css",
     "arcade/arcade.5d6baaf63416.css",
     "arcade/arcade.5e9f3e8fb297.mjs",
     "arcade/arcade.918d4f685275.mjs",
@@ -37,6 +41,7 @@
     "arcade/arcade.d1cf4335f7cd.css",
     "arcade/arcade.d3d90300dbf5.mjs",
     "arcade/arcade.d77c0327c1b4.mjs",
+    "arcade/arcade.e9576e5a83db.mjs",
     "arcade/arcade.eda61fad82cc.css",
     "arcade/arcade.mjs",
     "arcade/assets/arcade-starter.b35891ac41c0.jpg",
@@ -51,6 +56,7 @@
     "arcade/assets/ola-hq-lockup.png",
     "arcade/assets/ola-touch-icon.png",
     "arcade/assets/wave-relay-gameplay.15c5e997e350.png",
+    "arcade/assets/wave-relay-gameplay.93232963f854.png",
     "arcade/icon-192.png",
     "arcade/icon-512.png",
     "arcade/icon.svg",
@@ -68,6 +74,10 @@
     "assets/practice-pavilion-wide.webp",
     "assets/threshold-glass-detail.webp",
     "assets/threshold-passage-wide.webp",
+    "flight/index.html",
+    "games/cabinet.js",
+    "games/hq.webp",
+    "games/index.html",
     "hub.css",
     "hub.mjs",
     "index.html",
@@ -118,14 +128,36 @@
     "world-routes.mjs",
     "worlds.css"
   ],
-  "arcadeManifestSHA256": "2e00af3044600d6f1234cf0632abc15ae9cbd030925ccc8acdea0e309dd63547",
+  "arcadeManifestSHA256": "b14676e64712b618473acc600ffeb48db8215e716407e9f0b8b63906b6c57c40",
   "policy": "Canonical Lab; legacy hub/study redirects, functional legacy Arcade; no private/test/docs export; exact app bytes on both routes.",
   "publicGames": {
     "lab/wave-relay/index.html": {
       "source": "wave-relay/index.html",
       "bytes": 946634,
       "sha256": "2a95a974c82f4059ca3fa9b2a7d5ee729009bcc659e1c737118fc6aabef29238",
-      "privacy": "Exact self-contained public game; no injected tracking/shared runtime; outside Arcade worker/cache; local score and user-chosen digital downloads only."
+      "privacy": "Exact currently published original game, unchanged gameplay, Back destination and score key. No injected tracking/shared runtime or journal caching; tracker Games tab returns to the separate cabinet."
+    },
+    "lab/games/index.html": {
+      "source": "games/index.html",
+      "bytes": 7554,
+      "sha256": "772f04fe494b15b75cc986e673c3e9aff78fd0554b7886bb81e97c5db7aa9ccf",
+      "privacy": "Exact six-game cabinet outside the journal worker/cache; five original Canvas games and the original Classic link. Device-only scores; no tracking/shared injection, ROMs or remote game code.",
+      "assets": {
+        "cabinet.js": {
+          "bytes": 17494,
+          "sha256": "afdaaaf03e7030c9543e422e0f3eba70ba2c9061e5ff35cf881367e1a6b1fd72"
+        },
+        "hq.webp": {
+          "bytes": 682566,
+          "sha256": "cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee"
+        }
+      }
+    },
+    "lab/flight/index.html": {
+      "source": "flight/index.html",
+      "bytes": 1192382,
+      "sha256": "65f93e7559b0dd5760ed6b97bbc6478d012299a6c94cb88a91267a0fe415937b",
+      "privacy": "Separate experimental Flight, never an original-game replacement. Exact declared standalone body; no shared runtime, tracking or journal caching; separate device-only circuit progress key."
     }
   }
 }

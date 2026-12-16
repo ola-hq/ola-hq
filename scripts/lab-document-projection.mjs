@@ -83,6 +83,7 @@ export function projectLabDocuments(output,site='https://ola-hq.com/'){
  }
  for(const [canonical,binding]of Object.entries(publicGames)){
   const bytes=readFileSync(join(output,canonical));if(canonical!=='lab/'+binding.source||bytes.length!==binding.bytes||digest(bytes)!==binding.sha256)throw Error('Unbound public game bytes: '+canonical);gameHashes[canonical]=binding.sha256;
+  for(const [name,asset]of Object.entries(binding.assets??{})){if(!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(name))throw Error('Unsafe public game asset');const relative=posix.dirname(binding.source)+'/'+name;if(!expected.has(relative))throw Error('Unmapped public game asset');const canonicalAsset='lab/'+relative,body=readFileSync(join(output,canonicalAsset));if(body.length!==asset.bytes||digest(body)!==asset.sha256)throw Error('Unbound public game asset: '+canonicalAsset);gameHashes[canonicalAsset]=asset.sha256;}
  }
  for(const name of routeMap.documents){
   const canonical='lab/'+name,file=join(output,canonical);
