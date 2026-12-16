@@ -362,3 +362,9 @@ h1{font-size:clamp(43px,5.1vw,70px);line-height:1.08;letter-spacing:-.045em}h1 e
 }
 @media (prefers-reduced-motion:reduce) {.inquiry-dialog,.inquiry-panel {scroll-behavior:auto}}
 @media print {.inquiry-panel,.inquiry-dialog {display:none}.brand-logo {max-height:80px}.history-illustration {width:65px;height:45px}.photo-gallery {grid-template-columns:repeat(3,1fr)}}
+
+/* The press logo includes the mascot. Keep it out of the navigation and translated link. */
+.press-sheet .press-brandbar a:first-child::before,
+.press-sheet + .brand-footer .footer-links span[lang="en"]::before {content:none;display:none}
+.press-sheet + .brand-footer .footer-links a[href="press.html"] {display:block;padding:12px 0;line-height:1.45}
+.press-sheet + .brand-footer .footer-links span[lang="en"] {display:inline;font:inherit;letter-spacing:inherit}
