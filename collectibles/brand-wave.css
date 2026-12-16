@@ -210,3 +210,6 @@ html[data-ola-app-frame="owned"] body.collectibles-has-mobile-nav > .site-head >
 .navigation-category .category-visual.club-world-emblem .logo-plate img{
  object-fit:cover;object-position:center;
 }
+
+/* Keep the three reviewed additions as unshaded artwork, like the other category symbols. */
+.navigation-category .category-visual:is(.club-world-emblem,.ola-category-badge)::after{display:none}
