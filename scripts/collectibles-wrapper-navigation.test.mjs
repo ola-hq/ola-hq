@@ -26,7 +26,7 @@ function fixture(world='collectibles'){
 test('Collectibles identity is a native home link while HQ and current-world Open stay separate',()=>{
  const f=fixture(),home=f.label.children[0],image=home.children[0];
  assert.equal(home.tagName,'a');assert.equal(home.href,'https://site.test/repo/collectibles/');assert.equal(home.attrs['aria-label'],'Collectibles home');
- assert.equal(image.width,1800);assert.equal(image.height,600);assert.match(image.src,/collectibles-05-horizontal-on-dark-9dc653f165a38582\.svg$/);
+ assert.equal(image.width,1800);assert.equal(image.height,800);assert.match(image.src,/collectibles-horizontal-on-dark-79c74d7eff52\.png$/);
  assert.equal(f.upLabel.textContent,'OLA HQ');assert.equal(f.up.attrs['aria-label'],'Return to OLA HQ app home');assert.equal(f.openAlone.href,f.current.url);
  for(const flags of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{altKey:true},{button:1},{defaultPrevented:true}])home.listeners.click({button:0,...flags,preventDefault(){assert.fail('Native modified navigation must remain');}});
  assert.equal(f.actions.length,0);let prevented=false;home.listeners.click({button:0,preventDefault(){prevented=true;}});assert(prevented);assert.deepEqual(f.actions,[['world','collectibles']]);
@@ -36,5 +36,5 @@ test('Other world artwork, ancestor navigation and exact wrapper pins remain int
  const f=fixture('la-ola');assert.equal(f.label.children[0].tagName,'img');assert.equal(f.upLabel.textContent,'La Ola de Amor');f.up.listeners.click();assert.deepEqual(f.actions,[['world','la-ola']]);
  const cinema=fixture('blockbuster');assert.equal(cinema.label.children.length,2);assert(cinema.label.children.every(e=>e.tagName==='img'));
  const html=read('app/index.html');for(const name of ['app.js','style.css'])assert(html.includes(name+'?v='+createHash('sha256').update(read('app/'+name)).digest('hex').slice(0,12)));
- const css=read('app/style.css');assert.match(css,/#world-label\.has-world-brand\[data-world="collectibles"\]\{height:44px;/);assert.match(css,/active-world-home>img\.active-world-brand-mark\{[^}]*height:40px;object-fit:contain/);
+ const css=read('app/style.css');assert.match(css,/#world-label\.has-world-brand\[data-world="collectibles"\]\{height:56px;/);assert.match(css,/active-world-home>img\.active-world-brand-mark\{[^}]*height:56px;object-fit:contain/);
 });

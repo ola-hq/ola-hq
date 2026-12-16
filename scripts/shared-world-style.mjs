@@ -76,6 +76,7 @@ export function withWorldTopBar(html,path) {
     html=html.replace(/<nav class="cinema-home-links"[^>]*>[\s\S]*?<\/nav>/,'');
     html=html.replace(/(<header class="site-header">)<a class="brand"[^>]*>[\s\S]*?<\/a>/,'$1');
   }
+  if(name==='OLA Collectibles') brand=`<img class="ola-world-top-brand-image" data-ola-brand="collectibles" src="${at('assets/brand/collectibles-horizontal-20261215/collectibles-horizontal-on-dark-79c74d7eff52.png')}" width="1800" height="800" alt="OLA Collectibles">`;
   const bar=`<nav class="ola-world-top" data-ola-world-top aria-label="World navigation"><a class="ola-world-top-parent" href="${at('index.html')}" aria-label="Back to OLA HQ">OLA HQ</a><a class="ola-world-top-home" href="${home}"${isHome?' aria-current="page"':''}>Home</a><a class="ola-world-top-brand" href="${home}" aria-label="${name} home">${brand}</a></nav>`;
   // Keep any skip link first in the focus order.
   return html.replace(/<header\b/i,bar+'<header');
