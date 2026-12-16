@@ -23,8 +23,8 @@ test('HTML projection changes only navigation attributes, preserving scripts, pr
 test('closed public projection creates real Lab documents, exact app/game closure and legacy redirects',()=>{
  for(const site of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/']){const root=fixture();try{
   const app=readFileSync(join(root,'studio/arcade/index.html'));const result=projectLabDocuments(root,site);assert.equal(result.publicPaths.length,LAB_ROUTES.publicFiles.length);assert.equal(result.documents,4);
-  assert.deepEqual(readFileSync(join(root,'lab/arcade/index.html')),app);assert.deepEqual(readFileSync(join(root,'studio/arcade/index.html')),app);assert.equal(verifyLabStandalone(root,result.standaloneHashes),128);
-  assert.equal(Object.keys(result.standaloneHashes).filter(p=>p.includes('/arcade/')).length,86);
+  assert.deepEqual(readFileSync(join(root,'lab/arcade/index.html')),app);assert.deepEqual(readFileSync(join(root,'studio/arcade/index.html')),app);assert.equal(verifyLabStandalone(root,result.standaloneHashes),136);
+  assert.equal(Object.keys(result.standaloneHashes).filter(p=>p.includes('/arcade/')).length,94);
   assert.equal(result.publicPaths.filter(p=>p.startsWith('lab/musica-axolotl/')).length,42);
   assert(!readdirSync(join(root,'studio')).includes('musica-axolotl'));
   for(const doc of ['index.html','press.html'])assert.equal(readFileSync(join(root,'lab/musica-axolotl',doc),'utf8'),html);
