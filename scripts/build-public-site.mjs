@@ -179,6 +179,12 @@ protectedPaths.push(...[
  'collectibles/assets/navigation/organization/nfl-6b8162747a0a.png',
  'collectibles/assets/navigation/organization/premier-197e2195bb39.svg'
 ]);
+// Exact reviewed all-14 category additions; preserve the five published sports marks.
+protectedPaths.push(...[
+ 'collectibles/assets/navigation/ola-20261215/basketball-1fa48e0a2322.svg',
+ 'collectibles/assets/navigation/ola-20261215/club-world-cup-3d77f55744b6.jpg',
+ 'collectibles/assets/navigation/ola-20261215/world-cup-95ef95ab475b.svg'
+]);
 protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
