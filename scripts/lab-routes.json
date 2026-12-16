@@ -118,9 +118,9 @@
   "publicGames": {
     "lab/wave-relay/index.html": {
       "source": "wave-relay/index.html",
-      "bytes": 946634,
-      "sha256": "2a95a974c82f4059ca3fa9b2a7d5ee729009bcc659e1c737118fc6aabef29238",
-      "privacy": "Exact self-contained public game; no injected tracking/shared runtime; outside Arcade worker/cache; local score and user-chosen digital downloads only."
+      "bytes": 1192183,
+      "sha256": "40a5b3b64846732d55e49ae32b3167ebea6f1b1f89e6daf7c66430d6eeb17d50",
+      "privacy": "Exact self-contained public game; no injected tracking/shared runtime; outside Arcade worker/cache; local scores, progress and replay inputs with user-chosen digital downloads only."
     }
   }
 }

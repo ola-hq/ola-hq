@@ -2,25 +2,34 @@ import test from 'node:test';import assert from 'node:assert/strict';import vm f
 const bytes=readFileSync(new URL('../studio/wave-relay/index.html',import.meta.url)),html=bytes.toString(),sha=b=>createHash('sha256').update(b).digest('hex');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 test('public game is the exact reviewed one-file child with the exact complete HQ image',()=>{
- assert.equal(bytes.length,78937);assert.equal(sha(bytes),'26b25f084cd7bee767259838e8b256b2e63dc716c9014c7fd30d4e7bfaa25c02');
+ assert.equal(bytes.length,1192183);assert.equal(sha(bytes),'40a5b3b64846732d55e49ae32b3167ebea6f1b1f89e6daf7c66430d6eeb17d50');
  const binding=LAB_ROUTES.publicGames['lab/wave-relay/index.html'];assert.equal(binding.source,'wave-relay/index.html');assert.equal(binding.bytes,bytes.length);assert.equal(binding.sha256,sha(bytes));
- const match=html.match(/<img src="data:image\/webp;base64,([A-Za-z0-9+/=]+)" width="600" height="170" alt="OLA HQ">/);assert(match);assert.equal(sha(Buffer.from(match[1],'base64')),'9e9211ae87e401588e2afdccecb2a5ea817d268efef70a1efe7887bc768128eb');
+ const match=html.match(/<img src="data:image\/webp;base64,([A-Za-z0-9+/=]+)" width="2526" height="680" alt="OLA HQ">/);assert(match);assert.equal(sha(Buffer.from(match[1],'base64')),'cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee');
  assert.equal([...html.matchAll(/<script\b/g)].length,1);assert.equal([...html.matchAll(/<style\b/g)].length,1);assert.doesNotMatch(html,/<(?:script|link|iframe|form)\b[^>]*(?:src|href|action)=/i);assert.doesNotThrow(()=>new vm.Script(script));
 });
-test('producer WR4 source binds mandatory ordered worlds and level checkpoint starts',()=>{
- assert.equal(sha(script),'213ef236e9004d00331e5e41e8e7aed6a1cc76e839a7627ba014a728f0f4733e');
- assert.doesNotMatch(script,/\b(?:selected|choose)\b/);assert.doesNotMatch(html,/id="(?:picker|prev|next)"/);
- assert.match(script,/index=stage;lane=position=tick=0/);
- assert.match(script,/if\(state==='menu'\)\{stage=0;enter\(1\)\}/);
- assert.match(script,/else if\(state==='lost'\)\{stage=checkpoint;enter\(2\)\}/);
- assert.match(script,/r\.version!=='WR4' \|\| r\.start!==0/);
- assert.match(script,/LEVEL '\+\(1\+\(shown>>2\)\)\+'\/4   WORLD '\+\(1\+shown%4\)\+'\/4/);
+test('WR5 binds four starts per level, checkpoint retries and complete replay receipts',()=>{
+ assert.equal(sha(script),'e1790b138f36fb3f41ec680d166b3001e8ab70b4931be58c3d5719838b797e2c');
+ assert.deepEqual([...html.matchAll(/id="pick(\d+)"/g)].map(m=>m[1]),['0','1','2','3']);
+ assert.match(script,/if\(state==='menu'\)chooseLevel\(\)/);
+ assert.match(script,/l>available\(\)\|\|state!=='choose'\|\|l!==level/);
+ assert.match(script,/index=route\[stage%4\]/);
+ assert.match(script,/else if\(state==='lost'\)enter\(true\)/);
+ assert.match(script,/if\(retry\)points=scoreAtGate/);
+ assert.match(script,/r\.version!=='WR5'/);
+ assert.match(script,/r\.levels\.length!==4/);
+ assert.match(script,/complete\?leg\.runs\.length!==4:leg\.runs\.length>=4/);
+ assert.ok(script.includes("'LEVEL '+(level+1)+'/4   • WORLD '+(stage%4+1)+'/4'"));
+ const routes=vm.runInNewContext(script.match(/const routes=(\[[^;]+\]);/)[1]);
+ assert.deepEqual(Array.from(routes).slice(-4),['LCC','RCR','CLC','LCR']);
  const worlds=vm.runInNewContext(script.match(/const worlds=(\[[^;]+\]);/)[1]);
  assert.equal(worlds.length,16);assert.equal(new Set(worlds).size,16);
  assert.equal(worlds[4],'LA OLA FC');assert.equal(worlds[7],'GDB University');assert.equal(worlds[3],'WAVE26');
 });
-test('public game has local-score/digital-download semantics and no journal, service or private payload',()=>{
- assert.doesNotMatch(script,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|indexedDB|serviceWorker)\b/);assert.deepEqual([...script.matchAll(/localStorage\.(?:getItem|setItem)\('([^']+)'/g)].map(m=>m[1]),['ola.wave.relay.v3','ola.wave.relay.v3']);
+test('public game has local progress and user-initiated downloads and no journal, service or private payload',()=>{
+ assert.doesNotMatch(script,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|indexedDB|serviceWorker)\b/);
+ assert.match(script,/const KEY5='ola\.wave\.relay\.circuit\.v5'/);
+ assert.equal([...script.matchAll(/\blocalStorage\b/g)].length,2);
+ assert.deepEqual([...script.matchAll(/localStorage\.(getItem|setItem)\(KEY5\b/g)].map(m=>m[1]),['getItem','setItem']);
  assert.match(script,/URL\.createObjectURL\(new Blob/);assert.match(script,/URL\.revokeObjectURL/);assert.match(html,/Digital keepsake only · No prize claim or upload/);assert.doesNotMatch(html,/\/Users\/|file:\/\/|mailto:|owner-test|intake\.json|PUBLIC-MANIFEST/);
  assert.doesNotMatch(html,/user-scalable\s*=\s*no/);assert.match(html,/button,\.back-arcade\{min-width:44px;min-height:44px\}/);assert.match(html,/body\{touch-action:auto\}#c\{touch-action:none\}/);
 });
