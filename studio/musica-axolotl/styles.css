@@ -553,8 +553,9 @@ body.brand-refinement #gallery .photo-gallery .gallery-open[data-gallery-index="
 body.brand-refinement #gallery .photo-gallery .gallery-open[data-gallery-index="5"] img{object-fit:contain;object-position:center}
 body.brand-refinement #gallery .photo-gallery figcaption{color:#142B49;padding:14px 10px 18px}
 body.brand-refinement #gallery .photo-gallery .photo-credit a{color:#932d59}
-/* Only the source banner's empty white last pixel-row is clipped; PNG bytes stay exact. */
-body.brand-refinement .archive-original-banner>img{clip-path:inset(0 0 .7% 0)}
+/* The original banner has two empty light bottom rows: show native rows 0 through 141. */
+body.brand-refinement .archive-original-banner{display:block;width:min(100%,446px);aspect-ratio:446/142;overflow:hidden;margin:0 auto 24px;border:0;padding:0;box-shadow:none}
+body.brand-refinement .archive-original-banner>img{width:100%;height:auto;max-width:none;clip-path:none;border:0;box-shadow:none}
 body.brand-refinement .press-heading{display:flex;align-items:center;gap:14px}
 body.brand-refinement .press-heading>img{display:block;width:52px;height:auto;flex:none;object-fit:contain}
 body.brand-refinement .press-heading>span{min-width:0}
@@ -608,3 +609,9 @@ body.brand-refinement .event-details .pill{margin:0 8px 12px 0;max-width:100%;wh
  body.brand-refinement .cultural-calendar .calendar-mascot{width:34px}
  body.brand-refinement .event-bulletin .event-announcement{padding:16px}
 }
+
+/* Let the intact original seal fill the archive heading's available corner. */
+body.brand-refinement #gallery .archive-heading-copy{padding-right:124px}
+body.brand-refinement #gallery .archive-heading-copy .band-seal{width:112px;max-width:112px;height:auto}
+body.brand-refinement .cultural-calendar .calendar-controls button:disabled{opacity:.4;cursor:default}
+@media(max-width:760px){body.brand-refinement #gallery .archive-heading-copy{padding-right:100px}body.brand-refinement #gallery .archive-heading-copy .band-seal{width:88px;max-width:88px}}
