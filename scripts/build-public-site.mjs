@@ -169,6 +169,14 @@ console.log('Canonical Lab navigation checked in',verifyLabNavigation(output),'c
 protectedPaths.push(...["assets/brand/collectibles-approved-20261215/collectibles-01-compact-on-dark-a4898c9f9f3191af.svg", "assets/brand/collectibles-approved-20261215/collectibles-02-badge-on-dark-30e68101b7aa9f14.svg", "assets/brand/collectibles-approved-20261215/collectibles-03-stacked-on-dark-738865ca702d9c42.svg", "assets/brand/collectibles-approved-20261215/collectibles-04-wordmark-on-dark-1cadbfd21ccee5b1.svg", "assets/brand/collectibles-approved-20261215/collectibles-05-horizontal-on-dark-9dc653f165a38582.svg", "assets/brand/collectibles-approved-20261215/collectibles-06-main-on-dark-ce7c9e414c6fc8b0.svg", "assets/brand/collectibles-approved-20261215/collectibles-01-compact-on-light-a4898c9f9f3191af.svg", "assets/brand/collectibles-approved-20261215/collectibles-02-badge-on-light-86ff8f9600aabd1c.svg", "assets/brand/collectibles-approved-20261215/collectibles-03-stacked-on-light-c01eaf8cb92939fe.svg", "assets/brand/collectibles-approved-20261215/collectibles-04-wordmark-on-light-8171261fe8568d86.svg", "assets/brand/collectibles-approved-20261215/collectibles-05-horizontal-on-light-e500c31bc7853be0.svg", "assets/brand/collectibles-approved-20261215/collectibles-06-main-on-light-f5ca2131f4ed07b4.svg"]);
 // New immutable aliases of the exact reviewed R9.12 component; retain every older path.
 protectedPaths.push(...['studio/arcade/arcade-views.0a1c1c628d26.mjs', 'lab/arcade/arcade-views.0a1c1c628d26.mjs', 'studio/arcade/arcade.5d6baaf63416.css', 'lab/arcade/arcade.5d6baaf63416.css', 'studio/arcade/arcade.d77c0327c1b4.mjs', 'lab/arcade/arcade.d77c0327c1b4.mjs']);
+// Exact first-party sports category marks; retain all prior protected artwork.
+protectedPaths.push(...[
+ 'collectibles/assets/navigation/organization/fifa-f946d8250871.png',
+ 'collectibles/assets/navigation/organization/golf-6b48599db057.svg',
+ 'collectibles/assets/navigation/organization/mlb-8eb13f1aee1e.svg',
+ 'collectibles/assets/navigation/organization/nfl-6b8162747a0a.png',
+ 'collectibles/assets/navigation/organization/premier-197e2195bb39.svg'
+]);
 protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html');
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);

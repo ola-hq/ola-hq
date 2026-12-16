@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 export const CARD_IDENTITY_PATHS=Object.freeze(['collectibles/catalog.json','collectibles/catalog-policy.json','collectibles/card-delivery-contract.js']);
 export const CARD_SOURCE_HASHES=Object.freeze({
- 'collectibles/showroom.js':'0d363960631a0eb41f73cbbce17902763aa321de8dc8ae7eb896f5560757fe37',
+ 'collectibles/showroom.js':'a75bbcfd487c1f3e731b774d68484540ae5c203327ebb52a0b0c9da205d3e57c',
  'collectibles/catalog.json':'5844fe166501bd533fd80df4a0bdcfc84350fa0b91843d616a5500d50e0ddd9f',
  'collectibles/catalog-policy.json':'a93b425d916c5970542ffb050740563525ccbdad1bf20c85cbfe551745743c0e',
  'collectibles/card-delivery-contract.js':'eecb669e599b144898027774938bcd322ca11369a3084b355b02da349aa881ec',
