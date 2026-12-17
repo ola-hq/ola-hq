@@ -170,7 +170,7 @@ body:has(.retail dialog[open]){overflow:hidden}:where(.retail) button,:where(.re
 <figure class="cs-piece" data-id="13" data-side="0"><div class="photo "><a class="open" href="assets/campus-000/les-posters.webp" aria-label="Enlarge Poster collection"><img src="assets/campus-000/les-posters.webp" alt="Four Low End Studies prints pairing a waveform, department badge and 40–80 Hz graphics" loading="lazy" decoding="async"></a></div>
 <figcaption class="info"><button class="item-name" aria-label="View details for Poster collection" aria-haspopup="dialog" aria-controls="details"><strong>Poster collection</strong> <small>Set of four</small></button> <button type="button" class="cs-pick" data-piece="les-posters" data-title="Poster collection" hidden aria-label="Add Poster collection to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure></div>
 <div class="footnote"><div><h2>Founding Class ’26</h2><p>Fill your bag, then make a free digital pass with your picks. Keep it on your phone. No email required.</p></div><button id="review" data-analytics-ignore>See my bag →</button></div>
-<div class="cs-end"><div><h2>What should we make?</h2><div>These are design mockups from an independent fan project. No affiliation with or endorsement by AYYBO or GDB Records. Registering interest doesn’t sign you up for GDB Monthly.</div></div><a class="cs-cta" href="https://form.jotform.com/263497892210060">Register interest <span aria-hidden="true">↗</span></a></div>
+<div class="cs-end"><div><h2>What should we make?</h2><div>These are design mockups from an independent fan project. No affiliation with or endorsement by AYYBO or GDB Records. Registering interest doesn’t sign you up for GDB Monthly.</div></div><button id="review-footer" class="cs-cta" type="button" aria-haspopup="dialog" aria-controls="gdb-cart" hidden>Review picks to register →</button><a class="cs-cta" href="https://form.jotform.com/263497892210060">Register interest <span aria-hidden="true">↗</span></a></div>
 <details class="cs-roots" id="roots">
 <summary id="gdb-roots">Roots</summary>
 <section aria-labelledby="roots-photo-title"><h2 id="roots-photo-title">Before the first drop.</h2>
@@ -499,6 +499,8 @@ const icons={"bag":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCol
     updatePicks();
     bar.hidden = false;
     byId('bagcontents').hidden = !selected.size;
+    byId('review-footer').hidden = !selected.size;
+    document.querySelector('.cs-end a.cs-cta').hidden = !!selected.size;
     byId('gdb-cart-title').textContent = selected.size ? 'Your bag ('+selected.size+')' : 'Your bag is empty';
     byId('bag-empty').hidden = !!selected.size;
     if (byId('interest').open) byId('interest').close();
@@ -583,6 +585,10 @@ const icons={"bag":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCol
  collection.onchange=()=>filter('Shop all',collection.value);
  $('#drop').onclick=e=>{e.preventDefault();filter('Shop all','all')};
  $('#review').onclick=()=>bagAPI.open();
+ $('#review-footer').onclick=()=>{
+   openBag();
+   window.dispatchEvent(new CustomEvent('ola:gdb',{detail:{action:'cart_open',id:'campus-store'}}));
+ };
  $('#bag-empty').onclick=()=>{$('#gdb-cart').close();filter('Shop all','all')};
  detail.querySelector('.close').onclick=()=>detail.close();
  $('#room').onclick=()=>$('#campaign').click();
