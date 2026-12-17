@@ -138,3 +138,31 @@ dialog.gdb-classroom .gdb-room-header{display:grid;grid-template-columns:auto au
 @media(max-width:360px){
  .gdb-classroom[data-single-film=true] .ola-card-tools button{padding-inline:7px;font-size:12px}
 }
+
+/* Inline-first campus film. The initial play target covers the poster only. */
+.gdb-pop-quiz [data-inline-film]{
+ position:relative;min-width:0;grid-area:1/2/5/3;align-self:center;
+}
+.gdb-pop-quiz .gdb-inline-play{
+ position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:9/16;
+ border:0;padding:0;cursor:pointer;background:transparent;
+}
+.gdb-pop-quiz .gdb-inline-play[hidden]{display:none}
+.gdb-pop-quiz .gdb-inline-play::before,.gdb-pop-quiz .gdb-inline-play::after{
+ content:"";position:absolute;left:50%;bottom:8%;transform:translate(-50%,50%);
+}
+.gdb-pop-quiz .gdb-inline-play::before{
+ width:48px;height:48px;border-radius:50%;border:1px solid #e3be81;
+ background:#591525f5;box-shadow:0 3px 16px #16040a80;
+}
+.gdb-pop-quiz .gdb-inline-play::after{
+ border:9px solid transparent;border-left:14px solid #fff5df;border-right:0;margin-left:2px;
+}
+.gdb-pop-quiz .gdb-inline-play:hover::before{background:#841d32}
+.gdb-pop-quiz .gdb-inline-room{
+ display:block;width:calc(100% - 24px);min-height:46px;margin:12px;padding:11px 8px;
+ cursor:pointer;background:#631b29;color:#fffaf0;border:1px solid #dfbb7e;
+ border-radius:5px;font:700 .95rem/1.35 var(--sans,Arial,sans-serif);
+}
+.gdb-pop-quiz .gdb-inline-room:hover{background:#812439}
+.gdb-pop-quiz :is(.gdb-inline-room,.gdb-inline-play):focus-visible{outline:3px solid #ffdc94;outline-offset:-4px}

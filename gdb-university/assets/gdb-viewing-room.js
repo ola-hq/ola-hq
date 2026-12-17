@@ -9,7 +9,7 @@ let stylesPromise,initialization;
 function stylesheet(url,attribute){
  return new Promise((resolve,reject)=>{let link=document.querySelector(`link[${attribute}]`);if(link?.sheet){resolve();return;}if(!link){link=node('link');link.rel='stylesheet';link.href=url;link.setAttribute(attribute,'');document.head.append(link);}const done=()=>{cleanup();resolve();},fail=()=>{cleanup();reject(new Error('Room stylesheet unavailable'));},timer=setTimeout(fail,10000),cleanup=()=>{clearTimeout(timer);link.removeEventListener('load',done);link.removeEventListener('error',fail);};link.addEventListener('load',done,{once:true});link.addEventListener('error',fail,{once:true});if(link.sheet)done();});
 }
-export function roomStyles(){return stylesPromise??=Promise.all([stylesheet(new URL('../../assets/ola-worlds/card-viewer.css?v=20261205-gdb-room2',import.meta.url),'data-ola-viewer'),stylesheet(new URL('./gdb-viewing-room.css?v=20261216-room-film2',import.meta.url),'data-gdb-classroom-css')]);}
+export function roomStyles(){return stylesPromise??=Promise.all([stylesheet(new URL('../../assets/ola-worlds/card-viewer.css?v=20261205-gdb-room2',import.meta.url),'data-ola-viewer'),stylesheet(new URL('./gdb-viewing-room.css?v=20261217-inline1',import.meta.url),'data-gdb-classroom-css')]);}
 
 export class GDBClassroom extends CardViewer{
  constructor(groups,{merchOnly=false}={}){
@@ -146,7 +146,7 @@ export class GDBClassroom extends CardViewer{
   if(!this.owner||!this.active||this.active.type!=='video')return;
   const v=this.video;if(this.volume){this.volume.value=String(v.volume);this.volume.disabled=Boolean(this.active.silent);this.speed.value=String(v.playbackRate);}this.playButton.textContent=v.ended?'Replay':v.paused?'Play':'Pause';this.muteButton.textContent=this.active.silent?'Silent':v.muted?'Unmute':'Mute';this.muteButton.disabled=Boolean(this.active.silent);this.muteButton.setAttribute('aria-pressed',String(v.muted));
   const duration=Number.isFinite(v.duration)?v.duration:0;this.seek.max=String(duration);this.seek.disabled=duration<=0;this.seek.value=String(v.currentTime||0);this.time.textContent=`${clock(v.currentTime)} / ${clock(duration)}`;
-  if(event==='metadata')this.paint();if(event==='blocked')this.status.textContent='Press Play to start the clip.';if(event==='error')this.status.textContent='Video unavailable here. Use Open original or the page’s Play here fallback.';
+  if(event==='metadata')this.paint();if(event==='blocked')this.status.textContent='Press Play to start the clip.';if(event==='error')this.status.textContent=this.active.playInline?'Video unavailable here. Use Open original or play the film on the page.':'Video unavailable here. Use Open original or the page’s Play here fallback.';
  }
  async ensureProjects(){
   if(this.merchOnly)return this.groups;
@@ -238,15 +238,66 @@ export function collectVideos(root=document,baseURI=root.baseURI,native=true){
  for(const item of byId.values())if(!groups.some(g=>g.items.includes(item))){item.groupTitle=item.title;groups.push({title:item.title,items:[item]});}
  return {byId,groups};
 }
+// Keep the page player mounted. Only the explicitly labelled action opens the room.
+function enhanceInlineFilm(viewer,item){
+ const video=item.native, frame=video.closest('[data-inline-film]');
+ const play=node('button','gdb-inline-play');
+ play.type='button';
+ play.setAttribute('aria-label','Play '+item.title+' on this page');
+ const launch=node('button','gdb-inline-room','View in classroom');
+ launch.type='button';
+ launch.setAttribute('aria-haspopup','dialog');
+ frame.append(play,launch);
+
+ function showControls(){
+  play.hidden=true;
+  video.controls=true;
+ }
+ if(video.paused&&!video.currentTime&&!video.error)video.controls=false;
+ else showControls();
+ video.addEventListener('play',showControls);
+ video.addEventListener('error',showControls);
+ item.playInline=()=>{
+  showControls();
+  video.focus({preventScroll:true});
+  // Preserve the tap's user activation. Native controls remain available if play is blocked.
+  if(video.paused||video.ended)void video.play().catch(showControls);
+ };
+ play.addEventListener('click',item.playInline);
+ launch.addEventListener('click',()=>viewer.open([item],0,launch));
+
+ // The classroom has its own player. Pause this one, including when opening an image,
+ // without detaching its sources or putting it inside a disclosure.
+ item.releaseNative=()=>{video.pause();};
+ item.restoreNative=state=>{
+  if(!state||state.src!==item.src)return;
+  video.pause();
+  video.muted=state.muted;
+  video.volume=state.volume;
+  video.playbackRate=state.rate;
+  if(state.time>0||video.currentTime>0){
+   video.currentTime=safeTime(state.time,video.duration,video.seekable);
+   showControls();
+  }
+ };
+}
 function enhanceVideos(viewer,registry){
  for(const item of registry.byId.values()){
-  const v=item.native;item.captureNative();item.releaseNative();const launch=node('button','gdb-room-film-launch');launch.type='button';launch.setAttribute('aria-label','Watch '+item.title+' in the GDB classroom');
+  const v=item.native;
+  if(v.closest('[data-inline-film]')){enhanceInlineFilm(viewer,item);continue;}
+  item.captureNative();item.releaseNative();const launch=node('button','gdb-room-film-launch');launch.type='button';launch.setAttribute('aria-label','Watch '+item.title+' in the GDB classroom');
   if(item.poster){const img=node('img');img.src=item.poster;img.alt='';img.loading='lazy';img.dataset.noRoom='true';launch.append(img);}launch.append(node('span',null,'Watch in classroom'));
   v.before(launch);const fallback=node('details','gdb-room-native-fallback');fallback.append(node('summary',null,'Play here instead'));v.before(fallback);fallback.append(v);item.fallback=fallback;
   launch.addEventListener('click',()=>{const group=registry.groups.find(g=>g.items.includes(item));viewer.open(group.items,group.items.indexOf(item),launch);});
   fallback.addEventListener('toggle',()=>{if(fallback.open){for(const other of registry.byId.values())if(other!==item)other.releaseNative();item.restoreNative(viewer.owner.states.get(item.id));}else item.releaseNative();});
  }
- document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;const url=new URL(a.href,document.baseURI);if(url.origin!==location.origin||url.pathname!==location.pathname)return;let id;try{id=decodeURIComponent(url.hash.slice(1));}catch{return;}const item=registry.byId.get(id);if(!item)return;e.preventDefault();const group=registry.groups.find(g=>g.items.includes(item));viewer.open(group.items,group.items.indexOf(item),a);});
+ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;const url=new URL(a.href,document.baseURI);if(url.origin!==location.origin||url.pathname!==location.pathname)return;let id;try{id=decodeURIComponent(url.hash.slice(1));}catch{return;}const item=registry.byId.get(id);if(!item)return;
+  if(item.playInline){
+   // Let the real hash link scroll to the film. Never convert it into a dialog trigger.
+   item.playInline();
+   return;
+  }
+  e.preventDefault();const group=registry.groups.find(g=>g.items.includes(item));viewer.open(group.items,group.items.indexOf(item),a);});
 }
 function enhanceImages(viewer,groups){
  const collections=new Map();let count=0;

@@ -689,9 +689,9 @@ function bindShopWheel(room) {
 }
 document.addEventListener('DOMContentLoaded', () => {
   // gdbu.js imports this same version. initGDBRoom returns its single shared instance.
-  import('./assets/gdb-viewing-room.js?v=20261216-store-local1')
+  import('./assets/gdb-viewing-room.js?v=20261217-inline1')
     .then(module => module.initGDBRoom()).then(bindShopWheel)
     .catch(() => {}); // gdbu.js owns the native image link fallback.
 }, {once:true});
 </script>
-<script src="gdbu.js?v=20261216-store-local1" defer></script><script src="../ui-arrows.js?v=20261008-1" defer></script></body></html>
+<script src="gdbu.js?v=20261217-inline1" defer></script><script src="../ui-arrows.js?v=20261008-1" defer></script></body></html>
