@@ -104,3 +104,12 @@ import './analytics-report.test.mjs';
 test('canonical Polaroid document aliases produce the same safe photo event path as legacy documents',async()=>{
  const b=browser();await tick();b.context.location=new URL('https://ola-hq.github.io/ola-hq/our-polaroid-wave/events/lib-2026/?private=omit');b.events['ola:photo-view']({detail:{photoId:'frame-01',collectionId:'lib-2026'}});await tick();const e=b.requests.at(-1).events[0];assert.equal(e.event_name,'photo_view');assert.equal(e.path,'/ola-hq/our-polaroid-project/events/lib-2026/');assert(!JSON.stringify(e).includes('private'));
 });
+
+test('AYYBO collector accepts only its own canonical namespace and never serves reports to the portal',async()=>{
+ const s=server(),origin='https://wheres-ayybo.ola-hq.chatgpt.site';
+ const e={...sample(),path:'/ola-hq/gdb-tracker/rooms.html'};
+ let r=await s.request({action:'collect',events:[e]},{origin});assert.equal(r.status,200);assert.equal(r.headers.get('access-control-allow-origin'),origin);assert.equal(s.inserted.at(-1).path,e.path);
+ assert.equal((await s.request({action:'collect',events:[sample()]},{origin})).status,400);
+ assert.equal((await s.request({action:'report'},{origin,'x-loda-moderator-token':'a'.repeat(64)})).status,403);
+ assert.equal((await s.request({action:'collect',events:[e]},{origin:origin+'.evil.invalid'})).status,403);
+});
