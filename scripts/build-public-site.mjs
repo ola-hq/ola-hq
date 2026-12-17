@@ -205,6 +205,7 @@ protectedPaths.push(...['arcade-views.b4e3b6c086db.mjs','arcade.513e1321f2de.mjs
 protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html','studio/games/index.html','studio/flight/index.html');
 protectedPaths.push('gdb-university/assets/artist-feed.css','gdb-university/assets/artist-feed.js','gdb-university/assets/artist-feed.json');
 protectedPaths.push(...JSON.parse(readFileSync('gdb-university/assets/artist-feed.json','utf8')).items.map(item=>'gdb-university/'+item.thumbnail));
+protectedPaths.push('assets/shared/gdb-bulletin.css','assets/shared/gdb-bulletin.js',...['recap-tobehonest.png','recap-nights-that-traveled.png','recap-still-in-the-groove.png'].map(name=>'gdb-university/assets/bulletin-202611/'+name));
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
