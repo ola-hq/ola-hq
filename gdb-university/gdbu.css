@@ -481,3 +481,16 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
   .gdb-pop-quiz details p{margin-inline:0;max-width:54ch}
   .gdb-campus-signal .gdb-pop-quiz video{grid-area:1/2/3/3;align-self:center}
 }
+
+/* Homepage directory: one image per doorway; artwork notes live in the footer. */
+.gdb-campus-directory > .card{min-width:0;min-height:0}
+.gdb-campus-directory .card .copy{flex:initial}
+.gdb-campus-directory .card h3{margin:12px 0 8px}
+.gdb-campus-directory .card > .gdb-selected-image{position:relative}
+.gdb-campus-directory .gdb-image-note{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #dfbb7e;border-radius:50%;background:#171114e8;color:#f4ead8;font:700 1.1rem/1 Georgia,serif;text-decoration:none}
+.gdb-campus-directory .gdb-image-note:hover{background:#731220}
+.gdb-campus-directory [data-ayybo-portal] .copy{container-type:inline-size}
+.gdb-campus-directory .card h3.gdb-atlas-wordmark{margin:14px 0 12px;line-height:1;text-transform:uppercase;transform:rotate(-2deg);transform-origin:left center}
+.gdb-atlas-wordmark .gdb-atlas-where{display:block;margin-bottom:4px;color:#dfbb7e;font:800 .75rem/1.2 var(--sans);letter-spacing:.24em}
+.gdb-atlas-wordmark .gdb-atlas-name{display:inline-block;padding-bottom:3px;border-bottom:3px solid #dfbb7e;color:#f4ead8;font:900 2.35rem/.95 Impact,'Arial Narrow',var(--sans);font-size:clamp(2.35rem,21cqi,3.7rem);letter-spacing:-.025em;text-shadow:2px 2px 0 #731220}
+.footer .gdb-image-notes{margin-top:16px;scroll-margin-top:150px;line-height:1.65}
