@@ -192,6 +192,8 @@ protectedPaths.push('gdb-university/index.html','gdb-university/gdbu.css','where
 protectedPaths.push(...['pop-quiz.mp4','pop-quiz.jpg','pop-quiz.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
 protectedPaths.push(...['arcade-views.b4e3b6c086db.mjs','arcade.513e1321f2de.mjs','arcade.f21e3febf4e7.css','assets/wave-relay-classic.d2a1f73c836e.jpg'].flatMap(name=>['studio/arcade/'+name,'lab/arcade/'+name]));
 protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html','studio/games/index.html','studio/flight/index.html');
+protectedPaths.push('gdb-university/assets/artist-feed.css','gdb-university/assets/artist-feed.js','gdb-university/assets/artist-feed.json');
+protectedPaths.push(...JSON.parse(readFileSync('gdb-university/assets/artist-feed.json','utf8')).items.map(item=>'gdb-university/'+item.thumbnail));
 const hashes = Object.fromEntries(protectedPaths.map(path => [path, mediaProjection.hashes[path] || createHash('sha256').update(readFileSync(join(output,path))).digest('hex')]));
 Object.assign(hashes,mediaProjection.hashes);
 const fpl = JSON.parse(readFileSync(join(output,'data/fpl/league-18767.json'),'utf8'));
