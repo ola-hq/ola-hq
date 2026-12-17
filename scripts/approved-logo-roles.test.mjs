@@ -37,6 +37,6 @@ test('revised whole Collectibles horizontal sources bind native proportions and 
 test('HQ home promotes the existing GDB campus in the requested four-card order while retaining destinations',()=>{
  const html=read('index.html');const rooms=[...html.matchAll(/<a\b[^>]*class="room[^\"]*"[^>]*href="([^\"]+)"[\s\S]*?<\/a>/g)].slice(0,6);
  assert.deepEqual(rooms.map(m=>m[1]),['la-ola-cinema-club/','our-polaroid-wave/','wave-26.html','gdb-university/','la-ola-de-amor/','fpl-wave.html']);
- const gdb=rooms[3][0];assert(gdb.includes('assets/portals-20261124/gdb.jpg'));assert(gdb.includes('gdb-university/assets/gdb-polish/gdb-wordmark.webp'));assert(gdb.includes('GDB University'));
+ const gdb=rooms[3][0];assert(gdb.includes('gdb-university/assets/gdb-selected-20261205/academics-ayybo-ola-mural.webp'));assert(gdb.includes('gdb-university/assets/gdb-polish/gdb-wordmark.webp'));assert(gdb.includes('GDB University'));
  for(const path of ['collectibles/index.html','gdb-university/index.html','la-ola-de-amor/index.html','fpl-wave.html'])assert(bytes(path).length>0,path);
 });
