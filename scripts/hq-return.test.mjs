@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
 import {withHQReturn,withWorldCursor,withWorldTopBar} from './shared-world-style.mjs';
 import {targetHTML} from './frontend-domain-projection.mjs';
 const {homeURL,decorate,mount,MARK,DISPLAY_MARK}=createRequire(import.meta.url)('../assets/shared/hq-return.js');
@@ -77,6 +78,7 @@ test('world top bar orders HQ, world Home, and world identity; deep routes stay 
   ['wave-26-gifts.html','index.html','wave-26.html','WAVE26'],
   ['our-polaroid-project/events/index.html','../../index.html','../index.html','Our Polaroid Wave'],
   ['la-ola-de-amor/index.html','../index.html','index.html','La Ola de Amor'],
+  ['gdb-university/media.html','../index.html','index.html','GDB University'],
   ['collectibles/index.html','../index.html','index.html','OLA Collectibles']]){
   const out=withWorldTopBar(withHQReturn(chrome,path,rev),path);
   const links=[...out.matchAll(/class="ola-world-top-(parent|home|brand)" href="([^"]+)"/g)].map(m=>m.slice(1));
@@ -88,5 +90,19 @@ test('world top bar orders HQ, world Home, and world identity; deep routes stay 
  }
  for(const path of ['index.html','studio/arcade/index.html','private-tools/index.html','la-ola-de-amor/scan/app/index.html','la-ola-cinema-club/screenings/index.html']){
   const out=withHQReturn(chrome,path,rev);assert.equal(withWorldTopBar(out,path),out);
+ }
+});
+
+test('GDB retains its campus header without a duplicate world bar and places status before the HQ return',()=>{
+ for(const page of ['index.html']){
+  const path='gdb-university/'+page;
+  const source=readFileSync(new URL('../'+path,import.meta.url),'utf8');
+  const prepared=withHQReturn(source,path,'header-check');
+  const actual=withWorldTopBar(prepared,path);
+  assert.doesNotMatch(actual,/data-ola-world-top/);
+  assert.match(actual,/<div class="parentbar" data-gdb-campus-header><span style="text-align:left">[^<]+<\/span><a href="\.\.\/index.html">← OLA HQ<\/a><\/div>/);
+  assert.equal(withWorldTopBar(actual,path),actual);
+  const replaceStrip=html=>html.replace(/<div class="parentbar"[^>]*>[\s\S]*?<\/div>/,'');
+  assert.equal(replaceStrip(actual),replaceStrip(prepared),'the campus header, menu, page and assets stay intact');
  }
 });
