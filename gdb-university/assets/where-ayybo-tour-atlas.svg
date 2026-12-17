@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-label="Pop Quiz tour atlas">
+<defs>
+<pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M0 56V0H56" fill="none" stroke="#bfa2ff" stroke-opacity=".19" stroke-width="1.9"/></pattern>
+<pattern id="ink" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="4.5" fill="#a68ad4"/></pattern>
+<radialGradient id="night"><stop stop-color="#37224b"/><stop offset=".98" stop-color="#100e17"/></radialGradient>
+<linearGradient id="spot" x2=".32" y2="1"><stop stop-color="#ffe8bf"/><stop offset="1" stop-color="#dfa860"/></linearGradient>
+<path id="us" d="M48 22L102 54L224 76L399 93L489 93L510 79L549 108L582 115L630 87L676 50L720 55L787 70L817 95L857 96L867 61L890 69L906 100L883 117L872 129L889 149L842 174L829 212L790 238L776 268L748 291L724 324L700 359L708 397L739 453L724 484L699 472L681 423L635 383L593 386L542 385L518 409L480 398L438 402L399 426L384 478L346 462L326 413L305 401L277 408L212 339L172 348L94 337L58 306L49 282L35 268L20 219L14 148L29 104L42 68Z"/>
+<path id="reg" d="M0 -15V15M-15 0H15" fill="none" stroke="#dbc4ff" stroke-width="3"/>
+<path id="star" d="M0-27Q2-2 24 0Q2 2 0 27Q-2 2-24 0Q-2-2 0-27" fill="#fff4d9"/>
+</defs>
+<rect width="1120" height="700" fill="url(#night)"/><rect width="1120" height="700" fill="url(#grid)"/>
+<g fill="none" stroke="#cfacff" opacity=".26" stroke-width="2"><path d="M-50 404 C290 780 745 305 1200 562"/><path d="M-50 422 C290 791 745 323 1200 584"/><path d="M-50 440 C290 802 745 341 1200 606"/><path d="M-50 458 C290 813 745 359 1200 628"/><path d="M-50 476 C290 824 745 377 1200 650"/><path d="M-50 494 C290 835 745 395 1200 672"/><path d="M-50 512 C290 846 745 413 1200 694"/><path d="M-50 530 C290 857 745 431 1200 716"/><path d="M-50 548 C290 868 745 449 1200 738"/><path d="M-50 566 C290 879 745 467 1200 760"/><path d="M-50 584 C290 890 745 485 1200 782"/><path d="M-50 602 C290 901 745 503 1200 804"/><path d="M-50 620 C290 912 745 521 1200 826"/><path d="M-50 638 C290 923 745 539 1200 848"/></g>
+<use xlink:href="#reg" x="56" y="56"/><use xlink:href="#reg" x="1064" y="56"/><use xlink:href="#reg" x="56" y="644"/><use xlink:href="#reg" x="1064" y="644"/>
+<g transform="translate(88 91) scale(1.03)">
+<use xlink:href="#us" fill="#432a68" stroke="#d4b7ff" stroke-width="3" stroke-linejoin="round"/>
+<use xlink:href="#us" fill="url(#ink)"/>
+<path d="M715 454 Q408.5 141.00 102 328 M102 328 Q70.5 243.74 39 251 M39 251 Q377 102.50 715 454 M715 454 Q719 142.91 723 130 M723 130 Q700.5 118.82 678 155 M678 155 Q776 56.54 874 139 M874 139 Q471 -29.50 68 302 M68 302 Q336.5 -15.50 605 167" fill="none" stroke="#21112b" stroke-width="10" stroke-opacity=".64"/>
+<path d="M715 454 Q408.5 141.00 102 328 M102 328 Q70.5 243.74 39 251 M39 251 Q377 102.50 715 454 M715 454 Q719 142.91 723 130 M723 130 Q700.5 118.82 678 155 M678 155 Q776 56.54 874 139 M874 139 Q471 -29.50 68 302 M68 302 Q336.5 -15.50 605 167" fill="none" stroke="#fff6da" stroke-width="5.5" stroke-dasharray="14 11" stroke-linecap="round"/>
+<g fill="#fff7de" stroke="#260f31" stroke-width="4"><circle cx="715" cy="454" r="11"/><circle cx="102" cy="328" r="11"/><circle cx="39" cy="251" r="11"/><circle cx="715" cy="454" r="11"/><circle cx="723" cy="130" r="11"/><circle cx="678" cy="155" r="11"/><circle cx="874" cy="139" r="11"/><circle cx="68" cy="302" r="11"/></g>
+<g transform="translate(605 167)">
+<ellipse rx="45" ry="13" fill="none" stroke="#fff6dc" stroke-width="4"/>
+<path d="M0 0C-20-32-78-87-78-134A78 78 0 0 1 78-134C78-87 20-32 0 0Z" fill="#160d1b" transform="translate(5 7)"/>
+<path d="M0 0C-20-32-78-87-78-134A78 78 0 0 1 78-134C78-87 20-32 0 0Z" fill="url(#spot)" stroke="#fff2ce" stroke-width="4"/>
+<circle cy="-134" r="58" fill="#1a101c"/>
+<g stroke="#755474" stroke-width="2" fill="none"><circle cy="-134" r="51"/><circle cy="-134" r="45"/><circle cy="-134" r="39"/><circle cy="-134" r="33"/></g>
+<g transform="translate(-20.16 -159.92) scale(.72)" stroke="#ebdcff"><rect x="7" y="6" width="42" height="60" rx="21" fill="none" stroke-width="11"/><path d="M14 36h28M28 19v34" stroke-width="4.2"/></g>
+</g>
+<use xlink:href="#star" x="495" y="20"/><use xlink:href="#star" x="858" y="368"/><use xlink:href="#star" x="175" y="420"/>
+</g></svg>
