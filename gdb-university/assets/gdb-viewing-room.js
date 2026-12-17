@@ -163,8 +163,19 @@ export class GDBClassroom extends CardViewer{
  }
  toggleProjects(){
   const show=this.drawer.hidden;this.drawer.hidden=!show;this.projectsButton.setAttribute('aria-expanded',String(show));if(!show){this.projectsButton.focus();return;}
-  const token=this.itemEpoch;this.renderProjects();this.drawer.querySelector('button')?.focus();
-  void this.ensureProjects().then(()=>{if(this.dialog.open&&token===this.itemEpoch&&!this.drawer.hidden)this.renderProjects();}).catch(()=>{if(this.dialog.open&&token===this.itemEpoch)this.status.textContent='Complete programme unavailable here. Use the Media programme link.';});
+  const token=this.itemEpoch,shown=this.groups;
+  this.renderProjects();this.drawer.querySelector('button')?.focus();
+  void this.ensureProjects().then(()=>{
+   if(!this.dialog.open||token!==this.itemEpoch||this.drawer.hidden||shown===this.groups)return;
+   // Keep keyboard focus on the same choice when remote projects are added.
+   const active=document.activeElement;
+   const choice=this.drawer.contains(active)?active.textContent:null;
+   this.renderProjects();
+   if(choice!==null){
+    const match=[...this.drawer.querySelectorAll('button,a')].find(el=>el.textContent===choice);
+    (match||this.drawer.querySelector('button')||this.projectsButton).focus();
+   }
+  }).catch(()=>{if(this.dialog.open&&token===this.itemEpoch)this.status.textContent='Complete programme unavailable here. Use the Media programme link.';});
  }
  async loadBoard(token){try{await this.ensureProjects();if(this.dialog.open&&token===this.itemEpoch){this.renderBoard();this.status.textContent='7 projects / 12 cuts · Choose a poster or use the project list.';}}catch{if(this.dialog.open&&token===this.itemEpoch)this.status.textContent='Board art is available. Open the complete Media programme to choose a film.';}}
  renderBoard(){
