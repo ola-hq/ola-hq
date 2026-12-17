@@ -104,3 +104,37 @@ dialog.gdb-classroom .gdb-room-header{display:grid;grid-template-columns:auto au
  .gdb-classroom .ola-card-tools{padding-top:6px;padding-bottom:6px}
 }
 @media(prefers-reduced-motion:reduce){.gdb-classroom .ola-physical-card{filter:none}.gdb-room-scene::after{display:none}}
+
+/* Single-film screening. Keep the transport together even in a side pane. */
+.gdb-classroom[data-single-film=true] .ola-card-tools{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+ gap:4px 12px;padding-block:8px max(8px,env(safe-area-inset-bottom));
+}
+.gdb-classroom[data-single-film=true] .gdb-room-transport{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+ flex:1 1 370px;min-width:0;max-width:680px;margin:0;gap:8px;
+}
+.gdb-classroom[data-single-film=true] .gdb-room-transport input{
+ order:0;width:100%;min-width:0;max-width:none;margin:0;
+}
+.gdb-classroom[data-single-film=true] .gdb-room-time{order:0;min-width:0;white-space:nowrap}
+.gdb-classroom[data-single-film=true] .gdb-room-transport button:first-child{
+ background:#e1c18c;color:#281e21;border-color:#e1c18c;
+}
+.gdb-classroom[data-single-film=true] .gdb-room-transport button:first-child:hover{background:#f2dbaf}
+.gdb-classroom[data-single-film=true] .gdb-room-actions button{flex:none;white-space:nowrap}
+.gdb-classroom[data-single-film=true] .gdb-room-info{margin:0;min-width:0}
+.gdb-classroom[data-single-film=true] .gdb-room-info[open],
+.gdb-classroom[data-single-film=true] .gdb-room-more,
+.gdb-classroom[data-single-film=true] .gdb-room-status{flex-basis:100%}
+.gdb-classroom[data-single-film=true] .gdb-room-status:empty{position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden}
+.gdb-classroom[data-single-film=true] .gdb-room-more[hidden] ~ .gdb-room-status:empty ~ .gdb-programme-fallback,
+.gdb-classroom[data-single-film=true] .gdb-room-wordmark{display:none}
+@media(max-width:740px){
+ .gdb-classroom[data-single-film=true] .gdb-room-transport{flex-basis:100%;gap:6px}
+ .gdb-classroom[data-single-film=true] .ola-card-tools button{padding:8px 10px;font-size:13px}
+ .gdb-classroom[data-single-film=true] .gdb-room-time{font-size:12px}
+}
+@media(max-width:360px){
+ .gdb-classroom[data-single-film=true] .ola-card-tools button{padding-inline:7px;font-size:12px}
+}

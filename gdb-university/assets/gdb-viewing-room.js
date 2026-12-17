@@ -9,7 +9,7 @@ let stylesPromise,initialization;
 function stylesheet(url,attribute){
  return new Promise((resolve,reject)=>{let link=document.querySelector(`link[${attribute}]`);if(link?.sheet){resolve();return;}if(!link){link=node('link');link.rel='stylesheet';link.href=url;link.setAttribute(attribute,'');document.head.append(link);}const done=()=>{cleanup();resolve();},fail=()=>{cleanup();reject(new Error('Room stylesheet unavailable'));},timer=setTimeout(fail,10000),cleanup=()=>{clearTimeout(timer);link.removeEventListener('load',done);link.removeEventListener('error',fail);};link.addEventListener('load',done,{once:true});link.addEventListener('error',fail,{once:true});if(link.sheet)done();});
 }
-export function roomStyles(){return stylesPromise??=Promise.all([stylesheet(new URL('../../assets/ola-worlds/card-viewer.css?v=20261205-gdb-room2',import.meta.url),'data-ola-viewer'),stylesheet(new URL('./gdb-viewing-room.css?v=20261216-room-design1',import.meta.url),'data-gdb-classroom-css')]);}
+export function roomStyles(){return stylesPromise??=Promise.all([stylesheet(new URL('../../assets/ola-worlds/card-viewer.css?v=20261205-gdb-room2',import.meta.url),'data-ola-viewer'),stylesheet(new URL('./gdb-viewing-room.css?v=20261216-room-film2',import.meta.url),'data-gdb-classroom-css')]);}
 
 export class GDBClassroom extends CardViewer{
  constructor(groups){
@@ -78,12 +78,17 @@ export class GDBClassroom extends CardViewer{
   const wantsPlay=this.nextPlaybackIntent??this.playbackIntent();this.nextPlaybackIntent=undefined;
   this.itemEpoch++;this.owner.release();this.cancelInput({motion:!this.browseCommitting});this.image.removeAttribute('src');this.reset();
   const item=this.active=this.items[this.index];if(!item)return;
-  this.heading.textContent=item.title;this.prev.disabled=this.index===0;this.next.disabled=this.index===this.items.length-1;
+  const singleFilm=item.type==='video'&&this.items.length===1;
+  this.dialog.dataset.singleFilm=String(singleFilm);
+  this.prev.hidden=this.next.hidden=singleFilm;
+  this.heading.textContent=item.id==='pop-quiz'?item.title.replace(' — a GDB Wave fan film',''):item.title;
+  this.heading.title=item.title;
+  this.prev.disabled=this.index===0;this.next.disabled=this.index===this.items.length-1;
   this.credit.textContent=item.credit||item.title;this.original.href=item.src;this.original.textContent=item.type==='video'?'Open original video':'Open original image';
   this.stage.setAttribute('aria-label',item.type==='video'?'Film card. Space plays or pauses. Drag to position; pinch to resize; R rotates. Playback controls are separate below.':'Image card. Double-tap or F for information back. Drag to position; pinch to resize; R rotates. Projects and image controls are below.');
   this.transport.hidden=item.type!=='video';this.volume.hidden=this.speed.hidden=item.type!=='video';this.image.hidden=item.type==='video';this.video.hidden=item.type!=='video';this.dialog.dataset.media=item.type;
   this.flipButton.hidden=item.type==='video';this.flipButton.disabled=item.type==='video';this.updateFace();
-  this.status.textContent=`${this.index+1} of ${this.items.length} · ${item.groupTitle||'GDB University'}`;
+  this.status.textContent=singleFilm?'':`${this.index+1} of ${this.items.length} · ${item.groupTitle||'GDB University'}`;
   this.back.replaceChildren(node('h2',null,item.title),node('p',null,'Information about this image — not an archival reverse scan.'),node('p',null,item.description||item.credit||item.title));const source=node('a',null,'Open original image');source.href=item.src;source.target='_blank';source.rel='noopener';this.back.append(source);
   if(item.type==='video'){this.owner.load(item,item.nativeState);this.video.setAttribute('aria-label',item.title);void this.owner.continueWhenReady(wantsPlay);}
   else{const token=this.itemEpoch,previous=this.image;this.image=node('img');this.image.draggable=false;this.image.decoding='async';previous.replaceWith(this.image);this.image.alt=item.title;this.image.onload=()=>{if(token===this.itemEpoch&&this.active===item)this.paint();};this.image.onerror=()=>{if(token===this.itemEpoch)this.status.textContent='Image unavailable. Open the original or choose another item.';};this.image.src=item.src;}
