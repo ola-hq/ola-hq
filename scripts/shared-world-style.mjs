@@ -64,6 +64,13 @@ export function withWorldTopBar(html,path) {
   if(!door || !html.includes('data-ola-hq-return-style') || html.includes('data-ola-world-top') ||
      /(?:^|\/)(?:scan|private|embed|draft|preview|screenings)(?:\/|$)|pdf-viewer\.html$/.test(path) ||
      !/<header\b/i.test(html))return html;
+  // GDB already has a parent strip and its own campus header. Keep those two
+  // rows, with campus status on the left and the existing HQ return on the right.
+  if(path==='gdb-university/index.html'){
+    if(html.includes('data-gdb-campus-header'))return html;
+    const strip=/<div class="parentbar">(<a\b[^>]*>[\s\S]*?<\/a>)(<span>[\s\S]*?<\/span>)<\/div>/;
+    if(strip.test(html))return html.replace(strip,(_,home,status)=>'<div class="parentbar" data-gdb-campus-header>'+status.replace('<span>','<span style="text-align:left">')+home+'</div>');
+  }
   const [,name,target]=door;
   const at=where=>relative(dirname(path),where).split('\\').join('/');
   const home=at(target);

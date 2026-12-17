@@ -407,34 +407,22 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .gdb-campus-signal a:focus-visible{outline:3px solid #fff;outline-offset:6px}
 @media(max-width:760px){.gdb-signal-stage{grid-template-columns:minmax(0,1fr)}.gdb-campus-signal h2{font-size:clamp(3.7rem,15vw,6.5rem)}.gdb-signal-poster{transform:none;max-width:520px}.gdb-signal-uniform{grid-template-columns:minmax(0,1fr)}.gdb-signal-uniform img{max-height:230px}.gdb-signal-tape{justify-content:flex-start;gap:12px 22px}.gdb-signal-mast{font-size:.875rem}}
 
-/* Home only · tour map admission ticket */
+/* Home only · welcome and Dean’s Office */
 .gdb-home-hero .gdb-front{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto auto;gap:20px clamp(32px,5vw,72px);align-content:center}
 .gdb-front .herocopy{align-self:end;min-width:0}
 .gdb-front .lead{margin-bottom:12px}
 .gdb-front .gdb-front-disclaimer{margin:0;max-width:49ch;padding-left:14px;border-left:3px solid #dfbb7e;color:#fff5e5;font:500 1rem/1.46 var(--sans);text-wrap:pretty}
 .gdb-front .buttonrow{margin:0;align-self:start}
-.gdb-front .gdb-front-pass{grid-area:1/2/3/3;display:block;width:100%;max-width:490px;justify-self:end;container-type:inline-size;--foil:#cfb1ff;--night:#100f13;background:var(--night);border:1px solid var(--foil);color:#f8f4ec;text-decoration:none;box-shadow:6px 6px 0 #442940,0 22px 52px #0b071074}
-.gdb-front-pass:focus-visible{outline:3px solid #fff;outline-offset:5px}
-.gdb-front-strip,.gdb-front-stub{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 6%;font:700 .8125rem/1.25 Menlo,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase}
-.gdb-front-strip{color:var(--foil);border-bottom:1px solid #cfb1ff60}
-.gdb-front-bars{width:22%;height:18px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 7px,currentColor 7px 11px,transparent 11px 12px,currentColor 12px 13px,transparent 13px 17px)}
-.gdb-front-face{display:flex;align-items:center;justify-content:space-between;gap:1%;padding:6% 5% 2% 6%;background:linear-gradient(90deg,var(--night) 40%,transparent),radial-gradient(#cfb1ff32 .85px,transparent 1px) 0 0/6px 6px}
-.gdb-front-name{font:900 12.2cqw/.95 Arial,Helvetica,sans-serif;letter-spacing:-.065em}
-.gdb-front-face svg{display:block;width:34%;flex:none;color:var(--foil)}
-.gdb-front-detail{display:block;padding:2% 6% 5%;font:500 1rem/1.4 var(--sans);text-wrap:balance}
-.gdb-front-stub{background:var(--foil);color:var(--night);border-top:2px dashed #4e3d64;font:900 1.0625rem/1.25 Arial,Helvetica,sans-serif;letter-spacing:.025em}
-.gdb-front-stub svg{width:26px;height:26px}
-.gdb-front-pass:is(:hover,:focus-visible) .gdb-front-stub{background:#f8f4ec}
+.gdb-front .gdb-excuse{grid-area:1/2/3/3;align-self:center;min-width:0}
 @media(max-width:980px){
   .gdb-home-hero .gdb-front{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:22px;padding-block:32px}
-  .gdb-front .gdb-front-pass{grid-area:auto;justify-self:start}
+  .gdb-front .gdb-excuse{grid-area:auto;justify-self:start;grid-row:3}
   .gdb-front .buttonrow .btn{padding:12px 11px}
 }
 @media(max-width:480px){
   .gdb-home-hero.hero.hasimg .gdb-front{padding-block:24px 32px;gap:18px}
   .gdb-front .gdb-front-disclaimer{padding-left:11px}
   .gdb-front .lead{line-height:1.37}
-  .gdb-front-strip{font-size:.75rem}
 }
 
 /* GDB Wave · Pop Quiz, click to play */
@@ -448,3 +436,48 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .gdb-pop-quiz :is(summary,video):focus-visible{outline:3px solid #d4bdff;outline-offset:4px}
 #pop-quiz{scroll-margin-top:110px}
 @media(min-width:761px){.gdb-campus-signal .gdb-pop-quiz{width:min(100%,max(300px,37svh),390px)}}
+
+/* A folded, fictional campus note. Native details handles taps, keys and screen readers. */
+.gdb-front .gdb-excuse{
+  justify-self:end;width:min(100%,436px);color:#241417;background:#f8eed8;
+  border:1px solid #fff4dc;box-shadow:4px 5px 0 #ac8b5d,8px 10px 0 #432725,0 20px 45px #13040770;
+}
+.gdb-excuse summary{list-style:none;cursor:pointer;padding:clamp(18px,2.2vw,30px);display:block}
+.gdb-excuse summary::-webkit-details-marker{display:none}
+.gdb-excuse summary:focus-visible{outline:3px solid #fff6d8;outline-offset:6px}
+.gdb-excuse-mast,.gdb-excuse-action,.gdb-excuse-signature{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gdb-excuse-mast{font:700 .82rem/1.4 Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:#731220;padding-bottom:10px;border-bottom:3px double currentColor}
+.gdb-excuse summary strong{display:block;margin:22px 0 24px;font:700 clamp(2rem,3.2vw,2.9rem)/1.05 Georgia,serif;letter-spacing:-.052em;color:#281519;text-wrap:balance}
+.gdb-excuse-action{background:#731220;color:#fffaeb;padding:10px 16px;min-height:46px;font:700 1rem/1.35 var(--sans)}
+.gdb-excuse-action::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.gdb-excuse summary:is(:hover,:focus-visible) .gdb-excuse-action{background:#941c32}
+.gdb-excuse details:not([open]) .gdb-excuse-action span:last-child,.gdb-excuse details[open] .gdb-excuse-action span:first-child{display:none}
+.gdb-excuse details[open] .gdb-excuse-action::after{transform:translateY(2px) rotate(225deg)}
+.gdb-excuse-note{padding:20px clamp(18px,2.2vw,30px) 26px;border-top:1px dashed #94745e;font:1.04rem/1.46 Georgia,serif}
+.gdb-excuse-note p{margin:0 0 12px;color:#281519}
+.gdb-excuse-signature{flex-wrap:wrap;margin-top:20px;color:#731220}
+.gdb-excuse-signature b{font:900 .95rem/1.2 Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;border:3px double currentColor;transform:rotate(-7deg);padding:4px 8px}
+@media(max-width:980px){.gdb-front .gdb-excuse{justify-self:start;width:min(calc(100% - 8px),436px);margin-bottom:10px}}
+/* The credit below the tap target still opens the original concert set. */
+.gdb-signal-poster .gdb-poster-map{display:block;color:inherit;text-decoration:none}
+.gdb-signal-poster-title{
+  background:radial-gradient(ellipse at 30% 56%,#a4324866 0%,#85162c35 42%,transparent 76%);
+  text-shadow:0 0 12px #ffead62e,0 0 30px #ff627c4d;
+}
+.gdb-poster-map:is(:hover,:focus-visible) .gdb-signal-poster-title{
+  text-shadow:0 0 12px #ffead652,0 0 32px #ff627c88;
+}
+.gdb-poster-map:focus-visible{outline-offset:3px}
+.gdb-campus-signal .gdb-pop-quiz{margin-bottom:clamp(30px,5vw,64px)}
+@media(min-width:761px){
+  .gdb-campus-signal .gdb-pop-quiz{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,26%);grid-template-rows:1fr 1fr;
+    width:100%;align-items:start;overflow:hidden;
+  }
+  .gdb-pop-quiz figcaption{align-self:end;padding:clamp(20px,3vw,44px) clamp(20px,3vw,44px) 16px;align-items:baseline;gap:12px}
+  .gdb-pop-quiz figcaption strong{font:900 clamp(2.8rem,5vw,4.7rem)/1 Impact,"Arial Narrow",Arial,sans-serif}
+  .gdb-pop-quiz details{grid-area:2/1;padding:0 clamp(20px,3vw,44px) 16px;min-width:0}
+  .gdb-pop-quiz summary{padding-inline:0}
+  .gdb-pop-quiz details p{margin-inline:0;max-width:54ch}
+  .gdb-campus-signal .gdb-pop-quiz video{grid-area:1/2/3/3;align-self:center}
+}
