@@ -9,7 +9,7 @@ let stylesPromise,initialization;
 function stylesheet(url,attribute){
  return new Promise((resolve,reject)=>{let link=document.querySelector(`link[${attribute}]`);if(link?.sheet){resolve();return;}if(!link){link=node('link');link.rel='stylesheet';link.href=url;link.setAttribute(attribute,'');document.head.append(link);}const done=()=>{cleanup();resolve();},fail=()=>{cleanup();reject(new Error('Room stylesheet unavailable'));},timer=setTimeout(fail,10000),cleanup=()=>{clearTimeout(timer);link.removeEventListener('load',done);link.removeEventListener('error',fail);};link.addEventListener('load',done,{once:true});link.addEventListener('error',fail,{once:true});if(link.sheet)done();});
 }
-export function roomStyles(){return stylesPromise??=Promise.all([stylesheet(new URL('../../assets/ola-worlds/card-viewer.css?v=20261205-gdb-room2',import.meta.url),'data-ola-viewer'),stylesheet(new URL('./gdb-viewing-room.css?v=20261205-gdb-room2',import.meta.url),'data-gdb-classroom-css')]);}
+export function roomStyles(){return stylesPromise??=Promise.all([stylesheet(new URL('../../assets/ola-worlds/card-viewer.css?v=20261205-gdb-room2',import.meta.url),'data-ola-viewer'),stylesheet(new URL('./gdb-viewing-room.css?v=20261216-room-design1',import.meta.url),'data-gdb-classroom-css')]);}
 
 export class GDBClassroom extends CardViewer{
  constructor(groups){
@@ -17,15 +17,16 @@ export class GDBClassroom extends CardViewer{
   this.groups=groups;this.itemEpoch=0;this.scale=1;this.orientation=0;this.faceY=0;this.panX=this.panY=this.rotX=this.rotY=this.rotZ=0;this.boardDisposals=[];
   this.dialog.classList.add('gdb-classroom');this.dialog.dataset.controls='true';this.dialog.setAttribute('aria-labelledby','gdb-room-heading');
   this.scene=node('div','gdb-room-scene');this.scene.setAttribute('aria-hidden','true');
-  const wall=node('div','gdb-room-wall'),wordmark=node('div','gdb-room-wordmark'),crest=node('img');crest.src=new URL('./gdb-polish/crest.png',import.meta.url);crest.alt='';wordmark.append(crest,node('span',null,'GDB UNIVERSITY'),node('small',null,'THE VIEWING CLASSROOM'));
+  const wall=node('div','gdb-room-wall'),wordmark=node('div','gdb-room-wordmark');wordmark.append(node('span',null,'THE VIEWING CLASSROOM'),node('small',null,'AFTER HOURS · GDB.000.26'));
   const board=node('div','gdb-room-whiteboard');board.append(node('strong',null,'PHRASING LAB'),node('span',null,'4 beats = 1 bar'),node('span',null,'CUE → MATCH → BLEND'));
-  wall.append(wordmark,board,node('div','gdb-room-window'),node('div','gdb-room-door','OLA HQ'));
-  const desk=node('div','gdb-room-desk');desk.append(node('i','gdb-room-monitor left'),node('i','gdb-room-monitor right'),node('span','gdb-room-radio','W26'));
+  wall.append(wordmark,board,node('div','gdb-room-window'),node('div','gdb-room-door','STUDIO 000'));
+  const desk=node('div','gdb-room-desk');desk.append(node('i','gdb-room-monitor left'),node('i','gdb-room-monitor right'),node('span','gdb-room-radio','BASSUS EST VITA'));
   this.scene.append(wall,node('div','gdb-room-floor'),desk);this.dialog.prepend(this.scene);
   this.heading=node('h2',null,'GDB University');this.heading.id='gdb-room-heading';
   this.header=node('header','gdb-room-header');this.backButton=this.button('Back',()=>this.close());this.backButton.className='gdb-room-back';
   this.projectsButton=this.button('Projects',()=>this.toggleProjects());this.controlsButton=this.button('Hide controls',()=>this.setControls(this.dialog.dataset.controls!=='true'));
-  this.header.append(this.backButton,this.heading,this.projectsButton,this.controlsButton);this.dialog.prepend(this.header);
+  this.brand=node('img','gdb-room-header-brand');this.brand.src=new URL('./gdb-polish/gdb-wordmark.webp',import.meta.url);this.brand.alt='GDB University';this.brand.width=144;this.brand.height=48;
+  this.header.append(this.backButton,this.brand,this.heading,this.projectsButton,this.controlsButton);this.dialog.prepend(this.header);
   this.drawer=node('section','gdb-room-projects');this.drawer.hidden=true;this.drawer.setAttribute('aria-label','Choose a project or image collection');this.drawer.id='gdb-room-projects';this.projectsButton.setAttribute('aria-controls',this.drawer.id);this.projectsButton.setAttribute('aria-expanded','false');this.dialog.append(this.drawer);
   this.video=node('video','gdb-room-video');this.video.playsInline=true;this.video.preload='metadata';this.video.controls=false;this.video.setAttribute('playsinline','');this.front.append(this.video);
   this.reverse.hidden=true;this.boardLayer=node('div','gdb-board-targets');this.boardLayer.hidden=true;this.front.append(this.boardLayer);
@@ -162,8 +163,19 @@ export class GDBClassroom extends CardViewer{
  }
  toggleProjects(){
   const show=this.drawer.hidden;this.drawer.hidden=!show;this.projectsButton.setAttribute('aria-expanded',String(show));if(!show){this.projectsButton.focus();return;}
-  const token=this.itemEpoch;this.renderProjects();this.drawer.querySelector('button')?.focus();
-  void this.ensureProjects().then(()=>{if(this.dialog.open&&token===this.itemEpoch&&!this.drawer.hidden)this.renderProjects();}).catch(()=>{if(this.dialog.open&&token===this.itemEpoch)this.status.textContent='Complete programme unavailable here. Use the Media programme link.';});
+  const token=this.itemEpoch,shown=this.groups;
+  this.renderProjects();this.drawer.querySelector('button')?.focus();
+  void this.ensureProjects().then(()=>{
+   if(!this.dialog.open||token!==this.itemEpoch||this.drawer.hidden||shown===this.groups)return;
+   // Keep keyboard focus on the same choice when remote projects are added.
+   const active=document.activeElement;
+   const choice=this.drawer.contains(active)?active.textContent:null;
+   this.renderProjects();
+   if(choice!==null){
+    const match=[...this.drawer.querySelectorAll('button,a')].find(el=>el.textContent===choice);
+    (match||this.drawer.querySelector('button')||this.projectsButton).focus();
+   }
+  }).catch(()=>{if(this.dialog.open&&token===this.itemEpoch)this.status.textContent='Complete programme unavailable here. Use the Media programme link.';});
  }
  async loadBoard(token){try{await this.ensureProjects();if(this.dialog.open&&token===this.itemEpoch){this.renderBoard();this.status.textContent='7 projects / 12 cuts · Choose a poster or use the project list.';}}catch{if(this.dialog.open&&token===this.itemEpoch)this.status.textContent='Board art is available. Open the complete Media programme to choose a film.';}}
  renderBoard(){

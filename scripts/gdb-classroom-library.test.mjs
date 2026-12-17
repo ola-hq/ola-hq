@@ -15,3 +15,29 @@ test('close during fetch and immediate reopen own a fresh request; late old fina
 test('all seven board actions select the correct default group without opening/writing or autoplay from board art',()=>{const room=roomFixture();room.groups=programme();room.owner={intent:false};room.video={ended:false};let selected=[];room.selectCollection=(group,index,intent)=>selected.push({id:group.items[index].id,ids:group.items.map(item=>item.id),intent});return (async()=>{for(const target of BOARD_TARGETS)assert.equal(await room.selectProject(target.default_cut),true);assert.deepEqual(selected.map(row=>row.id),BOARD_TARGETS.map(row=>row.default_cut));assert.ok(selected.every(row=>row.intent===false));})();});
 test('cold Home poster click is consumed immediately, stays active during discovery and selects once after readiness',()=>{const room=roomFixture();room.groups=[];room.active={type:'image',src:'https://media.ola-hq.com/site-media/v1/gdb-university/assets/campus-media-bulletin-board.webp'};room.owner={intent:false};room.video={ended:false};let resolve,stageClicks=0,selections=[];room.stage.addEventListener('click',()=>stageClicks++);room.selectCollection=(group,index,intent)=>selections.push({id:group.items[index].id,intent});const document={createElement:tag=>new Element(tag)};return globals({document,location,DOMParser:class{parseFromString(){return inertPage();}},fetch:async(url)=>new Promise(done=>resolve=()=>done({ok:true,url,text:async()=>''}))},async()=>{room.renderBoard();const button=room.boardLayer.children[0];assert.equal(button.disabled,false);dispatch(button,'click');assert.equal(stageClicks,0);assert.equal(selections.length,0);assert.match(room.status.textContent,/Opening/);resolve();await room.projectRequest;await Promise.resolve();await Promise.resolve();assert.deepEqual(selections,[{id:BOARD_TARGETS[0].default_cut,intent:false}]);});});
 test('two cold poster requests share metadata but only the latest explicit selection owns the result',()=>{const room=roomFixture();room.groups=[];room.owner={intent:false};room.video={ended:false};let resolve,selections=[];room.selectCollection=(group,index)=>selections.push(group.items[index].id);return globals({location,DOMParser:class{parseFromString(){return inertPage();}},fetch:async(url)=>new Promise(done=>resolve=()=>done({ok:true,url,text:async()=>''}))},async()=>{const first=room.selectProject('new-dance-film'),second=room.selectProject('diva-film');resolve();assert.equal(await first,false);assert.equal(await second,true);assert.deepEqual(selections,['diva-film']);});});
+
+test('Projects preserves keyboard focus through discovery and never steals it back',async()=>{
+ const document={createElement:tag=>new Element(tag)};
+ await globals({document},async()=>{
+  const initial={title:'Campus',items:[{}]};
+  for(const mode of ['ready','added','left']){
+   const room=Object.create(GDBClassroom.prototype);
+   Object.assign(room,{drawer:new Element('section'),dialog:{open:true},projectsButton:new Element('button'),
+    groups:[initial],programmeLink:{href:page},itemEpoch:1,
+    button:label=>Object.assign(new Element('button'),{textContent:label})});
+   room.drawer.hidden=true;
+   room.ensureProjects=async()=>{if(mode!=='ready')room.groups=[...programme(),initial];return room.groups;};
+   room.toggleProjects();
+   const first=document.activeElement;
+   assert.equal(first.textContent,'Campus · 1');
+   if(mode==='left')room.projectsButton.focus();
+   await Promise.resolve();
+   if(mode==='left')assert.equal(document.activeElement,room.projectsButton);
+   else{
+    assert.ok(room.drawer.contains(document.activeElement));
+    assert.equal(document.activeElement.textContent,'Campus · 1');
+    if(mode==='ready')assert.equal(document.activeElement,first);
+   }
+  }
+ });
+});

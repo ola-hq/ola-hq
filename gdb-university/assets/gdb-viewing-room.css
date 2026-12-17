@@ -1,5 +1,5 @@
 /* Scoped GDB classroom. Shared Cinema / Polaroid styles and input policies are untouched. */
-dialog.gdb-classroom{--gdb-paper:#f5efe3;--gdb-ink:#281f20;--gdb-maroon:#631b29;display:none;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:#e9dfce;color:var(--gdb-ink);font:16px/1.4 Arial,sans-serif;overflow:hidden;overscroll-behavior:none;isolation:isolate}
+dialog.gdb-classroom{--gdb-paper:#f5efe3;--gdb-ink:#f2e7d4;--gdb-maroon:#7a273b;display:none;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:#171416;color:var(--gdb-ink);font:16px/1.4 Arial,sans-serif;overflow:hidden;overscroll-behavior:none;isolation:isolate}
 dialog.gdb-classroom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
 .gdb-classroom::backdrop{background:#191316e8;backdrop-filter:blur(8px)}
 .gdb-classroom [hidden]{display:none!important}.gdb-classroom button,.gdb-classroom summary,.gdb-classroom a{font:700 14px/1.3 Arial,sans-serif;min-height:44px;box-sizing:border-box}.gdb-classroom button{border:1px solid #a18e7b;background:#fffaf0;color:#631b29;border-radius:6px;padding:10px 14px;cursor:pointer}.gdb-classroom button:disabled{opacity:.42;cursor:default}.gdb-classroom :focus-visible{outline:3px solid #631b29;outline-offset:3px}.gdb-classroom .gdb-room-back{background:#631b29;color:#fffaf0;border-color:#631b29}
@@ -10,10 +10,29 @@ dialog.gdb-classroom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) au
 .gdb-classroom .ola-card-tools{grid-row:3;position:relative;inset:auto;visibility:visible;opacity:1;pointer-events:auto;display:block;z-index:5;padding:10px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));margin:0;background:#f5efe3f7;border-top:1px solid #b7a48c;box-shadow:0 -4px 16px #34251b12;max-height:45dvh;overflow:auto;touch-action:pan-y}
 .gdb-room-transport,.gdb-room-actions,.gdb-room-more{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}.gdb-room-transport{margin:0 auto 8px;max-width:900px}.gdb-room-transport input{flex:1;min-width:80px;max-width:600px;min-height:44px;accent-color:#631b29}.gdb-room-time{font:13px/1.3 Arial,sans-serif;min-width:88px;text-align:center;font-variant-numeric:tabular-nums}.gdb-room-more{margin-top:8px}.gdb-room-status{font:13px/1.35 Arial,sans-serif;color:#554640;min-height:1em;margin:8px 0 0;text-align:center}.gdb-room-info{max-width:850px;margin:0 auto;font:13px/1.4 Arial,sans-serif;color:#554640}.gdb-room-info summary{display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:44px;font-size:12px}.gdb-room-info p{margin:5px 0;overflow-wrap:anywhere}.gdb-room-info a{display:inline-flex;align-items:center;color:#631b29}
 .gdb-room-projects{position:absolute;top:var(--gdb-room-header-bottom,76px);right:max(14px,env(safe-area-inset-right));z-index:8;width:min(390px,calc(100vw - 28px));max-height:65dvh;overflow:auto;padding:16px;background:#fffaf5;border:1px solid #a18e7b;box-shadow:0 12px 35px #281b2866;border-radius:8px}.gdb-room-projects h3{font:700 21px Georgia,serif;margin:0 0 14px}.gdb-room-projects button{display:block;text-align:left;width:100%;margin:8px 0}
-.gdb-room-scene{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:#d4c4ae;perspective:1000px}.gdb-room-wall{position:absolute;inset:6% 4% 14%;background:linear-gradient(110deg,#fcf7e9,#e9ddc6 72%,#d5c4ac);border:10px solid #a18b72;border-top-width:7px;box-shadow:0 25px 45px #3b2c2b44,inset 0 0 80px #fdfaf0;transform:rotateX(-1deg)}
-.gdb-room-wordmark{position:absolute;top:3%;left:28%;right:28%;display:flex;align-items:center;justify-content:center;gap:12px;color:#631b29;font:700 clamp(12px,1.8vw,22px) Georgia,serif}.gdb-room-wordmark img{width:34px;height:44px;object-fit:contain}.gdb-room-wordmark small{position:absolute;top:100%;padding-top:5px;font:8px Arial,sans-serif;letter-spacing:.18em;white-space:nowrap}
-.gdb-room-whiteboard{position:absolute;top:22%;left:3%;width:17%;min-height:22%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:16px 10px;border:6px solid #a19785;background:#f5f4ec;box-shadow:0 6px 12px #452b2422;transform:perspective(600px) rotateY(8deg);font:italic clamp(9px,1vw,15px) Arial,sans-serif;color:#2d536a}.gdb-room-whiteboard strong{font-size:1.1em}.gdb-room-window{position:absolute;left:3%;top:4%;width:17%;height:13%;border:7px solid #cab89b;background:linear-gradient(115deg,#d2e5e2 25%,#fff9dc 72%);box-shadow:inset -6px -6px 22px #edf4e5}.gdb-room-door{position:absolute;right:2%;bottom:1%;height:65%;width:13%;border:9px solid #b59a79;background:linear-gradient(90deg,#af8b62,#c7a47b);display:flex;justify-content:center;align-items:flex-start;padding-top:22%;box-sizing:border-box;font:8px Arial;color:#ede6d6;letter-spacing:.18em}.gdb-room-door::after{content:'';position:absolute;right:10%;top:54%;width:16px;height:4px;background:#c8c7c0;border-radius:4px}.gdb-room-floor{position:absolute;left:-20%;right:-20%;top:78%;height:50%;background:repeating-linear-gradient(90deg,#a68b6c 0 98px,#866b50 99px 101px);transform:rotateX(60deg);transform-origin:top;box-shadow:inset 0 28px 45px #57413755}.gdb-room-desk{position:absolute;left:13%;right:13%;bottom:8%;height:6%;background:linear-gradient(#d8b684,#aa8152);border:1px solid #927047;box-shadow:0 18px 28px #32212655;transform:perspective(600px) rotateX(12deg)}
-.gdb-room-monitor{position:absolute;bottom:85%;width:30px;height:48px;border-radius:3px;background:#212023;box-shadow:0 6px 10px #30232544}.gdb-room-monitor::after{content:'';position:absolute;width:17px;height:17px;left:6px;bottom:6px;border:4px solid #d2af34;border-radius:50%;background:#252524;box-sizing:border-box}.gdb-room-monitor::before{content:'';position:absolute;width:7px;height:7px;left:11px;top:6px;border-radius:50%;background:#111}.gdb-room-monitor.left{left:4%}.gdb-room-monitor.right{right:4%}.gdb-room-radio{position:absolute;right:11%;top:20%;font:7px Arial,sans-serif;letter-spacing:.2em;color:#4c3b2d}
+/* After-hours listening classroom: all scenery stays inert behind the media plane. */
+.gdb-room-scene{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;perspective:1000px;background:radial-gradient(ellipse at 50% 20%,#5a3b35 0,#292326 55%,#121216 100%)}
+.gdb-room-scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100e13d9,transparent 23%,transparent 77%,#100e13d9);z-index:2}
+.gdb-room-scene::after{content:"";position:absolute;top:5%;left:15%;width:70%;height:77%;background:linear-gradient(180deg,#f7d9a422,transparent 85%);clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);z-index:1}
+.gdb-room-wall{position:absolute;inset:9% 4% 14%;background:radial-gradient(ellipse at 50% 25%,#65534b33,transparent 70%),repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 5px),linear-gradient(110deg,#343035,#433739 55%,#25242a);border:1px solid #a1835a66;border-bottom:12px solid #32221e;box-shadow:0 30px 50px #09080bb3,inset 0 1px #dfc6a433,inset 0 -25px 65px #100e1599;transform:rotateX(-1deg)}
+.gdb-room-wall::before,.gdb-room-wall::after{content:"";position:absolute;top:0;bottom:0;width:9%;background:repeating-linear-gradient(90deg,#2c101b 0,#552535 30%,#351421 60%,#25101a 100%);box-shadow:12px 0 24px #08080b77;opacity:.92}
+.gdb-room-wall::before{left:0}.gdb-room-wall::after{right:0;transform:scaleX(-1)}
+.gdb-room-wordmark{position:absolute;top:3%;left:25%;right:25%;display:flex;align-items:center;flex-direction:column;gap:6px;z-index:1;color:#ddc093;text-align:center;font:600 clamp(9px,1.05vw,14px)/1.4 Georgia,serif;letter-spacing:.18em;text-shadow:0 2px 4px #0008}
+.gdb-room-wordmark small{font:9px/1.4 Arial,sans-serif;letter-spacing:.2em;color:#bdab96}
+.gdb-room-whiteboard{position:absolute;top:28%;left:10%;width:14%;min-height:20%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px 12px;border:5px solid #92754f;border-radius:2px;background:radial-gradient(ellipse at 40% 20%,#ffffff09,transparent),#203735;box-shadow:0 8px 18px #08080b80,inset 0 0 25px #09161466;transform:perspective(600px) rotateY(8deg);font:italic clamp(9px,.9vw,13px)/1.5 Georgia,serif;color:#d4dfcf}
+.gdb-room-whiteboard strong{font:600 10px/1.4 Arial,sans-serif;letter-spacing:.15em;color:#f1cf93;border-bottom:1px solid #dbcea833;padding-bottom:8px}
+.gdb-room-window{position:absolute;left:11%;top:5%;width:12%;height:16%;box-sizing:border-box;border:6px solid #342a28;background:linear-gradient(0deg,#e8b47e22,transparent 50%),linear-gradient(145deg,#37515e,#172331 60%,#101924);box-shadow:0 0 30px #e0ac6522,inset 0 0 18px #020c22}
+.gdb-room-window::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#3d302c 48% 52%,transparent 53%),linear-gradient(0deg,transparent 46%,#3d302c 47% 53%,transparent 54%)}
+.gdb-room-door{position:absolute;right:10%;bottom:0;height:64%;width:12%;border:6px solid #33221d;box-sizing:border-box;background:repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 6px),linear-gradient(100deg,#51362e,#362620);box-shadow:0 8px 24px #0b080b99,inset 1px 0 #b38a5b66;display:flex;align-items:flex-start;justify-content:center;padding-top:23%;font:8px/1.4 Arial,sans-serif;color:#d7bb8d;letter-spacing:.18em;text-align:center}
+.gdb-room-door::before{content:"";position:absolute;top:14%;left:24%;right:24%;height:20%;border:2px solid #b2916577;background:linear-gradient(135deg,#e6b76722,#17181d);box-shadow:0 0 10px #e6b7670d}
+.gdb-room-door::after{content:"";position:absolute;right:8%;top:58%;width:14px;height:4px;background:linear-gradient(#eddbb3,#a68254);border-radius:3px;box-shadow:0 2px 3px #0008}
+.gdb-room-floor{position:absolute;left:-20%;right:-20%;top:78%;height:50%;background:linear-gradient(#100d1544,#0b0b1499),repeating-linear-gradient(90deg,#5c4133 0 98px,#2e251f 99px 101px);transform:rotateX(60deg);transform-origin:top;box-shadow:inset 0 28px 45px #0c0810cc}
+.gdb-room-desk{position:absolute;left:13%;right:13%;bottom:8%;height:5%;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(#876447,#3c2a24);border:1px solid #a2815455;border-top:2px solid #c29d6f88;box-shadow:0 18px 28px #08070caa;transform:perspective(600px) rotateX(12deg)}
+.gdb-room-monitor{position:absolute;bottom:85%;width:34px;height:58px;border:1px solid #75604755;border-radius:4px;background:linear-gradient(100deg,#393332,#17191b);box-shadow:0 8px 12px #08070b99}
+.gdb-room-monitor::after{content:"";position:absolute;width:22px;height:22px;left:5px;bottom:7px;border:4px solid #b39660;border-radius:50%;background:radial-gradient(#101113 0 40%,#3c3932 45%,#1b1c1d 80%);box-sizing:border-box;box-shadow:0 0 0 1px #0d0e10}
+.gdb-room-monitor::before{content:"";position:absolute;width:7px;height:7px;left:12px;top:7px;border-radius:50%;background:#0e1013;box-shadow:0 0 0 2px #4d463d}
+.gdb-room-monitor.left{left:4%}.gdb-room-monitor.right{right:4%}
+.gdb-room-radio{position:absolute;left:0;right:0;top:28%;text-align:center;font:8px/1.4 Arial,sans-serif;letter-spacing:.2em;color:#e0bd86}
 .gdb-room-image-launch{display:block;width:100%;max-width:100%;padding:0;margin:0;border:0;background:transparent;color:inherit;cursor:zoom-in;line-height:0}.gdb-room-image-launch:focus-visible{outline:3px solid #dfbb7e;outline-offset:4px}.gdb-room-image-launch img{max-width:100%;margin-left:auto;margin-right:auto}
 .gdb-room-film-launch{position:relative;display:grid;place-items:center;width:100%;max-height:70vh;aspect-ratio:9/16;padding:0;border:1px solid #bca16b;border-radius:6px;background:#1c1517;overflow:hidden;cursor:pointer}.gdb-room-film-launch img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}.gdb-room-film-launch>span{position:absolute;left:8%;right:8%;bottom:14px;padding:12px;background:#631b29ed;color:#fffaf0;border:1px solid #dfbb7e;border-radius:5px;font:700 14px Arial,sans-serif;min-height:44px;box-sizing:border-box}.gdb-room-native-fallback{margin-top:10px}.gdb-room-native-fallback summary{min-height:44px;display:flex;align-items:center;font-size:13px;cursor:pointer}.gdb-room-load-status{font-size:14px;padding:12px;border:1px solid #bca16b}
 @media(max-width:600px){.gdb-room-header{gap:6px;flex-wrap:wrap}.gdb-room-header h2{font-size:16px;flex:1;min-width:130px}.gdb-room-header button{padding:9px 11px;font-size:12px}.gdb-room-header .gdb-room-back{order:0}.gdb-room-header h2{order:1}.gdb-room-header .gdb-room-back+h2+button{order:2}.gdb-room-header button:last-child{order:3}.gdb-room-actions{gap:6px}.gdb-room-actions button{flex:1;padding:9px 5px;font-size:12px}.gdb-room-transport{gap:5px}.gdb-room-transport button{padding:9px 11px}.gdb-room-transport input{order:3;flex-basis:72%;max-width:none}.gdb-room-time{order:4}.gdb-room-transport .gdb-room-time+button{margin-left:auto}.gdb-room-wall{inset:4% -6% 12%;border-width:6px}.gdb-room-whiteboard,.gdb-room-window{display:none}.gdb-room-door{right:1%;width:14%;font-size:6px}.gdb-room-wordmark{left:14%;right:14%;font-size:14px;gap:8px}.gdb-room-wordmark img{width:22px;height:28px}.gdb-room-wordmark small{font-size:6px}.gdb-room-desk{left:8%;right:8%;bottom:10%;height:4%}.gdb-room-monitor{width:22px;height:36px}.gdb-room-monitor::after{width:14px;height:14px;left:4px;bottom:4px;border-width:3px}.gdb-room-monitor::before{width:5px;height:5px;left:8px;top:4px}.gdb-room-projects{top:var(--gdb-room-header-bottom,110px);max-height:55dvh}}
@@ -33,3 +52,55 @@ dialog.gdb-classroom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) au
 .gdb-board-companion{margin:12px auto 0;max-width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.gdb-board-companion h3{width:100%;margin:0 0 6px;text-align:center;font:700 16px Georgia,serif}.gdb-board-companion button{min-height:44px;min-width:120px}.gdb-programme-fallback{display:block;width:fit-content;margin:8px auto 0;color:#631b29;font:13px Arial,sans-serif;min-height:44px;line-height:44px!important}.gdb-room-more input{max-width:140px;min-height:44px}.gdb-room-more select{min-height:44px;background:#fffaf0;color:#631b29;font:14px Arial,sans-serif}
 @media(max-width:600px){.gdb-board-companion button{flex:1 1 140px}.gdb-classroom .gdb-board-target{border-width:1px}}
 @media(prefers-reduced-motion:reduce){.gdb-classroom .ola-physical-card{transition:none}}
+
+/* Presentation chrome is confined to this dialog; native media/input ownership is unchanged. */
+dialog.gdb-classroom .gdb-room-header{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:14px;background:linear-gradient(180deg,#292124,#1d191d);border-bottom:1px solid #ba925a66;box-shadow:0 5px 20px #08070d55}
+.gdb-classroom .gdb-room-header-brand{display:block;width:144px;height:48px;max-width:100%;object-fit:contain;background:#f1eadb;border-radius:3px;padding:3px 6px;box-sizing:border-box}
+.gdb-classroom .gdb-room-header h2{font:500 clamp(15px,1.7vw,22px)/1.2 Georgia,serif;color:#f2e7d4;margin:0;letter-spacing:.01em}
+.gdb-classroom button{background:#30272c;border:1px solid #877258;color:#f2e7d4;border-radius:5px;box-shadow:inset 0 1px #ffffff0a}
+.gdb-classroom button:not(:disabled):hover{background:#463039;border-color:#d7b37b}
+.gdb-classroom :focus-visible{outline:3px solid #f0c878;outline-offset:3px}
+.gdb-classroom .gdb-room-back{background:#722b3d;border-color:#bd8d72;color:#fff4df}
+.gdb-classroom button[aria-expanded=true],.gdb-classroom button[aria-expanded=true]:not(:disabled):hover{background:#e1c18c;color:#281e21;border-color:#e1c18c}
+.gdb-classroom .ola-card-tools{background:linear-gradient(#282125f5,#1a171cfb);border-top:1px solid #a883525e;box-shadow:0 -6px 22px #0a08113d;padding-top:12px}
+.gdb-classroom .ola-physical-card{filter:drop-shadow(0 18px 24px #06050a99)}
+.gdb-room-transport input,.gdb-room-more input{accent-color:#dfbe86}
+.gdb-room-time,.gdb-room-status,.gdb-room-info{color:#d4c8b9}
+.gdb-room-status{font-size:11px;letter-spacing:.05em;margin-top:9px}
+.gdb-room-info summary{color:#e0c69b;font-weight:400}
+.gdb-room-info a,.gdb-programme-fallback{color:#e6c795}
+.gdb-programme-fallback{font-size:12px;line-height:44px}
+.gdb-classroom .gdb-room-projects{color:#281f20;background:#f2eadc;border-color:#b59464;box-shadow:0 12px 35px #09070e99;border-radius:4px;box-sizing:border-box}
+.gdb-room-projects h3{font:500 23px/1.2 Georgia,serif;color:#631b29}
+.gdb-classroom .gdb-room-projects button{background:#fff9ef;color:#631b29;border-color:#bba78c;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.gdb-classroom .gdb-room-projects button:not(:disabled):hover{background:#e6d8c4;color:#401821}
+.gdb-classroom .gdb-room-projects :focus-visible,.gdb-classroom .ola-card-back :focus-visible{outline-color:#631b29}
+.gdb-room-more select{background:#30272c;color:#f2e7d4;border:1px solid #877258;border-radius:4px;padding:0 8px}
+.gdb-room-shelf{background:linear-gradient(#a78558,#493025);border-color:#9d7a4f;box-shadow:0 8px 12px #09070ca6}
+@media(max-width:600px){
+ dialog.gdb-classroom .gdb-room-header{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
+ .gdb-classroom .gdb-room-header .gdb-room-back{grid-column:1;grid-row:1}
+ .gdb-classroom .gdb-room-header-brand{grid-column:2;grid-row:1;width:126px;height:42px;justify-self:center}
+ .gdb-classroom .gdb-room-header h2{grid-column:1/3;grid-row:2;min-width:0;font-size:15px}
+ .gdb-classroom .gdb-room-header button:nth-last-child(2){grid-column:3;grid-row:1}
+ .gdb-classroom .gdb-room-header button:last-child{grid-column:3;grid-row:2}
+ .gdb-classroom .gdb-room-header button{font-size:11px;padding:9px 10px}
+ .gdb-room-wall{inset:12% -8% 12%;border-width:1px;border-bottom-width:10px}
+ .gdb-room-wordmark{top:4%;left:18%;right:18%;gap:4px;font-size:9px}
+ .gdb-room-wordmark small{font-size:7px;letter-spacing:.16em}
+ .gdb-room-door{right:9%;width:14%;font-size:6px;border-width:4px}
+ .gdb-room-desk{bottom:10%;height:3%;left:8%;right:8%}
+ .gdb-room-monitor{width:24px;height:39px}
+ .gdb-room-monitor::after{width:16px;height:16px;left:3px;bottom:5px;border-width:3px}
+ .gdb-room-monitor::before{width:5px;height:5px;left:9px;top:5px}
+ .gdb-room-radio{font-size:6px;top:24%}
+ .gdb-classroom .ola-card-tools{padding-top:8px}
+ .gdb-room-actions button{font-size:12px}
+ .gdb-room-status{margin-top:6px}
+}
+@media(max-height:500px) and (min-width:601px){
+ .gdb-classroom .gdb-room-header-brand{width:108px;height:36px}
+ dialog.gdb-classroom .gdb-room-header{padding-top:6px;padding-bottom:6px}
+ .gdb-classroom .ola-card-tools{padding-top:6px;padding-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){.gdb-classroom .ola-physical-card{filter:none}.gdb-room-scene::after{display:none}}
