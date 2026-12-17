@@ -243,7 +243,10 @@ test('AYYBO branded shortcut retains the old entrance, platform fallback and que
  assert(html.includes('rel="canonical" href="'+target+'"'));
  assert(html.includes('property="og:url" content="'+target+'"'));
  assert(html.includes('href="https://wheres-ayybo.ola-hq.chatgpt.site/"'));
- assert(html.includes('https://ola-hq.com/wheres-ayybo/assets/where-ayybo-preview.png'));
+ assert(html.includes('https://ola-hq.com/wheres-ayybo/assets/where-ayybo-share-20261217-v2.png'));
+ for(const [name,w,h]of [['where-ayybo-share-20261217-v2.png',1200,630],['where-ayybo-icon-20261217.png',180,180],['where-ayybo-favicon-20261217.png',32,32]]){const b=readFileSync(new URL('../wheres-ayybo/assets/'+name,import.meta.url));assert.equal(b.readUInt32BE(16),w);assert.equal(b.readUInt32BE(20),h);}
+ assert.equal([...html.matchAll(/property="og:image"/g)].length,1);
+ assert(html.includes('sizes="32x32"')&&html.includes('sizes="180x180"'));
  const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];assert(script);
  for(const start of ['https://ola-hq.com/wheres-ayybo/','https://ola-hq.com/wheres-ayybo/?month=all&stop=basel-1203#room/listen','https://ola-hq.github.io/ola-hq/wheres-ayybo/?next=https%3A%2F%2Fevil.invalid#return']){
   const u=new URL(start),replaced=[];vm.runInNewContext(script,{URL,location:{search:u.search,hash:u.hash,replace:v=>replaced.push(v)}});
