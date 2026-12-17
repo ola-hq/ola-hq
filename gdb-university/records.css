@@ -1,0 +1,34 @@
+@font-face{font-family:GDBCrate;src:url('assets/atlas-brand/barlow-condensed-900.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
+.gdb-records .hero{background-position:center;background-color:#501020}
+.gdb-records .hero::before{background:linear-gradient(100deg,#4c0919f5 0%,#4c0919ec 42%,#170c1399 100%)}
+.gdb-records .heroinner{min-height:590px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;padding-block:52px}
+.gdb-records .herocopy{min-width:0}
+.gdb-records .hero h1{font:900 clamp(4.4rem,9.5vw,8.5rem)/.86 GDBCrate,Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:20px 0 28px}
+.gdb-records .hero h1 span{font:italic .66em/1.1 Georgia,serif;text-transform:none;letter-spacing:-.065em}
+.gdb-records .hero .eyebrow{font-size:.78rem;letter-spacing:.16em}
+.gdb-records .hero .lead{max-width:37ch;font-size:1.13rem;line-height:1.55}
+.gdb-records .founding-link{position:relative;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:flex-start;width:min(100%,365px);padding:24px;transform:rotate(2deg);background:#f4ead8!important;color:#34141e!important;border:1px solid #e6c48b;box-shadow:7px 7px 0 #1a0d15,10px 10px 0 #a27751;text-decoration:none}
+.gdb-records .founding-link:hover{outline:2px solid #dfbb7e;transform:rotate(0)}
+.gdb-records .gdb-record-disc{display:grid;place-items:center;align-self:center;width:82%;aspect-ratio:1;border-radius:50%;margin:0 0 22px;background:repeating-radial-gradient(circle,#171416 0 2px,#302a2e 3px,#171416 4px 6px);box-shadow:0 9px 18px #21121d30;position:relative}
+.gdb-records .gdb-record-disc::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#f4ead8}
+.gdb-records .gdb-record-disc img{width:35%;height:auto;object-fit:contain;background:#f4ead8;border-radius:50%;padding:5px}
+:root[data-gdb-palette] body.gdb-records .founding-link :is(h2,p,.stamp,.cardlink){color:#64152a!important}
+.gdb-records .founding-link .stamp{font-size:.68rem}
+.gdb-records .founding-link h2{font:900 2rem/1 GDBCrate,Impact,sans-serif;margin:18px 0 12px}
+.gdb-records .founding-link p{font-size:.95rem;line-height:1.5;margin:0}
+.gdb-records .founding-link .cardlink{font-size:.75rem}
+.gdb-records .gdb-record-grid>.card{background:#f4ead8;border-color:#d4b78d;box-shadow:4px 4px 0 #6b2e3a}
+.gdb-records .gdb-record-details summary{min-height:290px;padding:25px;position:relative}
+.gdb-records .gdb-record-details summary h3{margin:35px 0 15px;font:900 2.65rem/.92 GDBCrate,Impact,sans-serif;letter-spacing:-.02em}
+:root[data-gdb-palette] body.gdb-records .gdb-record-grid :is(h3,h4,.num,.cardlink,.gdb-record-prompt,.eyebrow,.gdb-meter-label,.gdb-honors dt){color:#731220}
+.gdb-records .gdb-record-grid :is(p,li,dd){color:#59434b;font-size:1rem}
+.gdb-records .gdb-record-grid li strong{color:#34141e}
+.gdb-records .gdb-record-prompt{margin-top:24px;font-size:.72rem;border-color:#b9957b}
+.gdb-records .gdb-record-expanded{padding:0 25px 25px;border-color:#b9957b}
+.gdb-records .gdb-record-expanded h4{margin-bottom:18px}
+.gdb-records .gdb-record-expanded .cardlink{font-size:.75rem;line-height:1.5}
+.gdb-records .gdb-meter-label{font-size:.9rem}
+.gdb-records .gdb-record-details:has(summary:focus-visible){outline:3px solid #dfbb7e;outline-offset:5px}
+@media(max-width:980px){.gdb-records .heroinner{grid-template-columns:1fr;gap:34px;min-height:0}.gdb-records .hero h1{font-size:clamp(4.4rem,13vw,7rem)}.gdb-records .founding-link{justify-self:start;transform:none}.gdb-records .gdb-record-grid{grid-template-columns:1fr}.gdb-records .gdb-record-details summary{min-height:0}.gdb-records .gdb-record-details summary h3{margin-top:22px}}
+@media(max-width:600px){.gdb-records .heroinner{padding:32px 20px 40px;gap:28px}.gdb-records .hero h1{font-size:clamp(3.9rem,18vw,6rem)}.gdb-records .hero .lead{font-size:1rem}.gdb-records .founding-link{width:min(100%,335px);padding:20px}.gdb-records .gdb-record-disc{width:70%}.gdb-records .gdb-record-details summary{padding:22px}.gdb-records .gdb-record-expanded{padding-inline:22px}}
+@media(prefers-reduced-motion:reduce){.gdb-records .founding-link{transform:none}}
