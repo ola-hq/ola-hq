@@ -353,6 +353,6 @@ body.world-experience-active .world-toolbar{padding-top:calc(7px + env(safe-area
 .world-card[data-world="gdb"]>img.gdb-campus-card-art{position:relative;inset:auto;z-index:0;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center top}
 .world-card[data-world="gdb"]>.world-card-copy{position:relative;inset:auto;box-sizing:border-box;width:100%;padding:16px 12px 18px;gap:12px}
 .world-card-copy>.launcher-brand-title--gdb{padding-inline:12px}
-.world-card-copy>.launcher-brand-title>img.launcher-brand-mark--gdb{width:min(210px,100%);height:auto;max-height:70px}
+.world-card-copy>.launcher-brand-title>img.launcher-brand-mark--gdb{width:min(210px,100%);height:auto;max-height:70px;max-width:100%}
 .world-card-copy>.launcher-brand-title>img.launcher-brand-emblem--polaroid-cutout{width:auto;height:44px;max-width:64px;flex:0 0 auto;object-fit:contain;border-radius:0;background:none;clip-path:none;mask:none}
 .world-card-copy>.launcher-brand-title>img.launcher-brand-mark--polaroid{width:min(265px,calc(100% - 74px));min-width:0}
