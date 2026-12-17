@@ -120,6 +120,7 @@ protectedPaths.push('app/style.css','simulation-wave/index.html','simulation-wav
 protectedPaths.push('assets/shared/world-cursor.js',...cursorCharmAssets);
 // Keep the four selected GDB section images bound to this publication.
 protectedPaths.push('gdb-university/assets/gdb-selected-20261205/faculty-gdb-campus.webp','gdb-university/assets/gdb-selected-20261205/campus-life-ayybo-knockdown-original.webp','gdb-university/assets/gdb-selected-20261205/campus-media-bulletin-board.webp','gdb-university/assets/gdb-selected-20261205/academics-ayybo-ola-mural.webp');
+protectedPaths.push('gdb-university/assets/atlas-brand/barlow-OFL.txt','gdb-university/assets/atlas-brand/barlow-condensed-900.ttf','gdb-university/assets/atlas-brand/gdb-label.jpg','gdb-university/assets/where-ayybo-tour-atlas.svg');
 protectedPaths.push('gdb-university/gdbu.js','gdb-university/assets/gdb-viewing-room.js','gdb-university/assets/gdb-viewing-room.css','gdb-university/assets/gdb-room-core.js','gdb-university/assets/gdb-room-input.js','gdb-university/assets/gdb-room-board.js','our-polaroid-project/trackpad.js');
 // Keep the previous version verified for already-open and cached pages.
 protectedPaths.push(...legacyCursorCharmAssets);

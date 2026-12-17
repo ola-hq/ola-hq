@@ -469,17 +469,21 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 }
 .gdb-poster-map:focus-visible{outline-offset:3px}
 .gdb-campus-signal .gdb-pop-quiz{margin-bottom:clamp(30px,5vw,64px)}
-@media(min-width:761px){
+.gdb-pop-quiz-deck{display:none}
+@media(min-width:981px){
   .gdb-campus-signal .gdb-pop-quiz{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,26%);grid-template-rows:1fr 1fr;
-    width:100%;align-items:start;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,270px);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);
+    width:min(100%,840px);padding:28px;gap:0 32px;align-items:start;overflow:hidden;
+    background:radial-gradient(ellipse at 0 0,#43285266,transparent 70%),#121114;
   }
-  .gdb-pop-quiz figcaption{align-self:end;padding:clamp(20px,3vw,44px) clamp(20px,3vw,44px) 16px;align-items:baseline;gap:12px}
-  .gdb-pop-quiz figcaption strong{font:900 clamp(2.8rem,5vw,4.7rem)/1 Impact,"Arial Narrow",Arial,sans-serif}
-  .gdb-pop-quiz details{grid-area:2/1;padding:0 clamp(20px,3vw,44px) 16px;min-width:0}
-  .gdb-pop-quiz summary{padding-inline:0}
-  .gdb-pop-quiz details p{margin-inline:0;max-width:54ch}
-  .gdb-campus-signal .gdb-pop-quiz video{grid-area:1/2/3/3;align-self:center}
+  .gdb-pop-quiz figcaption{grid-area:2/1;align-self:center;display:flex;flex-direction:column;align-items:flex-start;padding:0 0 20px;gap:16px}
+  .gdb-pop-quiz figcaption strong{font:900 clamp(3.5rem,6vw,5.5rem)/.9 'GDBAtlasDisplay',Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:-.02em}
+  .gdb-pop-quiz figcaption>span{order:-1;font:700 .8rem/1.5 Menlo,monospace;letter-spacing:.08em}
+  .gdb-pop-quiz .gdb-pop-quiz-deck{display:block;max-width:28ch;margin:0;color:#eee7e4;font:400 1.1rem/1.5 var(--sans)}
+  .gdb-pop-quiz details{grid-area:3/1;align-self:start;padding:0;min-width:0;border-top:1px solid #dfbb7e55}
+  .gdb-pop-quiz summary{padding:16px 0}
+  .gdb-pop-quiz details p{margin-inline:0;max-width:40ch}
+  .gdb-campus-signal .gdb-pop-quiz video{grid-area:1/2/5/3;align-self:center;width:100%;max-height:none}
 }
 
 /* Homepage directory: one image per doorway; artwork notes live in the footer. */
@@ -494,3 +498,19 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .gdb-atlas-wordmark .gdb-atlas-where{display:block;margin-bottom:4px;color:#dfbb7e;font:800 .75rem/1.2 var(--sans);letter-spacing:.24em}
 .gdb-atlas-wordmark .gdb-atlas-name{display:inline-block;padding-bottom:3px;border-bottom:3px solid #dfbb7e;color:#f4ead8;font:900 2.35rem/.95 Impact,'Arial Narrow',var(--sans);font-size:clamp(2.35rem,21cqi,3.7rem);letter-spacing:-.025em;text-shadow:2px 2px 0 #731220}
 .footer .gdb-image-notes{margin-top:16px;scroll-margin-top:150px;line-height:1.65}
+
+/* Nine homepage doorways: three desktop rows, two columns on tablet, one on phone. */
+@media(min-width:981px){.gdb-campus-directory{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Existing Where’s AYYBO? Site display face, target O and original label orbit. */
+@font-face{font-family:GDBAtlasDisplay;src:url('assets/atlas-brand/barlow-condensed-900.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
+.gdb-atlas-card-art{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;text-decoration:none;background:#100e17;color:#f2f1eb}
+.gdb-atlas-card-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.34}
+.gdb-atlas-card-art::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#100e1755,#100e1733)}
+.gdb-atlas-site-brand{position:relative;z-index:1;display:block;font:900 3rem/.82 GDBAtlasDisplay,Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(2.8rem,18cqi,5rem);letter-spacing:-.02em;text-shadow:0 2px 12px #100e17}
+.gdb-atlas-brand-top,.gdb-atlas-brand-bottom{display:block;white-space:nowrap}
+.gdb-atlas-brand-top{margin-bottom:.08em}
+.gdb-atlas-target-o{display:inline-block;position:relative;vertical-align:baseline;line-height:0;width:.56em;height:.7em;overflow:hidden}
+.gdb-atlas-target-o svg{display:block;width:100%;height:100%}
+.gdb-atlas-orbit{display:inline-block;width:.52em;aspect-ratio:71/52;margin-left:.06em;vertical-align:.31em;background:currentColor;mask-image:url('assets/atlas-brand/gdb-label.jpg');mask-mode:luminance;mask-size:704.22535% auto;mask-position:86.94639% 37.05357%;mask-repeat:no-repeat;clip-path:polygon(0 61%,12% 39%,18% 31%,18% 0,100% 0,100% 100%,0 100%)}
+.gdb-atlas-card-art:focus-visible{outline:3px solid #dfbb7e;outline-offset:-4px}
