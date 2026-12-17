@@ -192,6 +192,7 @@ protectedPaths.push(...['studio/arcade/arcade-views.8188cde8d4d7.mjs', 'studio/a
 protectedPaths.push('private-tools/index.html','private-tools/vault.json');
 protectedPaths.push('gdb-university/index.html','gdb-university/gdbu.css','wheres-ayybo/index.html');
 protectedPaths.push('wheres-ayybo/assets/where-ayybo-preview.png');
+protectedPaths.push('assets/brand-entries/polaroid-cutout-5817e84d33f7.png');
 protectedPaths.push(...['pop-quiz.mp4','pop-quiz.jpg','pop-quiz.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
 protectedPaths.push('gdb-university/store.html','assets/shared/gdb-engagement.js');
 protectedPaths.push('gdb-university/records.html','gdb-university/records.css');
