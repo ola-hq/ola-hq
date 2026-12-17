@@ -1,6 +1,8 @@
 # GDB Monthly: three-page bulletin integration
 
-Status: **DRAFT / ORIGINAL-ASSET HANDOFF REQUIRED — NOT PUBLISHED.**
+Status: **SOURCE ASSETS COMPLETE / FRESH CI AND NORMAL PUBLICATION PENDING.**
+
+W1 matched all three approved originals by full hash, size and dimensions, composed the reader with the latest six-page copy/share source, and retained the full33-second Dean film. The earlier missing-original handoff below is preserved as history; it is now resolved. Native hosted publication remains with its existing owner.
 
 The prior hosted portal installed only page 01. University had its older media noticeboard and no GDB Monthly issue. This source adds the complete visual reader, with a University homepage entry and a dedicated `media.html#bulletin` section ahead of the artist feed. The exact same component/CSS/JS is prepared in the existing hosted Site; it is not a second Site.
 
