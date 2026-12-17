@@ -20,10 +20,11 @@ source before activation; the shared parent copy alone does not change it.
 
 Finish in order:
 
-1. DNS administrator adds the preferred hostname’s CNAME and both verification
+1. Deploy the matching native client and existing collector-origin readiness update
+   while keeping public entrances on the working platform URL.
+2. DNS administrator adds the preferred hostname’s CNAME and both verification
    TXT records returned by the existing Sites binding; use DNS-only for CNAME.
-2. Refresh native custom-domain status until provider and SSL are active.
-3. Deploy the matching native client and existing collector-origin update; verify
+3. Refresh native custom-domain status until provider and SSL are active; verify
    a test event on the custom hostname without broadening report access.
 4. Confirm homepage, rooms, assets and query/hash links retain the custom host.
 5. Change the existing `wheres-ayybo/` parent launcher/canonical links and approved
