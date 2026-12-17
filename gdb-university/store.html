@@ -1,134 +1,175 @@
 <!doctype html><html lang="en" data-gdb-palette="campus-night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Store · GDB University</title><link rel="stylesheet" href="gdbu.css?v=9f7e7acc21af"><link rel="icon" type="image/png" sizes="48x48" href="assets/gdb-polish/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/gdb-polish/apple-touch-icon.png"><meta name="theme-color" content="#731220"><meta property="og:image" content="https://ola-hq.com/gdb-university/assets/after-hours/warehouse-night.webp"><style>
-@font-face{font-family:CampusBlock;src:url("assets/atlas-brand/barlow-condensed-900.ttf") format("truetype");font-weight:900;font-display:swap}
-.cs00{color:#f7eddb;background:#191215;line-height:1.45}
-.cs00 :is(figure,h1,h2,p){margin:0;color:inherit}
-.cs00 .cs-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.6fr);align-items:center;gap:32px;padding:clamp(34px,5vw,68px) max(20px,calc((100% - 1200px)/2));background:radial-gradient(ellipse at 26% 0,#861e32,transparent 65%),#450e1a;border-block:1px solid #aa6b5d}
-.cs00 .cs-intro p,.cs00 .cs-title p,.cs00 .cs-cta{font:800 .74rem/1.4 var(--sans);text-transform:uppercase;letter-spacing:.13em;color:#edc683}
-.cs00 .cs-intro h1{font:900 clamp(3.4rem,7.8vw,7.4rem)/.86 CampusBlock,Impact,sans-serif;letter-spacing:-.022em;text-transform:uppercase;margin-top:19px}
-.cs00 h1 i{font:italic 1.04em/.9 var(--serif);text-transform:lowercase;letter-spacing:-.065em}
-.cs00 h2{font:700 clamp(2rem,4vw,3.35rem)/1.05 var(--serif);letter-spacing:-.045em}
-.cs00 .cs-invite h2,.cs00 .cs-end h2{margin-bottom:12px;font-size:2rem}
-.cs00 .cs-invite{border-left:1px solid #ce9e797a;padding-left:clamp(24px,3vw,50px)}
-.cs00 .cs-cta{margin-top:20px;padding:12px 18px;display:inline-flex;align-items:center;gap:20px;background:#f8eaca;color:#481020;text-decoration:none;letter-spacing:.08em}
-.cs-cta span{font-size:1.15rem}.cs00 a:focus-visible{outline:3px solid #f7ce81;outline-offset:4px}.cs00 .cs-cta:hover{background:white}
-.cs-wrap{max-width:1240px;margin:auto;padding:0 20px 56px}
-.cs00 .cs-shelf{padding:clamp(32px,4vw,55px) 0;border-bottom:1px solid #66434b}
-.cs-title,.cs-end{display:flex;gap:20px;align-items:end;justify-content:space-between}
-.cs-title{margin-bottom:24px}.cs-title>span,.cs-piece figcaption span,.cs-end>div>div{color:#d6c3b9;font-size:.93rem}
-.cs00 .cs-title p{margin-bottom:7px}.cs00 #low-end .cs-title p{color:#d8ff3e}
-.cs-grid{display:grid;gap:24px 16px;grid-template-columns:repeat(4,minmax(0,1fr))}
-#orientation .cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cs-view{position:relative;display:block;background:#ded3c2;overflow:hidden}
-.cs00 .cs-view img{width:100%;height:auto;display:block;object-fit:contain}
-.cs00 #orientation .cs-view{padding:5% 2%}.cs00 .cs-warehouse .cs-view{background:radial-gradient(ellipse at 40% 30%,#534e5e,#28262e)}
-.cs-view span{position:absolute;top:7px;right:7px;background:#191215e0;color:#f8ebd9;width:26px;height:26px;text-align:center;line-height:26px;border-radius:50%;font-size:15px}
-.cs-view:hover span{background:#741128}
-.cs-piece figcaption{margin:14px 0 0;display:grid;gap:3px}.cs-piece strong{font:700 1.32rem/1.12 var(--serif);letter-spacing:-.02em}
-#orientation figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:10px}
-.cs-end{align-items:center;padding-top:36px}.cs-end>div{max-width:690px}.cs-end .cs-cta{margin:0;flex:none}
-@media(max-width:850px){.cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs00 .cs-intro h1{font-size:7.9vw}.cs-end{align-items:start;flex-direction:column}}
-@media(max-width:680px){.cs00 .cs-intro{grid-template-columns:1fr;gap:24px;padding:28px 17px}.cs00 .cs-intro h1{font-size:clamp(3rem,13.5vw,5.6rem)}.cs00 .cs-invite{border-left:0;border-top:1px solid #ce9e797a;padding:18px 0 0}.cs00 .cs-invite h2{font-size:1.5rem;margin-bottom:6px}.cs00 .cs-invite div{font-size:.95rem}.cs-invite .cs-cta{margin-top:13px}.cs-wrap{padding-inline:17px}.cs-title{flex-direction:column;align-items:start;gap:6px;margin-bottom:16px}.cs-grid{column-gap:10px}#orientation .cs-grid{grid-template-columns:1fr}.cs-piece strong{font-size:1.12rem}.cs-piece figcaption span{font-size:.84rem}.cs00 .cs-view span{width:22px;height:22px;line-height:22px;top:4px;right:4px}}
-.cs00 [hidden]{display:none!important}
-.cs00 button{font:700 .91rem/1.25 var(--sans);letter-spacing:.01em;min-height:44px;cursor:pointer;color:inherit;background:none;border:0;padding:10px 12px}
-.cs00 :is(button,summary):focus-visible{outline:3px solid #efb44e;outline-offset:3px}
-.cs00 .cs-piece{display:flex;flex-direction:column;min-width:0}
-.cs00 .cs-piece figcaption{flex:1;margin-bottom:14px}
-.cs00 .cs-pick{display:flex;align-items:center;justify-content:space-between;border:1px solid #aa876a;gap:4px}
-.cs-pick::after{content:'+';font-size:1.2em}
-.cs-pick[aria-pressed=true]::after{content:'✓'}
-.cs00 .cs-pick[aria-pressed=true],.cs00 .cs-pick:hover{color:#421423;background:#f8eaca}
-.cs00 .cs-bar{position:sticky;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;margin:20px auto 0;width:min(100%,480px);display:flex;align-items:center;justify-content:space-between;background:#70122a;border:1px solid #efc986;box-shadow:0 5px 22px #13080dc9;gap:12px;padding:13px 18px;color:#fff5df}
-.cs-bar span:last-child{color:#ffdb99}
-.cs00 .cs-bag{width:min(92vw,510px);max-height:84vh;max-height:84dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;border:1px solid #c99167;padding:clamp(16px,4vw,30px);color:#321420;background:#faf0dd}
-.cs-bag::backdrop{background:#130a10bc}
-.cs-bag header,.cs-bag li{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cs00 .cs-bag h2{font-size:1.85rem}
-.cs00 .cs-bag p{margin:12px 0;font-size:.95rem}
-.cs-bag ul{padding:0;margin:16px 0;list-style:none}
-.cs-bag li{border-top:1px solid #ad8878;padding:10px 0;font-size:.95rem}
-.cs-bag li img{width:54px;height:54px;object-fit:contain;background:#ddcdbb}
-.cs-bag li span{flex:1;font-weight:700}
-.cs00 .cs-bag button{padding:6px 2px;text-decoration:underline;text-underline-offset:4px;color:#711127}
-.cs00 .cs-bag .cs-cta{background:#6e1025;color:#fff5df;margin:5px 0}
-.cs-bag textarea{display:block;box-sizing:border-box;width:100%;font:1rem/1.4 var(--sans);padding:8px;background:#fff9ec;color:#321420}
-.cs00 .cs-roots{margin-top:36px;border-top:1px solid #66434b;padding-top:16px}
-.cs-roots summary{font:italic 1.1rem/44px var(--serif);color:#c9b8a9;cursor:pointer;width:max-content;padding-right:25px}
-.cs-roots summary:hover{color:#ffe4b8}
-.cs00 .cs-roots h2{margin-top:20px}
-.cs00 .cs-roots p{color:#d6c3b9;margin:10px 0 20px;max-width:52ch}
-.cs-roots .cs-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-.cs-roots img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#e6dccc}
-.cs-roots figcaption{color:#e8d6bd;font:italic 1rem/1.25 var(--serif);margin-top:10px}
-.cs-roots figcaption span{font:700 .7rem var(--sans);color:#d5a974;margin-right:6px}
-@media(max-width:750px){.cs-roots .cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs00 .cs-pick{padding:9px;font-size:.86rem}.cs00 .cs-bar{padding:12px}.cs00 .cs-bag li{font-size:.85rem}.cs00 .cs-bag li img{width:38px;height:40px}}
+@font-face{font-family:Block;src:url("assets/atlas-brand/barlow-condensed-900.ttf") format("truetype");font-weight:900;font-display:swap}
+:where(.retail) *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+.retail{--wine:#530f20;--cream:#faf7ef;--line:#d7d0c4;--ink:#191716;--pad:clamp(28px,3.5vw,76px);--serif:Georgia,serif;--sans:'Helvetica Neue',Arial,sans-serif}
+.retail{color:var(--ink);background:var(--cream);font:16px/1.4 var(--sans)}
+body:has(.retail dialog[open]){overflow:hidden}:where(.retail) button,:where(.retail) select,:where(.retail) a{font:inherit;cursor:pointer;color:inherit}:where(.retail) a{text-decoration:none}
+:where(.retail) button{padding:0;border:0;background:none}:where(.retail) button:disabled{opacity:.35;cursor:default}:where(.retail) button:focus-visible,:where(.retail) select:focus-visible,:where(.retail) a:focus-visible,:where(.retail) summary:focus-visible{outline:3px solid #ab6b25;outline-offset:3px}
+:where(.retail) [hidden]{display:none!important}:where(.retail) figure,:where(.retail) h1,:where(.retail) h2,:where(.retail) p{margin:0}
+:where(.retail) .utility,:where(.retail) .sitehead,:where(.retail) .tools,:where(.retail) .shophead,:where(.retail) .line,:where(.retail) .info,:where(.retail) .item-name,:where(.retail) .bagrow,:where(.retail) .cs-end{display:flex;align-items:center;justify-content:space-between}
+:where(.retail) .utility,:where(.retail) .sitehead,:where(.retail) .tools,:where(.retail) .catalog,:where(.retail) footer{padding-inline:var(--pad)}
+:where(.retail) .utility{background:#201d1a;color:var(--cream);height:32px;font-size:11px;letter-spacing:.06em}
+:where(.retail) .utility strong,:where(.retail) .kicker{font:700 11px Menlo,monospace;letter-spacing:.12em}
+:where(.retail) .sitehead{height:83px;backdrop-filter:none;background:var(--cream);position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--line)}
+:where(.retail) .sitehead img{width:171px;display:block}:where(.retail) .categories{display:flex;align-items:center;gap:clamp(22px,3vw,55px);font-size:15px;font-weight:500}
+:where(.retail) .categories button{padding:14px 0;position:relative}
+:where(.retail) .categories button[aria-pressed=true]{font-weight:700;color:var(--wine)}
+:where(.retail) .categories button[aria-pressed=true]:after,:where(.retail) .categories button:hover:after{content:"";position:absolute;inset:auto 0 6px;background:currentColor;height:2px}
+:where(.retail) .bagrow{justify-self:end;gap:10px;min-height:44px;font-size:15px;font-weight:650}
+:where(.retail) svg{width:22px;height:22px;flex-shrink:0;vertical-align:middle}
+:where(.retail) .feature{background:var(--wine);color:var(--cream);display:grid;grid-template-columns:37% 63%;isolation:isolate}
+:where(.retail) .feature img{display:block;width:100%;height:auto}
+:where(.retail) .lead{max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:start;padding:20px var(--pad);position:relative;overflow:hidden;isolation:isolate}
+:where(.retail) .lead:before{content:"";position:absolute;width:44vw;height:44vw;left:52%;top:-37%;z-index:-1;background:repeating-radial-gradient(circle,transparent 0 9px,#f7c88d1c 10px 11px,transparent 12px 14px);border-radius:50%}
+:where(.retail) .kicker{display:flex;align-items:center;gap:10px;color:#f3cc93;font-size:clamp(10px,.85vw,16px)}
+:where(.retail) .kicker i{height:1px;width:32px;background:currentColor}
+:where(.retail) h1{font:900 7.4vw/.85 Block,Impact,sans-serif;letter-spacing:-.025em;margin:1.5vw 0 2.2vw}
+:where(.retail) h1 i{display:block;font:italic 5.32vw/1 var(--serif);letter-spacing:-.073em;white-space:nowrap}
+:where(.retail) .actions{display:flex;gap:1.65vw;align-items:center}
+:where(.retail) .cta,:where(.retail) .room{display:inline-flex;align-items:center;gap:14px;min-height:46px;font-weight:650;font-size:clamp(13px,1.03vw,18px);white-space:nowrap}
+:where(.retail) .cta{padding:0 20px;color:var(--wine);background:var(--cream)}:where(.retail) .cta:hover{background:#efcd96}
+:where(.retail) .room{gap:6px;text-decoration:underline;text-underline-offset:5px}:where(.retail) .room svg,:where(.retail) .cta svg{width:17px}
+:where(.retail) .tools{padding-block:32px 24px;gap:10px}
+:where(.retail) .tools h2{font-size:clamp(28px,2.5vw,48px);letter-spacing:-.05em;font-weight:600;line-height:1.1}
+:where(.retail) .tools sup{font-size:14px;vertical-align:top;display:inline-block;letter-spacing:0;margin:4px 0 0 9px;color:#756456;font-weight:500}
+:where(.retail) .select{position:relative;display:flex;align-items:center}
+:where(.retail) .select select{appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid #827568;padding:10px 27px 10px 0;background:none;font-size:14px;border-radius:0}
+:where(.retail) .select svg{position:absolute;right:1px;width:16px;pointer-events:none}
+:where(.retail) .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px}
+:where(.retail) .photo{position:relative;aspect-ratio:1;background:#e9e1d4;overflow:hidden}
+:where(.retail) .photo .open{display:block;width:100%;height:100%}:where(.retail) .photo img{display:block;width:100%;height:100%;object-fit:contain}
+:where(.retail) .photo.dark{background:#333138}:where(.retail) .photo .flip{background:#fcf9f2f5;color:#241d19;display:flex;align-items:center;gap:5px;position:absolute;bottom:11px;left:11px;padding:8px 11px;font-size:12px;line-height:1.2;font-weight:600}
+:where(.retail) .flip svg{width:16px;height:16px}:where(.retail) .flip:hover{background:#fff}
+:where(.retail) .info{align-items:flex-start;margin-top:11px;gap:5px}:where(.retail) .item-name{text-align:left;display:grid;gap:3px;padding-top:3px}
+:where(.retail) .item-name strong{font-size:clamp(16px,1.25vw,21px);letter-spacing:-.025em;line-height:1.17;font-weight:650}:where(.retail) .item-name:hover strong{text-decoration:underline;text-underline-offset:3px}
+:where(.retail) .item-name small{font-size:14px;line-height:1.45;color:#6a5c52}
+:where(.retail) .cs-pick{display:grid;place-items:center;flex:none;height:44px;width:44px;border:1px solid #cfc4b8;color:var(--wine);border-radius:50%}:where(.retail) .cs-pick:hover,:where(.retail) .cs-pick[aria-pressed=true]{background:var(--wine);color:white;border-color:var(--wine)}
+:where(.retail) .footnote{margin-top:46px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;border-block:1px solid var(--line);padding:32px 0}
+:where(.retail) .footnote h2{font:italic 36px/1.1 var(--serif);letter-spacing:-.04em;color:var(--wine);margin-bottom:10px}
+:where(.retail) .footnote p{font-size:15px;max-width:57ch}:where(.retail) .footnote button,:where(.retail) .full{background:var(--wine);color:var(--cream);padding:15px 22px;font-weight:700}:where(.retail) .full{width:100%}
+:where(.retail) details{margin:22px 0}:where(.retail) summary{cursor:pointer;padding:12px 0;font:italic 20px var(--serif)}:where(.retail) .cs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:15px 0}:where(.retail) .cs-grid img{width:100%;aspect-ratio:1;object-fit:contain}
+:where(.retail) footer{display:flex;justify-content:space-between;gap:18px;padding-block:24px;background:#211b19;color:#e8dfd2;font-size:13px}
+:where(.retail) dialog{border:0;padding:0;background:var(--cream);color:var(--ink);overscroll-behavior:contain;max-height:95dvh}
+:where(.retail) dialog::backdrop{background:#130f0ed9}
+:where(.retail) .panel{width:min(100%,480px);max-width:100%;margin:0 0 0 auto;min-height:100dvh;max-height:100dvh;padding:0 24px 30px;overflow:auto}
+:where(.retail) .panel header{display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;padding:18px 0;background:var(--cream);z-index:1;border-bottom:1px solid var(--line)}
+:where(.retail) .panel button.close{height:44px;width:44px;font-size:28px}
+:where(.retail) .panel h2{letter-spacing:-.04em;font-size:26px}:where(.retail) .panel p{font-size:15px;margin:16px 0}
+:where(.retail) #focus{width:100%;background:#eae4d9;margin-top:12px;display:block}:where(.retail) #focus img{display:block;width:100%;height:min(44dvh,440px);object-fit:contain}
+:where(.retail) .views{display:flex;gap:16px;margin:12px 0}:where(.retail) .views button{height:40px;border-bottom:2px solid transparent}:where(.retail) .views button[aria-pressed=true]{border-color:var(--wine);font-weight:bold}
+:where(.retail) .views #zoom{margin-left:auto}:where(.retail) .sizes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 22px}:where(.retail) .sizes button{height:42px;min-width:42px;padding:0 8px;border:1px solid var(--line);font-size:14px}
+:where(.retail) .sizes button[aria-pressed=true]{background:#211b1a;color:white}:where(.retail) #description{color:#655349}
+:where(.retail) .cs-bag ul{padding:0;margin:14px 0;list-style:none}:where(.retail) .cs-bag li{display:flex;gap:12px;align-items:center;padding:11px 0;border-block-start:1px solid var(--line);font-size:15px}
+:where(.retail) .cs-bag li img{width:54px;height:58px;object-fit:contain;background:#e7ded1}
+:where(.retail) .cs-bag li span{flex:1;font-weight:600}:where(.retail) .cs-bag select{display:block;max-width:100%;margin-top:5px;padding:8px;background:var(--cream);border:1px solid #c4b8a8;font-size:15px}
+:where(.retail) .cs-bag li button,:where(.retail) #gdb-cart-copy{text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:44px}
+:where(.retail) .cs-founder{margin:22px 0;padding:20px;background:var(--wine);color:var(--cream)}:where(.retail) .cs-founder .cs-class{font:italic 31px/1 var(--serif);margin:0}
+:where(.retail) .cs-founder button{width:100%;background:var(--cream);color:#3f131c;padding:12px;font-weight:700}
+:where(.retail) .cs-founder canvas{display:block;width:100%;height:auto;margin:14px 0}
+:where(.retail) textarea{width:100%;padding:8px;font:16px var(--sans);background:white;border:1px solid var(--line)}
+@media(max-width:1020px){:where(.retail) .grid{grid-template-columns:repeat(3,minmax(0,1fr))}:where(.retail) .feature{grid-template-columns:38% 62%}:where(.retail) #campaign img{height:100%;object-fit:contain;background:#190f10}:where(.retail) .cta{padding:0 10px;gap:6px}:where(.retail) .actions{gap:11px}:where(.retail) .room{font-size:12px}:where(.retail) .categories{font-size:14px}:where(.retail) .sitehead img{width:148px}:where(.retail) .kicker i{width:20px}}
+@media(max-width:800px){.retail{--pad:16px}html{scroll-padding-top:118px}:where(.retail) .sitehead{height:auto;grid-template-columns:1fr auto;padding-top:6px}:where(.retail) .categories{grid-area:2/1/3/3;gap:0;justify-content:space-between;font-size:14px}:where(.retail) .categories button{padding:11px 0}:where(.retail) .sitehead img{width:130px}:where(.retail) .utility{height:27px;font-size:10px;letter-spacing:0}:where(.retail) .utility strong{font-size:10px;letter-spacing:.05em}:where(.retail) .bagrow{font-size:14px}:where(.retail) .feature{display:flex;flex-direction:column-reverse}:where(.retail) #campaign img{height:auto}:where(.retail) .lead{padding:17px var(--pad) 19px;width:100%}:where(.retail) .lead:before{height:84vw;width:84vw;top:-65%;left:47%}:where(.retail) .kicker{font-size:10px}:where(.retail) h1{font-size:clamp(34px,11.2vw,71px);margin:9px 0 14px;line-height:1;white-space:nowrap}:where(.retail) h1 i{display:inline;font-size:.82em}:where(.retail) .actions{gap:24px}:where(.retail) .cta,:where(.retail) .room{font-size:13px;height:42px;min-height:42px}:where(.retail) .cta{padding:0 14px;gap:10px}:where(.retail) .tools{padding-block:19px 15px}:where(.retail) .tools h2{font-size:26px}:where(.retail) .tools sup{font-size:12px}:where(.retail) .select select{font-size:13px}:where(.retail) .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}:where(.retail) .photo .flip{font-size:11px;left:5px;bottom:5px;padding:6px 8px}:where(.retail) .info{display:grid;gap:9px;margin-top:7px}:where(.retail) .item-name strong{font-size:15px}:where(.retail) .item-name small{font-size:12px}:where(.retail) .cs-pick{border-radius:0;width:100%;height:44px;display:flex;justify-content:center;gap:7px;font-weight:600;font-size:13px}:where(.retail) .cs-pick::after{content:"Add to bag"}:where(.retail) .cs-pick[aria-pressed=true]::after{content:"In bag"}:where(.retail) .cs-pick svg{width:17px}:where(.retail) .footnote{grid-template-columns:1fr;padding-block:24px}:where(.retail) .footnote h2{font-size:29px}:where(.retail) .cs-grid{grid-template-columns:repeat(2,1fr)}:where(.retail) footer{display:grid}:where(.retail) .panel{padding-inline:16px}:where(.retail) .cs-bag li{font-size:13px;gap:8px}:where(.retail) .cs-bag li img{width:40px}:where(.retail) .cs-bag li button{font-size:12px}}
+@media(max-width:390px){:where(.retail) .actions{gap:14px}:where(.retail) .room,:where(.retail) .cta{font-size:12px}:where(.retail) .cta{padding:0 9px}:where(.retail) .categories{font-size:13px}:where(.retail) .tools h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:where(.retail) #final-list{list-style:none;padding:0}:where(.retail) #final-list li{display:flex;align-items:center;padding:12px 0;gap:15px;border-bottom:1px solid var(--line)}
+:where(.retail) #final-list img{width:70px;height:70px;object-fit:contain;background:#eee6d8}:where(.retail) #final-list span{flex:1;font-weight:600}
 
-.cs00 .cs-piece{scroll-margin:120px 0 92px}
-.cs00 .cs-bag textarea{margin:12px 0 4px;resize:vertical}
-.cs00 .cs-bag .cs-cta{width:100%;justify-content:space-between}
-.cs00 .cs-bag :is(button,a,textarea):focus-visible{outline:3px solid #741128}
-.cs00 .cs-bag:not([open]){display:none}
-@media(max-width:360px){.cs00 .cs-pick{font-size:.8rem;padding-inline:6px}.cs00 .cs-bar{font-size:.83rem}}
-
-/* Campus After Hours */
-.cs00 .ah-banner{display:block;background:#140d12;max-width:1881px;margin:auto}
-.cs00 .ah-banner img{display:block;width:100%;height:auto;object-fit:contain}
-.cs00 .cs-intro{padding-block:clamp(22px,2.4vw,38px);background:linear-gradient(114deg,#550d22 0%,#2f1019 56%,#171418);border-color:#895354}
-.cs00 .cs-intro h1{font-size:clamp(40px,5.9vw,86px);line-height:1;margin-top:8px}
-.cs00 .cs-intro h1 i{text-transform:none;white-space:nowrap;font-size:.89em;letter-spacing:-.055em}
-.cs00 .cs-invite .cs-cta{margin-top:13px}
-.cs00 #after-hours{scroll-margin-top:115px}
-.cs00 .ah-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
-.cs00 .ah-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
-.cs00 .ah-single .ah-views{grid-template-columns:1fr}
-.cs00 .ah-views .cs-view b{position:absolute;bottom:5px;left:5px;font:700 .66rem/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;background:#170f13dc;color:#f7eddb;padding:3px 7px}
-.cs00 .ah-views .cs-view:focus-visible{outline-offset:-4px}
-.cs00 .ah-single{display:grid;grid-template-columns:46% 1fr;grid-template-rows:1fr auto;column-gap:20px;align-items:center;background:#241a1e;padding:12px}
-.cs00 .ah-single .ah-views{grid-row:1/3}
-.cs00 .ah-single figcaption{margin-top:0}
-.cs00 .ah-single .cs-pick{width:100%;align-self:end}
-@media(max-width:920px){.cs00 .ah-grid{column-gap:12px}.cs00 .ah-single{display:flex;padding:0;background:none}.cs00 .ah-single figcaption{margin-top:14px}.cs00 .ah-single .ah-views,.cs00 .ah-single figcaption{width:100%}}
-@media(max-width:680px){.cs00 .ah-pair{grid-column:1/-1}.cs00 .cs-intro{gap:14px;padding:20px 17px}.cs00 .cs-intro h1{font-size:10.4vw}.cs00 .cs-invite{padding-top:13px}.cs00 .ah-grid{gap:22px 10px}.cs00 .ah-pair figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:10px}}
-
-/* One public photo sequence. The archive keeps its own collection. */
-.cs00 .ah-reel-cue{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#151114;border-top:1px solid #60463c;color:#fcf2dc;padding:13px max(17px,calc((100% - 1200px)/2));font:800 .77rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
-.cs00 .ah-reel-cue b{color:#edc683;font-weight:700;white-space:nowrap}
-.cs00 .ah-banner{text-decoration:none}
-.cs00 .ah-banner:is(:hover,:focus-visible) .ah-reel-cue{background:#321620}
-.cs00 .ah-banner:focus-visible{outline-offset:-4px}
-.cs00 .ah-views .cs-view b{pointer-events:none}
-@media(max-width:510px){.cs00 .ah-reel-cue{font-size:.67rem;letter-spacing:.05em;gap:5px;flex-wrap:wrap}}
-
-.cs00 .cs-bag .gdb-size{display:block;width:100%;max-width:164px;min-height:44px;margin-top:8px;padding:6px;border:1px solid #a18a76;color:#381421;background:#fff9ed;font:1rem var(--sans);border-radius:4px}
-.cs-bag li span{min-width:0;overflow-wrap:anywhere}
-.cs00 .cs-founder{padding:16px;background:#571126;color:#fff4df;border-radius:4px;margin:18px 0}
-.cs00 .cs-founder p.cs-class{font:italic 1.65rem/1.05 var(--serif);margin:0}
-.cs00 .cs-founder button{background:#faebcf;color:#571126;display:block;width:100%;font-weight:800;padding:12px;text-decoration:none}
-.cs00 .cs-founder button:focus-visible{outline-color:#f6b558}
-.cs00 #gdb-cart-pass{display:block;width:100%;height:auto;margin:10px auto}
-.cs00 #gdb-cart-gift:focus{outline:1px solid #efb44e;outline-offset:3px}
-@media(max-width:410px){.cs00 .cs-bag li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:7px}.cs00 .cs-bag .gdb-size{font-size:1rem;padding-inline:2px}.cs00 .cs-bag li button{font-size:.8rem}}
-.cs-spec{display:none}</style></head><body><a class="skip" href="#main">Skip to content</a><div class="parentbar"><a href="index.html">← GDB University</a><span>CAMPUS STORE / GDB-000</span></div><header class="sitehead"><div class="headinner"><a class="brand gdb-university-brand" href="index.html"><span class="gdb-wordmark-lockup"><img class="gdb-university-wordmark" src="assets/gdb-polish/gdb-wordmark.webp" width="180" height="60" alt="GDB University"><small>Campus Store</small></span></a><button class="menu" aria-expanded="false" aria-controls="campus-nav">Menu</button><nav id="campus-nav" class="nav" aria-label="Campus"><a href="index.html">About</a><a href="academics.html">Academics</a><a href="campus-life.html">Campus Life</a><a href="media.html">Media</a><a class="active" href="store.html">Store</a><a href="records.html">Records</a><a href="archives.html">Archives</a><a class="parent-return" href="../index.html">← OLA HQ</a><a class="apply" href="orientation.html">Orientation</a></nav></div></header><main id="main" class="cs00">
-<a class="ah-banner" href="assets/after-hours/warehouse-night.webp" aria-label="Open Campus After Hours in the screening room, 17 photos"><img src="assets/after-hours/warehouse-night.webp" width="1881" height="836" fetchpriority="high" alt="Two friends laughing on the dance floor, one in the maroon Orientation bomber and one holding a black fan. A Low End Studies jacket faces the crowd."><span class="ah-reel-cue" aria-hidden="true"><span>Open screening room</span><b>17 photos &nbsp; ↗</b></span></a>
-<div class="cs-intro"><div><p>GDB University &nbsp; / &nbsp; Campus Store</p><h1>Campus <i>After Hours</i></h1></div><div class="cs-invite"><div>Pick your favorites. We’ll email you if we make a batch. No payment, order or reservation.</div><a class="cs-cta" href="https://form.jotform.com/263497892210060">Register interest <span aria-hidden="true">↗</span></a></div></div>
-<div class="cs-wrap">
-<h2 hidden>Campus Store</h2>
-<div class="cs-shelf" role="region" id="after-hours" aria-labelledby="hours-title">
-<header class="cs-title"><div><p>GDB Wave &nbsp; / &nbsp; Campus After Hours</p><h2 id="hours-title">All-Nighter</h2></div><span>Two bombers, a class ring and a fan.</span></header>
-<div class="ah-grid"><figure class="cs-piece ah-pair"><div class="ah-views"><a class="cs-view" href="assets/after-hours/orientation-front.webp" aria-label="Enlarge Orientation bomber · Front"><img width="627" height="627" src="assets/after-hours/orientation-front.webp" alt="Maroon satin bomber with a crowned GDB crest and GDB-000 Orientation embroidery" loading="lazy" decoding="async"><b aria-hidden="true">Front</b><span aria-hidden="true">↗</span></a><a class="cs-view" href="assets/after-hours/orientation-back.webp" aria-label="Enlarge Orientation bomber · Back"><img width="627" height="627" src="assets/after-hours/orientation-back.webp" alt="Maroon bomber with God Damn, Baby and Founder in ivory across the back" loading="lazy" decoding="async"><b aria-hidden="true">Back</b><span aria-hidden="true">↗</span></a></div><figcaption><strong>Orientation bomber</strong><span>GDB-000 · Maroon satin</span><p class="cs-spec"> Concept code: GDB-000. Maroon satin finish; crowned shield and Orientation embroidery. Size: optional preference in the interest cart. Fabric composition and measurements to be confirmed. Design study; register interest only.</p></figcaption><button type="button" class="cs-pick" data-piece="bomber-maroon" data-title="Orientation bomber · Maroon" hidden>Add to cart</button></figure>
-<figure class="cs-piece ah-pair"><div class="ah-views"><a class="cs-view" href="assets/after-hours/low-end-front.webp" aria-label="Enlarge Low End bomber · Front"><img width="627" height="627" src="assets/after-hours/low-end-front.webp" alt="Black bomber with silver piping, LES-001 and a small record badge" loading="lazy" decoding="async"><b aria-hidden="true">Front</b><span aria-hidden="true">↗</span></a><a class="cs-view" href="assets/after-hours/low-end-back.webp" aria-label="Enlarge Low End bomber · Back"><img width="627" height="627" src="assets/after-hours/low-end-back.webp" alt="Low End Studies lettering and a lime waveform across record grooves on the back" loading="lazy" decoding="async"><b aria-hidden="true">Back</b><span aria-hidden="true">↗</span></a></div><figcaption><strong>Low End bomber</strong><span>LES-001 · Black satin</span><p class="cs-spec"> Concept code: LES-001 / 40–80 Hz. Black satin finish; silver piping and record-wave badge; Low End Studies back. Size: optional preference in the interest cart. Fabric composition and measurements to be confirmed. Design study; register interest only.</p></figcaption><button type="button" class="cs-pick" data-piece="bomber-black" data-title="Low End bomber · Black" hidden>Add to cart</button></figure>
-<figure class="cs-piece ah-single"><div class="ah-views"><a class="cs-view" href="assets/after-hours/record-ring.webp" aria-label="Enlarge 000 class ring"><img width="627" height="627" src="assets/after-hours/record-ring.webp" alt="Gold-tone signet with a miniature black record face, burgundy label and raised 000 on the side" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a></div><figcaption><strong>000 class ring</strong><span>Vinyl record signet</span><p class="cs-spec"> Concept: 000 Class Ring. Gold-tone finish; black vinyl-record face, burgundy center and raised 000 side. Ring sizing and metal composition to be confirmed. Design study; register interest only.</p></figcaption><button type="button" class="cs-pick" data-piece="ring-000" data-title="000 class ring" hidden>Add to cart</button></figure>
-<figure class="cs-piece ah-single"><div class="ah-views"><a class="cs-view" href="assets/after-hours/folding-fan.webp" aria-label="Enlarge God Damn, Baby fan"><img width="627" height="627" src="assets/after-hours/folding-fan.webp" alt="Open black fan with ivory lettering above a small handwritten GDB Wave mark" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a></div><figcaption><strong>God Damn, Baby fan</strong><span>Black · GDB Wave script</span><p class="cs-spec"> Concept: God Damn, Baby fan. Black folding fan with ivory lettering and GDB Wave script. Dimensions and material to be confirmed. Design study; register interest only.</p></figcaption><button type="button" class="cs-pick" data-piece="fan-gdb" data-title="God Damn, Baby fan" hidden>Add to cart</button></figure></div>
-</div>
-<div class="cs-shelf" role="region" id="orientation" aria-labelledby="orientation-title"><header class="cs-title"><div><p>GDB-000 &nbsp; / &nbsp; Founder’s Edition</p><h2 id="orientation-title">Orientation</h2></div><span>One uniform. Two shifts.</span></header><div class="cs-grid"><figure class="cs-piece cs-ivory"><a class="cs-view" href="assets/campus-000/ivory.webp" aria-label="Enlarge Orientation tee, Campus ivory"><img src="assets/campus-000/ivory.webp" alt="Ivory T-shirt, GDB-000 Orientation and crowned crest on the chest, God Damn, Baby and Founder on the back" width="1536" height="1024" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Orientation tee</strong><span>Campus ivory</span></figcaption><button type="button" class="cs-pick" data-piece="ivory" data-title="Orientation tee · Campus ivory" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-warehouse"><a class="cs-view" href="assets/campus-000/warehouse.webp" aria-label="Enlarge Orientation tee, Warehouse black"><img src="assets/campus-000/warehouse.webp" alt="Black Orientation T-shirt with a graphite crest, reflective lettering and Founder back print" width="1536" height="1024" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Orientation tee</strong><span>Warehouse black</span></figcaption><button type="button" class="cs-pick" data-piece="warehouse" data-title="Orientation tee · Warehouse black" hidden>Add to cart</button></figure></div></div>
-<div class="cs-shelf" role="region" id="campus" aria-labelledby="campus-title"><header class="cs-title"><div><p>GDB University &nbsp; / &nbsp; Class essentials</p><h2 id="campus-title">On campus</h2></div><span>Burgundy, gold and unbleached canvas.</span></header><div class="cs-grid"><figure class="cs-piece cs-campus-mug"><a class="cs-view" href="assets/campus-000/campus-mug.webp" aria-label="Enlarge Campus mug, Glazed ivory"><img src="assets/campus-000/campus-mug.webp" alt="Ivory mug with the crowned university crest and Orientation lettering" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Campus mug</strong><span>Glazed ivory</span></figcaption><button type="button" class="cs-pick" data-piece="campus-mug" data-title="Campus mug" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-campus-cap"><a class="cs-view" href="assets/campus-000/campus-cap.webp" aria-label="Enlarge Campus cap, Brushed cotton"><img src="assets/campus-000/campus-cap.webp" alt="Cream baseball cap with the burgundy and gold crest" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Campus cap</strong><span>Brushed cotton</span></figcaption><button type="button" class="cs-pick" data-piece="campus-cap" data-title="Campus cap" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-orientation-hoodie"><a class="cs-view" href="assets/campus-000/orientation-hoodie.webp" aria-label="Enlarge Orientation hoodie, Founder’s Edition"><img src="assets/campus-000/orientation-hoodie.webp" alt="Ivory pullover with a printed sleeve, founder number and large burgundy back lettering" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Orientation hoodie</strong><span>Founder’s Edition</span></figcaption><button type="button" class="cs-pick" data-piece="orientation-hoodie" data-title="Orientation hoodie" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-campus-tote"><a class="cs-view" href="assets/campus-000/campus-tote.webp" aria-label="Enlarge Campus tote, Natural canvas"><img src="assets/campus-000/campus-tote.webp" alt="Canvas carryall with the crowned crest and Bassus Est Vita motto" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Campus tote</strong><span>Natural canvas</span></figcaption><button type="button" class="cs-pick" data-piece="campus-tote" data-title="Campus tote" hidden>Add to cart</button></figure></div></div>
-<div class="cs-shelf" role="region" id="low-end" aria-labelledby="low-end-title"><header class="cs-title"><div><p>LES-001 &nbsp; / &nbsp; 40–80 Hz</p><h2 id="low-end-title">Low End Studies</h2></div><span>Feel it in your ribs.</span></header><div class="cs-grid"><figure class="cs-piece cs-les-hoodie"><a class="cs-view" href="assets/campus-000/les-hoodie.webp" aria-label="Enlarge Low End hoodie, Sidechain Society"><img src="assets/campus-000/les-hoodie.webp" alt="Black hoodie with an acid green wave and Sidechain Society sleeve" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Low End hoodie</strong><span>Sidechain Society</span></figcaption><button type="button" class="cs-pick" data-piece="les-hoodie" data-title="Low End hoodie" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-les-cap"><a class="cs-view" href="assets/campus-000/les-cap.webp" aria-label="Enlarge Department cap, Five-panel"><img src="assets/campus-000/les-cap.webp" alt="Black five-panel cap with the Low End Studies seal between LES-001 and 40–80 Hz" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Department cap</strong><span>Five-panel</span></figcaption><button type="button" class="cs-pick" data-piece="les-cap" data-title="Department cap" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-les-tee"><a class="cs-view" href="assets/campus-000/les-tee.webp" aria-label="Enlarge Department tee, Washed black"><img src="assets/campus-000/les-tee.webp" alt="Low End Studies shirt with department patch and waveform across the back" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Department tee</strong><span>Washed black</span></figcaption><button type="button" class="cs-pick" data-piece="les-tee" data-title="Department tee" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-les-posters"><a class="cs-view" href="assets/campus-000/les-posters.webp" aria-label="Enlarge Poster collection, Set of four"><img src="assets/campus-000/les-posters.webp" alt="Four Low End Studies prints pairing a waveform, department badge and 40–80 Hz graphics" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Poster collection</strong><span>Set of four</span></figcaption><button type="button" class="cs-pick" data-piece="les-posters" data-title="Poster collection" hidden>Add to cart</button></figure></div></div>
+.retail{min-height:100vh}
+:where(.retail) #campaign{display:block;background:#190f10;align-self:center}
+:where(.retail) #campaign img{width:100%;height:auto;aspect-ratio:1881/836;object-fit:contain}
+:where(.retail) .sitehead>a{width:fit-content}
+:where(.retail) .feature>*{min-width:0}
+:where(.retail) .cs-piece{display:flex;flex-direction:column;min-width:0}
+:where(.retail) .photo{flex:none;width:100%}
+:where(.retail) .photo .open:focus-visible{outline-offset:-4px}
+:where(.retail) .item-name{min-height:44px}
+:where(.retail) .item-name small{font-weight:400}
+:where(.retail) .photo .open:hover img{transform:scale(1.025)}
+:where(.retail) .photo img{transition:transform .27s ease}
+:where(.retail) .cs-end{gap:30px;padding:28px 0;border-bottom:1px solid var(--line)}
+:where(.retail) .cs-end h2,:where(.retail) .cs-roots h2{font:italic 28px/1.1 var(--serif);color:var(--wine);margin:0 0 10px}
+:where(.retail) .cs-end>div,:where(.retail) .cs-roots p{font-size:14px;max-width:76ch}
+:where(.retail) .cs-cta{flex:none;display:block;padding:12px 0;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+:where(.retail) .cs-grid figcaption{font-size:13px;margin:8px 0}
+:where(.retail) .cs-grid figcaption span{margin-right:8px;color:#77674d}
+:where(.retail) .cs-grid img{background:#eee6d8}
+:where(.retail) .cs-roots summary{width:fit-content}
+:where(.retail) .cs-roots section{padding-top:15px}
+:where(.retail) .destinations{display:flex;flex-wrap:wrap;gap:4px 24px}
+:where(.retail) footer a{padding:12px 0}
+:where(.retail) footer a:hover{text-decoration:underline}
+:where(.retail) footer>a{align-self:start}
+:where(.retail) .panel a.full{display:block;text-align:center}
+:where(.retail) .panel .full:hover,:where(.retail) .footnote button:hover{background:#731631}
+:where(.retail) #return{text-decoration:underline;min-height:44px}
+:where(.retail) #interest textarea{display:block;resize:vertical}
+:where(.retail) #interest .full{margin-top:12px}
+:where(.retail) .panel{padding-bottom:max(32px,env(safe-area-inset-bottom))}
+:where(.retail) #focus{padding:0}
+:where(.retail) .views{gap:12px;flex-wrap:wrap;font-size:14px}
+:where(.retail) .cs-bag li span{min-width:0}
+:where(.retail) .cs-bag li select{font-size:16px;width:100%}
+:where(.retail) .cs-bag .cs-founder .cs-class{font-size:clamp(21px,6.6vw,31px)}
+:where(.retail) :focus-visible{scroll-margin-top:1rem}
+@media(min-width:801px) and (max-width:1120px){:where(.retail) .actions{flex-wrap:wrap;gap:2px 18px}:where(.retail) .lead{padding-block:16px}:where(.retail) h1{margin-block:14px}:where(.retail) .cta,:where(.retail) .room{min-height:38px}:where(.retail) .cta{padding:0 10px;gap:8px}:where(.retail) .feature{grid-template-columns:40% 60%}:where(.retail) .feature #campaign{align-self:stretch}:where(.retail) .feature #campaign img{height:100%;object-fit:contain}}
+@media(max-width:800px){:where(.retail) .info{flex:1;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr)}:where(.retail) .cs-end{align-items:start;flex-direction:column;gap:8px}:where(.retail) .item-name{align-content:start}:where(.retail) .cs-pick[aria-pressed=true]::after{content:'In bag · Remove'}:where(.retail) .tools h2{font-size:clamp(20px,5.9vw,30px)}:where(.retail) .tools{flex-wrap:wrap}:where(.retail) .feature #campaign{width:100%}:where(.retail) .cs-grid{row-gap:18px}:where(.retail) .sitehead{padding-inline:16px}:where(.retail) .tools sup{margin-left:6px}:where(.retail) .select select{max-width:42vw}:where(.retail) .photo .flip{min-height:34px}:where(.retail) .item-name strong{overflow-wrap:anywhere}:where(.retail) .item-name small{line-height:1.35}:where(.retail) .lead h1{font-size:min(11.2vw,71px)}}
+@media(max-width:359px){:where(.retail) .categories{font-size:12px}:where(.retail) .actions{gap:10px;flex-wrap:wrap}:where(.retail) .cs-pick{font-size:12px}:where(.retail) .room,:where(.retail) .cta{font-size:12px}:where(.retail) .tools{align-items:start}:where(.retail) .tools h2{max-width:46vw}:where(.retail) .cs-bag li img{display:none}}
+@media(prefers-reduced-motion:reduce){:where(.retail) .photo img{transition:none}:where(.retail) .photo .open:hover img{transform:none}}
+:where(.retail) .item-name::after{content:"View details";font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px;color:var(--wine);margin-top:3px}
+:where(.retail) .item-name.sized::after{content:"Sizes & details"}
+:where(.retail) .item-name:hover strong{text-decoration:none}
+:where(.retail) #gdb-cart-copy{min-height:46px;background:#e9e1d4;text-decoration:none;width:100%;font-weight:bold}
+:where(.retail) .panel header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:12px}
+:where(.retail) .cs-founder{margin-bottom:0}
+:where(.retail) #review-interest{margin-bottom:10px}
+:where(.retail) .cs-bag li span{overflow-wrap:anywhere}
+:where(.retail) .info .item-name{text-align:left;justify-items:start}
+:where(.retail) .actions{flex-wrap:wrap}
+:where(.retail) .grid .photo{min-width:0}
+:where(.retail) .flip{min-height:40px}
+@media(max-width:800px){:where(.retail) .lead h1{white-space:normal}:where(.retail) .lead h1 i{white-space:nowrap}:where(.retail) .categories{overflow-x:auto;gap:12px;white-space:nowrap}:where(.retail) .sitehead{grid-template-columns:minmax(0,1fr) auto}:where(.retail) .panel h2{font-size:23px}:where(.retail) .categories button{min-height:44px}:where(.retail) .select select{font-size:16px;max-width:45vw}}
+@media(max-width:359px){:where(.retail) .categories{gap:6px}:where(.retail) .tools{align-items:center}:where(.retail) .select select{padding-right:16px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){:where(.retail) *{transition:none!important}}
+</style>
+<noscript><style>.retail :is(.categories,.select,.room,.flip,#review){display:none}.retail .photo{aspect-ratio:auto}.retail .open[hidden]{display:block!important}.retail .photo img{height:auto}</style></noscript></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="retail"><div class="utility"><strong>CAMPUS STORE</strong><span>Interest only · No payment</span></div>
+<header class="sitehead"><a href="index.html" aria-label="Return to GDB University"><img class="gdb-university-wordmark" src="assets/gdb-polish/gdb-wordmark.webp" alt="GDB University"></a>
+<nav class="categories" aria-label="Shop by category"><button aria-pressed="true">Shop all</button><button aria-pressed="false">Outerwear</button><button aria-pressed="false">Tees</button><button aria-pressed="false">Accessories</button><button aria-pressed="false">Prints</button></nav>
+<button class="bagrow" id="gdb-cart-view" aria-controls="gdb-cart" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15L21 21H3L4.5 8Z"/><path d="M8 10V6a4 4 0 018 0v4"/></svg><span id="gdb-cart-count" aria-live="polite">Bag (0)</span></button></header>
+<main id="main"><h2 hidden>Campus Store</h2><div class="feature"><div class="lead"><span class="kicker">GDB–000 <i></i> ALL-NIGHTER</span><h1>CAMPUS <i>After Hours</i></h1>
+<div class="actions"><a href="#pieces" class="cta" id="drop">Shop the drop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a><button class="room" id="room" data-analytics-ignore>Screening Room <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M5 5h14v14"/></svg></button></div>
+</div><a id="campaign" aria-label="Open all 17 campaign and product photos" href="assets/after-hours/warehouse-night.webp"><img width="1881" height="836" fetchpriority="high" src="assets/after-hours/warehouse-night.webp" alt="Two friends laughing on the dance floor, one in the maroon Orientation bomber and one holding a black fan. A Low End Studies jacket faces the crowd."></a></div>
+<div class="tools" id="pieces"><h2><span id="category">Shop all</span><sup id="itemcount" aria-live="polite">14</sup></h2>
+<div class="select"><select aria-label="Collection" id="collection"><option value="all">All collections</option><option value="after">All-Nighter</option><option value="founder">Founder’s Edition</option><option value="campus">On campus</option><option value="low">Low End Studies</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div></div>
+<div class="catalog"><div class="grid"><figure class="cs-piece" data-id="0" data-side="0" id="after-hours"><div class="photo "><a class="open" href="assets/after-hours/orientation-front.webp" aria-label="Enlarge Orientation bomber · Maroon front"><img src="assets/after-hours/orientation-front.webp" alt="Maroon satin bomber with a crowned GDB crest and GDB-000 Orientation embroidery" loading="lazy" decoding="async"></a><a class="open" href="assets/after-hours/orientation-back.webp" hidden aria-label="Enlarge Orientation bomber · Maroon back"><img src="assets/after-hours/orientation-back.webp" alt="Maroon bomber with God Damn, Baby and Founder in ivory across the back" loading="lazy" decoding="async"></a><button class="flip" aria-label="Show back of Orientation bomber · Maroon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 0114-5l2 3m-6 0h6V3M20 13a8 8 0 01-14 5l-2-3m6 0H4v6"/></svg><span>Back</span></button></div>
+<figcaption class="info"><button class="item-name sized" aria-label="View details for Orientation bomber · Maroon" aria-haspopup="dialog" aria-controls="details"><strong>Orientation bomber</strong> <small>Maroon satin</small></button> <p hidden class="cs-spec">Concept code: GDB-000. Maroon satin finish; crowned shield and Orientation embroidery. Size: optional preference in the interest cart. Fabric composition and measurements to be confirmed. Design study; register interest only.</p><button type="button" class="cs-pick" data-piece="bomber-maroon" data-title="Orientation bomber · Maroon" hidden aria-label="Add Orientation bomber · Maroon to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="1" data-side="1"><div class="photo "><a class="open" href="assets/after-hours/low-end-front.webp" hidden aria-label="Enlarge Low End bomber · Black front"><img src="assets/after-hours/low-end-front.webp" alt="Black bomber with silver piping, LES-001 and a small record badge" loading="lazy" decoding="async"></a><a class="open" href="assets/after-hours/low-end-back.webp" aria-label="Enlarge Low End bomber · Black back"><img src="assets/after-hours/low-end-back.webp" alt="Low End Studies lettering and a lime waveform across record grooves on the back" loading="lazy" decoding="async"></a><button class="flip" aria-label="Show front of Low End bomber · Black"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 0114-5l2 3m-6 0h6V3M20 13a8 8 0 01-14 5l-2-3m6 0H4v6"/></svg><span>Front</span></button></div>
+<figcaption class="info"><button class="item-name sized" aria-label="View details for Low End bomber · Black" aria-haspopup="dialog" aria-controls="details"><strong>Low End bomber</strong> <small>Black satin</small></button> <p hidden class="cs-spec">Concept code: LES-001 / 40–80 Hz. Black satin finish; silver piping and record-wave badge; Low End Studies back. Size: optional preference in the interest cart. Fabric composition and measurements to be confirmed. Design study; register interest only.</p><button type="button" class="cs-pick" data-piece="bomber-black" data-title="Low End bomber · Black" hidden aria-label="Add Low End bomber · Black to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="2" data-side="0"><div class="photo "><a class="open" href="assets/after-hours/record-ring.webp" aria-label="Enlarge 000 class ring"><img src="assets/after-hours/record-ring.webp" alt="Gold-tone signet with a miniature black record face, burgundy label and raised 000 on the side" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name" aria-label="View details for 000 class ring" aria-haspopup="dialog" aria-controls="details"><strong>000 class ring</strong> <small>Gold-tone vinyl signet</small></button> <p hidden class="cs-spec">Concept: 000 Class Ring. Gold-tone finish; black vinyl-record face, burgundy center and raised 000 side. Ring sizing and metal composition to be confirmed. Design study; register interest only.</p><button type="button" class="cs-pick" data-piece="ring-000" data-title="000 class ring" hidden aria-label="Add 000 class ring to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="3" data-side="0"><div class="photo "><a class="open" href="assets/after-hours/folding-fan.webp" aria-label="Enlarge God Damn, Baby fan"><img src="assets/after-hours/folding-fan.webp" alt="Open black fan with ivory lettering above a small handwritten GDB Wave mark" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name" aria-label="View details for God Damn, Baby fan" aria-haspopup="dialog" aria-controls="details"><strong>God Damn, Baby fan</strong> <small>Black folding fan</small></button> <p hidden class="cs-spec">Concept: God Damn, Baby fan. Black folding fan with ivory lettering and GDB Wave script. Dimensions and material to be confirmed. Design study; register interest only.</p><button type="button" class="cs-pick" data-piece="fan-gdb" data-title="God Damn, Baby fan" hidden aria-label="Add God Damn, Baby fan to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="4" data-side="0" id="orientation"><div class="photo "><a class="open" href="assets/campus-000/ivory.webp" aria-label="Enlarge Orientation tee · Campus ivory"><img src="assets/campus-000/ivory.webp" alt="Ivory T-shirt, GDB-000 Orientation and crowned crest on the chest, God Damn, Baby and Founder on the back" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name sized" aria-label="View details for Orientation tee · Campus ivory" aria-haspopup="dialog" aria-controls="details"><strong>Orientation tee</strong> <small>Campus ivory</small></button> <button type="button" class="cs-pick" data-piece="ivory" data-title="Orientation tee · Campus ivory" hidden aria-label="Add Orientation tee · Campus ivory to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="5" data-side="0"><div class="photo dark"><a class="open" href="assets/campus-000/warehouse.webp" aria-label="Enlarge Orientation tee · Warehouse black"><img src="assets/campus-000/warehouse.webp" alt="Black Orientation T-shirt with a graphite crest, reflective lettering and Founder back print" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name sized" aria-label="View details for Orientation tee · Warehouse black" aria-haspopup="dialog" aria-controls="details"><strong>Orientation tee</strong> <small>Warehouse black</small></button> <button type="button" class="cs-pick" data-piece="warehouse" data-title="Orientation tee · Warehouse black" hidden aria-label="Add Orientation tee · Warehouse black to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="6" data-side="0" id="campus"><div class="photo "><a class="open" href="assets/campus-000/campus-mug.webp" aria-label="Enlarge Campus mug"><img src="assets/campus-000/campus-mug.webp" alt="Ivory mug with the crowned university crest and Orientation lettering" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name" aria-label="View details for Campus mug" aria-haspopup="dialog" aria-controls="details"><strong>Campus mug</strong> <small>Glazed ivory</small></button> <button type="button" class="cs-pick" data-piece="campus-mug" data-title="Campus mug" hidden aria-label="Add Campus mug to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="7" data-side="0"><div class="photo "><a class="open" href="assets/campus-000/campus-cap.webp" aria-label="Enlarge Campus cap"><img src="assets/campus-000/campus-cap.webp" alt="Cream baseball cap with the burgundy and gold crest" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name" aria-label="View details for Campus cap" aria-haspopup="dialog" aria-controls="details"><strong>Campus cap</strong> <small>Brushed cotton</small></button> <button type="button" class="cs-pick" data-piece="campus-cap" data-title="Campus cap" hidden aria-label="Add Campus cap to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="8" data-side="0"><div class="photo "><a class="open" href="assets/campus-000/orientation-hoodie.webp" aria-label="Enlarge Orientation hoodie"><img src="assets/campus-000/orientation-hoodie.webp" alt="Ivory pullover with a printed sleeve, founder number and large burgundy back lettering" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name sized" aria-label="View details for Orientation hoodie" aria-haspopup="dialog" aria-controls="details"><strong>Orientation hoodie</strong> <small>Campus ivory</small></button> <button type="button" class="cs-pick" data-piece="orientation-hoodie" data-title="Orientation hoodie" hidden aria-label="Add Orientation hoodie to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="9" data-side="0"><div class="photo "><a class="open" href="assets/campus-000/campus-tote.webp" aria-label="Enlarge Campus tote"><img src="assets/campus-000/campus-tote.webp" alt="Canvas carryall with the crowned crest and Bassus Est Vita motto" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name" aria-label="View details for Campus tote" aria-haspopup="dialog" aria-controls="details"><strong>Campus tote</strong> <small>Natural canvas</small></button> <button type="button" class="cs-pick" data-piece="campus-tote" data-title="Campus tote" hidden aria-label="Add Campus tote to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="10" data-side="0" id="low-end"><div class="photo "><a class="open" href="assets/campus-000/les-hoodie.webp" aria-label="Enlarge Low End hoodie"><img src="assets/campus-000/les-hoodie.webp" alt="Black hoodie with an acid green wave and Sidechain Society sleeve" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name sized" aria-label="View details for Low End hoodie" aria-haspopup="dialog" aria-controls="details"><strong>Low End hoodie</strong> <small>Black · Sidechain Society</small></button> <button type="button" class="cs-pick" data-piece="les-hoodie" data-title="Low End hoodie" hidden aria-label="Add Low End hoodie to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="11" data-side="0"><div class="photo "><a class="open" href="assets/campus-000/les-cap.webp" aria-label="Enlarge Department cap"><img src="assets/campus-000/les-cap.webp" alt="Black five-panel cap with the Low End Studies seal between LES-001 and 40–80 Hz" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name" aria-label="View details for Department cap" aria-haspopup="dialog" aria-controls="details"><strong>Department cap</strong> <small>Black five-panel</small></button> <button type="button" class="cs-pick" data-piece="les-cap" data-title="Department cap" hidden aria-label="Add Department cap to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="12" data-side="0"><div class="photo "><a class="open" href="assets/campus-000/les-tee.webp" aria-label="Enlarge Department tee"><img src="assets/campus-000/les-tee.webp" alt="Low End Studies shirt with department patch and waveform across the back" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name sized" aria-label="View details for Department tee" aria-haspopup="dialog" aria-controls="details"><strong>Department tee</strong> <small>Washed black</small></button> <button type="button" class="cs-pick" data-piece="les-tee" data-title="Department tee" hidden aria-label="Add Department tee to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure>
+<figure class="cs-piece" data-id="13" data-side="0"><div class="photo "><a class="open" href="assets/campus-000/les-posters.webp" aria-label="Enlarge Poster collection"><img src="assets/campus-000/les-posters.webp" alt="Four Low End Studies prints pairing a waveform, department badge and 40–80 Hz graphics" loading="lazy" decoding="async"></a></div>
+<figcaption class="info"><button class="item-name" aria-label="View details for Poster collection" aria-haspopup="dialog" aria-controls="details"><strong>Poster collection</strong> <small>Set of four</small></button> <button type="button" class="cs-pick" data-piece="les-posters" data-title="Poster collection" hidden aria-label="Add Poster collection to bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></figcaption></figure></div>
+<div class="footnote"><div><h2>Founding Class ’26</h2><p>Fill your bag, then make a free digital pass with your picks. Keep it on your phone. No email required.</p></div><button id="review" data-analytics-ignore>See my bag →</button></div>
 <div class="cs-end"><div><h2>What should we make?</h2><div>These are design mockups from an independent fan project. No affiliation with or endorsement by AYYBO or GDB Records. Registering interest doesn’t sign you up for GDB Monthly.</div></div><a class="cs-cta" href="https://form.jotform.com/263497892210060">Register interest <span aria-hidden="true">↗</span></a></div>
 <details class="cs-roots" id="roots">
 <summary id="gdb-roots">Roots</summary>
@@ -144,14 +185,14 @@
 <figure><a href="../assets/deeper/les-03.jpg" aria-label="Enlarge Five-panel"><img src="../assets/deeper/les-03.jpg" loading="lazy" decoding="async" alt="Original black Low End Studies cap"></a><figcaption><span>08</span>Five-panel</figcaption></figure>
 <figure><a href="../assets/deeper/les-11.jpg" aria-label="Enlarge Low End Studies"><img src="../assets/deeper/les-11.jpg" loading="lazy" decoding="async" alt="Black department tee with a waveform on the back"></a><figcaption><span>09</span>Low End Studies</figcaption></figure>
 <figure><a href="../assets/deeper/les-12.jpg" aria-label="Enlarge The first posters"><img src="../assets/deeper/les-12.jpg" loading="lazy" decoding="async" alt="Four black and green Low End Studies posters"></a><figcaption><span>10</span>The first posters</figcaption></figure></div>
-</section></details>
-<button id="gdb-cart-view" class="cs-bar" type="button" aria-haspopup="dialog" aria-controls="gdb-cart" hidden><span id="gdb-cart-count" aria-live="polite"></span><span>Review cart →</span></button>
-<dialog class="cs-bag" id="gdb-cart" aria-labelledby="gdb-cart-title">
-<header><h2 id="gdb-cart-title">Interest cart</h2><button id="gdb-cart-close" type="button" autofocus>Close</button></header>
+</section></details></div></main>
+<footer><nav id="campus-nav" class="destinations" aria-label="Campus"><a href="index.html">About</a><a href="academics.html">Academics</a><a href="campus-life.html">Campus Life</a><a href="media.html">Media</a><a class="active" href="store.html">Store</a><a href="records.html">Records</a><a href="archives.html">Archives</a><a class="parent-return" href="../index.html">← OLA HQ</a><a class="go" href="orientation.html">Orientation</a></nav><a href="../contact.html#gdbu" aria-label="Contact GDB University">Contact</a></footer>
+<dialog class="cs-bag panel" id="gdb-cart" aria-labelledby="gdb-cart-title">
+<header><h2 id="gdb-cart-title">Your bag</h2><button id="gdb-cart-close" class="close" type="button" aria-label="Close bag" autofocus>×</button></header>
 <p>Pick a size if you like. This is a wish list. No payment, order or reservation.</p>
 <p hidden id="gdb-cart-temp">This browser can only keep your picks until you leave the page.</p>
-<ul id="gdb-cart-lines"></ul>
-<div class="cs-founder">
+<button class="full" id="bag-empty">Browse the collection ↓</button><ul id="gdb-cart-lines"></ul>
+<div id="bagcontents"><p><strong>Want us to make these?</strong> Share your picks and sizes with GDB Wave.</p><button class="full" type="button" id="review-interest">Review my picks →</button><div class="cs-founder">
 <p class="cs-class">Founding Class ’26</p>
 <p>Take home a free digital pass with your picks. No email needed.</p>
 <button id="gdb-cart-make" type="button">Make my pass <span aria-hidden="true">↗</span></button>
@@ -160,11 +201,117 @@
 <button id="gdb-cart-save" type="button">Save pass as PNG</button>
 <p hidden id="gdb-cart-save-note">Take a screenshot to keep your pass.</p>
 </div></div>
-<p><strong>Want us to make it?</strong> Copy your picks and sizes into “Which design?” on the interest form. Submit there if you want an email about a future drop.</p>
-<div><textarea readonly aria-label="Selected designs" id="gdb-cart-list" rows="3"></textarea><button type="button" id="gdb-cart-copy">Copy list</button></div>
-<a class="cs-cta" id="gdb-cart-interest" href="https://form.jotform.com/263497892210060">Register interest <span aria-hidden="true">↗</span></a>
-</dialog></div>
+</div></dialog>
+<dialog id="interest" class="panel" aria-labelledby="interest-heading"><header><h2 id="interest-heading">Register interest</h2><button class="close" aria-label="Return to bag">×</button></header>
+<p>Tell us what you’d wear. We’ll email you if we make a batch. No payment, order or reservation.</p><ul id="final-list"></ul><button id="return">Edit bag</button>
+<p>Copy this list, then paste it into <strong>Which design?</strong> on the form. Submit there to register your interest.</p><div><textarea readonly aria-label="Selected designs" id="gdb-cart-list" rows="3"></textarea><button type="button" aria-live="polite" id="gdb-cart-copy">Copy list</button></div><a class="full" target="_blank" rel="noopener noreferrer" id="gdb-cart-interest" href="https://form.jotform.com/263497892210060">Open interest form <span aria-hidden="true">↗</span></a><p>Opens in a new tab. GDB Monthly has its own signup.</p></dialog>
+<dialog class="panel" id="details" aria-labelledby="product-name"><header><h2 id="product-name"></h2><button class="close" aria-label="Close product">×</button></header>
+<button id="focus" aria-label="Enlarge photo"><img id="product-image" alt=""></button><div class="views"><button id="front">Front</button><button id="back">Back</button><button id="zoom">Screening Room ↗</button></div>
+<p id="description"></p><div id="choose"><b>Preferred size</b> · optional<div class="sizes" data-analytics-ignore></div></div><button class="full" id="add" data-analytics-ignore></button><p>Save this design for your pass. No payment, order or reservation.</p></dialog>
+</div>
 <script>
+(()=>{
+const icons={"bag":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 8h15L21 21H3L4.5 8Z\"/><path d=\"M8 10V6a4 4 0 018 0v4\"/></svg>","plus":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg>","done":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12l5 5L20 6\"/></svg>","down":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v17M5 13l7 7 7-7\"/></svg>","rotate":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11a8 8 0 0114-5l2 3m-6 0h6V3M20 13a8 8 0 01-14 5l-2-3m6 0H4v6\"/></svg>","chev":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 9l7 7 7-7\"/></svg>","arrow":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19L19 5M5 5h14v14\"/></svg>"}, products=[
+ {
+  "id": "bomber-maroon",
+  "title": "Orientation bomber · Maroon",
+  "name": "Orientation bomber",
+  "cat": "Outerwear",
+  "group": "after"
+ },
+ {
+  "id": "bomber-black",
+  "title": "Low End bomber · Black",
+  "name": "Low End bomber",
+  "cat": "Outerwear",
+  "group": "after"
+ },
+ {
+  "id": "ring-000",
+  "title": "000 class ring",
+  "name": "000 class ring",
+  "cat": "Accessories",
+  "group": "after"
+ },
+ {
+  "id": "fan-gdb",
+  "title": "God Damn, Baby fan",
+  "name": "God Damn, Baby fan",
+  "cat": "Accessories",
+  "group": "after"
+ },
+ {
+  "id": "ivory",
+  "title": "Orientation tee · Campus ivory",
+  "name": "Orientation tee",
+  "cat": "Tees",
+  "group": "founder"
+ },
+ {
+  "id": "warehouse",
+  "title": "Orientation tee · Warehouse black",
+  "name": "Orientation tee",
+  "cat": "Tees",
+  "group": "founder"
+ },
+ {
+  "id": "campus-mug",
+  "title": "Campus mug",
+  "name": "Campus mug",
+  "cat": "Accessories",
+  "group": "campus"
+ },
+ {
+  "id": "campus-cap",
+  "title": "Campus cap",
+  "name": "Campus cap",
+  "cat": "Accessories",
+  "group": "campus"
+ },
+ {
+  "id": "orientation-hoodie",
+  "title": "Orientation hoodie",
+  "name": "Orientation hoodie",
+  "cat": "Outerwear",
+  "group": "campus"
+ },
+ {
+  "id": "campus-tote",
+  "title": "Campus tote",
+  "name": "Campus tote",
+  "cat": "Accessories",
+  "group": "campus"
+ },
+ {
+  "id": "les-hoodie",
+  "title": "Low End hoodie",
+  "name": "Low End hoodie",
+  "cat": "Outerwear",
+  "group": "low"
+ },
+ {
+  "id": "les-cap",
+  "title": "Department cap",
+  "name": "Department cap",
+  "cat": "Accessories",
+  "group": "low"
+ },
+ {
+  "id": "les-tee",
+  "title": "Department tee",
+  "name": "Department tee",
+  "cat": "Tees",
+  "group": "low"
+ },
+ {
+  "id": "les-posters",
+  "title": "Poster collection",
+  "name": "Poster collection",
+  "cat": "Prints",
+  "group": "low"
+ }
+];
+
 (() => {
   const byId = id => document.getElementById(id);
   const dialog = byId('gdb-cart'), bar = byId('gdb-cart-view');
@@ -176,7 +323,7 @@
   function readCart() {
     let saved;
     try { saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); }
-    catch { saved = []; }
+    catch { persistent=false; saved = []; }
     return new Set(Array.isArray(saved) ? saved.filter(id => items.has(id)) : []);
   }
   let selected = readCart();
@@ -326,8 +473,9 @@
       button.hidden = false;
       button.id = (on ? 'gdb-remove-' : 'gdb-add-') + id;
       button.setAttribute('aria-pressed', String(on));
-      button.textContent = on ? 'In cart' : 'Add to cart';
-      button.setAttribute('aria-label', (on ? 'In cart, remove ' : 'Add to cart, ') + name);
+      button.innerHTML = on ? icons.done : icons.plus;
+      button.title=on?'Remove from bag':'Add to bag';
+      button.setAttribute('aria-label', (on ? 'In bag, remove ' : 'Add to bag, ') + name);
       if (!on) continue;
       const li = document.createElement('li'), remove = document.createElement('button');
       const label = document.createElement('span'), img = document.createElement('img');
@@ -343,14 +491,18 @@
         const position = [...list.children].indexOf(li);
         toggle(id);
         if (selected.size) list.children[Math.min(position, selected.size - 1)].querySelector('button').focus();
-        else items.get(id).focus();
+        else bar.focus();
       });
       li.append(img,label,remove);
       list.append(li);
     }
     updatePicks();
-    bar.hidden = !selected.size;
-    byId('gdb-cart-count').textContent = 'Interest cart (' + selected.size + ')';
+    bar.hidden = false;
+    byId('bagcontents').hidden = !selected.size;
+    byId('gdb-cart-title').textContent = selected.size ? 'Your bag ('+selected.size+')' : 'Your bag is empty';
+    byId('bag-empty').hidden = !!selected.size;
+    if (byId('interest').open) byId('interest').close();
+    byId('gdb-cart-count').textContent = 'Bag (' + selected.size + ')';
     if (!selected.size && dialog.open) dialog.close();
   }
   function toggle(id) {
@@ -371,7 +523,8 @@
     byId('gdb-cart-temp').hidden = persistent;
   }
   for (const [id, button] of items) button.addEventListener('click', () => toggle(id));
-  bar.addEventListener('click', () => dialog.showModal());
+  function openBag() { dialog.showModal(); dialog.scrollTop=0; }
+  bar.addEventListener('click', openBag);
   byId('gdb-cart-close').addEventListener('click', () => dialog.close());
   byId('gdb-cart-copy').addEventListener('click', async event => {
     const field = byId('gdb-cart-list'), copy = event.currentTarget;
@@ -387,7 +540,125 @@
   function sync() { if (persistent) { selected = readCart(); chosenSizes=restoredSizes(); render(); } }
   window.addEventListener('storage', e => { if (e.key === null || e.key === storageKey || e.key === sizesKey) sync(); });
   window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  byId('gdb-cart-temp').hidden = persistent;
   render();
+  const bagAPI = {
+    open:()=>bar.click(), has:id=>selected.has(id), size:id=>chosenSizes.get(id),
+    put(id,fit) {
+      if (sized.has(id) && fits.includes(fit)) {
+        if (chosenSizes.get(id)!==fit) window.dispatchEvent(new CustomEvent('ola:gdb',{detail:{action:'size_chosen',id}}));
+        chosenSizes.set(id,fit);
+      }
+      else chosenSizes.delete(id);
+      if (!selected.has(id)) items.get(id).click();
+      else { persist(); render(); }
+      openBag();
+    }
+  };
+(() => {
+ const $=s=>document.querySelector(s), selectAll=s=>[...document.querySelectorAll(s)];
+ const detail=$('#details'), category=$('#category'), collection=$('#collection'), cards=selectAll('figure[data-id]');
+ const photos=cards.map(card=>[...card.querySelectorAll('.open')]);
+ const groups={'#after-hours':'after','#orientation':'founder','#campus':'campus','#low-end':'low'};
+ let active=0,side=0,size='';
+ function filter(cat,drop){
+   let count=0;
+   for(const [i,card] of cards.entries()){
+     card.hidden=(cat!=='Shop all'&&products[i].cat!==cat)||(drop!=='all'&&products[i].group!==drop);
+     if(!card.hidden)count++;
+   }
+   collection.value=drop;
+   category.textContent=drop==='all'?cat:collection.selectedOptions[0].textContent;
+   $('#itemcount').textContent=String(count);
+   for(const b of selectAll('.categories button'))b.setAttribute('aria-pressed',String(b.textContent===cat));
+   $('#pieces').scrollIntoView({block:'start'});
+ }
+ function followLink(){
+   if(groups[location.hash])filter('Shop all',groups[location.hash]);
+   if(location.hash==='#roots')$('#roots').open=true;
+ }
+ window.addEventListener('hashchange',followLink);
+ followLink();
+ for(const b of selectAll('.categories button'))b.onclick=()=>filter(b.textContent,'all');
+ collection.onchange=()=>filter('Shop all',collection.value);
+ $('#drop').onclick=e=>{e.preventDefault();filter('Shop all','after')};
+ $('#review').onclick=()=>bagAPI.open();
+ $('#bag-empty').onclick=()=>{$('#gdb-cart').close();filter('Shop all','all')};
+ detail.querySelector('.close').onclick=()=>detail.close();
+ $('#room').onclick=()=>$('#campaign').click();
+ function changePhoto(i,n){
+   cards[i].dataset.side=String(n);
+   photos[i].forEach((a,j)=>a.hidden=j!==n);
+   const flip=cards[i].querySelector('.flip');
+   if(flip){
+     flip.querySelector('span').textContent=n?'Front':'Back';
+     flip.setAttribute('aria-label','Show '+(n?'front':'back')+' of '+products[i].title);
+   }
+ }
+ function chooseSide(n){
+   side=n;
+   const src=photos[active][n].querySelector('img');
+   $('#product-image').src=src.src;
+   $('#product-image').alt=src.alt;
+   $('#front').setAttribute('aria-pressed',String(n===0));
+   $('#back').setAttribute('aria-pressed',String(n===1));
+ }
+ $('#front').onclick=()=>chooseSide(0);
+ $('#back').onclick=()=>chooseSide(1);
+ $('#focus').onclick=$('#zoom').onclick=()=>{
+   detail.close();
+   changePhoto(active,side);
+   photos[active][side].click();
+ };
+ function sizes(){
+   $('.sizes').replaceChildren();
+   for(const fit of fits){
+     const b=document.createElement('button');
+     b.textContent=fit;
+     b.setAttribute('aria-pressed',String(size===fit));
+     b.onclick=()=>{
+       size=size===fit?'':fit;
+       for(const el of selectAll('.sizes button'))el.setAttribute('aria-pressed',String(size===el.textContent));
+     };
+     $('.sizes').append(b);
+   }
+ }
+ function open(i){
+   active=i;
+   const item=products[i];
+   size=bagAPI.size(item.id)||'';
+   $('#product-name').textContent=item.name;
+   $('#description').textContent=cards[i].querySelector('.cs-spec')?.textContent||photos[i][0].querySelector('img').alt;
+   $('#front').hidden=$('#back').hidden=photos[i].length===1;
+   $('#choose').hidden=!sized.has(item.id);
+   chooseSide(+cards[i].dataset.side);
+   sizes();
+   $('#add').textContent=bagAPI.has(item.id)?'Update bag →':'Add to bag →';
+   detail.showModal();detail.scrollTop=0;
+ }
+ $('#add').onclick=()=>{detail.close();bagAPI.put(products[active].id,size)};
+ for(const [i,card] of cards.entries()){
+   card.querySelector('.item-name').onclick=()=>open(i);
+   const flip=card.querySelector('.flip');
+   if(flip)flip.onclick=()=>changePhoto(i,1-Number(card.dataset.side));
+ }
+ const review=$('#interest'),list=$('#final-list');
+ $('#review-interest').onclick=()=>{
+   list.replaceChildren();
+   products.forEach((item,i)=>{
+     if(!bagAPI.has(item.id))return;
+     const li=document.createElement('li'),pic=document.createElement('img'),cap=document.createElement('span'),fit=document.createElement('strong');
+     pic.alt='';pic.src=photos[i][0].querySelector('img').src;
+     cap.textContent=item.title;fit.textContent=bagAPI.size(item.id)||'';
+     li.append(pic,cap,fit);list.append(li);
+   });
+   review.showModal();review.scrollTop=0;
+ };
+ review.querySelector('.close').onclick=$('#return').onclick=()=>review.close();
+})();
+
+})();
+
 })();
 </script>
 <script>
@@ -423,4 +694,4 @@ document.addEventListener('DOMContentLoaded', () => {
     .catch(() => {}); // gdbu.js owns the native image link fallback.
 }, {once:true});
 </script>
-</main><footer class="footer"><div class="footerinner"><strong>Campus Store</strong><a href="index.html">University home</a></div><a href="../contact.html#gdbu" aria-label="Contact GDB University">Contact</a></footer><script src="gdbu.js?v=20261216-store-local1" defer></script><script src="../ui-arrows.js?v=20261008-1" defer></script></body></html>
+<script src="gdbu.js?v=20261216-store-local1" defer></script><script src="../ui-arrows.js?v=20261008-1" defer></script></body></html>

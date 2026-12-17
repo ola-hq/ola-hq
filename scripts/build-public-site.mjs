@@ -191,6 +191,7 @@ protectedPaths.push(...[
 protectedPaths.push(...['studio/arcade/arcade-views.8188cde8d4d7.mjs', 'studio/arcade/arcade.5b50e33455ba.css', 'studio/arcade/arcade.e9576e5a83db.mjs', 'studio/arcade/assets/wave-relay-gameplay.93232963f854.png', 'lab/arcade/arcade-views.8188cde8d4d7.mjs', 'lab/arcade/arcade.5b50e33455ba.css', 'lab/arcade/arcade.e9576e5a83db.mjs', 'lab/arcade/assets/wave-relay-gameplay.93232963f854.png']);
 protectedPaths.push('private-tools/index.html','private-tools/vault.json');
 protectedPaths.push('gdb-university/index.html','gdb-university/gdbu.css','wheres-ayybo/index.html');
+protectedPaths.push('wheres-ayybo/assets/where-ayybo-preview.png');
 protectedPaths.push(...['pop-quiz.mp4','pop-quiz.jpg','pop-quiz.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
 protectedPaths.push('gdb-university/store.html','assets/shared/gdb-engagement.js');
 protectedPaths.push('gdb-university/records.html','gdb-university/records.css');
