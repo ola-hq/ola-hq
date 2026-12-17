@@ -194,6 +194,7 @@ protectedPaths.push('gdb-university/index.html','gdb-university/gdbu.css','where
 protectedPaths.push('wheres-ayybo/assets/where-ayybo-preview.png');
 protectedPaths.push('assets/brand-entries/polaroid-cutout-5817e84d33f7.png');
 protectedPaths.push(...['pop-quiz.mp4','pop-quiz.jpg','pop-quiz.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
+protectedPaths.push(...['pop-quiz-dean.mp4','pop-quiz-dean.jpg','pop-quiz-dean.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
 protectedPaths.push('gdb-university/store.html','assets/shared/gdb-engagement.js');
 protectedPaths.push('gdb-university/records.html','gdb-university/records.css');
 protectedPaths.push('gdb-university/faculty.css',...['ayybo','chris-lorenzo','chris-lake','pawsa','cloonee'].map(name=>'gdb-university/assets/faculty-202612/'+name+'.jpg'));

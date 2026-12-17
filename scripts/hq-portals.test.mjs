@@ -236,3 +236,17 @@ test('Polaroid pretty shortcut preserves query and fragment on the canonical doc
  assert.match(html,/<meta http-equiv="refresh" content="0; url=\.\.\/our-polaroid-wave\/">/);
  assert.match(html,/<a href="\.\.\/our-polaroid-wave\/">Our Polaroid Wave<\/a>/);
 });
+
+test('AYYBO branded shortcut retains the old entrance, platform fallback and query/hash',()=>{
+ const html=read('wheres-ayybo/index.html'),target='https://wheres-ayybo.ola-hq.com/';
+ assert(html.includes('http-equiv="refresh" content="0;url='+target+'"'));
+ assert(html.includes('rel="canonical" href="'+target+'"'));
+ assert(html.includes('property="og:url" content="'+target+'"'));
+ assert(html.includes('href="https://wheres-ayybo.ola-hq.chatgpt.site/"'));
+ assert(html.includes('https://ola-hq.com/wheres-ayybo/assets/where-ayybo-preview.png'));
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];assert(script);
+ for(const start of ['https://ola-hq.com/wheres-ayybo/','https://ola-hq.com/wheres-ayybo/?month=all&stop=basel-1203#room/listen','https://ola-hq.github.io/ola-hq/wheres-ayybo/?next=https%3A%2F%2Fevil.invalid#return']){
+  const u=new URL(start),replaced=[];vm.runInNewContext(script,{URL,location:{search:u.search,hash:u.hash,replace:v=>replaced.push(v)}});
+  assert.deepEqual(replaced,[target+u.search+u.hash]);assert.equal(new URL(replaced[0]).origin,'https://wheres-ayybo.ola-hq.com');
+ }
+});
