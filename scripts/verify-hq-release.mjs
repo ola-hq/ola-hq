@@ -43,6 +43,7 @@ const selectedPolaroid='assets/brand-entries/polaroid-cutout-5817e84d33f7.png';
 for(const [path,sha] of [[selectedCardArt,'e95bb79d18f3034370b7e6884a3d8cd0c32eacc78c1eafa31e9c5e02e4150f85'],[selectedWholeGDB,'731248c8bca54b21c94c0245ccfdb97241327d433603c893dbe6ffdceb87b577'],[selectedPolaroid,'5817e84d33f7fce34ac36a7a0068ea0e3ac5123771d8bca3afc5573f90ad7c64']])requireThat(createHash('sha256').update(readFileSync(path)).digest('hex')===sha,'Selected HQ card native asset changed: '+path);
 const rootGDB=worldSection.match(/<a class="room gdb-entrance"[\s\S]*?<\/a>/)?.[0]||'';
 const appGDB=app.match(/<button[^>]*data-world="gdb"[^>]*>[\s\S]*?<\/button>/)?.[0]||'';
+requireThat(/launcher-brand-mark--gdb\{[^}]*max-width:100%/.test(readFileSync('app/style.css','utf8')), 'Whole GDB app mark must not reserve a separate emblem track');
 const rootPolaroid=[...worldSection.matchAll(/<a class="room(?: [^"]*)?"[\s\S]*?<\/a>/g)].map(m=>m[0]).find(card=>card.includes('launcher-brand-mark--polaroid'))||'';
 const appPolaroid=app.match(/<button[^>]*data-world="polaroid"[^>]*>[\s\S]*?<\/button>/)?.[0]||'';
 for(const [name,card] of [['root',rootGDB],['app',appGDB]])requireThat(card.includes(selectedCardArt)&&card.includes(selectedWholeGDB)&&card.includes('GDB University')&&!card.includes('assets/portals-20261124/gdb.jpg'),name+' GDB card must retain selected campus mural and whole official logo');
