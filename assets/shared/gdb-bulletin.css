@@ -3,3 +3,45 @@
 .gdb-issue *{box-sizing:border-box}.gdb-issue-top{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #806147;padding-bottom:22px;margin-bottom:28px}.gdb-issue-wordmark{width:180px;height:auto;max-width:48%;background:#f5ead5;padding:9px}.gdb-issue-edition{font:14px/1.5 monospace;letter-spacing:.08em;text-align:right;color:#d9b986}.gdb-issue-intro{max-width:760px}.gdb-issue h3,.gdb-issue h2{font-family:var(--display,Impact,'Arial Narrow',sans-serif);font-size:clamp(40px,5vw,72px);line-height:1;margin:12px 0 16px;color:var(--issue-cream)}.gdb-issue p{font-size:16px;line-height:1.6;color:#e6d7c3}.gdb-issue .eyebrow{font-size:14px;letter-spacing:.12em;color:var(--issue-gold)}.gdb-issue-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin:28px 0}.gdb-issue-page{display:block;min-width:0;color:inherit;text-decoration:none;transition:transform .2s}.gdb-issue-page img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border:1px solid #8f704c;background:#21191b;box-shadow:0 12px 25px #0004}.gdb-issue .gdb-issue-page span{display:block;padding:14px 0 2px;font-weight:700;font-size:16px;line-height:1.35;color:var(--issue-cream);background:transparent;letter-spacing:normal;text-align:left}.gdb-issue-page small{display:block;font:14px/1.5 monospace;color:#d9b986}.gdb-issue-page:hover{transform:translateY(-5px)}.gdb-issue-page:focus-visible,.gdb-issue a:focus-visible,.gdb-reader button:focus-visible,.gdb-reader a:focus-visible{outline:3px solid #dac1ff;outline-offset:4px}.gdb-issue-bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid #806147;padding-top:24px}.gdb-issue-bottom p{margin:0;max-width:38ch}.gdb-issue-signup,.gdb-issue-open{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:1px solid #d9b986;color:#211318;background:#ecd7b4;text-decoration:none;font-size:16px;font-weight:700;text-align:center}.gdb-issue-signup:hover,.gdb-issue-open:hover{background:#fff0d7}.gdb-issue-credit{font-size:14px!important;color:#bca88f!important;margin:20px 0 0!important}.gdb-reader{box-sizing:border-box;width:min(1120px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid #9b7954;background:#151013;color:#f5ead5}.gdb-reader::backdrop{background:#0b080de8;backdrop-filter:blur(8px)}.gdb-reader-top,.gdb-reader-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}.gdb-reader-top{border-bottom:1px solid #806147}.gdb-reader-top strong{font:700 16px/1.4 Arial,sans-serif}.gdb-reader button,.gdb-reader-original{min-height:44px;border:1px solid #8f704c;background:#281b22;color:#f5ead5;padding:10px 16px;font:700 16px/1.3 Arial,sans-serif;cursor:pointer;text-decoration:none}.gdb-reader button:disabled{opacity:.35;cursor:default}.gdb-reader-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a77a54 #21191b;outline-offset:-4px}.gdb-reader-sheet{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always;padding:20px;display:grid;place-items:center}.gdb-reader-sheet img{display:block;max-width:100%;width:auto;height:min(68dvh,760px);object-fit:contain}.gdb-reader-bottom{flex-wrap:wrap;border-top:1px solid #806147}.gdb-reader-pagination{display:flex;gap:10px;align-items:center}.gdb-reader-status{font:14px/1.5 Arial,sans-serif;min-width:66px;text-align:center}.gdb-reader-title{font:16px/1.4 Arial,sans-serif;margin:0 auto 0 0}.gdb-bulletin-door{display:flex;align-items:center;justify-content:space-between;gap:28px;max-width:1180px;margin:36px auto;padding:28px;background:#211318;border:1px solid #9b7954;color:#f5ead5}.gdb-bulletin-door h2{font-size:clamp(30px,4vw,50px);margin:6px 0}.gdb-bulletin-door p{margin:8px 0;line-height:1.6}.gdb-bulletin-door .eyebrow{color:#d9b986;font-size:14px}.gdb-bulletin-door a{flex-shrink:0}.gdb-bulletin-door img{width:100px;height:auto;aspect-ratio:3/4;object-fit:contain}
 @media(max-width:640px){.gdb-issue{padding:18px}.gdb-issue-top{gap:12px}.gdb-issue-wordmark{width:150px}.gdb-issue-edition{font-size:13px}.gdb-issue-pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gdb-issue .gdb-issue-page span{font-size:14px}.gdb-issue-page small{font-size:13px}.gdb-issue-bottom{align-items:stretch;flex-direction:column;gap:18px}.gdb-reader-top,.gdb-reader-bottom{padding:12px}.gdb-reader-sheet{padding:12px 8px}.gdb-reader-sheet img{height:auto;width:100%;max-height:64dvh}.gdb-reader-title{width:100%;font-size:15px}.gdb-reader-bottom{gap:12px}.gdb-reader button,.gdb-reader-original{padding:10px 12px;font-size:14px}.gdb-bulletin-door{margin:24px 16px;padding:22px;flex-wrap:wrap}.gdb-bulletin-door img{display:none}.gdb-bulletin-door .gdb-issue-open{width:100%}}
 @media(prefers-reduced-motion:reduce){.gdb-issue-page{transition:none}}
+
+/* Presentation polish: one campus identity, readable cover rail on narrow screens. */
+.gdb-issue{padding:clamp(20px,3.5vw,44px);container-type:inline-size;overflow:visible}
+.gdb-issue-top{align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px;padding-bottom:20px}
+.gdb-issue .gdb-issue-publication{margin:0;font:800 clamp(1.125rem,2.5vw,1.5rem)/1.1 Arial,sans-serif;letter-spacing:.06em;color:var(--issue-gold)}
+.gdb-issue .gdb-issue-edition{display:flex;flex-direction:column;gap:2px;margin:0;font:400 .875rem/1.5 Arial,sans-serif;letter-spacing:.02em;text-transform:none;color:#c6b5a4}
+.gdb-issue-wordmark{background:transparent;padding:0;object-fit:contain}
+.gdb-issue-intro{max-width:650px}
+.gdb-issue-intro .eyebrow{margin:0 0 10px}
+.gdb-issue h2,.gdb-issue h3{font-size:clamp(2.25rem,4.8vw,4rem);line-height:1.02;margin:0 0 14px;text-wrap:balance}
+.gdb-issue-intro>p:last-child{max-width:48ch;margin:0;font-size:1rem;line-height:1.6}
+.gdb-issue-pages{margin:28px 0 32px;align-items:start}
+.gdb-issue-page{border-radius:1px}
+.gdb-issue-page img{aspect-ratio:3/4;box-shadow:0 10px 22px #0005}
+.gdb-issue .gdb-issue-page span{padding:14px 0 4px;font-size:1rem;line-height:1.35;overflow-wrap:break-word}
+.gdb-issue-page small{font:400 .875rem/1.5 Arial,sans-serif;letter-spacing:.02em;color:#c6b5a4}
+.gdb-issue-bottom{gap:24px}
+.gdb-issue-bottom p{max-width:40ch}
+.gdb-issue-signup{min-height:50px;white-space:normal}
+@media(max-width:720px){
+ .gdb-issue{padding:20px;margin:16px 0 28px}
+ .gdb-issue-top{gap:10px;align-items:flex-start;margin-bottom:22px;padding-bottom:16px}
+ .gdb-issue .gdb-issue-edition{flex-direction:row;flex-wrap:wrap;column-gap:12px;row-gap:2px;text-align:left;flex-basis:100%}
+ .gdb-issue h2,.gdb-issue h3{font-size:clamp(2.25rem,8vw,3.25rem)}
+ .gdb-issue-pages{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;overscroll-behavior-x:contain;padding:8px 8px 18px;margin:16px -8px 20px;scrollbar-width:thin;scrollbar-color:#a77a54 #21191b}
+ .gdb-issue-page{flex:0 0 min(84%,320px);scroll-snap-align:start;scroll-snap-stop:always}
+ .gdb-issue-page:hover{transform:none}
+ .gdb-issue .gdb-issue-page span{font-size:1rem}
+ .gdb-issue-page small{font-size:.875rem}
+ .gdb-issue-bottom{align-items:stretch;flex-direction:column;gap:16px;padding-top:20px}
+ .gdb-issue-signup{width:100%}
+}
+@container(max-width:600px){
+ .gdb-issue-top{align-items:flex-start}
+ .gdb-issue .gdb-issue-edition{flex-direction:row;flex-wrap:wrap;gap:2px 12px;flex-basis:100%;text-align:left}
+ .gdb-issue-pages{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;overscroll-behavior-x:contain;padding:8px 8px 18px;margin-inline:-8px;scrollbar-width:thin;scrollbar-color:#a77a54 #21191b}
+ .gdb-issue-page{flex:0 0 min(84%,320px);scroll-snap-align:start;scroll-snap-stop:always}
+ .gdb-issue .gdb-issue-page span{font-size:1rem}
+ .gdb-issue-page small{font-size:.875rem}
+ .gdb-issue-bottom{align-items:stretch;flex-direction:column;gap:16px}
+ .gdb-issue-signup{width:100%}
+}
