@@ -193,6 +193,7 @@ protectedPaths.push('private-tools/index.html','private-tools/vault.json');
 protectedPaths.push('gdb-university/index.html','gdb-university/gdbu.css','wheres-ayybo/index.html');
 protectedPaths.push(...['pop-quiz.mp4','pop-quiz.jpg','pop-quiz.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
 protectedPaths.push('gdb-university/store.html','assets/shared/gdb-engagement.js');
+protectedPaths.push('gdb-university/faculty.css',...['ayybo','chris-lorenzo','chris-lake','pawsa','cloonee'].map(name=>'gdb-university/assets/faculty-202612/'+name+'.jpg'));
 protectedPaths.push(...["warehouse-night","orientation-front","orientation-back","low-end-front","low-end-back","record-ring","folding-fan"].map(name=>'gdb-university/assets/after-hours/'+name+'.webp'));
 protectedPaths.push(...['arcade-views.b4e3b6c086db.mjs','arcade.513e1321f2de.mjs','arcade.f21e3febf4e7.css','assets/wave-relay-classic.d2a1f73c836e.jpg'].flatMap(name=>['studio/arcade/'+name,'lab/arcade/'+name]));
 protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html','studio/games/index.html','studio/flight/index.html');
