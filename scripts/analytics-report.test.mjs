@@ -86,3 +86,8 @@ test('the top-100 photo-pair boundary is disclosed independently of the extended
  const h=server([]);h.rpcData.photos=Array.from({length:100},(_,i)=>({photo_id:'static-'+i,collection_id:'button:photo:favorites',views:1,browser_reach:1}));
  const d=await(await h.request('polaroid',ORIGINS[1],TOKEN,'unclassified')).json();assert.equal(d.photos.length,100);assert.equal(d.report_metadata.photo_rows_limit_reached,true);assert.equal(d.report_metadata.detail_limit_reached,false);assert.deepEqual(d.summary,h.rpcData.summary);
 });
+
+test('GDB report includes University and tracker in both audience modes, and never double-counts section/media time as page active time',async()=>{
+ const rows=[row('a','page_view',{path:'/ola-hq/gdb-university/'}),row('b','page_view',{path:'/ola-hq/gdb-tracker/rooms.html'}),row('a','engagement',{path:'/ola-hq/gdb-university/',label:'active_seconds',duration_seconds:15}),row('a','engagement',{path:'/ola-hq/gdb-tracker/rooms.html',label:'gdb:media_watch',duration_seconds:15}),row('a','engagement',{path:'/ola-hq/gdb-tracker/rooms.html',label:'gdb:section_time',duration_seconds:15}),row('c')];
+ for(const audience of [undefined,'all']){const d=await(await server(rows).request('gdb',ORIGINS[1],TOKEN,audience)).json();assert.equal(d.summary.page_views,2);assert.equal(d.extended.active_seconds,15);assert.equal(d.report_metadata.summary_basis,'newest_detail_window_page_views')}
+});

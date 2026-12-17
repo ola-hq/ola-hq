@@ -24,7 +24,7 @@
     document.querySelectorAll('video,audio').forEach(media => media.pause());
     title.textContent = item.title; original.href = item.source;
     const frame = document.createElement('iframe');
-    frame.src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     frame.title = `AYYBO · ${item.title}`;
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     frame.allowFullscreen = true; screen.append(frame); dialog.showModal();

@@ -28,7 +28,7 @@ async function page(data=catalog,offline=false){
   const dialog=new Element('dialog','artist-feed-player');dialog.append(new Element('button','artist-feed-close'),new Element('div','artist-feed-screen'),new Element('h3'),new Element('a','artist-feed-player-original'));d.append(root,dialog,new Element('video'));
   for(let i=0;i<2;i++)root.append(new Element('a','artist-feed-note-link'));
   d.createElement=tag=>new Element(tag);const w=new EventTarget();w.document=d;w.Event=Event;w.close=()=>{};
-  vm.runInNewContext(script,{document:d,window:w,fetch:async()=>{if(offline)throw Error('offline');return {ok:true,json:async()=>data};},Intl,Date,Error});
+  vm.runInNewContext(script,{document:d,window:w,fetch:async()=>{if(offline)throw Error('offline');return {ok:true,json:async()=>data};},location:new URL('https://ola-hq.com/gdb-university/media.html'),Intl,Date,Error});
   await new Promise(resolve=>setTimeout(resolve,0));return {window:w};
 }
 test('catalog has 117 unique official sources and every real cover is present',()=>{
@@ -51,7 +51,7 @@ test('YouTube opens on explicit play, releases playback on close/pagehide, Reels
   const dom=await page();const w=dom.window,d=w.document,dialog=d.querySelector('.artist-feed-player');
   const reel=d.querySelector('.artist-feed-cover');assert.equal(reel.tagName,'A');assert.match(reel.href,/instagram\.com\/reel\/DhBNkowRXbS/);assert.equal(reel.target,'_blank');
   d.querySelector('[data-feed-filter=youtube]').click();d.querySelector('button.artist-feed-cover').click();assert.ok(dialog.open);
-  assert.match(d.querySelector('.artist-feed-screen iframe').src,/youtube-nocookie\.com\/embed\/cvCh1GEac2A/);
+  const frameURL=new URL(d.querySelector('.artist-feed-screen iframe').src);assert.match(frameURL.href,/youtube-nocookie\.com\/embed\/cvCh1GEac2A/);assert.equal(frameURL.searchParams.get('enablejsapi'),'1');assert.equal(frameURL.searchParams.get('origin'),'https://ola-hq.com');
   assert.equal(d.querySelector('video').dataset.pausedByFeed,'true');
   d.querySelector('.artist-feed-close').click();assert.equal(d.querySelectorAll('.artist-feed-screen iframe').length,0);
   d.querySelector('button.artist-feed-cover').click();w.dispatchEvent(new w.Event('pagehide'));assert.equal(d.querySelectorAll('.artist-feed-screen iframe').length,0);assert.equal(dialog.open,false);dom.window.close();
