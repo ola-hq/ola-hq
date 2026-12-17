@@ -100,7 +100,7 @@ body:before{background:linear-gradient(180deg,#0e1d31db 0%,#0e1d31f2 58%,#0e1d31
 .arcade-play-card .arcade-play-cta>svg:first-child{fill:currentColor;stroke-width:1.2}
 .arcade-play-card .arcade-play-media{margin:0;overflow:hidden;border-top:1px solid #c9a56b44;border-radius:0 0 17px 17px;background:#0b071e}
 .arcade-play-card .arcade-play-media figcaption{padding:9px 14px;color:#d8dfeb;background:#111b2d;font:600 10px/1.4 "Avenir Next",Avenir,sans-serif;letter-spacing:.01em}
-.arcade-play-card .arcade-play-media img{display:block;width:100%;height:auto;aspect-ratio:1440/1000;object-fit:contain;object-position:50% 50%;pointer-events:none;user-select:none}
+.arcade-play-card .arcade-play-media img{display:block;width:100%;height:auto;aspect-ratio:1280/720;object-fit:contain;object-position:50% 50%;pointer-events:none;user-select:none}
 @media(max-width:700px){.arcade-play-card .arcade-play-head{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding:20px}.arcade-play-card h2{font-size:34px}.arcade-play-card .arcade-play-meta{gap:8px;margin-bottom:10px}.arcade-play-card .arcade-play-description{font-size:12px;margin-top:9px}.arcade-play-card .arcade-play-cta{width:100%;min-height:56px;font-size:15px}.arcade-play-card .arcade-play-media figcaption{font-size:9px;padding:8px 12px}}
 @media(max-width:360px){.arcade-play-card .arcade-play-head{padding:17px;gap:14px}.arcade-play-card h2{font-size:30px}.arcade-play-card .relay-promo-label{font-size:8px}.arcade-play-card .arcade-play-cta{font-size:14px;padding-left:12px;padding-right:12px}}
 

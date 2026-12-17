@@ -9,7 +9,7 @@ const files=['arcade/index.html','arcade/cabinet.js','arcade/hq.webp','wave-rela
 const hashes=Object.fromEntries(files.map(p=>[p,h(read(p))]))
 test('Five original games and session scores work while the current Classic and Flight keys remain untouched',()=>{
 const report={hashes}
-let store={'ola.wave.relay.v3':'2500','ola.wave.relay.circuit.v5':'untouched'}
+let store={'ola.wave.relay.v3':'2500','ola.wave.relay.classic2.best5':'[{"score":4000,"world":1,"hard":false,"won":false}]','ola.wave.relay.circuit.v5':'untouched'}
 function run(script,blocked=false){
  const canvas=new Proxy({},{get:()=>()=>canvas}),els={}
  function el(id){return els[id]??={style:canvas,children:[{style:canvas},{style:canvas},{style:canvas}],getContext:()=>canvas,getBoundingClientRect:()=>({width:1280,height:720}),clientHeight:720,offsetHeight:80,
@@ -22,7 +22,7 @@ const cab=read('arcade/cabinet.js').toString()
 assert.ok(cab.includes('g.addColorStop(')&&cab.includes('osc.stop('))
 assert.doesNotMatch(cab,/\.\w*bestScores/)
 const play=run(cab)
-assert.equal(play('bestScores(-1)[0]'),2500)
+assert.equal(play('bestScores(-1)[0]'),4000)
 report.rounds=play(`
 let results=[];
 for(let i=0;i<5;i++){

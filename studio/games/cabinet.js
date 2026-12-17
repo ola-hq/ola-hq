@@ -49,7 +49,7 @@ function tone(freq=440){if(!sound||!audio)return;let osc=audio.createOscillator(
 const failedWrites=new Set();
 function read(k){if(failedWrites.has(k)&&Object.hasOwn(temp,k))return temp[k];try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{saved=false;return temp[k]||[]}}
 function bestScores(i){
- if(i<0){const v=read('ola.wave.relay.v3');return Number.isSafeInteger(v)&&v>0&&v<1000000?[v]:[]}
+ if(i<0){const v=read('ola.wave.relay.classic2.best5');return Array.isArray(v)?v.filter(x=>x&&Number.isSafeInteger(x.score)&&x.score>0&&x.score<500000&&Number.isInteger(x.world)&&x.world>=1&&x.world<=16).map(x=>x.score).sort((a,b)=>b-a).slice(0,5):[]}
  const v=read('ola.arcade.six.v1.'+i);
  return Array.isArray(v)?v.filter(x=>Number.isSafeInteger(x)&&x>0&&x<1000000).sort((a,b)=>b-a).slice(0,5):[]
 }
