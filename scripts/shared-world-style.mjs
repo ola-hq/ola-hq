@@ -65,7 +65,12 @@ export function withWorldTopBar(html,path) {
      /(?:^|\/)(?:scan|private|embed|draft|preview|screenings)(?:\/|$)|pdf-viewer\.html$/.test(path) ||
      !/<header\b/i.test(html))return html;
   // The campus homepage has its own announcement, menu and footer return.
-  if(path==='gdb-university/index.html')return html;
+  if(path.startsWith('gdb-university/')){
+    if(path==='gdb-university/index.html')return html;
+    // Every campus page already owns its navigation. Do not insert another bar.
+    const strip=/<div class="parentbar">(<a\b[^>]*>[\s\S]*?<\/a>)(<span>[\s\S]*?<\/span>)<\/div>/;
+    return html.replace(strip,(_,home,status)=>'<div class="parentbar" data-gdb-campus-header>'+status.replace('<span>','<span style="text-align:left">')+home+'</div>');
+  }
   const [,name,target]=door;
   const at=where=>relative(dirname(path),where).split('\\').join('/');
   const home=at(target);

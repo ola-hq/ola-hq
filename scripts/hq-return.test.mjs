@@ -78,7 +78,6 @@ test('world top bar orders HQ, world Home, and world identity; deep routes stay 
   ['wave-26-gifts.html','index.html','wave-26.html','WAVE26'],
   ['our-polaroid-project/events/index.html','../../index.html','../index.html','Our Polaroid Wave'],
   ['la-ola-de-amor/index.html','../index.html','index.html','La Ola de Amor'],
-  ['gdb-university/media.html','../index.html','index.html','GDB University'],
   ['collectibles/index.html','../index.html','index.html','OLA Collectibles']]){
   const out=withWorldTopBar(withHQReturn(chrome,path,rev),path);
   const links=[...out.matchAll(/class="ola-world-top-(parent|home|brand)" href="([^"]+)"/g)].map(m=>m.slice(1));
@@ -111,3 +110,13 @@ test('GDB home keeps the centered campus announcement and returns to HQ only in 
  assert.match(css,/html\[data-gdb-home\] \.parentbar\{[^}]*justify-content:center/);
  assert.match(css,/html\[data-gdb-home\] \.sitehead\{[^}]*backdrop-filter:none/);
 });
+
+ test('all campus subpages retain their own header without a duplicate world-navigation bar',()=>{
+  for(const name of ['academics','archives','campus-life','faculty','media','store','records','orientation','low-end-studies','dancefloor-physics','club-science']){
+   const path='gdb-university/'+name+'.html',source=readFileSync(new URL('../'+path,import.meta.url),'utf8'),prepared=withHQReturn(source,path,'campus-pages'),out=withWorldTopBar(prepared,path);
+   assert.doesNotMatch(out,/data-ola-world-top/);assert.match(out,/<header class="sitehead">/);assert.ok(out.includes('id="campus-nav"'));
+   assert.equal(withWorldTopBar(out,path),out);
+   const originalMain=source.slice(source.indexOf('<main')),projectedMain=out.slice(out.indexOf('<main'));assert.equal(projectedMain,originalMain);
+   if(source.includes('<div class="parentbar">'))assert.match(out,/<div class="parentbar" data-gdb-campus-header><span style="text-align:left">/);
+  }
+ });
