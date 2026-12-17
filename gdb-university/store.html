@@ -12,7 +12,7 @@
 .cs00 .cs-cta{margin-top:20px;padding:12px 18px;display:inline-flex;align-items:center;gap:20px;background:#f8eaca;color:#481020;text-decoration:none;letter-spacing:.08em}
 .cs-cta span{font-size:1.15rem}.cs00 a:focus-visible{outline:3px solid #f7ce81;outline-offset:4px}.cs00 .cs-cta:hover{background:white}
 .cs-wrap{max-width:1240px;margin:auto;padding:0 20px 56px}
-.cs00 section{padding:clamp(32px,4vw,55px) 0;border-bottom:1px solid #66434b}
+.cs00 .cs-shelf{padding:clamp(32px,4vw,55px) 0;border-bottom:1px solid #66434b}
 .cs-title,.cs-end{display:flex;gap:20px;align-items:end;justify-content:space-between}
 .cs-title{margin-bottom:24px}.cs-title>span,.cs-piece figcaption span,.cs-end>div>div{color:#d6c3b9;font-size:.93rem}
 .cs00 .cs-title p{margin-bottom:7px}.cs00 #low-end .cs-title p{color:#d8ff3e}
@@ -88,31 +88,51 @@
 .cs00 .ah-single .cs-pick{width:100%;align-self:end}
 @media(max-width:920px){.cs00 .ah-grid{column-gap:12px}.cs00 .ah-single{display:flex;padding:0;background:none}.cs00 .ah-single figcaption{margin-top:14px}.cs00 .ah-single .ah-views,.cs00 .ah-single figcaption{width:100%}}
 @media(max-width:680px){.cs00 .ah-pair{grid-column:1/-1}.cs00 .cs-intro{gap:14px;padding:20px 17px}.cs00 .cs-intro h1{font-size:10.4vw}.cs00 .cs-invite{padding-top:13px}.cs00 .ah-grid{gap:22px 10px}.cs00 .ah-pair figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:10px}}
+
+/* One public photo sequence. The archive keeps its own collection. */
+.cs00 .ah-reel-cue{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#151114;border-top:1px solid #60463c;color:#fcf2dc;padding:13px max(17px,calc((100% - 1200px)/2));font:800 .77rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.cs00 .ah-reel-cue b{color:#edc683;font-weight:700;white-space:nowrap}
+.cs00 .ah-banner{text-decoration:none}
+.cs00 .ah-banner:is(:hover,:focus-visible) .ah-reel-cue{background:#321620}
+.cs00 .ah-banner:focus-visible{outline-offset:-4px}
+.cs00 .ah-views .cs-view b{pointer-events:none}
+@media(max-width:510px){.cs00 .ah-reel-cue{font-size:.67rem;letter-spacing:.05em;gap:5px;flex-wrap:wrap}}
+
+.cs00 .cs-bag .gdb-size{display:block;width:100%;max-width:164px;min-height:44px;margin-top:8px;padding:6px;border:1px solid #a18a76;color:#381421;background:#fff9ed;font:1rem var(--sans);border-radius:4px}
+.cs-bag li span{min-width:0;overflow-wrap:anywhere}
+.cs00 .cs-founder{padding:16px;background:#571126;color:#fff4df;border-radius:4px;margin:18px 0}
+.cs00 .cs-founder p.cs-class{font:italic 1.65rem/1.05 var(--serif);margin:0}
+.cs00 .cs-founder button{background:#faebcf;color:#571126;display:block;width:100%;font-weight:800;padding:12px;text-decoration:none}
+.cs00 .cs-founder button:focus-visible{outline-color:#f6b558}
+.cs00 #gdb-cart-pass{display:block;width:100%;height:auto;margin:10px auto}
+.cs00 #gdb-cart-gift:focus{outline:1px solid #efb44e;outline-offset:3px}
+@media(max-width:410px){.cs00 .cs-bag li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:7px}.cs00 .cs-bag .gdb-size{font-size:1rem;padding-inline:2px}.cs00 .cs-bag li button{font-size:.8rem}}
 </style></head><body><a class="skip" href="#main">Skip to content</a><div class="parentbar"><a href="index.html">← GDB University</a><span>CAMPUS STORE / GDB-000</span></div><header class="sitehead"><div class="headinner"><a class="brand gdb-university-brand" href="index.html"><span class="gdb-wordmark-lockup"><img class="gdb-university-wordmark" src="assets/gdb-polish/gdb-wordmark.webp" width="180" height="60" alt="GDB University"><small>Campus Store</small></span></a><button class="menu" aria-expanded="false" aria-controls="campus-nav">Menu</button><nav id="campus-nav" class="nav" aria-label="Campus"><a href="index.html">About</a><a href="academics.html">Academics</a><a href="campus-life.html">Campus Life</a><a href="media.html">Media</a><a class="active" href="store.html">Store</a><a href="records.html">Records</a><a href="archives.html">Archives</a><a class="parent-return" href="../index.html">← OLA HQ</a><a class="apply" href="orientation.html">Orientation</a></nav></div></header><main id="main" class="cs00">
-<a class="ah-banner" href="assets/after-hours/warehouse-night.webp" aria-label="Enlarge the Campus After Hours campaign"><img src="assets/after-hours/warehouse-night.webp" width="1881" height="836" fetchpriority="high" alt="Two friends laughing on the dance floor, one in the maroon Orientation bomber and one holding a black fan. A Low End Studies jacket faces the crowd."></a>
+<a class="ah-banner" href="assets/after-hours/warehouse-night.webp" aria-label="Open Campus After Hours in the screening room, 17 photos"><img src="assets/after-hours/warehouse-night.webp" width="1881" height="836" fetchpriority="high" alt="Two friends laughing on the dance floor, one in the maroon Orientation bomber and one holding a black fan. A Low End Studies jacket faces the crowd."><span class="ah-reel-cue" aria-hidden="true"><span>Open screening room</span><b>17 photos &nbsp; ↗</b></span></a>
 <div class="cs-intro"><div><p>GDB University &nbsp; / &nbsp; Campus Store</p><h1>Campus <i>After Hours</i></h1></div><div class="cs-invite"><div>Pick your favorites. We’ll email you if we make a batch. No payment, order or reservation.</div><a class="cs-cta" href="https://form.jotform.com/263497892210060">Register interest <span aria-hidden="true">↗</span></a></div></div>
 <div class="cs-wrap">
-<section id="after-hours" aria-labelledby="hours-title">
+<h2 hidden>Campus Store</h2>
+<div class="cs-shelf" role="region" id="after-hours" aria-labelledby="hours-title">
 <header class="cs-title"><div><p>GDB Wave &nbsp; / &nbsp; Campus After Hours</p><h2 id="hours-title">The night shift</h2></div><span>Two bombers, a class ring and a fan.</span></header>
 <div class="ah-grid"><figure class="cs-piece ah-pair"><div class="ah-views"><a class="cs-view" href="assets/after-hours/orientation-front.webp" aria-label="Enlarge Orientation bomber · Front"><img width="627" height="627" src="assets/after-hours/orientation-front.webp" alt="Maroon satin bomber with a crowned GDB crest and GDB-000 Orientation embroidery" loading="lazy" decoding="async"><b aria-hidden="true">Front</b><span aria-hidden="true">↗</span></a><a class="cs-view" href="assets/after-hours/orientation-back.webp" aria-label="Enlarge Orientation bomber · Back"><img width="627" height="627" src="assets/after-hours/orientation-back.webp" alt="Maroon bomber with God Damn, Baby and Founder in ivory across the back" loading="lazy" decoding="async"><b aria-hidden="true">Back</b><span aria-hidden="true">↗</span></a></div><figcaption><strong>Orientation bomber</strong><span>GDB-000 · Maroon satin</span></figcaption><button type="button" class="cs-pick" data-piece="bomber-maroon" data-title="Orientation bomber · Maroon" hidden>Add to cart</button></figure>
 <figure class="cs-piece ah-pair"><div class="ah-views"><a class="cs-view" href="assets/after-hours/low-end-front.webp" aria-label="Enlarge Low End bomber · Front"><img width="627" height="627" src="assets/after-hours/low-end-front.webp" alt="Black bomber with silver piping, LES-001 and a small record badge" loading="lazy" decoding="async"><b aria-hidden="true">Front</b><span aria-hidden="true">↗</span></a><a class="cs-view" href="assets/after-hours/low-end-back.webp" aria-label="Enlarge Low End bomber · Back"><img width="627" height="627" src="assets/after-hours/low-end-back.webp" alt="Low End Studies lettering and a lime waveform across record grooves on the back" loading="lazy" decoding="async"><b aria-hidden="true">Back</b><span aria-hidden="true">↗</span></a></div><figcaption><strong>Low End bomber</strong><span>LES-001 · Black satin</span></figcaption><button type="button" class="cs-pick" data-piece="bomber-black" data-title="Low End bomber · Black" hidden>Add to cart</button></figure>
 <figure class="cs-piece ah-single"><div class="ah-views"><a class="cs-view" href="assets/after-hours/record-ring.webp" aria-label="Enlarge 000 class ring"><img width="627" height="627" src="assets/after-hours/record-ring.webp" alt="Gold-tone signet with a miniature black record face, burgundy label and raised 000 on the side" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a></div><figcaption><strong>000 class ring</strong><span>Vinyl record signet</span></figcaption><button type="button" class="cs-pick" data-piece="ring-000" data-title="000 class ring" hidden>Add to cart</button></figure>
 <figure class="cs-piece ah-single"><div class="ah-views"><a class="cs-view" href="assets/after-hours/folding-fan.webp" aria-label="Enlarge God Damn, Baby fan"><img width="627" height="627" src="assets/after-hours/folding-fan.webp" alt="Open black fan with ivory lettering above a small handwritten GDB Wave mark" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a></div><figcaption><strong>God Damn, Baby fan</strong><span>Black · GDB Wave script</span></figcaption><button type="button" class="cs-pick" data-piece="fan-gdb" data-title="God Damn, Baby fan" hidden>Add to cart</button></figure></div>
-</section>
-<section id="orientation" aria-labelledby="orientation-title"><header class="cs-title"><div><p>GDB-000 &nbsp; / &nbsp; Founder’s Edition</p><h2 id="orientation-title">Orientation</h2></div><span>One uniform. Two shifts.</span></header><div class="cs-grid"><figure class="cs-piece cs-ivory"><a class="cs-view" href="assets/campus-000/ivory.webp" aria-label="Enlarge Orientation tee, Campus ivory"><img src="assets/campus-000/ivory.webp" alt="Ivory T-shirt, GDB-000 Orientation and crowned crest on the chest, God Damn, Baby and Founder on the back" width="1536" height="1024" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Orientation tee</strong><span>Campus ivory</span></figcaption><button type="button" class="cs-pick" data-piece="ivory" data-title="Orientation tee · Campus ivory" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-warehouse"><a class="cs-view" href="assets/campus-000/warehouse.webp" aria-label="Enlarge Orientation tee, Warehouse black"><img src="assets/campus-000/warehouse.webp" alt="Black Orientation T-shirt with a graphite crest, reflective lettering and Founder back print" width="1536" height="1024" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Orientation tee</strong><span>Warehouse black</span></figcaption><button type="button" class="cs-pick" data-piece="warehouse" data-title="Orientation tee · Warehouse black" hidden>Add to cart</button></figure></div></section>
-<section id="campus" aria-labelledby="campus-title"><header class="cs-title"><div><p>GDB University &nbsp; / &nbsp; Class essentials</p><h2 id="campus-title">On campus</h2></div><span>Burgundy, gold and unbleached canvas.</span></header><div class="cs-grid"><figure class="cs-piece cs-campus-mug"><a class="cs-view" href="assets/campus-000/campus-mug.webp" aria-label="Enlarge Campus mug, Glazed ivory"><img src="assets/campus-000/campus-mug.webp" alt="Ivory mug with the crowned university crest and Orientation lettering" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Campus mug</strong><span>Glazed ivory</span></figcaption><button type="button" class="cs-pick" data-piece="campus-mug" data-title="Campus mug" hidden>Add to cart</button></figure>
+</div>
+<div class="cs-shelf" role="region" id="orientation" aria-labelledby="orientation-title"><header class="cs-title"><div><p>GDB-000 &nbsp; / &nbsp; Founder’s Edition</p><h2 id="orientation-title">Orientation</h2></div><span>One uniform. Two shifts.</span></header><div class="cs-grid"><figure class="cs-piece cs-ivory"><a class="cs-view" href="assets/campus-000/ivory.webp" aria-label="Enlarge Orientation tee, Campus ivory"><img src="assets/campus-000/ivory.webp" alt="Ivory T-shirt, GDB-000 Orientation and crowned crest on the chest, God Damn, Baby and Founder on the back" width="1536" height="1024" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Orientation tee</strong><span>Campus ivory</span></figcaption><button type="button" class="cs-pick" data-piece="ivory" data-title="Orientation tee · Campus ivory" hidden>Add to cart</button></figure>
+<figure class="cs-piece cs-warehouse"><a class="cs-view" href="assets/campus-000/warehouse.webp" aria-label="Enlarge Orientation tee, Warehouse black"><img src="assets/campus-000/warehouse.webp" alt="Black Orientation T-shirt with a graphite crest, reflective lettering and Founder back print" width="1536" height="1024" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Orientation tee</strong><span>Warehouse black</span></figcaption><button type="button" class="cs-pick" data-piece="warehouse" data-title="Orientation tee · Warehouse black" hidden>Add to cart</button></figure></div></div>
+<div class="cs-shelf" role="region" id="campus" aria-labelledby="campus-title"><header class="cs-title"><div><p>GDB University &nbsp; / &nbsp; Class essentials</p><h2 id="campus-title">On campus</h2></div><span>Burgundy, gold and unbleached canvas.</span></header><div class="cs-grid"><figure class="cs-piece cs-campus-mug"><a class="cs-view" href="assets/campus-000/campus-mug.webp" aria-label="Enlarge Campus mug, Glazed ivory"><img src="assets/campus-000/campus-mug.webp" alt="Ivory mug with the crowned university crest and Orientation lettering" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Campus mug</strong><span>Glazed ivory</span></figcaption><button type="button" class="cs-pick" data-piece="campus-mug" data-title="Campus mug" hidden>Add to cart</button></figure>
 <figure class="cs-piece cs-campus-cap"><a class="cs-view" href="assets/campus-000/campus-cap.webp" aria-label="Enlarge Campus cap, Brushed cotton"><img src="assets/campus-000/campus-cap.webp" alt="Cream baseball cap with the burgundy and gold crest" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Campus cap</strong><span>Brushed cotton</span></figcaption><button type="button" class="cs-pick" data-piece="campus-cap" data-title="Campus cap" hidden>Add to cart</button></figure>
 <figure class="cs-piece cs-orientation-hoodie"><a class="cs-view" href="assets/campus-000/orientation-hoodie.webp" aria-label="Enlarge Orientation hoodie, Founder’s Edition"><img src="assets/campus-000/orientation-hoodie.webp" alt="Ivory pullover with a printed sleeve, founder number and large burgundy back lettering" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Orientation hoodie</strong><span>Founder’s Edition</span></figcaption><button type="button" class="cs-pick" data-piece="orientation-hoodie" data-title="Orientation hoodie" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-campus-tote"><a class="cs-view" href="assets/campus-000/campus-tote.webp" aria-label="Enlarge Campus tote, Natural canvas"><img src="assets/campus-000/campus-tote.webp" alt="Canvas carryall with the crowned crest and Bassus Est Vita motto" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Campus tote</strong><span>Natural canvas</span></figcaption><button type="button" class="cs-pick" data-piece="campus-tote" data-title="Campus tote" hidden>Add to cart</button></figure></div></section>
-<section id="low-end" aria-labelledby="low-end-title"><header class="cs-title"><div><p>LES-001 &nbsp; / &nbsp; 40–80 Hz</p><h2 id="low-end-title">Low End Studies</h2></div><span>Feel it in your ribs.</span></header><div class="cs-grid"><figure class="cs-piece cs-les-hoodie"><a class="cs-view" href="assets/campus-000/les-hoodie.webp" aria-label="Enlarge Low End hoodie, Sidechain Society"><img src="assets/campus-000/les-hoodie.webp" alt="Black hoodie with an acid green wave and Sidechain Society sleeve" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Low End hoodie</strong><span>Sidechain Society</span></figcaption><button type="button" class="cs-pick" data-piece="les-hoodie" data-title="Low End hoodie" hidden>Add to cart</button></figure>
+<figure class="cs-piece cs-campus-tote"><a class="cs-view" href="assets/campus-000/campus-tote.webp" aria-label="Enlarge Campus tote, Natural canvas"><img src="assets/campus-000/campus-tote.webp" alt="Canvas carryall with the crowned crest and Bassus Est Vita motto" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Campus tote</strong><span>Natural canvas</span></figcaption><button type="button" class="cs-pick" data-piece="campus-tote" data-title="Campus tote" hidden>Add to cart</button></figure></div></div>
+<div class="cs-shelf" role="region" id="low-end" aria-labelledby="low-end-title"><header class="cs-title"><div><p>LES-001 &nbsp; / &nbsp; 40–80 Hz</p><h2 id="low-end-title">Low End Studies</h2></div><span>Feel it in your ribs.</span></header><div class="cs-grid"><figure class="cs-piece cs-les-hoodie"><a class="cs-view" href="assets/campus-000/les-hoodie.webp" aria-label="Enlarge Low End hoodie, Sidechain Society"><img src="assets/campus-000/les-hoodie.webp" alt="Black hoodie with an acid green wave and Sidechain Society sleeve" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Low End hoodie</strong><span>Sidechain Society</span></figcaption><button type="button" class="cs-pick" data-piece="les-hoodie" data-title="Low End hoodie" hidden>Add to cart</button></figure>
 <figure class="cs-piece cs-les-cap"><a class="cs-view" href="assets/campus-000/les-cap.webp" aria-label="Enlarge Department cap, Five-panel"><img src="assets/campus-000/les-cap.webp" alt="Black five-panel cap with the Low End Studies seal between LES-001 and 40–80 Hz" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Department cap</strong><span>Five-panel</span></figcaption><button type="button" class="cs-pick" data-piece="les-cap" data-title="Department cap" hidden>Add to cart</button></figure>
 <figure class="cs-piece cs-les-tee"><a class="cs-view" href="assets/campus-000/les-tee.webp" aria-label="Enlarge Department tee, Washed black"><img src="assets/campus-000/les-tee.webp" alt="Low End Studies shirt with department patch and waveform across the back" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Department tee</strong><span>Washed black</span></figcaption><button type="button" class="cs-pick" data-piece="les-tee" data-title="Department tee" hidden>Add to cart</button></figure>
-<figure class="cs-piece cs-les-posters"><a class="cs-view" href="assets/campus-000/les-posters.webp" aria-label="Enlarge Poster collection, Set of four"><img src="assets/campus-000/les-posters.webp" alt="Four Low End Studies prints pairing a waveform, department badge and 40–80 Hz graphics" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Poster collection</strong><span>Set of four</span></figcaption><button type="button" class="cs-pick" data-piece="les-posters" data-title="Poster collection" hidden>Add to cart</button></figure></div></section>
+<figure class="cs-piece cs-les-posters"><a class="cs-view" href="assets/campus-000/les-posters.webp" aria-label="Enlarge Poster collection, Set of four"><img src="assets/campus-000/les-posters.webp" alt="Four Low End Studies prints pairing a waveform, department badge and 40–80 Hz graphics" width="836" height="836" loading="lazy" decoding="async"><span aria-hidden="true">↗</span></a><figcaption><strong>Poster collection</strong><span>Set of four</span></figcaption><button type="button" class="cs-pick" data-piece="les-posters" data-title="Poster collection" hidden>Add to cart</button></figure></div></div>
 <div class="cs-end"><div><h2>What should we make?</h2><div>These are design mockups from an independent fan project. No affiliation with or endorsement by AYYBO or GDB Records. Registering interest doesn’t sign you up for GDB Monthly.</div></div><a class="cs-cta" href="https://form.jotform.com/263497892210060">Register interest <span aria-hidden="true">↗</span></a></div>
 <details class="cs-roots" id="roots">
 <summary id="gdb-roots">Roots</summary>
-<h2>Before the first drop.</h2>
+<section aria-labelledby="roots-photo-title"><h2 id="roots-photo-title">Before the first drop.</h2>
 <p>Two early tees. A mug for the morning after. The first sketches of Low End Studies. These early concepts are here for a look back only.</p>
 <div class="cs-grid"><figure><a href="../assets/deeper/gdb-03.jpg" aria-label="Enlarge Orientation, round seal"><img src="../assets/deeper/gdb-03.jpg" loading="lazy" decoding="async" alt="Two sides of the ivory tee with the circular university seal"></a><figcaption><span>01</span>Orientation, round seal</figcaption></figure>
 <figure><a href="assets/gdb-polish/orientation-shirt.webp" aria-label="Enlarge Orientation, book crest"><img src="assets/gdb-polish/orientation-shirt.webp" loading="lazy" decoding="async" alt="Early ivory shirt with open-book crest and Orientation hem"></a><figcaption><span>02</span>Orientation, book crest</figcaption></figure>
@@ -124,14 +144,23 @@
 <figure><a href="../assets/deeper/les-03.jpg" aria-label="Enlarge Five-panel"><img src="../assets/deeper/les-03.jpg" loading="lazy" decoding="async" alt="Original black Low End Studies cap"></a><figcaption><span>08</span>Five-panel</figcaption></figure>
 <figure><a href="../assets/deeper/les-11.jpg" aria-label="Enlarge Low End Studies"><img src="../assets/deeper/les-11.jpg" loading="lazy" decoding="async" alt="Black department tee with a waveform on the back"></a><figcaption><span>09</span>Low End Studies</figcaption></figure>
 <figure><a href="../assets/deeper/les-12.jpg" aria-label="Enlarge The first posters"><img src="../assets/deeper/les-12.jpg" loading="lazy" decoding="async" alt="Four black and green Low End Studies posters"></a><figcaption><span>10</span>The first posters</figcaption></figure></div>
-</details>
+</section></details>
 <button id="gdb-cart-view" class="cs-bar" type="button" aria-haspopup="dialog" aria-controls="gdb-cart" hidden><span id="gdb-cart-count" aria-live="polite"></span><span>Review cart →</span></button>
 <dialog class="cs-bag" id="gdb-cart" aria-labelledby="gdb-cart-title">
 <header><h2 id="gdb-cart-title">Interest cart</h2><button id="gdb-cart-close" type="button" autofocus>Close</button></header>
-<p>Save your picks here. Registering interest is optional. No payment, order or reservation.</p>
+<p>Pick a size if you like. This is a wish list. No payment, order or reservation.</p>
 <p hidden id="gdb-cart-temp">This browser can only keep your picks until you leave the page.</p>
 <ul id="gdb-cart-lines"></ul>
-<p>Copy your list and paste it into “Which design?” on the form. Submit there if you’d like an email about a possible batch.</p>
+<div class="cs-founder">
+<p class="cs-class">Founding Class ’26</p>
+<p>Take home a free digital pass with your picks. No email needed.</p>
+<button id="gdb-cart-make" type="button">Make my pass <span aria-hidden="true">↗</span></button>
+<div hidden tabindex="-1" id="gdb-cart-gift" aria-label="Your Founding Class souvenir" role="group">
+<canvas role="img" id="gdb-cart-pass" aria-label="Founding Class ’26 souvenir with your selected items and sizes"></canvas>
+<button id="gdb-cart-save" type="button">Save pass as PNG</button>
+<p hidden id="gdb-cart-save-note">Take a screenshot to keep your pass.</p>
+</div></div>
+<p><strong>Want us to make it?</strong> Copy your picks and sizes into “Which design?” on the interest form. Submit there if you want an email about a future drop.</p>
 <div><textarea readonly aria-label="Selected designs" id="gdb-cart-list" rows="3"></textarea><button type="button" id="gdb-cart-copy">Copy list</button></div>
 <a class="cs-cta" id="gdb-cart-interest" href="https://form.jotform.com/263497892210060">Register interest <span aria-hidden="true">↗</span></a>
 </dialog></div>
@@ -151,8 +180,102 @@
     return new Set(Array.isArray(saved) ? saved.filter(id => items.has(id)) : []);
   }
   let selected = readCart();
+  const pass = byId('gdb-cart-pass'), passPanel = byId('gdb-cart-gift');
+  const wordmark = document.querySelector('.gdb-university-wordmark');
+  const sizesKey = storageKey + '.sizes';
+  const sized = new Set(['bomber-maroon','bomber-black','ivory','warehouse','orientation-hoodie','les-hoodie','les-tee']);
+  const fits = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
+  function restoredSizes() {
+    try {
+      const entries = JSON.parse(localStorage.getItem(sizesKey) || '{}');
+      return new Map(Object.entries(entries).filter(([k,v]) => selected.has(k) && sized.has(k) && fits.includes(v)));
+    } catch { return new Map(); }
+  }
+  let chosenSizes = restoredSizes();
+  function lines() {
+    return [...items].filter(([id]) => selected.has(id)).map(([id,button]) => [button.dataset.title, chosenSizes.get(id) || '']);
+  }
+  function updatePicks() {
+    byId('gdb-cart-list').value = lines().map(([label,size]) => size ? label+' ('+size+')' : label).join(', ');
+    byId('gdb-cart-copy').textContent = 'Copy list';
+    if (!passPanel.hidden && selected.size) drawPass(pass,wordmark,lines());
+  }
+  function fitPicker(id,name) {
+    const pick = document.createElement('select');
+    pick.setAttribute('aria-label','Preferred size for '+name);
+    pick.className = 'gdb-size';
+    for (const v of ['', ...fits]) {
+      const option = document.createElement('option');
+      option.textContent = v || 'Size (optional)';
+      option.value = v;
+      pick.append(option);
+    }
+    pick.value = chosenSizes.get(id) || '';
+    pick.addEventListener('change', () => {
+      if (fits.includes(pick.value)) chosenSizes.set(id,pick.value);
+      else chosenSizes.delete(id);
+      persist();
+      updatePicks();
+    });
+    return pick;
+  }
+  // Draw a free souvenir locally. Only static product names and optional sizes appear.
+  function drawPass(canvas,logo,rows) {
+    const w = 1080, h = 1350 + (rows.length - 5) * 68;
+    canvas.width = w; canvas.height = h;
+    const c = canvas.getContext('2d'), ink='#250f19', red='#681429', cream='#f6ebcf', gold='#e3bb72';
+    const box = (x,y,width,height,color) => { c.fillStyle=color; c.fillRect(x,y,width,height); };
+    function type(value,x,y,font,color=ink,align='left',maxWidth=890) {
+      c.font=font; c.fillStyle=color; c.textAlign=align;
+      c.fillText(value,x,y,maxWidth);
+    }
+    function circle(x,y,r,color) { c.fillStyle=color; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill(); }
+    box(0,0,w,h,red); box(40,40,w-80,h-80,cream);
+    const rules = [57,65]; for (const n of rules) { c.strokeStyle=red; c.lineWidth=n===57?4:1; c.strokeRect(n,n,w-2*n,h-2*n); }
+    if (logo && logo.complete && logo.naturalWidth) c.drawImage(logo,96,92,480,160);
+    else type('GDB University',98,196,'bold 68px Georgia',red);
+    type('G D B – 0 0 0',976,151,'bold 30px monospace',red,'right');
+    type('SOUVENIR PASS',976,205,'bold 29px monospace',red,'right');
+    box(96,280,888,3,red);
+    box(96,306,888,286,red);
+    for (let r=250;r>25;r-=14) { c.save();c.beginPath();c.rect(96,306,888,286);c.clip(); c.strokeStyle='#98334a';c.lineWidth=3;c.beginPath();c.arc(827,450,r,0,Math.PI*2);c.stroke();c.restore(); }
+    type('FOUNDING',124,437,'bold 98px Georgia',cream,'left',514);
+    type('CLASS',125,550,'bold 116px Georgia',cream,'left',535);
+    type('’26',946,527,'italic bold 195px Georgia',gold,'right',274);
+    for (let x=57;x<w-63;x+=24) box(x,643,13,3,red);
+    circle(40,644,35,red);circle(w-40,644,35,red);
+    type('CAMPUS AFTER HOURS',98,730,'bold 42px Georgia',red,'left',642);
+    type('MY PICKS  /  '+String(rows.length).padStart(2,'0'),978,728,'bold 27px monospace',red,'right',238);
+    rows.forEach(([name,size],i) => {
+      const y=813+i*68;
+      box(99,y-48,882,1,'#b8a88a');
+      type(String(i+1).padStart(2,'0'),100,y,'26px monospace',red);
+      type(name,176,y,'bold 36px Georgia',ink,'left',680);
+      type(size||'—',970,y,'bold 32px monospace',red,'right',100);
+    });
+    type('See you on the dance floor.',100,h-178,'italic 48px Georgia',red);
+    box(98,h-151,884,2,red);
+    type('GDB WAVE  /  FAN PROJECT',100,h-100,'bold 25px monospace',red);
+    type('SOUVENIR ONLY  ·  NO ORDER',980,h-100,'bold 24px monospace',red,'right');
+  }
+  byId('gdb-cart-make').addEventListener('click', () => {
+    if (!selected.size) return;
+    passPanel.hidden=false;
+    drawPass(pass,wordmark,lines());
+    passPanel.focus();
+    passPanel.scrollIntoView({block:'nearest'});
+  });
+  wordmark?.addEventListener('load', () => { if (!passPanel.hidden && selected.size) drawPass(pass,wordmark,lines()); });
+  byId('gdb-cart-save').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download='GDB-Founding-Class-26.png';
+    try {
+      link.href = pass.toDataURL('image/png');
+      link.setAttribute('data-analytics-ignore','');
+      link.click();
+    } catch { byId('gdb-cart-save-note').hidden=false; }
+  });
   function render() {
-    const names = [];
     list.replaceChildren();
     for (const [id, button] of items) {
       const on = selected.has(id), name = button.dataset.title;
@@ -162,12 +285,12 @@
       button.textContent = on ? 'In cart' : 'Add to cart';
       button.setAttribute('aria-label', (on ? 'In cart, remove ' : 'Add to cart, ') + name);
       if (!on) continue;
-      names.push(name);
       const li = document.createElement('li'), remove = document.createElement('button');
       const label = document.createElement('span'), img = document.createElement('img');
       img.src = button.closest('figure').querySelector('img').src;
       img.alt = '';
       label.textContent = name;
+      if (sized.has(id)) label.append(fitPicker(id,name));
       remove.type = 'button';
       remove.id = 'gdb-remove-line-' + id;
       remove.setAttribute('aria-label', 'Remove ' + name);
@@ -181,23 +304,26 @@
       li.append(img,label,remove);
       list.append(li);
     }
-    const design = names.join(', ');
+    updatePicks();
     bar.hidden = !selected.size;
     byId('gdb-cart-count').textContent = 'Interest cart (' + selected.size + ')';
-    byId('gdb-cart-list').value = design;
-    byId('gdb-cart-copy').textContent = 'Copy list';
     if (!selected.size && dialog.open) dialog.close();
   }
   function toggle(id) {
-    if (selected.has(id)) selected.delete(id);
+    if (selected.has(id)) { selected.delete(id); chosenSizes.delete(id); }
     else selected.add(id);
+    persist();
+    render();
+  }
+  function persist() {
     try {
       if (selected.size) localStorage.setItem(storageKey, JSON.stringify([...selected]));
       else localStorage.removeItem(storageKey);
+      if (chosenSizes.size) localStorage.setItem(sizesKey,JSON.stringify(Object.fromEntries(chosenSizes)));
+      else localStorage.removeItem(sizesKey);
       persistent = true;
     } catch { persistent = false; }
     byId('gdb-cart-temp').hidden = persistent;
-    render();
   }
   for (const [id, button] of items) button.addEventListener('click', () => toggle(id));
   bar.addEventListener('click', () => dialog.showModal());
@@ -212,11 +338,44 @@
       field.focus(); field.select(); copy.textContent = 'Select Copy on your device';
     }
   });
-  dialog.addEventListener('close', () => { byId('gdb-cart-copy').textContent = 'Copy list'; });
-  function sync() { if (persistent) { selected = readCart(); render(); } }
-  window.addEventListener('storage', e => { if (e.key === null || e.key === storageKey) sync(); });
+  dialog.addEventListener('close', () => { passPanel.hidden=true; byId('gdb-cart-copy').textContent = 'Copy list'; });
+  function sync() { if (persistent) { selected = readCart(); chosenSizes=restoredSizes(); render(); } }
+  window.addEventListener('storage', e => { if (e.key === null || e.key === storageKey || e.key === sizesKey) sync(); });
   window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
   render();
 })();
+</script>
+<script>
+// Reuse the campus viewer and its own browsing motion. Only this shop adds vertical wheel paging.
+function bindShopWheel(room) {
+  if (!room) return;
+  let distance = 0, previous = -Infinity, latched = false, current = null;
+  room.stage.addEventListener('wheel', event => {
+    const vertical = Math.abs(event.deltaY) > 1.6 * Math.abs(event.deltaX);
+    const eligible = room.dialog.open && room.active?.type === 'image' && !room.flipped &&
+      !room.pointers.size && room.scale === 1 && !event.ctrlKey && !event.metaKey &&
+      !event.altKey && !event.shiftKey && !event.defaultPrevented && event.cancelable &&
+      !event.target.closest('button,a,input,select,textarea,[data-gdb-project-target]');
+    if (!eligible || !vertical) { distance = 0; return; }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const now = event.timeStamp;
+    if (now - previous > 175) { latched = false; distance = 0; }
+    previous = now;
+    if (latched || room.turning || room.browsing) return;
+    if (current !== room.active || distance * event.deltaY < 0) distance = 0;
+    current = room.active;
+    distance += event.deltaY * (event.deltaMode === 1 ? 20 : event.deltaMode === 2 ? 120 : 1);
+    if (Math.abs(distance) < 48) return;
+    latched = true;
+    room.navigate(Math.sign(distance));
+  }, {capture:true, passive:false});
+}
+document.addEventListener('DOMContentLoaded', () => {
+  // gdbu.js imports this same version. initGDBRoom returns its single shared instance.
+  import('./assets/gdb-viewing-room.js?v=20261216-room-film2')
+    .then(module => module.initGDBRoom()).then(bindShopWheel)
+    .catch(() => {}); // gdbu.js owns the native image link fallback.
+}, {once:true});
 </script>
 </main><footer class="footer"><div class="footerinner"><strong>Campus Store</strong><a href="index.html">University home</a></div><a href="../contact.html#gdbu" aria-label="Contact GDB University">Contact</a></footer><script src="gdbu.js?v=20261216-room-film2" defer></script><script src="../ui-arrows.js?v=20261008-1" defer></script></body></html>
