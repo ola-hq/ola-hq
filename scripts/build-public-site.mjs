@@ -192,7 +192,7 @@ protectedPaths.push(...['studio/arcade/arcade-views.8188cde8d4d7.mjs', 'studio/a
 protectedPaths.push('private-tools/index.html','private-tools/vault.json');
 protectedPaths.push('gdb-university/index.html','gdb-university/gdbu.css','wheres-ayybo/index.html');
 protectedPaths.push(...['pop-quiz.mp4','pop-quiz.jpg','pop-quiz.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
-protectedPaths.push('gdb-university/store.html');
+protectedPaths.push('gdb-university/store.html','assets/shared/gdb-engagement.js');
 protectedPaths.push('gdb-university/records.html','gdb-university/records.css');
 protectedPaths.push('gdb-university/faculty.css',...['ayybo','chris-lorenzo','chris-lake','pawsa','cloonee'].map(name=>'gdb-university/assets/faculty-202612/'+name+'.jpg'));
 protectedPaths.push(...["warehouse-night","orientation-front","orientation-back","low-end-front","low-end-back","record-ring","folding-fan"].map(name=>'gdb-university/assets/after-hours/'+name+'.webp'));

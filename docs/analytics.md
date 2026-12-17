@@ -9,3 +9,37 @@ Counts begin when this release is live. Visitor = anonymous browser ID; visit = 
 Browser choices: `olaAnalyticsDisabled=true` opts out. Do Not Track and Global Privacy Control also disable collection. The report and privacy pages are never tracked. Analytics failure never blocks navigation. Offline event queues are bounded to 100 records and seven days and replay with idempotent event UUIDs. Test events use `is_test=true` and are excluded from every report. No wedding-week data is backfilled.
 
 Validation: `node --test scripts/analytics.test.mjs`; run the repository release checks before publishing. Verify a live page view/click in the database and the private report, confirm unauthenticated report and direct public table access are rejected, then delete verification events.
+
+### GDB University and Where’s AYYBO? (2026-12-17)
+
+The canonical AYYBO Site uses the same private collector, mapped to
+`/ola-hq/gdb-tracker/`. Only that exact origin is allowed, it cannot submit another
+world’s paths, and reporting remains restricted to the existing host origins and
+a valid host token. JWT verification and database RLS remain unchanged.
+
+`assets/shared/gdb-engagement.js` loads only on University and the tracker. It
+reports static catalog IDs, foreground section dwell, actual interest-cart changes,
+optional-size selection presence and known Jotform signup-link intent. No field
+values, email addresses, typed searches or captions are collected. Native media
+and API-enabled YouTube embeds report play starts, visible advancing playback
+seconds, pause, watched-time quartiles and completion. Hidden, buffered and seeking
+time is excluded; playback rate cannot inflate elapsed watch time. YouTube uses
+the official IFrame API on already opened embeds. Instagram and external music
+embeds only support the existing open/link measurements. An external form open is
+neither a confirmed submission nor proven abandonment.
+
+Page active time, section dwell and media time overlap. `extended.active_seconds`
+now includes only `active_seconds`, preventing double counting. The `gdb` scope
+includes University, tracker and legacy GDB entry pages. Its summary is explicitly
+based on the newest 10,000 detail rows, including when an audience filter is used.
+For uncapped period aggregates, use the private **GDB · University + AYYBO tracker**
+Supabase notebook. It groups owner/internal/unclassified traffic separately and
+excludes test events. Per-origin identifiers are separate; combined browser
+estimates are not deduplicated people and historical missing watch time cannot be
+reconstructed. Existing DNT, GPC and local opt-out choices apply to both collectors.
+
+Validation: portable collector/report/domain/classroom/store regressions plus
+`node --test scripts/gdb-engagement.test.mjs`; actual DOM source execution also
+checked cart persistence/removal, known concept details, seek/hidden behavior and
+the official-player adapter. Live coverage must be confirmed after each frontend
+publication; source tests alone do not prove a served release.
