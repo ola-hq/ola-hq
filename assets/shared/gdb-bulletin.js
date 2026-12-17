@@ -29,7 +29,7 @@
     };
     const go = (i, instant = false) => {
       update(i);
-      track.scrollTo({left: track.clientWidth * current, behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      track.scrollTo({left: track.clientWidth * current, behavior: 'instant'});
     };
     pages.forEach((page, i) => page.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
