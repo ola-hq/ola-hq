@@ -18,9 +18,10 @@
  // Keep backend/report keys stable across frontend origins; never send raw root paths.
  const path=input=>{
   const url=new URL(input.href);
-  const canonical=url.origin===location.origin&&url.pathname.startsWith(ROOT)?'/ola-hq/'+(PORTAL?'gdb-tracker/':'')+url.pathname.slice(ROOT.length).replace(/^our-polaroid-wave\//,'our-polaroid-project/'):url.pathname;
+  const canonicalPath=PORTAL&&url.pathname==='/rooms'?'/rooms.html':url.pathname;
+  const canonical=url.origin===location.origin&&url.pathname.startsWith(ROOT)?'/ola-hq/'+(PORTAL?'gdb-tracker/':'')+canonicalPath.slice(ROOT.length).replace(/^our-polaroid-wave\//,'our-polaroid-project/'):url.pathname;
   let fragment=/^#[a-z0-9_./-]{1,90}$/i.test(url.hash)?url.hash:'';
-  if(PORTAL&&url.pathname==='/rooms.html'){
+  if(PORTAL&&['/rooms','/rooms.html'].includes(url.pathname)){
    const room=['lobby','listen','view','gallery'].includes(url.searchParams.get('room'))?url.searchParams.get('room'):'lobby';
    fragment='#room/'+room+(room==='listen'?(url.searchParams.get('listen')==='sets'?'/sets':'/records'):'');
   }

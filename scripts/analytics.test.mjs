@@ -5,11 +5,11 @@ import { runInNewContext } from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
 import { webcrypto, createHash } from 'node:crypto';
 
-function browser({saved={},dnt='0',standalone=false,online=true,preview=false,framePreview=false}={}){
+function browser({saved={},dnt='0',standalone=false,online=true,preview=false,framePreview=false,url}={}){
  const storage=new Map(Object.entries(saved)),events={},requests=[];
  const listen=(name,fn)=>{const prev=events[name];events[name]=prev?(event=>{prev(event);fn(event)}):fn};
  class Element{constructor(tag='A',href='/ola-hq/la-ola-de-amor/scan/guide/?secret=nope#music'){this.tagName=tag;this.href=href;this.id='music-link';this.dataset={}}closest(selector){if(selector==='a,button,[role="button"],summary')return this;if(selector==='a[download]')return null;return this.private?this:null}getAttribute(){return this.href}}
- const context={crypto:webcrypto,URL,URLSearchParams,innerWidth:1200,innerHeight:800,scrollY:0,Element,Date,Set,JSON,Math,location:new URL('https://ola-hq.github.io/ola-hq/la-ola-de-amor/'+(preview?'?olaPortalPreview=1':'')+'#/home?private=hello'),navigator:{doNotTrack:dnt,onLine:online,standalone},matchMedia:()=>({matches:false}),localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},document:{referrer:'https://example.com/private?email=person',documentElement:{lang:'en'},addEventListener:listen},setInterval:()=>{},fetch:async(url,options)=>{requests.push(JSON.parse(options.body));return {ok:true}}};
+ const context={crypto:webcrypto,URL,URLSearchParams,innerWidth:1200,innerHeight:800,scrollY:0,Element,Date,Set,JSON,Math,location:new URL(url||'https://ola-hq.github.io/ola-hq/la-ola-de-amor/'+(preview?'?olaPortalPreview=1':'')+'#/home?private=hello'),navigator:{doNotTrack:dnt,onLine:online,standalone},matchMedia:()=>({matches:false}),localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},document:{createElement:()=>({}),head:{append:()=>{}},referrer:'https://example.com/private?email=person',documentElement:{lang:'en'},addEventListener:listen},setInterval:()=>{},fetch:async(url,options)=>{requests.push(JSON.parse(options.body));return {ok:true}}};
  context.window=context;context.top=context;if(framePreview)context.frameElement={dataset:{olaPortalPreview:'true'}};context.addEventListener=listen;
  runInNewContext(readFileSync('analytics.js','utf8'),context);
  return {context,events,requests,storage,Element};
@@ -116,3 +116,10 @@ test('AYYBO collector accepts only its own canonical namespace and never serves 
 
 // The scoped runtime is part of the required collector regression job.
 import './gdb-engagement.test.mjs';
+
+ test('managed rooms redirects and room tabs keep canonical identities without collecting queries',async()=>{
+  for(const route of ['rooms','rooms.html']){
+   const b=browser({url:'https://wheres-ayybo.ola-hq.chatgpt.site/'+route+'?room=view&email=PRIVATE'});await tick();assert.equal(b.requests[0].events[0].path,'/ola-hq/gdb-tracker/rooms.html#room/view');
+   b.context.location=new URL('https://wheres-ayybo.ola-hq.chatgpt.site/'+route+'?room=listen&listen=sets&email=PRIVATE');b.events['ola:gdb-route']();await tick();assert.equal(b.requests.at(-1).events[0].path,'/ola-hq/gdb-tracker/rooms.html#room/listen/sets');assert(!JSON.stringify(b.requests).includes('PRIVATE'));
+  }
+ });
