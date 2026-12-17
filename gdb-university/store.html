@@ -581,7 +581,7 @@ const icons={"bag":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCol
  followLink();
  for(const b of selectAll('.categories button'))b.onclick=()=>filter(b.textContent,'all');
  collection.onchange=()=>filter('Shop all',collection.value);
- $('#drop').onclick=e=>{e.preventDefault();filter('Shop all','after')};
+ $('#drop').onclick=e=>{e.preventDefault();filter('Shop all','all')};
  $('#review').onclick=()=>bagAPI.open();
  $('#bag-empty').onclick=()=>{$('#gdb-cart').close();filter('Shop all','all')};
  detail.querySelector('.close').onclick=()=>detail.close();
