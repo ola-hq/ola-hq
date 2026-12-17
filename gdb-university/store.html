@@ -241,7 +241,51 @@
     for (let r=250;r>25;r-=14) { c.save();c.beginPath();c.rect(96,306,888,286);c.clip(); c.strokeStyle='#98334a';c.lineWidth=3;c.beginPath();c.arc(827,450,r,0,Math.PI*2);c.stroke();c.restore(); }
     type('FOUNDING',124,437,'bold 98px Georgia',cream,'left',514);
     type('CLASS',125,550,'bold 116px Georgia',cream,'left',535);
-    type('’26',946,527,'italic bold 195px Georgia',gold,'right',274);
+    // A cut-gold varsity 26 on a grooved record. Outlines are independent of installed fonts.
+    c.save();
+    c.translate(822,449);
+    const foil = c.createLinearGradient(-50,-98,45,101);
+    [[0,'#bd8034'],[.22,'#fff2b9'],[.46,'#e7b759'],[.64,'#fff0b8'],[1,'#c4873a']].forEach(([x,v])=>foil.addColorStop(x,v));
+    circle(2,5,162,'#430b19');
+    circle(0,0,161,foil);circle(0,0,157,'#1b111a');
+    for (let i=0;i<13;i++) {
+      c.beginPath(); c.arc(0,0,154-i*3.1,0,Math.PI*2);
+      c.strokeStyle=i%4===0?'#85603f':'#473132';c.lineWidth=i%4===0?1.35:.9;c.stroke();
+    }
+    for(const start of [-1.22,1.92]){
+      for(let i=0;i<19;i++){
+        c.beginPath();c.arc(0,0,136,start+i*.018,start+(i+1)*.018);
+        c.strokeStyle='rgba(255,223,146,'+(.016*Math.min(i,18-i))+')';c.lineWidth=34;c.stroke();
+      }
+    }
+    circle(0,0,116,foil);circle(0,0,112,red);circle(0,0,105,'#460d20');
+    c.save(); c.translate(-83,-59); c.scale(1.085,1.085);
+    const digits=[
+      [[0,13],[13,0],[58,0],[71,13],[71,48],[22,81],[22,91],[50,91],[50,81],[71,81],[71,110],[0,110],[0,72],[49,39],[49,19],[22,19],[22,35],[0,35]],
+      [[82,13],[95,0],[140,0],[153,13],[153,30],[131,30],[131,19],[104,19],[104,44],[140,44],[153,57],[153,97],[140,110],[95,110],[82,97]],
+      [[104,62],[131,62],[131,91],[104,91]]
+    ];
+    function numeral(offset) {
+      c.beginPath();
+      for(const points of digits) {
+        points.forEach(([x,y],i)=>i?c.lineTo(x,y+offset):c.moveTo(x,y+offset));c.closePath();
+      }
+    }
+    c.lineJoin='round';numeral(4);c.strokeStyle='#200810';c.lineWidth=8;c.stroke();
+    numeral(0);c.strokeStyle='#fbe2a4';c.lineWidth=7;c.stroke();
+    c.strokeStyle=red;c.lineWidth=4;c.stroke();c.fillStyle=foil;c.fill('evenodd');
+    c.strokeStyle='#691125';c.lineWidth=1;c.stroke();
+    c.restore();
+    function star(x,y,r) {
+      c.beginPath();
+      for (let j=0;j<8;j++) {
+        const a=j*Math.PI/4, d=j%2?r*.28:r;
+        c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d);
+      }
+      c.closePath();c.fillStyle=foil;c.fill();
+    }
+    for(const sign of [-1,1]){star(0,sign*84,12);star(-26,sign*81,5);star(26,sign*81,5);}
+    star(97,-116,22);star(-117,91,14);c.restore();
     for (let x=57;x<w-63;x+=24) box(x,643,13,3,red);
     circle(40,644,35,red);circle(w-40,644,35,red);
     type('CAMPUS AFTER HOURS',98,730,'bold 42px Georgia',red,'left',642);
