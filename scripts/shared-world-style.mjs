@@ -64,22 +64,8 @@ export function withWorldTopBar(html,path) {
   if(!door || !html.includes('data-ola-hq-return-style') || html.includes('data-ola-world-top') ||
      /(?:^|\/)(?:scan|private|embed|draft|preview|screenings)(?:\/|$)|pdf-viewer\.html$/.test(path) ||
      !/<header\b/i.test(html))return html;
-  // GDB already has a parent strip and its own campus header. Keep those two
-  // rows, with campus status on the left and the existing HQ return on the right.
-  if(path==='gdb-university/index.html'){
-    if(html.includes('data-gdb-campus-header'))return html;
-    const strip=/<div class="parentbar">(<a\b[^>]*>[\s\S]*?<\/a>)(<span>[\s\S]*?<\/span>)<\/div>/;
-    const match=strip.exec(html);
-    if(match){
-      const projected=html.replace(strip,(_,home,status)=>'<div class="parentbar" data-gdb-campus-header>'+status.replace('<span>','<span style="text-align:left">')+home+'</div>');
-      // The native strip now supplies HQ. Keep the existing owned-app exception.
-      if(match[1]!=='<a href="../index.html">← OLA HQ</a>')return projected;
-      return projected.replace(
-        '<a class="parent-return" href="../index.html">← OLA HQ</a>',
-        '<a class="parent-return" data-ola-duplicate-top-return href="../index.html">← OLA HQ</a>'
-      );
-    }
-  }
+  // The campus homepage has its own announcement, menu and footer return.
+  if(path==='gdb-university/index.html')return html;
   const [,name,target]=door;
   const at=where=>relative(dirname(path),where).split('\\').join('/');
   const home=at(target);
