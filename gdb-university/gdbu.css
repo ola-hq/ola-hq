@@ -406,3 +406,33 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .gdb-signal-note{font-size:.875rem;line-height:1.6;color:#bcb2b4;margin:24px 0 0;max-width:100ch}
 .gdb-campus-signal a:focus-visible{outline:3px solid #fff;outline-offset:6px}
 @media(max-width:760px){.gdb-signal-stage{grid-template-columns:minmax(0,1fr)}.gdb-campus-signal h2{font-size:clamp(3.7rem,15vw,6.5rem)}.gdb-signal-poster{transform:none;max-width:520px}.gdb-signal-uniform{grid-template-columns:minmax(0,1fr)}.gdb-signal-uniform img{max-height:230px}.gdb-signal-tape{justify-content:flex-start;gap:12px 22px}.gdb-signal-mast{font-size:.875rem}}
+
+/* Home only · tour map admission ticket */
+.gdb-home-hero .gdb-front{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto auto;gap:20px clamp(32px,5vw,72px);align-content:center}
+.gdb-front .herocopy{align-self:end;min-width:0}
+.gdb-front .lead{margin-bottom:12px}
+.gdb-front .gdb-front-disclaimer{margin:0;max-width:49ch;padding-left:14px;border-left:3px solid #dfbb7e;color:#fff5e5;font:500 1rem/1.46 var(--sans);text-wrap:pretty}
+.gdb-front .buttonrow{margin:0;align-self:start}
+.gdb-front .gdb-front-pass{grid-area:1/2/3/3;display:block;width:100%;max-width:490px;justify-self:end;container-type:inline-size;--foil:#cfb1ff;--night:#100f13;background:var(--night);border:1px solid var(--foil);color:#f8f4ec;text-decoration:none;box-shadow:6px 6px 0 #442940,0 22px 52px #0b071074}
+.gdb-front-pass:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.gdb-front-strip,.gdb-front-stub{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 6%;font:700 .8125rem/1.25 Menlo,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase}
+.gdb-front-strip{color:var(--foil);border-bottom:1px solid #cfb1ff60}
+.gdb-front-bars{width:22%;height:18px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 7px,currentColor 7px 11px,transparent 11px 12px,currentColor 12px 13px,transparent 13px 17px)}
+.gdb-front-face{display:flex;align-items:center;justify-content:space-between;gap:1%;padding:6% 5% 2% 6%;background:linear-gradient(90deg,var(--night) 40%,transparent),radial-gradient(#cfb1ff32 .85px,transparent 1px) 0 0/6px 6px}
+.gdb-front-name{font:900 12.2cqw/.95 Arial,Helvetica,sans-serif;letter-spacing:-.065em}
+.gdb-front-face svg{display:block;width:34%;flex:none;color:var(--foil)}
+.gdb-front-detail{display:block;padding:2% 6% 5%;font:500 1rem/1.4 var(--sans);text-wrap:balance}
+.gdb-front-stub{background:var(--foil);color:var(--night);border-top:2px dashed #4e3d64;font:900 1.0625rem/1.25 Arial,Helvetica,sans-serif;letter-spacing:.025em}
+.gdb-front-stub svg{width:26px;height:26px}
+.gdb-front-pass:is(:hover,:focus-visible) .gdb-front-stub{background:#f8f4ec}
+@media(max-width:980px){
+  .gdb-home-hero .gdb-front{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:22px;padding-block:32px}
+  .gdb-front .gdb-front-pass{grid-area:auto;justify-self:start}
+  .gdb-front .buttonrow .btn{padding:12px 11px}
+}
+@media(max-width:480px){
+  .gdb-home-hero.hero.hasimg .gdb-front{padding-block:24px 32px;gap:18px}
+  .gdb-front .gdb-front-disclaimer{padding-left:11px}
+  .gdb-front .lead{line-height:1.37}
+  .gdb-front-strip{font-size:.75rem}
+}
