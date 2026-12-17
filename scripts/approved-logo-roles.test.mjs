@@ -25,10 +25,18 @@ test('approved source-derived delivery bodies retain exact reviewed hashes',()=>
 test('revised whole Collectibles horizontal sources bind native proportions and scoped public placements',async()=>{
  const dark='assets/brand/collectibles-horizontal-20261215/collectibles-horizontal-on-dark-79c74d7eff52.png',light='assets/brand/collectibles-horizontal-20261215/collectibles-horizontal-on-light-016d3fe880f9.png';
  for(const [p,h]of [[dark,'79c74d7eff52f50f67b8dde445f0361d33e6acbe3009efd840f41d23d902706d'],[light,'016d3fe880f9c997a537110a124110b13fba5314dc3da8c79b8c10618e45f8f6']]){const b=bytes(p);assert.equal(sha(b),h);assert.equal(b.readUInt32BE(16),1800);assert.equal(b.readUInt32BE(20),800);}
- assert(read('index.html').includes(light));assert(read('app/index.html').includes(dark));assert(read('app/app.js').includes("path: '"+dark+"', width: 1800, height: 800"));
+ assert(read('app/index.html').includes(dark));assert(read('app/app.js').includes("path: '"+dark+"', width: 1800, height: 800"));
  const {withWorldTopBar}=await import('./shared-world-style.mjs');const sample='<html><head><link data-ola-hq-return-style></head><body><header class="site-head"></header></body></html>';
  const projected=withWorldTopBar(sample,'collectibles/index.html');assert.equal(projected.split('data-ola-brand="collectibles"').length,2);assert(projected.includes('src="../'+dark+'" width="1800" height="800"'));assert(projected.includes('href="index.html" aria-label="OLA Collectibles home"'));
  assert(!withWorldTopBar(sample,'simulation-wave/index.html').includes(dark));assert.equal(withWorldTopBar(projected,'collectibles/index.html'),projected);
  const css=read('app/style.css');assert(css.includes('filter:brightness(0) invert(1);background:none'));assert(!css.includes('background:#f4eddb'));assert(css.includes('width:min(100%,190px)'));
  for(const name of ['world-entrances.css','assets/shared/hq-return.css'])assert(read('index.html').includes(name+'?v='+sha(bytes(name)).slice(0,12)));
+});
+
+
+test('HQ home promotes the existing GDB campus in the requested four-card order while retaining destinations',()=>{
+ const html=read('index.html');const rooms=[...html.matchAll(/<a\b[^>]*class="room[^\"]*"[^>]*href="([^\"]+)"[\s\S]*?<\/a>/g)].slice(0,6);
+ assert.deepEqual(rooms.map(m=>m[1]),['la-ola-cinema-club/','our-polaroid-wave/','wave-26.html','gdb-university/','la-ola-de-amor/','fpl-wave.html']);
+ const gdb=rooms[3][0];assert(gdb.includes('assets/portals-20261124/gdb.jpg'));assert(gdb.includes('gdb-university/assets/gdb-polish/gdb-wordmark.webp'));assert(gdb.includes('GDB University'));
+ for(const path of ['collectibles/index.html','gdb-university/index.html','la-ola-de-amor/index.html','fpl-wave.html'])assert(bytes(path).length>0,path);
 });

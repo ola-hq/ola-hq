@@ -78,7 +78,6 @@ test('world top bar orders HQ, world Home, and world identity; deep routes stay 
   ['wave-26-gifts.html','index.html','wave-26.html','WAVE26'],
   ['our-polaroid-project/events/index.html','../../index.html','../index.html','Our Polaroid Wave'],
   ['la-ola-de-amor/index.html','../index.html','index.html','La Ola de Amor'],
-  ['gdb-university/media.html','../index.html','index.html','GDB University'],
   ['collectibles/index.html','../index.html','index.html','OLA Collectibles']]){
   const out=withWorldTopBar(withHQReturn(chrome,path,rev),path);
   const links=[...out.matchAll(/class="ola-world-top-(parent|home|brand)" href="([^"]+)"/g)].map(m=>m.slice(1));
@@ -93,25 +92,31 @@ test('world top bar orders HQ, world Home, and world identity; deep routes stay 
  }
 });
 
-test('GDB retains its campus header without a duplicate world bar and places status before the HQ return',()=>{
- for(const page of ['index.html']){
-  const path='gdb-university/'+page;
-  const source=readFileSync(new URL('../'+path,import.meta.url),'utf8');
-  const prepared=withHQReturn(source,path,'header-check');
-  const actual=withWorldTopBar(prepared,path);
-  assert.doesNotMatch(actual,/data-ola-world-top/);
-  assert.match(actual,/<div class="parentbar" data-gdb-campus-header><span style="text-align:left">[^<]+<\/span><a href="\.\.\/index.html">← OLA HQ<\/a><\/div>/);
-  assert.equal(withWorldTopBar(actual,path),actual);
-  const replaceStrip=html=>html.replace(/<div class="parentbar"[^>]*>[\s\S]*?<\/div>/,'');
-  const original='<a class="parent-return" href="../index.html">← OLA HQ</a>';
-  const duplicate='<a class="parent-return" data-ola-duplicate-top-return href="../index.html">← OLA HQ</a>';
-  assert.equal(actual.split('data-ola-duplicate-top-return').length,2);
-  assert.ok(actual.includes(duplicate));
-  assert.equal(replaceStrip(actual).replace(duplicate,original),replaceStrip(prepared),'other header, menu, page and asset bytes stay intact');
-  const style=readFileSync(new URL('../assets/shared/hq-return.css',import.meta.url),'utf8');
-  assert.ok(style.includes('html:not([data-ola-app-frame="owned"]) header a[data-ola-duplicate-top-return]{display:none!important}'));
-  const other=prepared.replace('<a href="../index.html">← OLA HQ</a>','<a href="index.html">Campus</a>');
-  assert.doesNotMatch(withWorldTopBar(other,path),/data-ola-duplicate-top-return/);
-  assert.ok(withWorldTopBar(other,path).includes(original));
- }
+test('GDB home keeps the centered campus announcement and returns to HQ only in the footer',()=>{
+ const path='gdb-university/index.html';
+ const source=readFileSync(new URL('../'+path,import.meta.url),'utf8');
+ const prepared=withHQReturn(withWorldCursor(source,path,'header-check'),path,'header-check');
+ const actual=withWorldTopBar(prepared,path);
+ assert.equal(actual,prepared);
+ assert.doesNotMatch(actual,/data-ola-world-top|data-ola-duplicate-top-return/);
+ const [top,body]=actual.split('<main id="main">');
+ assert.match(top,/<html[^>]* data-gdb-home\b/);
+ assert.match(top,/<div class="parentbar" data-gdb-campus-header><span>GDB WAVE · CAMPUS IS OPEN<\/span><\/div><header class="sitehead">/);
+ assert.doesNotMatch(top,/OLA HQ|href="\.\.\/index\.html"/);
+ assert.ok(top.includes('href="#main"')&&top.includes('aria-controls="campus-nav"')&&top.includes('id="campus-nav"'));
+ assert.equal((body.match(/href="\.\.\/index\.html"/g)||[]).length,1);
+ assert.match(body,/<footer\b[\s\S]*?<a href="\.\.\/index\.html">OLA HQ<\/a>[\s\S]*?<\/footer>/);
+ const css=readFileSync(new URL('../gdb-university/gdbu.css',import.meta.url),'utf8');
+ assert.match(css,/html\[data-gdb-home\] \.parentbar\{[^}]*justify-content:center/);
+ assert.match(css,/html\[data-gdb-home\] \.sitehead\{[^}]*backdrop-filter:none/);
 });
+
+ test('all campus subpages retain their own header without a duplicate world-navigation bar',()=>{
+  for(const name of ['academics','archives','campus-life','faculty','media','store','records','orientation','low-end-studies','dancefloor-physics','club-science']){
+   const path='gdb-university/'+name+'.html',source=readFileSync(new URL('../'+path,import.meta.url),'utf8'),prepared=withHQReturn(source,path,'campus-pages'),out=withWorldTopBar(prepared,path);
+   assert.doesNotMatch(out,/data-ola-world-top/);assert.match(out,/<header class="sitehead">/);assert.ok(out.includes('id="campus-nav"'));
+   assert.equal(withWorldTopBar(out,path),out);
+   const originalMain=source.slice(source.indexOf('<main')),projectedMain=out.slice(out.indexOf('<main'));assert.equal(projectedMain,originalMain);
+   if(source.includes('<div class="parentbar">'))assert.match(out,/<div class="parentbar" data-gdb-campus-header><span style="text-align:left">/);
+  }
+ });
