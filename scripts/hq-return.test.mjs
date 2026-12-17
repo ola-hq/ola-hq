@@ -103,6 +103,15 @@ test('GDB retains its campus header without a duplicate world bar and places sta
   assert.match(actual,/<div class="parentbar" data-gdb-campus-header><span style="text-align:left">[^<]+<\/span><a href="\.\.\/index.html">← OLA HQ<\/a><\/div>/);
   assert.equal(withWorldTopBar(actual,path),actual);
   const replaceStrip=html=>html.replace(/<div class="parentbar"[^>]*>[\s\S]*?<\/div>/,'');
-  assert.equal(replaceStrip(actual),replaceStrip(prepared),'the campus header, menu, page and assets stay intact');
+  const original='<a class="parent-return" href="../index.html">← OLA HQ</a>';
+  const duplicate='<a class="parent-return" data-ola-duplicate-top-return href="../index.html">← OLA HQ</a>';
+  assert.equal(actual.split('data-ola-duplicate-top-return').length,2);
+  assert.ok(actual.includes(duplicate));
+  assert.equal(replaceStrip(actual).replace(duplicate,original),replaceStrip(prepared),'other header, menu, page and asset bytes stay intact');
+  const style=readFileSync(new URL('../assets/shared/hq-return.css',import.meta.url),'utf8');
+  assert.ok(style.includes('html:not([data-ola-app-frame="owned"]) header a[data-ola-duplicate-top-return]{display:none!important}'));
+  const other=prepared.replace('<a href="../index.html">← OLA HQ</a>','<a href="index.html">Campus</a>');
+  assert.doesNotMatch(withWorldTopBar(other,path),/data-ola-duplicate-top-return/);
+  assert.ok(withWorldTopBar(other,path).includes(original));
  }
 });
