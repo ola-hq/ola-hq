@@ -12,9 +12,9 @@ function stylesheet(url,attribute){
 export function roomStyles(){return stylesPromise??=Promise.all([stylesheet(new URL('../../assets/ola-worlds/card-viewer.css?v=20261205-gdb-room2',import.meta.url),'data-ola-viewer'),stylesheet(new URL('./gdb-viewing-room.css?v=20261216-room-film2',import.meta.url),'data-gdb-classroom-css')]);}
 
 export class GDBClassroom extends CardViewer{
- constructor(groups){
+ constructor(groups,{merchOnly=false}={}){
   super({theme:'gdb',label:'GDB University viewing classroom',immersive:true,sound:false,physicalCard:true,paperBack:false,backgroundNavigation:true,doubleTapDetails:true});
-  this.groups=groups;this.itemEpoch=0;this.scale=1;this.orientation=0;this.faceY=0;this.panX=this.panY=this.rotX=this.rotY=this.rotZ=0;this.boardDisposals=[];
+  this.groups=groups;this.merchOnly=merchOnly;this.itemEpoch=0;this.scale=1;this.orientation=0;this.faceY=0;this.panX=this.panY=this.rotX=this.rotY=this.rotZ=0;this.boardDisposals=[];
   this.dialog.classList.add('gdb-classroom');this.dialog.dataset.controls='true';this.dialog.setAttribute('aria-labelledby','gdb-room-heading');
   this.scene=node('div','gdb-room-scene');this.scene.setAttribute('aria-hidden','true');
   const wall=node('div','gdb-room-wall'),wordmark=node('div','gdb-room-wordmark');wordmark.append(node('span',null,'THE VIEWING CLASSROOM'),node('small',null,'AFTER HOURS · GDB.000.26'));
@@ -23,8 +23,8 @@ export class GDBClassroom extends CardViewer{
   const desk=node('div','gdb-room-desk');desk.append(node('i','gdb-room-monitor left'),node('i','gdb-room-monitor right'),node('span','gdb-room-radio','BASSUS EST VITA'));
   this.scene.append(wall,node('div','gdb-room-floor'),desk);this.dialog.prepend(this.scene);
   this.heading=node('h2',null,'GDB University');this.heading.id='gdb-room-heading';
-  this.header=node('header','gdb-room-header');this.backButton=this.button('Back',()=>this.close());this.backButton.className='gdb-room-back';
-  this.projectsButton=this.button('Projects',()=>this.toggleProjects());this.controlsButton=this.button('Hide controls',()=>this.setControls(this.dialog.dataset.controls!=='true'));
+  this.header=node('header','gdb-room-header');this.backButton=this.button(this.merchOnly?'Back to store':'Back',()=>this.close());this.backButton.className='gdb-room-back';
+  this.projectsButton=this.button(this.merchOnly?'Merch photos':'Projects',()=>this.toggleProjects());this.controlsButton=this.button('Hide controls',()=>this.setControls(this.dialog.dataset.controls!=='true'));
   this.brand=node('img','gdb-room-header-brand');this.brand.src=new URL('./gdb-polish/gdb-wordmark.webp',import.meta.url);this.brand.alt='GDB University';this.brand.width=144;this.brand.height=48;
   this.header.append(this.backButton,this.brand,this.heading,this.projectsButton,this.controlsButton);this.dialog.prepend(this.header);
   this.drawer=node('section','gdb-room-projects');this.drawer.hidden=true;this.drawer.setAttribute('aria-label','Choose a project or image collection');this.drawer.id='gdb-room-projects';this.projectsButton.setAttribute('aria-controls',this.drawer.id);this.projectsButton.setAttribute('aria-expanded','false');this.dialog.append(this.drawer);
@@ -48,7 +48,7 @@ export class GDBClassroom extends CardViewer{
   this.speed=node('select');this.speed.setAttribute('aria-label','Playback speed');for(const rate of [.5,.75,1,1.25,1.5,2]){const option=node('option',null,rate+'×');option.value=String(rate);this.speed.append(option);}this.speed.value='1';this.speed.addEventListener('change',()=>{this.video.playbackRate=Number(this.speed.value);});this.more.append(this.volume,this.speed);
   this.status=node('p','gdb-room-status');this.status.setAttribute('role','status');
   this.info=node('details','gdb-room-info');this.info.append(node('summary',null,'Caption / source'));this.credit=node('p');this.original=node('a',null,'Open original');this.original.target='_blank';this.original.rel='noopener';this.info.append(this.credit,this.original);this.info.addEventListener('toggle',()=>this.paint());
-  this.programmeLink=node('a','gdb-programme-fallback','Open the complete Media programme');this.programmeLink.href=new URL('../media.html',import.meta.url);
+  this.programmeLink=node('a','gdb-programme-fallback','Open the complete Media programme');this.programmeLink.href=new URL(this.merchOnly?'../store.html':'../media.html',import.meta.url);if(this.merchOnly){this.programmeLink.textContent='Back to Campus Store';this.programmeLink.addEventListener('click',event=>{event.preventDefault();this.close();});}
   this.boardCompanion=node('section','gdb-board-companion');this.boardCompanion.hidden=true;this.boardCompanion.setAttribute('aria-label','Noticeboard project list');
   this.tools.replaceChildren(this.transport,this.actions,this.more,this.status,this.boardCompanion,this.info,this.programmeLink);
   this.caption.hidden=true;this.source.hidden=true;this.stage.setAttribute('aria-label','Artwork stage. Space plays or pauses video. Left and right browse within this project. Pinch to zoom; drag to position. Escape returns to the page.');
@@ -149,6 +149,7 @@ export class GDBClassroom extends CardViewer{
   if(event==='metadata')this.paint();if(event==='blocked')this.status.textContent='Press Play to start the clip.';if(event==='error')this.status.textContent='Video unavailable here. Use Open original or the page’s Play here fallback.';
  }
  async ensureProjects(){
+  if(this.merchOnly)return this.groups;
   const ids=new Set(this.groups.flatMap(group=>group.items).filter(item=>item.type==='video').map(item=>item.id));if(BOARD_TARGETS.every(row=>row.cuts.every(id=>ids.has(id))))return this.groups;
   if(this.projectRequest&&!this.libraryController?.signal.aborted)return this.projectRequest;
   const controller=this.libraryController=new AbortController(),url=new URL(this.programmeLink.href);url.searchParams.set('v','20261205-gdb-room2');
@@ -162,9 +163,9 @@ export class GDBClassroom extends CardViewer{
  }
  selectCollection(group,index=0,intent=this.playbackIntent()){this.cancelInput();this.nextPlaybackIntent=intent;this.setCollection(group.items);this.index=index;this.show();this.stage.focus({preventScroll:true});}
  renderProjects(){
-  this.drawer.replaceChildren(node('h3',null,'Projects and image collections'));
+  this.drawer.replaceChildren(node('h3',null,this.merchOnly?'Merch photo collections':'Projects and image collections'));
   for(const group of this.groups){if(!group.items.length)continue;this.drawer.append(this.button(`${group.title} · ${group.items.length}`,()=>this.selectCollection(group)));}
-  const link=node('a',null,'Open complete Media programme');link.href=this.programmeLink.href;this.drawer.append(link);
+  const link=node('a',null,this.merchOnly?'Back to Campus Store':'Open complete Media programme');link.href=this.programmeLink.href;if(this.merchOnly)link.addEventListener('click',event=>{event.preventDefault();this.close();});this.drawer.append(link);
  }
  toggleProjects(){
   const show=this.drawer.hidden;this.drawer.hidden=!show;this.projectsButton.setAttribute('aria-expanded',String(show));if(!show){this.projectsButton.focus();return;}
@@ -260,5 +261,5 @@ function enhanceImages(viewer,groups){
  }
 }
 export function initGDBRoom(){
- return initialization??=(async()=>{if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return null;await roomStyles();const registry=collectVideos(),viewer=new GDBClassroom(registry.groups);enhanceVideos(viewer,registry);enhanceImages(viewer,registry.groups);document.documentElement.dataset.gdbViewingRoom='ready';return viewer;})();
+ return initialization??=(async()=>{if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return null;await roomStyles();const registry=collectVideos(),viewer=new GDBClassroom(registry.groups,{merchOnly:new URL(document.baseURI).pathname.endsWith('/gdb-university/store.html')});enhanceVideos(viewer,registry);enhanceImages(viewer,registry.groups);document.documentElement.dataset.gdbViewingRoom='ready';return viewer;})();
 }
