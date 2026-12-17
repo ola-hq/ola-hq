@@ -183,3 +183,11 @@
 
 /* Source-derived whole Collectibles horizontal revision, with no separate emblem track. */
 .home-six-waves .launcher-brand-title>img.launcher-brand-mark--collectibles{width:min(100%,250px);max-width:100%;height:auto;max-height:none;aspect-ratio:9/4;object-fit:contain}
+
+/* Selected HQ card roles: whole supplied identities, clearspace and existing campus art. */
+.home-six-waves .gdb-entrance>.visual.portal-art{height:auto;min-height:0;aspect-ratio:16/9}
+.home-six-waves .gdb-entrance>.visual.portal-art>img.gdb-campus-card-art{width:100%;height:100%;object-fit:cover;object-position:center top}
+.home-six-waves .launcher-brand-title--gdb{box-sizing:border-box;padding:16px 12px 0;margin-bottom:16px}
+.home-six-waves .launcher-brand-title>img.launcher-brand-mark--gdb{width:min(210px,100%);height:auto;max-height:70px}
+.home-six-waves .launcher-brand-title>img.launcher-brand-emblem--polaroid-cutout{width:auto;height:44px;max-width:64px;flex:0 0 auto;object-fit:contain;border-radius:0;background:none;clip-path:none;mask:none}
+.home-six-waves .launcher-brand-title>img.launcher-brand-mark--polaroid{width:min(235px,calc(100% - 74px));min-width:0}

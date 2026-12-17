@@ -2,6 +2,7 @@
 // This protects known public promises, not the design of individual worlds.
 // When the owner approves a content model change, update this check in that reviewed PR.
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { verifyCollectiblesArchive } from './verify-collectibles-archive.mjs';
 verifyCollectiblesArchive();
 
@@ -34,6 +35,22 @@ requireThat(namedWorldCards[5]?.name === 'LA OLA FC' && namedWorldCards[5]?.href
 requireThat(styles.includes('home-six-waves') && styles.includes('aspect-ratio:16/9'), 'Homepage six-card image treatment is missing');
 
 requireThat(namedWorldCards[3]?.href === 'gdb-university/' && namedWorldCards[3]?.name === 'GDB University', 'GDB University must follow Wave26 in the main-wave entrance');
+
+// Jonathan's selected HQ root/app roles, OWNER-SELECTION5c90f465, December16.
+const selectedCardArt='gdb-university/assets/gdb-selected-20261205/academics-ayybo-ola-mural.webp';
+const selectedWholeGDB='gdb-university/assets/gdb-polish/gdb-wordmark.webp';
+const selectedPolaroid='assets/brand-entries/polaroid-cutout-5817e84d33f7.png';
+for(const [path,sha] of [[selectedCardArt,'e95bb79d18f3034370b7e6884a3d8cd0c32eacc78c1eafa31e9c5e02e4150f85'],[selectedWholeGDB,'731248c8bca54b21c94c0245ccfdb97241327d433603c893dbe6ffdceb87b577'],[selectedPolaroid,'5817e84d33f7fce34ac36a7a0068ea0e3ac5123771d8bca3afc5573f90ad7c64']])requireThat(createHash('sha256').update(readFileSync(path)).digest('hex')===sha,'Selected HQ card native asset changed: '+path);
+const rootGDB=worldSection.match(/<a class="room gdb-entrance"[\s\S]*?<\/a>/)?.[0]||'';
+const appGDB=app.match(/<button[^>]*data-world="gdb"[^>]*>[\s\S]*?<\/button>/)?.[0]||'';
+const rootPolaroid=[...worldSection.matchAll(/<a class="room(?: [^"]*)?"[\s\S]*?<\/a>/g)].map(m=>m[0]).find(card=>card.includes('launcher-brand-mark--polaroid'))||'';
+const appPolaroid=app.match(/<button[^>]*data-world="polaroid"[^>]*>[\s\S]*?<\/button>/)?.[0]||'';
+for(const [name,card] of [['root',rootGDB],['app',appGDB]])requireThat(card.includes(selectedCardArt)&&card.includes(selectedWholeGDB)&&card.includes('GDB University')&&!card.includes('assets/portals-20261124/gdb.jpg'),name+' GDB card must retain selected campus mural and whole official logo');
+for(const [name,card] of [['root',rootPolaroid],['app',appPolaroid]])requireThat(card.includes(selectedPolaroid)&&card.includes('launcher-brand-emblem--polaroid-cutout')&&!card.includes('brand16/crest-512.png'),name+' Polaroid card must retain transparent selected cutout');
+const appStyles=readFileSync('app/style.css','utf8');
+for(const [name,css] of [['root',styles],['app',appStyles]])requireThat(css.includes('launcher-brand-emblem--polaroid-cutout')&&css.includes('clip-path:none;mask:none')&&css.includes('launcher-brand-title--gdb')&&css.includes('12px')&&css.includes('16px')&&css.includes('object-position:center top'),name+' selected card clearspace/full-art rules missing');
+requireThat(home.includes('world-entrances.css?v='+createHash('sha256').update(styles).digest('hex').slice(0,12))&&app.includes('style.css?v='+createHash('sha256').update(appStyles).digest('hex').slice(0,12)),'Selected card styles need matching fresh source pins');
+
 requireThat(!worldSection.includes('simulation-wave/'), 'Simulation Wave belongs in Deeper Waves, not the main six');
 requireThat(readFileSync('more-waves.html','utf8').includes('href="simulation-wave/"'), 'Simulation Wave must remain reachable in Deeper Waves');
 
