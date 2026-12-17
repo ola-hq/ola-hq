@@ -113,3 +113,6 @@ test('AYYBO collector accepts only its own canonical namespace and never serves 
  assert.equal((await s.request({action:'report'},{origin,'x-loda-moderator-token':'a'.repeat(64)})).status,403);
  assert.equal((await s.request({action:'collect',events:[e]},{origin:origin+'.evil.invalid'})).status,403);
 });
+
+// The scoped runtime is part of the required collector regression job.
+import './gdb-engagement.test.mjs';
