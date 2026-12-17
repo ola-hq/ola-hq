@@ -372,3 +372,37 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 /* The same existing identity in the exact university-brand footer placement only. */
 .footer .footerinner .gdb-footer-brand{display:block;width:180px;max-width:100%}
 .footer .footerinner .gdb-footer-wordmark{display:block;width:180px;height:60px;max-width:100%;object-fit:contain;object-position:left center}
+
+/* Where’s AYYBO? campus bulletin — scoped campaign, December 2026. */
+.gdb-campus-signal{position:relative;isolation:isolate;color:#f5f2e9;background:#080809;border-block:10px solid #171114;overflow:hidden}
+.gdb-campus-signal::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(177deg,#731220 0,transparent 16%),linear-gradient(1deg,#731220 0,transparent 15%),repeating-linear-gradient(0deg,transparent 0 4px,#ffffff03 4px 5px);pointer-events:none}
+.gdb-signal-shell{max-width:1280px;margin-inline:auto;padding:clamp(24px,5vw,72px) clamp(20px,5vw,64px)}
+.gdb-signal-mast{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid #f5f2e9;border-bottom:1px solid #ffffff4d;padding:12px 0;font:700 .875rem/1.5 Arial,sans-serif;letter-spacing:.09em}
+.gdb-signal-stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(30px,5vw,64px)}
+.gdb-signal-copy,.gdb-signal-poster{min-width:0}
+.gdb-signal-kicker{font:700 .875rem/1.5 Arial,sans-serif;letter-spacing:.13em;margin:0 0 16px;color:#e9c9cd}
+.gdb-campus-signal h2{font:900 clamp(4.1rem,8.6vw,7.7rem)/.87 Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:-.035em;margin:0 0 24px;text-transform:uppercase;overflow-wrap:normal;color:#f5f2e9}
+.gdb-campus-signal h2 span{color:#f5f2e9;text-shadow:4px 4px 0 #731220}
+.gdb-signal-deck{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.2;font-weight:800;max-width:22ch;margin:0 0 18px;color:#fff}
+.gdb-signal-body{font-size:1rem;line-height:1.65;max-width:48ch;margin:0 0 28px;color:#d9d5d1}
+.gdb-signal-actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.gdb-signal-enter{display:inline-block;padding:18px 22px;background:#f5f2e9;color:#080809!important;text-decoration:none;font:900 1rem/1.3 Arial,sans-serif;letter-spacing:.025em;border:2px solid #f5f2e9;box-shadow:6px 6px 0 #731220;max-width:100%;box-sizing:border-box}
+.gdb-signal-enter:hover{background:#e9c9cd;border-color:#e9c9cd}
+.gdb-signal-source{color:#f5f2e9!important;font-size:1rem;text-underline-offset:5px}
+.gdb-signal-access{font-size:.875rem;line-height:1.5;margin:18px 0 0;color:#beb7b5}
+.gdb-signal-poster{margin:0;border:1px solid #ffffff59;background:#101012;box-shadow:10px 10px 0 #73122033;transform:rotate(1.2deg)}
+.gdb-signal-poster-top{display:flex;justify-content:space-between;gap:16px;padding:14px;border-bottom:1px solid #ffffff40;font:700 .875rem/1.4 Arial,sans-serif;letter-spacing:.03em}
+.gdb-signal-poster img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.15)}
+.gdb-signal-poster-title{font:900 clamp(2.7rem,5vw,4.5rem)/.91 Impact,"Arial Narrow",Arial,sans-serif;padding:24px 20px 16px;letter-spacing:-.02em}
+.gdb-signal-poster figcaption{font-size:.875rem;line-height:1.5;padding:0 20px 20px;color:#bfbab8}
+.gdb-signal-poster figcaption a{color:inherit;text-underline-offset:3px}
+.gdb-signal-tape{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:16px 0;border-block:1px solid #ffffff59;font:900 clamp(1rem,2vw,1.35rem)/1.3 Arial,sans-serif;letter-spacing:.06em}
+.gdb-signal-uniform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:32px;align-items:center;margin-top:32px;padding:clamp(22px,4vw,40px);background:#211015;border:1px solid #a3546266;color:#f5f2e9!important;text-decoration:none}
+.gdb-signal-uniform h3{font:900 clamp(1.8rem,3.5vw,3.3rem)/.98 Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:-.015em;margin:0 0 16px;color:#f5f2e9}
+.gdb-signal-uniform p{font-size:1rem;line-height:1.55;color:#d9c9cd;max-width:40ch}
+.gdb-signal-uniform img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;min-width:0}
+.gdb-signal-merch-link{display:inline-block;margin-top:12px;font:700 1rem/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:5px}
+.gdb-signal-uniform:hover{border-color:#e9c9cd;background:#2c131a}
+.gdb-signal-note{font-size:.875rem;line-height:1.6;color:#bcb2b4;margin:24px 0 0;max-width:100ch}
+.gdb-campus-signal a:focus-visible{outline:3px solid #fff;outline-offset:6px}
+@media(max-width:760px){.gdb-signal-stage{grid-template-columns:minmax(0,1fr)}.gdb-campus-signal h2{font-size:clamp(3.7rem,15vw,6.5rem)}.gdb-signal-poster{transform:none;max-width:520px}.gdb-signal-uniform{grid-template-columns:minmax(0,1fr)}.gdb-signal-uniform img{max-height:230px}.gdb-signal-tape{justify-content:flex-start;gap:12px 22px}.gdb-signal-mast{font-size:.875rem}}
