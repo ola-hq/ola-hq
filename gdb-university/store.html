@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-gdb-palette="campus-night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Store · GDB University</title><link rel="stylesheet" href="gdbu.css?v=9f7e7acc21af"><link rel="icon" type="image/png" sizes="48x48" href="assets/gdb-polish/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/gdb-polish/apple-touch-icon.png"><meta name="theme-color" content="#731220"><meta property="og:image" content="https://ola-hq.com/gdb-university/assets/after-hours/warehouse-night.webp"><style>
+<!doctype html><html lang="en" data-gdb-palette="campus-night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Store · GDB University</title><link rel="stylesheet" href="gdbu.css?v=9f7e7acc21af"><link rel="icon" type="image/png" sizes="48x48" href="assets/gdb-polish/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/gdb-polish/apple-touch-icon.png"><meta name="theme-color" content="#731220"><link rel="canonical" href="https://ola-hq.com/gdb-university/store.html"><meta property="og:url" content="https://ola-hq.com/gdb-university/store.html"><meta property="og:image" content="https://ola-hq.com/gdb-university/assets/after-hours/warehouse-night.webp"><style>
 @font-face{font-family:Block;src:url("assets/atlas-brand/barlow-condensed-900.ttf") format("truetype");font-weight:900;font-display:swap}
 :where(.retail) *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
 .retail{--wine:#530f20;--cream:#faf7ef;--line:#d7d0c4;--ink:#191716;--pad:clamp(28px,3.5vw,76px);--serif:Georgia,serif;--sans:'Helvetica Neue',Arial,sans-serif}
@@ -581,7 +581,7 @@ const icons={"bag":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentCol
  followLink();
  for(const b of selectAll('.categories button'))b.onclick=()=>filter(b.textContent,'all');
  collection.onchange=()=>filter('Shop all',collection.value);
- $('#drop').onclick=e=>{e.preventDefault();filter('Shop all','after')};
+ $('#drop').onclick=e=>{e.preventDefault();filter('Shop all','all')};
  $('#review').onclick=()=>bagAPI.open();
  $('#bag-empty').onclick=()=>{$('#gdb-cart').close();filter('Shop all','all')};
  detail.querySelector('.close').onclick=()=>detail.close();
