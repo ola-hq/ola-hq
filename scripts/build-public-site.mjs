@@ -193,6 +193,7 @@ protectedPaths.push('private-tools/index.html','private-tools/vault.json');
 protectedPaths.push('gdb-university/index.html','gdb-university/gdbu.css','wheres-ayybo/index.html');
 protectedPaths.push('wheres-ayybo/assets/where-ayybo-preview.png');
 protectedPaths.push(...['where-ayybo-share-20261217-v2.png','where-ayybo-icon-20261217.png','where-ayybo-favicon-20261217.png'].map(name=>'wheres-ayybo/assets/'+name));
+for(const name of ['index.html','faculty.html','club-science.html','dancefloor-physics.html','low-end-studies.html','academics.html']){const path='gdb-university/'+name;if(!protectedPaths.includes(path))protectedPaths.push(path);}
 protectedPaths.push('assets/brand-entries/polaroid-cutout-5817e84d33f7.png');
 protectedPaths.push(...['pop-quiz.mp4','pop-quiz.jpg','pop-quiz.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
 protectedPaths.push(...['pop-quiz-dean.mp4','pop-quiz-dean.jpg','pop-quiz-dean.en.vtt'].map(name=>'gdb-university/assets/pop-quiz/'+name));
