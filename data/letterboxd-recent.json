@@ -2,9 +2,17 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-17T22:53:06.563236Z",
+  "checkedAt": "2026-12-18T13:59:45.032227Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "Avengers: Doomsday",
+      "year": "2026",
+      "score": 2.5,
+      "watchedDate": "2026-12-18",
+      "activityDate": "2026-12-19",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/avengers-doomsday/"
+    },
     {
       "title": "Dear Santa",
       "year": "2024",
@@ -76,14 +84,6 @@
       "watchedDate": "2026-12-08",
       "activityDate": "2026-12-10",
       "url": "https://letterboxd.com/ourpolaroidproj/film/above-the-below/"
-    },
-    {
-      "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
-      "year": "2023",
-      "score": 4.0,
-      "watchedDate": "2026-12-04",
-      "activityDate": "2026-12-05",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/the-hunger-games-the-ballad-of-songbirds-snakes/"
     }
   ],
   "totalEntries": 10
