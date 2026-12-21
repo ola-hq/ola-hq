@@ -2,9 +2,17 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-20T22:31:14.562736Z",
+  "checkedAt": "2026-12-21T16:56:35.295535Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "Awake",
+      "year": "2007",
+      "score": 3.5,
+      "watchedDate": "2026-12-20",
+      "activityDate": "2026-12-21",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/awake/"
+    },
     {
       "title": "Avengers: Doomsday",
       "year": "2026",
@@ -68,23 +76,7 @@
       "watchedDate": "2026-12-09",
       "activityDate": "2026-12-12",
       "url": "https://letterboxd.com/ourpolaroidproj/film/josephine-2026/"
-    },
-    {
-      "title": "The Gallerist",
-      "year": "2026",
-      "score": 3.5,
-      "watchedDate": "2026-12-08",
-      "activityDate": "2026-12-10",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/the-gallerist-2026/"
-    },
-    {
-      "title": "Above the Below",
-      "year": "2026",
-      "score": 2.5,
-      "watchedDate": "2026-12-08",
-      "activityDate": "2026-12-10",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/above-the-below/"
     }
   ],
-  "totalEntries": 10
+  "totalEntries": 9
 }
