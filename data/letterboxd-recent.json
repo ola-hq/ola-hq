@@ -2,9 +2,17 @@
   "account": "ourpolaroidproj",
   "source": "https://letterboxd.com/ourpolaroidproj/rss/",
   "scope": "recent_public_diary_entries_not_complete_library",
-  "checkedAt": "2026-12-29T02:29:46.202112Z",
+  "checkedAt": "2026-12-29T15:51:08.531002Z",
   "status": "ok",
   "entries": [
+    {
+      "title": "Trespass",
+      "year": "2011",
+      "score": 2.5,
+      "watchedDate": "2026-12-28",
+      "activityDate": "2026-12-29",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/trespass-2011/"
+    },
     {
       "title": "Jumanji: Open World",
       "year": "2026",
@@ -68,14 +76,6 @@
       "watchedDate": "2026-12-13",
       "activityDate": "2026-12-14",
       "url": "https://letterboxd.com/ourpolaroidproj/film/taxi-2004/"
-    },
-    {
-      "title": "Bad Day",
-      "year": "2026",
-      "score": 2.5,
-      "watchedDate": "2026-12-12",
-      "activityDate": "2026-12-13",
-      "url": "https://letterboxd.com/ourpolaroidproj/film/bad-day-2026-1/"
     }
   ],
   "totalEntries": 9
