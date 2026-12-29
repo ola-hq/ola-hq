@@ -7,22 +7,14 @@
   "coverage": {
     "collection": 243,
     "eligibleMovieReviews": 242,
-    "withRatings": 235,
+    "withRatings": 242,
     "liveEventExcluded": 1,
     "letterboxd": 235,
-    "rtCritics": 230,
+    "rtCritics": 237,
     "metacritic": 218,
-    "rtAudience": 228,
-    "withoutRatings": 7,
-    "withoutRatingsFilmIDs": [
-      "club-i-play-rocky",
-      "club-behemoth",
-      "club-november-1963",
-      "club-above-the-below",
-      "club-the-gallerist",
-      "club-josephine",
-      "club-the-holiday"
-    ]
+    "rtAudience": 235,
+    "withoutRatings": 0,
+    "withoutRatingsFilmIDs": []
   },
   "films": {
     "cinema2025-51": {
@@ -8558,6 +8550,182 @@
         }
       },
       "imdbURL": "https://www.imdb.com/title/tt38773219/"
+    },
+    "club-the-holiday": {
+      "title": "The Holiday",
+      "releaseYear": 2006,
+      "directors": [
+        "Nancy Meyers"
+      ],
+      "identitySource": "https://www.rottentomatoes.com/m/the_holiday",
+      "identityConfirmed": true,
+      "ratings": {
+        "rtCritics": {
+          "value": 51,
+          "count": 164,
+          "url": "https://www.rottentomatoes.com/m/the_holiday",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        },
+        "rtAudience": {
+          "value": 80,
+          "countLabel": "250,000+ Ratings",
+          "population": "all",
+          "url": "https://www.rottentomatoes.com/m/the_holiday",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        }
+      },
+      "sourceNotes": "Official title page identity and native approval scores checked December29,2026. Letterboxd and Metacritic not captured in this update; missing does not mean unavailable."
+    },
+    "club-the-gallerist": {
+      "title": "The Gallerist",
+      "releaseYear": 2026,
+      "directors": [
+        "Cathy Yan"
+      ],
+      "identitySource": "https://www.rottentomatoes.com/m/the_gallerist",
+      "identityConfirmed": true,
+      "ratings": {
+        "rtCritics": {
+          "value": 44,
+          "count": 70,
+          "url": "https://www.rottentomatoes.com/m/the_gallerist",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        },
+        "rtAudience": {
+          "value": 61,
+          "countLabel": "100+ Ratings",
+          "population": "all",
+          "url": "https://www.rottentomatoes.com/m/the_gallerist",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        }
+      },
+      "sourceNotes": "Official title page identity and native approval scores checked December29,2026. Letterboxd and Metacritic not captured in this update; missing does not mean unavailable."
+    },
+    "club-november-1963": {
+      "title": "November 1963",
+      "releaseYear": 2026,
+      "directors": [
+        "Roland Joffé"
+      ],
+      "identitySource": "https://www.rottentomatoes.com/m/november_1963",
+      "identityConfirmed": true,
+      "ratings": {
+        "rtCritics": {
+          "value": 31,
+          "count": 26,
+          "url": "https://www.rottentomatoes.com/m/november_1963",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        },
+        "rtAudience": {
+          "value": 67,
+          "countLabel": "100+ Verified Ratings",
+          "population": "verified",
+          "url": "https://www.rottentomatoes.com/m/november_1963",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        }
+      },
+      "sourceNotes": "Official title page identity and native approval scores checked December29,2026. Letterboxd and Metacritic not captured in this update; missing does not mean unavailable."
+    },
+    "club-above-the-below": {
+      "title": "Above the Below",
+      "releaseYear": 2026,
+      "directors": [
+        "Idris Elba & Martin Owen"
+      ],
+      "identitySource": "https://www.rottentomatoes.com/m/above_the_below",
+      "identityConfirmed": true,
+      "ratings": {
+        "rtCritics": {
+          "value": 27,
+          "count": 22,
+          "url": "https://www.rottentomatoes.com/m/above_the_below",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        },
+        "rtAudience": {
+          "value": 29,
+          "countLabel": "100+ Ratings",
+          "population": "all",
+          "url": "https://www.rottentomatoes.com/m/above_the_below",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        }
+      },
+      "sourceNotes": "Official title page identity and native approval scores checked December29,2026. Letterboxd and Metacritic not captured in this update; missing does not mean unavailable."
+    },
+    "club-josephine": {
+      "title": "Josephine",
+      "releaseYear": 2026,
+      "directors": [
+        "Beth de Araújo"
+      ],
+      "identitySource": "https://www.rottentomatoes.com/m/josephine",
+      "identityConfirmed": true,
+      "ratings": {
+        "rtCritics": {
+          "value": 95,
+          "count": 179,
+          "url": "https://www.rottentomatoes.com/m/josephine",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        },
+        "rtAudience": {
+          "value": 91,
+          "countLabel": "50+ Verified Ratings",
+          "population": "verified",
+          "url": "https://www.rottentomatoes.com/m/josephine",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        }
+      },
+      "sourceNotes": "Official title page identity and native approval scores checked December29,2026. Letterboxd and Metacritic not captured in this update; missing does not mean unavailable."
+    },
+    "club-i-play-rocky": {
+      "title": "I Play Rocky",
+      "releaseYear": 2026,
+      "directors": [
+        "Peter Farrelly"
+      ],
+      "identitySource": "https://www.rottentomatoes.com/m/i_play_rocky",
+      "identityConfirmed": true,
+      "ratings": {
+        "rtCritics": {
+          "value": 87,
+          "count": 243,
+          "url": "https://www.rottentomatoes.com/m/i_play_rocky",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        },
+        "rtAudience": {
+          "value": 98,
+          "countLabel": "2,500+ Verified Ratings",
+          "population": "verified",
+          "url": "https://www.rottentomatoes.com/m/i_play_rocky",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        }
+      },
+      "sourceNotes": "Official title page identity and native approval scores checked December29,2026. Letterboxd and Metacritic not captured in this update; missing does not mean unavailable."
+    },
+    "club-behemoth": {
+      "title": "Behemoth!",
+      "releaseYear": 2026,
+      "directors": [
+        "Tony Gilroy"
+      ],
+      "identitySource": "https://www.rottentomatoes.com/m/behemoth_2026",
+      "identityConfirmed": true,
+      "ratings": {
+        "rtCritics": {
+          "value": 79,
+          "count": 239,
+          "url": "https://www.rottentomatoes.com/m/behemoth_2026",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        },
+        "rtAudience": {
+          "value": 85,
+          "countLabel": "250+ Verified Ratings",
+          "population": "verified",
+          "url": "https://www.rottentomatoes.com/m/behemoth_2026",
+          "checkedAt": "2026-12-29T21:13:18.675707+00:00"
+        }
+      },
+      "sourceNotes": "Official title page identity and native approval scores checked December29,2026. Letterboxd and Metacritic not captured in this update; missing does not mean unavailable."
     }
-  }
+  },
+  "lastUpdated": "2026-12-29"
 }
