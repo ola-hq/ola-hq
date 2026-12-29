@@ -60,6 +60,10 @@ const worldDoors = [
   [/^what-wave\.html$/,'What’s Your Wave?','what-wave.html']
 ];
 export function withWorldTopBar(html,path) {
+  // These five Cinema doors own a complete compact brand/HQ/section header.
+  // Deep film and archive pages retain the shared world bar.
+  if (/^la-ola-cinema-club\/(?:index\.html|(?:reviews|find-your-next-watch|recaps|about)\/index\.html)$/.test(path) &&
+      html.includes('data-cinema-header="compact"')) return html;
   const door=worldDoors.find(([pattern])=>pattern.test(path));
   if(!door || !html.includes('data-ola-hq-return-style') || html.includes('data-ola-world-top') ||
      /(?:^|\/)(?:scan|private|embed|draft|preview|screenings)(?:\/|$)|pdf-viewer\.html$/.test(path) ||
