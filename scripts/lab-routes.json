@@ -8,7 +8,8 @@
     "arcade/index.html",
     "wave-relay/index.html",
     "games/index.html",
-    "flight/index.html"
+    "flight/index.html",
+    "pnut/index.html"
   ],
   "publicFiles": [
     "001/index.html",
@@ -128,6 +129,18 @@
     "musica-axolotl/press.html",
     "musica-axolotl/site.js",
     "musica-axolotl/styles.css",
+    "pnut/app.js",
+    "pnut/assets/arcade.jpg",
+    "pnut/assets/clubhouse.jpg",
+    "pnut/assets/gallery.jpg",
+    "pnut/assets/screen.jpg",
+    "pnut/assets/sound.jpg",
+    "pnut/assets/treehouse.jpg",
+    "pnut/assets/workshop.jpg",
+    "pnut/index.html",
+    "pnut/style.css",
+    "pnut/wave-effects.js",
+    "pnut/wave.js",
     "wave-relay/index.html",
     "world-routes.mjs",
     "worlds.css"
