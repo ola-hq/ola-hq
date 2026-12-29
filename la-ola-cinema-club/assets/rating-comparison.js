@@ -17,7 +17,7 @@ export function groupComparison(film,entry,group){
 }
 const logos={letterboxd:'letterboxd.svg',rtAudience:'rotten-tomatoes.png',rtCritics:'rotten-tomatoes.png',metacritic:'metacritic.svg'};
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
-const loadCatalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/external-ratings.json?v=20261130-97',base)).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{if(d.schema!==1||!d.films||typeof d.films!=='object')throw Error();return d;}).catch(e=>{catalogPromise=null;throw e;}));
+const loadCatalog=()=>catalogPromise||(catalogPromise=fetch(new URL('data/external-ratings.json?v=20261229-compare1',base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{if(d.schema!==1||!d.films||typeof d.films!=='object')throw Error();return d;}).catch(e=>{catalogPromise=null;throw e;}));
 function sourceLink(label,url){const a=node('a',null,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function ensureComparisonStyles(){
  if(document.querySelector('[data-rating-comparison-style]'))return;
@@ -42,13 +42,13 @@ function comparisonChart(film,entry,group='All'){
 function renderComparison(content,film,entry,fallbackScore='—'){
   content.replaceChildren();content.append(node('h3',null,'One scale. Different perspectives.'),node('p','comparison-intro','Shown out of 10. Tap or click a score to see its original rating and what it measures.'));
   const own=node('div','comparison-own'),identity=node('div','comparison-club-identity'),logo=node('img','comparison-club-logo');logo.src=new URL('assets/brand/la-ola-horizontal-tan-v97.webp',base);logo.alt='La Ola Cinema Club';logo.width=2172;logo.height=724;identity.append(logo,node('span',null,'Brain + Heart'));const ownValue=node('strong',null,film?String(film.clubScore):fallbackScore);if(film)ownValue.append(node('small',null,' /10'));own.append(identity,ownValue);content.append(own);
-  const available=Object.entries(providers).filter(([key])=>usableRating(key,entry?.ratings?.[key]));if(!available.length)content.append(node('p','comparison-empty','Outside scores are not available for this title yet.'));
+  const available=Object.entries(providers).filter(([key])=>usableRating(key,entry?.ratings?.[key]));if(!available.length)content.append(node('p','comparison-empty','No verified outside-score snapshots are saved for this title yet.'));
   const controls=node('div','comparison-group-controls');controls.setAttribute('role','group');controls.setAttribute('aria-label','Choose comparison sources');
   const sourceSections=[],buttons=[],chartSlot=node('div');
   function choose(group){for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.group===group));for(const section of sourceSections)section.hidden=group!=='All'&&section.dataset.group!==group;chartSlot.replaceChildren();if(available.length)chartSlot.append(comparisonChart(film,entry,group));}
   for(const group of['All','Audience','Critics']){const button=node('button',null,group==='All'?'All sources':group);button.type='button';button.dataset.group=group;button.onclick=()=>choose(group);buttons.push(button);controls.append(button);}content.append(controls);
   const indices=node('div','comparison-group-indices');
-  for(const group of['Audience','Critics']){const result=groupComparison(film,entry,group),panel=node('section','comparison-group-index');panel.append(node('h4',null,group+' index'),node('strong',null,result.index===null?'Unavailable':result.index.toFixed(2)+' /10'),node('p',null,result.available+' of '+result.total+' sources available'));
+  for(const group of['Audience','Critics']){const result=groupComparison(film,entry,group),panel=node('section','comparison-group-index');panel.append(node('h4',null,group+' index'),node('strong',null,result.index===null?'Unavailable':result.index.toFixed(2)+' /10'),node('p',null,result.available+' of '+result.total+' source snapshots saved'));
    if(result.relation)panel.append(node('p','comparison-group-relation',result.relation==='equal'?'Club score equals this index.':'Club score is '+Math.abs(result.difference).toFixed(2)+' '+result.relation+' this index.'));
    indices.append(panel);}content.append(indices,node('p','comparison-index-note','Normalized composite indices, not average film ratings. Each available source has equal weight: Letterboxd × 2; Rotten Tomatoes approval % ÷ 10; Metacritic ÷ 10. Missing sources are excluded. Rotten Tomatoes approval measures the share of positive ratings or reviews, not how highly they rated the film.'));
   for(const group of['Audience','Critics']){
