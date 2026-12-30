@@ -6,6 +6,7 @@ import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
 import {esc,musicClock as clock} from './utils.js?v=wave26-show-20261126';
+import {createAlbumTheme} from './album-theme.js?v=3f9de7542ef5';
 
 const isShowAudio=t=>t.collection==='Show Audio';
 const songTracks=catalog.tracks.filter(t=>!isShowAudio(t));
@@ -13,6 +14,7 @@ const $=id=>document.getElementById(id),allIds=songTracks.map(t=>t.id);
 const trackById=new Map(catalog.tracks.map(t=>[t.id,t]));
 const engagement=initTrackEngagement({session,tracks:catalog.tracks});
 const albums=catalog.albums,albumById=new Map(albums.map(a=>[a.id,a]));
+const albumTheme=createAlbumTheme();
 const albumQueue=a=>a.trackEntries.map(e=>e.recordingId).filter(id=>trackById.has(id));
 const presetAlbums=catalog.presets.map(id=>albumById.get(id));
 let activeQueue=[...allIds];
@@ -94,6 +96,10 @@ seek.onpointercancel=seek.onblur=endScrub;seek.oninput=e=>session.seek(+e.target
 window.addEventListener('pointerup',endScrub);window.addEventListener('pointercancel',endScrub);
 
 function navigate(view,album=null,{replace=false}={}){
+ // Only an open, valid album owns the page atmosphere; any other route restores the world.
+ const selectedAlbum=view==='albums'?albumById.get(album):null;
+ album=selectedAlbum?.id??null;
+ if(!selectedAlbum)albumTheme.reset();else void albumTheme.open(selectedAlbum);
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));
  if(view==='albums'){
   if(album)openAlbum(album);else{$('albumGrid').style.display='grid';$('albumDetail').classList.remove('active');$('albumDetail').innerHTML='';albumId=null;}

@@ -79,6 +79,7 @@ protectedPaths.push('assets/wave26/night-sea.css','assets/wave26/night-sea.js','
 protectedPaths.push('assets/shared/photo-view.js','our-polaroid-project/portfolio.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/events/memory-gallery.js','shared/gallery/gallery.js','our-polaroid-project/events/curated-memory.js');
 protectedPaths.push('assets/wave26/engagement.js','assets/wave26/play-meter.js','analytics-privacy.html');
 protectedPaths.push('wave-26.html','assets/wave26/catalog.js','assets/wave26/player.js','assets/wave26/audio-session.js','assets/wave26/player.css');
+protectedPaths.push('assets/wave26/album-theme.js');
 protectedPaths.push('assets/wave26/brand/current/main06-d55cdd38d937.webp','assets/wave26/brand/current/main06-icon180-67044df0415c.png','assets/wave26/brand/current/identity.css');
 protectedPaths.push('assets/wave26/brand/current/wordmark04-navy-cb4437ea53ac.png','assets/wave26/brand/current/wordmark04-white-3eb7d5714c18.png','assets/wave26/wave26-boombox-21375a4ef4e4.webp','assets/portals-20261124/wave26-f7b12fafa8f2.webp');
 protectedPaths.push('assets/wave26/library.js',...['purple-wings','too-much-lore','lore-runs-deep','la-ola-archive','singles-side-roads'].map(name=>'assets/wave26/covers/'+name+'-20261201.webp'));

@@ -33,8 +33,10 @@ test('all unrelated shared world headers remain byte-exact and PNUT remains exem
  assert.equal(withHQReturn(sample,'lab/pnut/index.html','a'.repeat(40)),sample);assert.equal(withWorldCursor(sample,'lab/pnut/index.html','a'.repeat(40)),sample);
 });
 test('music art, scripts, view controls and unrelated links retain their accepted source contract',()=>{
- const html=read('wave-26.html');
- const preserved=[...html.matchAll(/<img\b[^>]+>|<source\b[^>]+>|<script\b[^>]*>[\s\S]*?<\/script>|\b(?:data-open|data-back|id|href)="[^"]*"/g)].map(m=>m[0]).filter(t=>!t.includes('/brand/family03/')&&!t.includes('/brand/current/')&&!/https:\/\/suno.com\/@(?:ola_hq|wave26)/.test(t));
+ const html=read('wave-26.html'),player=read('assets/wave26/player.js'),sea=read('assets/wave26/night-sea.css');
+ assert(html.includes('player.js?v='+sha(player).slice(0,12)));assert(html.includes('night-sea.css?v='+sha(sea).slice(0,12)));
+ const preservedHtml=html.replace('player.js?v='+sha(player).slice(0,12),'player.js?v=9f1a8a832145').replace('night-sea.css?v='+sha(sea).slice(0,12),"night-sea.css?v=c22b7af5a9a8");
+ const preserved=[...preservedHtml.matchAll(/<img\b[^>]+>|<source\b[^>]+>|<script\b[^>]*>[\s\S]*?<\/script>|\b(?:data-open|data-back|id|href)="[^"]*"/g)].map(m=>m[0]).filter(t=>!t.includes('/brand/family03/')&&!t.includes('/brand/current/')&&!/https:\/\/suno.com\/@(?:ola_hq|wave26)/.test(t));
  assert.equal(sha(JSON.stringify(preserved)),'ed9018c1b512832f552663e3699fef6c2207d70cdbd8ea7e9089467f1d46a70e');
  assert.match(html,/<button class="hero-story-btn" id="openWaveStory" aria-haspopup="dialog"/);assert.match(html,/<dialog class="story-dialog" id="waveStory">/);
  assert.match(read(css),/BodoniModa-Italic.ttf/);assert.match(read(css),/original raster lettering's font remains unidentified/);assert(!read(css).includes('Tide Display02'));
@@ -82,7 +84,17 @@ test('engraved listening-deck nameplate updated without modifying playback logic
  assert.match(player,/boombox-art" src="assets\/wave26\/wave26-boombox-21375a4ef4e4\.webp" width="1672" height="941"/);
  assert.equal(sha(readFileSync(new URL('../'+old,import.meta.url))),'b8c905dbef93efc8e7414766406887e41a481b670cf61df83e0315db94e83a94');
  assert(read('scripts/build-public-site.mjs').includes(art));assert(read('wave-26.html').includes('player.js?v='+sha(player).slice(0,12)));
- assert.equal(sha(player.replace(art,old)),'80a092bdbc4764788dfc3447a6623e9420bf65bca2cd2eef79a100e0f63a16cd');
+ const additions=[
+  `import {createAlbumTheme} from './album-theme.js?v=${sha(read('assets/wave26/album-theme.js')).slice(0,12)}';`,
+  "const albumTheme=createAlbumTheme();",
+  " // Only an open, valid album owns the page atmosphere; any other route restores the world.",
+  " const selectedAlbum=view==='albums'?albumById.get(album):null;",
+  " album=selectedAlbum?.id??null;",
+  " if(!selectedAlbum)albumTheme.reset();else void albumTheme.open(selectedAlbum);"
+ ];
+ const lines=player.split('\n');for(const line of additions)assert.equal(lines.filter(x=>x===line).length,1,line);
+ const prior=lines.filter(line=>!additions.includes(line)).join('\n');
+ assert.equal(sha(prior.replace(art,old)),'80a092bdbc4764788dfc3447a6623e9420bf65bca2cd2eef79a100e0f63a16cd');
 });
 
 test('home and app share the refreshed illustrated world entrance and preserve the original entrance art',()=>{
