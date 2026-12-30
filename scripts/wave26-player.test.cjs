@@ -360,7 +360,7 @@ const christmasObjects=[
 
 test('Christmas EP has four exact approved audio recordings, matching distinct artwork and ordered album associations',async()=>{
  const {catalog,s,audio,ready}=harness(),album=catalog.albums.find(a=>a.id===christmasAlbum);
- assert.equal(album.kind,'EP');assert.equal(album.title,'Everybody’s Glowing — The Christmas Sessions 2026');assert.equal(album.suno,'https://suno.com/playlist/d13ccfdc-30f9-4cac-8ef6-1c988345cba3');
+ assert.equal(album.kind,'EP');assert.equal(album.title,'Everybody’s Glowing — The Christmas Sessions 2026');assert.equal(album.suno,'https://suno.com/album/eb818287-0b7d-4578-8f78-a38578066134');
  assert.equal(album.art,christmasTracks[0].cover);assert.equal(album.trackEntries.length,4);
  const found=catalog.tracks.filter(christmasTrack);assert.equal(found.length,4);assert.deepEqual(Array.from(album.tracks),christmasTracks.map(t=>t.title));
  for(const [i,expected] of christmasTracks.entries()){

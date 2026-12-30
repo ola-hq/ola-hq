@@ -9,27 +9,27 @@ export const sharedPosterFamilies=[
   [
    {
     "id": "oui-si-yes-cf755866",
-    "poster": "assets/wave26/films/oui-si-yes-cf755866.jpg"
+    "poster": "oui-si-yes-cf755866.jpg"
    },
    {
     "id": "encore-une-fois-f91ddc84",
-    "poster": "assets/wave26/films/encore-une-fois-f91ddc84.jpg"
+    "poster": "encore-une-fois-f91ddc84.jpg"
    },
    {
     "id": "say-it-again-b1423b47",
-    "poster": "assets/wave26/films/say-it-again-b1423b47.jpg"
+    "poster": "say-it-again-b1423b47.jpg"
    },
    {
     "id": "ya-se-e67c453d",
-    "poster": "assets/wave26/films/ya-se-e67c453d.jpg"
+    "poster": "ya-se-e67c453d.jpg"
    },
    {
     "id": "perdon-pardon-sorry-c2b61eaa",
-    "poster": "assets/wave26/films/perdon-pardon-sorry-c2b61eaa.jpg"
+    "poster": "perdon-pardon-sorry-c2b61eaa.jpg"
    },
    {
     "id": "same-babe-different-country-44c271b1",
-    "poster": "assets/wave26/films/same-babe-different-country-44c271b1.jpg"
+    "poster": "same-babe-different-country-44c271b1.jpg"
    }
   ]
  ],
@@ -38,11 +38,11 @@ export const sharedPosterFamilies=[
   [
    {
     "id": "i-accept-3c0f93f6",
-    "poster": "assets/wave26/films/i-accept-3c0f93f6.jpg"
+    "poster": "i-accept-3c0f93f6.jpg"
    },
    {
     "id": "no-subtitles-f1caaa43",
-    "poster": "assets/wave26/films/no-subtitles-f1caaa43.jpg"
+    "poster": "no-subtitles-f1caaa43.jpg"
    }
   ]
  ],
@@ -51,19 +51,19 @@ export const sharedPosterFamilies=[
   [
    {
     "id": "they-used-to-be-thoughts-5682fa02",
-    "poster": "assets/wave26/films/they-used-to-be-thoughts-5682fa02.jpg"
+    "poster": "they-used-to-be-thoughts-5682fa02.jpg"
    },
    {
     "id": "we-made-a-better-calculator-986de936",
-    "poster": "assets/wave26/films/we-made-a-better-calculator-986de936.jpg"
+    "poster": "we-made-a-better-calculator-986de936.jpg"
    },
    {
     "id": "do-it-by-hand-35d6d262",
-    "poster": "assets/wave26/films/do-it-by-hand-35d6d262.jpg"
+    "poster": "do-it-by-hand-35d6d262.jpg"
    },
    {
     "id": "i-got-another-idea-70ea10a3",
-    "poster": "assets/wave26/films/i-got-another-idea-70ea10a3.jpg"
+    "poster": "i-got-another-idea-70ea10a3.jpg"
    }
   ]
  ],
@@ -72,11 +72,11 @@ export const sharedPosterFamilies=[
   [
    {
     "id": "the-shape-of-fire-f9fcfdb5",
-    "poster": "assets/wave26/films/the-shape-of-fire-f9fcfdb5.jpg"
+    "poster": "the-shape-of-fire-f9fcfdb5.jpg"
    },
    {
     "id": "until-it-sounds-like-us-7d15a5a2",
-    "poster": "assets/wave26/films/until-it-sounds-like-us-7d15a5a2.jpg"
+    "poster": "until-it-sounds-like-us-7d15a5a2.jpg"
    }
   ]
  ]
@@ -135,7 +135,7 @@ export function visualGroups(entries,{kind='all',albumId='all',query=''}={}){
   if(kind!=='all'&&entry.kind!==kind)continue;
   if(albumId!=='all'&&entry.albumId!==albumId)continue;
   const family=posterFamilies.get(entry.id);
-  const key=entry.kind==='song'&&family&&(entry.poster===family.poster||entry.poster.endsWith('/'+family.poster))?'poster-'+family.sha:entry.id;
+  const key=entry.kind==='song'&&family&&entry.poster.endsWith('/'+family.poster)?'poster-'+family.sha:entry.id;
   if(!grouped.has(key))grouped.set(key,[]);
   grouped.get(key).push(entry);
  }

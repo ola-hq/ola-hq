@@ -1,13 +1,13 @@
 import {chooseAlbum,filterFilms,filmKindLabel,relatedClipsFor,filmPlaybackDescription} from './library.js?v=wave26-source-clips-20261203';
 import {initTrackEngagement} from './engagement.js?v=wave26-refinement-20261201';
-import {catalog} from './catalog.js?v=0bf8c4dda8b3';
-import {soundtrack as session} from './audio-session.js?v=7931499ebf0d';
+import {catalog} from './catalog.js?v=8982d83cf1ff';
+import {soundtrack as session} from './audio-session.js?v=88ad4077406b';
 import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
 import {esc,musicClock as clock} from './utils.js?v=wave26-show-20261126';
 import {createAlbumTheme} from './album-theme.js?v=b4eb95265174';
-import {buildVisualEntries,visualGroups,visualKindLabel,filmHash,filmRoute,createVisualRoom} from './visual-room.js?v=61a40c12a6cf';
+import {buildVisualEntries,visualGroups,visualKindLabel,filmHash,filmRoute,createVisualRoom} from './visual-room.js?v=5d935191edc3';
 
 const isShowAudio=t=>t.collection==='Show Audio';
 const songTracks=catalog.tracks.filter(t=>!isShowAudio(t));
@@ -141,7 +141,7 @@ function openAlbum(id){
  $('albumGrid').style.display='none';$('albumDetail').classList.add('active');
  $('albumDetail').innerHTML=`<div class="album-detail-grid"><img src="${a.art}" alt="${esc(a.title)} artwork"><div><button type="button" class="back" data-all-albums>Albums</button><p class="album-kicker">OLA · ${a.trackEntries.length} ${a.availableSelection?'recordings':'tracks'}</p><h2>${esc(a.title)}</h2><p class="album-desc">${esc(a.desc)}</p>
  <div class="album-mini" data-mini-album="${id}"><div><span>THE ALBUM DECK</span><strong>${esc(a.title)}</strong><p class="mini-state">${playable.length?'Choose a recording below.':'The recordings are still being added. Listen through the original playlists below.'}</p><div class="mini-engagement"></div></div><div class="mini-controls"><button type="button" data-album-prev aria-label="Previous available album track" ${playable.length?'':'disabled'}>${deviceIcon('previous')}</button><button type="button" data-album-toggle ${playable.length?'':'disabled'} aria-label="Play ${esc(a.title)}">${deviceIcon('play')}</button><button type="button" data-album-next aria-label="Next available album track" ${playable.length?'':'disabled'}>${deviceIcon('next')}</button></div><label class="sr-only" for="album-seek">Album track progress</label><input id="album-seek" type="range" min="0" max="100" step=".1" value="0" ${playable.length?'':'disabled'}><div class="mini-time"><span data-mini-elapsed>0:00</span><span data-mini-duration>—</span></div></div>
- <div class="listen-links">${a.playlist?`<a class="listen-link" href="https://www.youtube.com/playlist?list=${encodeURIComponent(a.playlist)}" target="_blank" rel="noopener" data-external-listen>YouTube playlist</a>`:''}${a.suno?`<a class="listen-link" href="${a.suno}" target="_blank" rel="noopener" data-external-listen>Suno playlist</a>`:''}</div>
+ <div class="listen-links">${a.playlist?`<a class="listen-link" href="https://www.youtube.com/playlist?list=${encodeURIComponent(a.playlist)}" target="_blank" rel="noopener" data-external-listen>YouTube playlist</a>`:''}${a.suno?`<a class="listen-link" href="${a.suno}" target="_blank" rel="noopener" data-external-listen>${a.suno.startsWith('https://suno.com/album/')?'Suno album':'Suno playlist'}</a>`:''}</div>
  <ol class="tracklist playable-tracklist">${playable.map((t,i)=>`<li><span class="num">${String(t.originalTrackNumber||i+1).padStart(2,'0')}</span>${noteMarkup(trackById.get(t.recordingId))}<button type="button" data-play="${t.recordingId}" data-queue-album="${id}" aria-label="Play ${esc(t.title)}">Play</button>${engagement.markup(t.recordingId)}</li>`).join('')}</ol></div></div>`;
  $('albumDetail').querySelector('[data-all-albums]').onclick=()=>navigate('albums');
  const ids=playable.map(t=>t.recordingId),belongs=()=>ids.includes(session.state().track.id);
