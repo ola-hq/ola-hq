@@ -104,7 +104,7 @@ export const catalog = {
     {
       "id": "come-find-us-c-7c1d215b",
       "src": "assets/wave26/audio/come-find-us-c-7c1d215b.mp3",
-      "duration": 216.0,
+      "duration": 216,
       "title": "Come Find Us (C)",
       "variant": null,
       "cover": "assets/wave26/covers/ground-control-2718e036b627.webp",
@@ -148,7 +148,7 @@ export const catalog = {
       "id": "do-it-by-hand-302d96cc",
       "title": "Do It By Hand",
       "src": "assets/wave26/audio/do-it-by-hand-302d96cc.mp3",
-      "duration": 220.0,
+      "duration": 220,
       "collection": "To AI or Not",
       "cover": "assets/wave26/covers/ai-f3069823fd70.webp",
       "albumId": "ai",
@@ -170,7 +170,7 @@ export const catalog = {
       "id": "encore-une-fois-558b313a",
       "title": "Encore Une Fois",
       "src": "assets/wave26/audio/encore-une-fois-558b313a.mp3",
-      "duration": 220.0,
+      "duration": 220,
       "collection": "Oui Sí Yes",
       "cover": "assets/wave26/covers/oui-3754d5dc2c24.webp",
       "albumId": "oui",
@@ -527,7 +527,7 @@ export const catalog = {
       "id": "la-plaza-san-roberto-5eba2822",
       "title": "La Plaza San Roberto",
       "src": "assets/wave26/audio/la-plaza-san-roberto-5eba2822.mp3",
-      "duration": 370.0,
+      "duration": 370,
       "collection": "La Ola de Amor",
       "cover": "assets/worlds/la-ola-track-01.png",
       "albumId": "laola",
@@ -898,7 +898,7 @@ export const catalog = {
     {
       "id": "put-a-banner-on-it-2e32530c",
       "src": "assets/wave26/audio/put-a-banner-on-it-2e32530c.mp3",
-      "duration": 199.0,
+      "duration": 199,
       "title": "Put a Banner on It",
       "variant": "Saved alternate take",
       "cover": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp",
@@ -1226,7 +1226,7 @@ export const catalog = {
       "id": "the-people-you-keep-1e649ab7",
       "title": "The People You Keep",
       "src": "assets/wave26/audio/the-people-you-keep-1e649ab7.mp3",
-      "duration": 262.0,
+      "duration": 262,
       "collection": "Music Library",
       "cover": "assets/wave26/covers/singles-side-roads-20261201.webp",
       "sourceUrl": "https://suno.com/song/7eff234e-0809-4e65-80fa-fff3470dcfc0",
@@ -1306,7 +1306,7 @@ export const catalog = {
       "id": "they-used-to-be-thoughts-94d1d3c6",
       "title": "They Used to Be Thoughts",
       "src": "assets/wave26/audio/they-used-to-be-thoughts-94d1d3c6.mp3",
-      "duration": 340.0,
+      "duration": 340,
       "collection": "To AI or Not",
       "cover": "assets/wave26/covers/ai-f3069823fd70.webp",
       "albumId": "ai",
@@ -1830,7 +1830,7 @@ export const catalog = {
       "id": "la-ola-de-amor-f68cbe5a",
       "title": "La Ola de Amor",
       "src": "assets/wave26/audio/la-ola-de-amor-f68cbe5a.mp3",
-      "duration": 330.0,
+      "duration": 330,
       "sunoId": "4c9e0024-0fee-4053-9336-c5eed9568635",
       "collection": "Music Library",
       "cover": "assets/wave26/covers/la-ola-archive-20261201.webp",
@@ -1868,7 +1868,7 @@ export const catalog = {
       "id": "come-as-you-are-32a2bbcc",
       "title": "Come As You Are",
       "src": "assets/wave26/audio/come-as-you-are-32a2bbcc.mp3",
-      "duration": 269.0,
+      "duration": 269,
       "sunoId": "027af7ab-8f91-40a6-a5dd-a5739748588b",
       "collection": "Music Library",
       "cover": "assets/wave26/covers/la-ola-archive-20261201.webp",
@@ -1980,7 +1980,7 @@ export const catalog = {
       "id": "come-find-us-348c415b",
       "title": "Come Find Us",
       "src": "assets/wave26/audio/come-find-us-348c415b.mp3",
-      "duration": 215.0,
+      "duration": 215,
       "sunoId": "ed2e4fed-ed45-4602-91c9-04069f6e23da",
       "collection": "Music Library",
       "cover": "assets/wave26/covers/ground-control-2718e036b627.webp",
@@ -2216,9 +2216,121 @@ export const catalog = {
       "sourceEdition": "Original visualizer review audio",
       "about": "From the original La Ola de Amor collection. Visualizer-derived recording; the existing album recordings are retained.",
       "lyrics": ""
+    },
+    {
+      "id": "everybodys-glowing-christmas-funk-87a9fbf5",
+      "title": "Everybody’s Glowing — Christmas Funk",
+      "src": "assets/wave26/christmas-2026/audio/01-everybodys-glowing-christmas-funk-87a9fbf5.mp3",
+      "duration": 225.624,
+      "collection": "Everybody’s Glowing — The Christmas Sessions 2026",
+      "cover": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
+      "songArt": "assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-25afc53c.webp",
+      "songThumbnail": "assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-6ca9e653-thumb.webp",
+      "sourceLabel": "Everybody’s Glowing — Christmas Funk",
+      "sourceUrl": "https://suno.com/song/1a624ebc-117a-403a-8f69-ee098460706f",
+      "albumId": "christmas-sessions-2026",
+      "trackNumber": 1,
+      "sunoId": "1a624ebc-117a-403a-8f69-ee098460706f",
+      "sourceSHA256": "87a9fbf52a82c70f614dd1308fa6bdfcb5a8865acf17b31f6f50b587c8822afb",
+      "sourceSha256": "87a9fbf52a82c70f614dd1308fa6bdfcb5a8865acf17b31f6f50b587c8822afb",
+      "sourceFormat": "MP3",
+      "about": "A Christmas-funk lead single for the seasonal sessions."
+    },
+    {
+      "id": "santas-running-late-22703b63",
+      "title": "Santa’s Running Late",
+      "src": "assets/wave26/christmas-2026/audio/02-santas-running-late-22703b63.mp3",
+      "duration": 200.712,
+      "collection": "Everybody’s Glowing — The Christmas Sessions 2026",
+      "cover": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
+      "songArt": "assets/wave26/christmas-2026/art/02-santas-running-late-7cd74f1d.webp",
+      "songThumbnail": "assets/wave26/christmas-2026/art/02-santas-running-late-43d4e6fe-thumb.webp",
+      "sourceLabel": "Santa’s Running Late",
+      "sourceUrl": "https://suno.com/song/b8117786-622d-4829-afd4-beab91246715",
+      "albumId": "christmas-sessions-2026",
+      "trackNumber": 2,
+      "sunoId": "b8117786-622d-4829-afd4-beab91246715",
+      "sourceSHA256": "22703b63a7ad939416edc154b46c9fb4762e87cd88ff41316c4eca4a368c658f",
+      "sourceSha256": "22703b63a7ad939416edc154b46c9fb4762e87cd88ff41316c4eca4a368c658f",
+      "sourceFormat": "MP3",
+      "about": "Playful holiday groove."
+    },
+    {
+      "id": "otra-otra-69ece90e",
+      "title": "Otra, Otra!",
+      "src": "assets/wave26/christmas-2026/audio/03-otra-otra-69ece90e.mp3",
+      "duration": 228.744,
+      "collection": "Everybody’s Glowing — The Christmas Sessions 2026",
+      "cover": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
+      "songArt": "assets/wave26/christmas-2026/art/03-otra-otra-25f23731.webp",
+      "songThumbnail": "assets/wave26/christmas-2026/art/03-otra-otra-c1bcc8df-thumb.webp",
+      "sourceLabel": "Otra, Otra!",
+      "sourceUrl": "https://suno.com/song/d5332c91-6326-4260-86a6-772bbf8e3b87",
+      "albumId": "christmas-sessions-2026",
+      "trackNumber": 3,
+      "sunoId": "d5332c91-6326-4260-86a6-772bbf8e3b87",
+      "sourceSHA256": "69ece90ec96838a604d9383228666385a0d62a1a5022d384e152713136b4287e",
+      "sourceSha256": "69ece90ec96838a604d9383228666385a0d62a1a5022d384e152713136b4287e",
+      "sourceFormat": "MP3",
+      "about": "Spanish-language Christmas celebration."
+    },
+    {
+      "id": "dont-turn-the-lights-off-00779a7c",
+      "title": "Don’t Turn the Lights Off",
+      "src": "assets/wave26/christmas-2026/audio/04-dont-turn-the-lights-off-00779a7c.mp3",
+      "duration": 187.344,
+      "collection": "Everybody’s Glowing — The Christmas Sessions 2026",
+      "cover": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
+      "songArt": "assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-f81e41bc.webp",
+      "songThumbnail": "assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-bf954f0a-thumb.webp",
+      "sourceLabel": "Don’t Turn the Lights Off",
+      "sourceUrl": "https://suno.com/song/34403973-83ca-483d-958b-7632359ee45d",
+      "albumId": "christmas-sessions-2026",
+      "trackNumber": 4,
+      "sunoId": "34403973-83ca-483d-958b-7632359ee45d",
+      "sourceSHA256": "00779a7cacd76e45697852548623852f638994f175afc78bae2be2cc65c81a81",
+      "sourceSha256": "00779a7cacd76e45697852548623852f638994f175afc78bae2be2cc65c81a81",
+      "sourceFormat": "MP3",
+      "about": "Warm closing duet."
     }
   ],
   "albums": [
+    {
+      "id": "christmas-sessions-2026",
+      "title": "Everybody’s Glowing — The Christmas Sessions 2026",
+      "art": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
+      "suno": "https://suno.com/playlist/d13ccfdc-30f9-4cac-8ef6-1c988345cba3",
+      "desc": "Four songs. Four different ways to celebrate Christmas. From French-touch house and festive funk to Mexican cumbia and vintage holiday soul, The Christmas Sessions captures the joy, chaos, warmth and togetherness of the season. A musical snapshot of WΛVE²⁶ in 2026.",
+      "tracks": [
+        "Everybody’s Glowing — Christmas Funk",
+        "Santa’s Running Late",
+        "Otra, Otra!",
+        "Don’t Turn the Lights Off"
+      ],
+      "trackEntries": [
+        {
+          "title": "Everybody’s Glowing — Christmas Funk",
+          "recordingId": "everybodys-glowing-christmas-funk-87a9fbf5",
+          "originalTrackNumber": 1
+        },
+        {
+          "title": "Santa’s Running Late",
+          "recordingId": "santas-running-late-22703b63",
+          "originalTrackNumber": 2
+        },
+        {
+          "title": "Otra, Otra!",
+          "recordingId": "otra-otra-69ece90e",
+          "originalTrackNumber": 3
+        },
+        {
+          "title": "Don’t Turn the Lights Off",
+          "recordingId": "dont-turn-the-lights-off-00779a7c",
+          "originalTrackNumber": 4
+        }
+      ],
+      "kind": "EP"
+    },
     {
       "id": "laola",
       "title": "La Ola de Amor",
@@ -3001,6 +3113,12 @@ export const catalog = {
   ],
   "projects": [
     {
+      "title": "Everybody’s Glowing — The Christmas Sessions 2026",
+      "desc": "Four songs. Four different ways to celebrate Christmas. From French-touch house and festive funk to Mexican cumbia and vintage holiday soul, The Christmas Sessions captures the joy, chaos, warmth and togetherness of the season. A musical snapshot of WΛVE²⁶ in 2026.",
+      "albumId": "christmas-sessions-2026",
+      "suno": "https://suno.com/playlist/d13ccfdc-30f9-4cac-8ef6-1c988345cba3"
+    },
+    {
       "title": "Purple Wings",
       "desc": "Festival-floor transmissions about finding your people, checking in, moving through the crowd, and making it to next weekend.",
       "suno": "https://suno.com/playlist/7cf74bb4-e5c2-45ed-9408-8760346c58da"
@@ -3131,7 +3249,11 @@ export const catalog = {
     "You Were Right to Write It",
     "You've Always Been That Girl",
     "Your Side of the Room",
-    "You’re Always That Guy"
+    "You’re Always That Guy",
+    "Everybody’s Glowing — Christmas Funk",
+    "Santa’s Running Late",
+    "Otra, Otra!",
+    "Don’t Turn the Lights Off"
   ],
   "showAudio": [
     {

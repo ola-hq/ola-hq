@@ -112,7 +112,11 @@ protectedPaths.push(...cachedWave26Artwork);
 // Song images are reviewed and bound to the same publication as their recording IDs.
 const waveCatalogSource=readFileSync(join(output,'assets/wave26/catalog.js'),'utf8');
 const waveCatalog=JSON.parse(waveCatalogSource.slice(waveCatalogSource.indexOf('{'),waveCatalogSource.lastIndexOf('};')+1));
-for(const path of new Set(waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail].filter(Boolean)))) if(!protectedPaths.includes(path)) protectedPaths.push(path);
+const waveMediaLogicalByURL=new Map(Object.entries(mediaProjection.bindings||{}).map(([path,binding])=>[binding.url,path]));
+const waveArtPaths=waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail,t.albumId==='christmas-sessions-2026'?t.cover:null]);
+const christmasAlbumArt=waveCatalog.albums.find(a=>a.id==='christmas-sessions-2026')?.art;
+if(christmasAlbumArt)waveArtPaths.push(christmasAlbumArt);
+for(const path of new Set(waveArtPaths.filter(Boolean).map(path=>waveMediaLogicalByURL.get(path)||path))) if(!protectedPaths.includes(path)) protectedPaths.push(path);
 protectedPaths.push('assets/shared/world-cursor.css','assets/shared/wave-cursor.svg','assets/shared/la-ola-reel-cursor-20261201.png');
 protectedPaths.push('assets/shared/hq-return.css','assets/shared/hq-return.js','assets/entrances/ola-hq-globe-only-header-20261007.webp');
 // Exact approved HQ identity derivatives and the reviewed Wave26 album/brand assets.
