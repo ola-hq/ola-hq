@@ -39338,22 +39338,6 @@
       "gitBlob": "ce25072880105ee8f57d5e940f1758a2fcbb38d2"
     },
     {
-      "path": "la-ola-cinema-club/assets/living-world/ocean-desktop.jpg",
-      "key": "site-media/v1/la-ola-cinema-club/assets/living-world/ocean-desktop.jpg",
-      "bytes": 198154,
-      "sha256": "2919aa654e051c357726d5d60764be6dde6c4e84a0ac705ed2d0ebb9f4253000",
-      "mime": "image/jpeg",
-      "gitBlob": "553a13d2652d6520d6e40004de502addab95982b"
-    },
-    {
-      "path": "la-ola-cinema-club/assets/living-world/ocean-mobile.jpg",
-      "key": "site-media/v1/la-ola-cinema-club/assets/living-world/ocean-mobile.jpg",
-      "bytes": 190808,
-      "sha256": "8bd31bc59bfbde87ccf31f891add99135a7da1b5c905754f7c52bb2b197764fd",
-      "mime": "image/jpeg",
-      "gitBlob": "c77d07deb4ddaabd05f879593943d8b73993301e"
-    },
-    {
       "path": "la-ola-cinema-club/assets/real-cinema-marquee-v11.webp",
       "key": "site-media/v1/la-ola-cinema-club/assets/real-cinema-marquee-v11.webp",
       "bytes": 676138,
