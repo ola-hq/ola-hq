@@ -26,7 +26,11 @@ export function validateRecoveryIdentityPolicy(text,entries){
  if(typeof text!=='string'||createHash('sha256').update(text).digest('hex')!==RECOVERY_IDENTITY_POLICY_SHA256)throw Error('Unreviewed recovery identity policy');
  validateRecoveryIdentityPolicySchema(JSON.parse(text),entries);
 }
-const runtimeFiles=new Set(['la-ola-cinema-club/assets/club.js','la-ola-cinema-club/assets/screenings.js','la-ola-cinema-club/assets/cinema-screening-viewer.js','la-ola-cinema-club/data/screenings.json','assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js','our-polaroid-project/favorites-model.js','our-polaroid-project/favorites.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/favorites/favorites-page.js','our-polaroid-project/events/memory-gallery.js','our-polaroid-project/portfolio.js','our-polaroid-project/site-navigation.js','shared/gallery/gallery.js']);
+const CINEMA_ROOT=new URL('la-ola-cinema-club/',SITE);
+const BLOCKBUSTER_ROOT=new URL('blockbuster-wave/',SITE);
+const cinemaDataFiles=new Set(['films','archives','artwork','recaps-2026','recaps-history','guide'].map(name=>'la-ola-cinema-club/data/'+name+'.json'));
+const cinemaDataConsumers=new Set(['club.js','stats.js','genre-page.js','cinema-mascot.js','journal-comparison.js'].map(name=>'la-ola-cinema-club/assets/'+name));
+const runtimeFiles=new Set([...cinemaDataFiles,...cinemaDataConsumers,'tools.js','la-ola-cinema-club/assets/club.js','la-ola-cinema-club/assets/screenings.js','la-ola-cinema-club/assets/cinema-screening-viewer.js','la-ola-cinema-club/data/screenings.json','assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js','our-polaroid-project/favorites-model.js','our-polaroid-project/favorites.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/favorites/favorites-page.js','our-polaroid-project/events/memory-gallery.js','our-polaroid-project/portfolio.js','our-polaroid-project/site-navigation.js','shared/gallery/gallery.js','simulation-wave/app.js','simulation-wave/catalog.json']);
 const immutableLocal=path=>path.startsWith('collectibles/')||path.startsWith('assets/shared/cursor-charms-')||path.startsWith('assets/models/')||path.startsWith('assets/living-sky-')||path.startsWith('labs/lore-preview/')||path.startsWith('worlds-beta/');
 export function validateConfig(config){
  if(config?.schema!=='ola-public-media-delivery-v1'||typeof config.enabled!=='boolean'||config.origin!==MEDIA_ORIGIN)throw Error('Invalid media delivery configuration');
@@ -99,8 +103,26 @@ export function compileMediaProjection(files,entries,{revision='local',protected
  function jsonFields(path,data){
   const base=new URL(path,SITE),root=new URL(SITE);
   const fields=(record,names,baseURL=root)=>{for(const name of names)if(typeof record?.[name]==='string')record[name]=map(record[name],baseURL);};
-  if(path==='la-ola-cinema-club/data/screenings.json'){
-   const cinemaBase=new URL('la-ola-cinema-club/',SITE);for(const item of data.items||[])fields(item,['src'],cinemaBase);
+  // Current public Cinema artwork URLs are document-root-relative, never data-folder-relative.
+  if(path==='la-ola-cinema-club/data/films.json'||path==='la-ola-cinema-club/data/archives.json'){
+   if(!Array.isArray(data))throw Error('Unexpected Cinema collection schema');
+   for(const row of data)fields(row,['image','thumbnail'],CINEMA_ROOT);
+  }else if(path==='la-ola-cinema-club/data/artwork.json'){
+   for(const row of [...Object.values(data.films||{}),...Object.values(data.features||{})]){
+    fields(row,['image','thumbnail'],CINEMA_ROOT);
+    // Historical artwork references remain tied to the same logical bytes; preserve all other provenance.
+    for(const previous of row.previousRevisions||[])fields(previous.artwork,['image','thumbnail'],CINEMA_ROOT);
+   }
+  }else if(path==='la-ola-cinema-club/data/recaps-2026.json'||path==='la-ola-cinema-club/data/recaps-history.json'||path==='la-ola-cinema-club/data/recaps-snapshots/2026-11-27.json'||path==='la-ola-cinema-club/data/recaps-snapshots/history-2026-11-27.json'){
+   for(const row of (data.quarters||data.editions)||[])if(Array.isArray(row.gallery))row.gallery=row.gallery.map(value=>map(value,CINEMA_ROOT));
+  }else if(path==='la-ola-cinema-club/data/guide.json'){
+   for(const row of data.stamps||[])fields(row,['image'],CINEMA_ROOT);
+  }else if(path==='la-ola-cinema-club/data/screenings.json'){
+   const cinemaBase=new URL('la-ola-cinema-club/',SITE);for(const item of data.items||[])fields(item,['src','poster'],cinemaBase);
+  }else if(path==='simulation-wave/catalog.json'){
+   // Reviewed catalog delivery fields; logical asset/family IDs remain unchanged.
+   for(const row of Object.values(data.assets||{}))fields(row.image,['atlas','uri'],base);
+   for(const row of [...(data.worlds||[]),...(data.projects||[])])fields(row,['cover'],base);
   }else if(path==='our-polaroid-project/evo/collection.json'){
    for(const row of data.photos||[]){fields(row,['thumbnail'],base);if(typeof row.src==='string')row.src=map(row.src,base,row.filename);}
    for(const row of data.moments||[])fields(row,['cover'],base);
@@ -126,18 +148,46 @@ export function compileMediaProjection(files,entries,{revision='local',protected
    const start=text.indexOf('{'),end=text.lastIndexOf('};');const catalog=JSON.parse(text.slice(start,end+1));
    for(const row of catalog.tracks||[]){
     if(typeof row.src==='string')row.src=map(row.src,SITE);
-    // Only the Christmas EP's approved artwork changes delivery; other collections are untouched.
-    if(row.albumId==='christmas-sessions-2026')for(const field of ['cover','songArt','songThumbnail'])if(typeof row[field]==='string')row[field]=map(row[field],SITE);
+    // Project only exact approved delivery bindings for current artwork fields; unknown or unbound paths stay local.
+    for(const field of ['cover','songArt','songThumbnail'])if(typeof row[field]==='string')row[field]=map(row[field],SITE);
    }
-   for(const row of catalog.albums||[])if(row.id==='christmas-sessions-2026'&&typeof row.art==='string')row.art=map(row.art,SITE);
+   for(const row of catalog.albums||[])if(typeof row.art==='string')row.art=map(row.art,SITE);
    for(const list of ['films','relatedClips','rawVersions'])for(const row of catalog[list]||[])for(const field of ['src','poster'])if(typeof row[field]==='string')row[field]=map(row[field],SITE);
    result=text.slice(0,start)+JSON.stringify(catalog,null,2)+text.slice(end+1);
   }
+  // Exact redirect-page snapshots contain inert, public JSON. Only reviewed delivery fields are projected.
+  if(path==='blockbuster-wave/blockbuster-wave-complete-gallery.html'){
+   result=result.replace(/(<script type="application\/json" id="(?:data|archives)">)([\s\S]*?)(<\/script>)/g,(whole,open,raw,close)=>{
+    const list=JSON.parse(raw);if(!Array.isArray(list))throw Error('Unexpected legacy Cinema snapshot schema');
+    for(const row of list)for(const field of ['image','thumbnail'])if(typeof row[field]==='string')row[field]=map(row[field],BLOCKBUSTER_ROOT);
+    return open+JSON.stringify(list).replaceAll('<','\\u003c')+close;
+   });
+  }
+  // Tools' exact historical ranking is data, not a generic JavaScript replacement.
+  if(path==='tools.js'){
+   const anchor=/const blockbusterTop5=(\[[^\n]+\]);/;
+   const source=result.match(anchor);
+   if(source){
+    const list=JSON.parse(source[1]);
+    if(!Array.isArray(list))throw Error('Unexpected Tools Cinema ranking schema');
+    const before=JSON.stringify(list);
+    for(const row of list)if(typeof row.thumb==='string')row.thumb=map(row.thumb,BLOCKBUSTER_ROOT);
+    if(JSON.stringify(list)!==before){
+     const assignment="img.src='blockbuster-wave/'+movie.thumb;";
+     if(result.split(assignment).length!==2)throw Error('Unreviewed Tools Cinema thumbnail consumer');
+     result=result.replace(anchor,()=> 'const blockbusterTop5='+JSON.stringify(list)+';').replace(assignment,"img.src=new URL(movie.thumb,new URL('blockbuster-wave/',document.baseURI)).href;");
+    }
+   }
+  }
+  // Cache pins use each known consumer's actual Cinema document root.
+  if(cinemaDataConsumers.has(path))result=result.replace(/(['"])(data\/(?:films|archives|artwork|recaps-2026|recaps-history|guide)\.json(?:\?[^'"]*)?)\1/g,(_whole,quote,value)=>quote+pin(value,CINEMA_ROOT)+quote);
   if(path.endsWith('.js'))result=result.replace(/\b(from\s*|import\s*\(\s*|import\s+)(["'])([^"']+)\2/g,(whole,prefix,quote,value)=>prefix+quote+pin(value,base)+quote);
   // This actual classic-gallery call resolves from ROOT (the site), not its JS folder.
   if(path==='shared/gallery/gallery.js')result=result.replace(/(import\(new URL\()(['"])(our-polaroid-project\/events\/memory-gallery\.js(?:\?[^'"]*)?)\2(?=,ROOT\)\))/,(_whole,prefix,quote,value)=>prefix+quote+pin(value,SITE)+quote);
   // This catalog fetch resolves from the Cinema root; keep cached consumers on its exact projection revision.
   if(path==='la-ola-cinema-club/assets/screenings.js')result=result.replace(/(fetch\(new URL\()(['"])(data\/screenings\.json(?:\?[^'"]*)?)\2(?=,base\))/,(_whole,prefix,quote,value)=>prefix+quote+pin(value,new URL('la-ola-cinema-club/',SITE))+quote);
+  // Keep the Simulation app and its catalog on the same projected revision.
+  if(path==='simulation-wave/app.js')result=result.replace(/(fetch\()(["'])(catalog\.json(?:\?[^'"]*)?)\2(?=\))/,(_whole,prefix,quote,value)=>prefix+quote+pin(value,base)+quote);
   if(result!==text)writes.set(path,result);
  }
  // Known runtime fetch adapter, retaining the recorded SHA verification.
@@ -162,7 +212,11 @@ export function compileMediaProjection(files,entries,{revision='local',protected
   if(path===RECOVERY_IDENTITY_POLICY_PATH)continue; // Exact hash/schema/registry validated above; identity lookup only.
   if(!/\.(?:js|json|css|html)$/.test(path))continue;
   const text=writes.get(path)||original;
-  for(const token of text.matchAll(/(["'])([^"'\n]+)\1/g))for(const base of [SITE,new URL(path,SITE)]){
+  // Extra bases are for conservative unresolved protection, never broad URL rewriting.
+  const consumerBases=[SITE,new URL(path,SITE)];
+  if(path.startsWith('la-ola-cinema-club/'))consumerBases.push(CINEMA_ROOT);
+  if(path==='tools.js')consumerBases.push(BLOCKBUSTER_ROOT);
+  for(const token of text.matchAll(/(["'])([^"'\n]+)\1/g))for(const base of consumerBases){
    let binding;try{binding=delivery.resolve(decode(token[2]),base);}catch{continue;}
    if(!binding||binding.remote||!used.has(binding.row.path))continue;
    if(path==='our-polaroid-project/film-source.js'&&binding.row.path===playlist||path==='assets/wave26/sound-pads.js'&&binding.row.path.startsWith('assets/wave26/sounds/'))continue;
