@@ -71,9 +71,13 @@ export function projectLabDocuments(output,site='https://ola-hq.com/'){
  const standaloneHashes={},gameHashes={};
  mkdirSync(canonicalRoot);
  renameSync(join(output,'studio/musica-axolotl'),join(canonicalRoot,'musica-axolotl'));
+ // PNUT is a newly introduced canonical package: move its validated output once.
+ // Its tracked source remains unchanged; only the legacy HTML doorway is recreated.
+ if(expected.has('pnut/index.html'))renameSync(join(output,'studio/pnut'),join(canonicalRoot,'pnut'));
  for(const name of expected){
   if(name.startsWith('/')||name.split('/').includes('..')||/(?:^|\/)(?:private|tests?|docs?|outputs?)(?:\/|$)/i.test(name))throw Error('Unsafe Lab public source');
   const target=join(canonicalRoot,name);
+  if(name.startsWith('pnut/'))continue;
   if(name.startsWith('musica-axolotl/')){
    standaloneHashes['lab/'+name]=digest(readFileSync(target));
    continue;
@@ -88,7 +92,7 @@ export function projectLabDocuments(output,site='https://ola-hq.com/'){
  for(const name of routeMap.documents){
   const canonical='lab/'+name,file=join(output,canonical);
   if(!standalone.has(canonical)&&!Object.hasOwn(publicGames,canonical))writeFileSync(file,canonicalTag(readFileSync(file,'utf8'),new URL(canonical.replace(/index\.html$/,''),site).href));
-  if(name!=='arcade/index.html')writeFileSync(join(output,'studio',name),legacyLabRedirect('studio/'+name,site));
+  if(name!=='arcade/index.html'){mkdirSync(dirname(join(output,'studio',name)),{recursive:true});writeFileSync(join(output,'studio',name),legacyLabRedirect('studio/'+name,site));}
  }
  let changed=0;
  function rewrite(folder){for(const item of readdirSync(folder,{withFileTypes:true})){
