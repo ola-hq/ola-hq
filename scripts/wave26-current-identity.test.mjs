@@ -1,19 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,mkdirSync,writeFileSync,existsSync,rmSync} from 'node:fs';
+import {join,dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {projectCurrentWave26Identity,wave26Identity} from './wave26-brand-projection.mjs';
 import {createHash} from 'node:crypto';
 import {withWorldTopBar,withHQReturn,withWorldCursor} from './shared-world-style.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const image='assets/wave26/brand/current/main06-b589218e7875.png',css='assets/wave26/brand/current/identity.css';
+const image='assets/wave26/brand/current/main06-b589218e7875.png',delivery='assets/wave26/brand/current/main06-d55cdd38d937.webp',icon='assets/wave26/brand/current/main06-icon180-67044df0415c.png',css='assets/wave26/brand/current/identity.css';
 const sample='<html><head><link data-ola-hq-return-style></head><body><header class="site-head"></header></body></html>';
-test('owner-approved Main06 original is exact, complete and protected without replacing catalog art',()=>{
+test('owner-approved Main06 source is exact and complete while reviewed web delivery is protected',()=>{
  const b=readFileSync(new URL('../'+image,import.meta.url)),html=read('wave-26.html');
  assert.equal(b.length,1718653);assert.equal(sha(b),'b589218e78752295c808ee95a31cda006f8e3fae999d4c24c2763ed58bbb7732');
  assert.equal(b.readUInt32BE(16),1254);assert.equal(b.readUInt32BE(20),1254);assert.equal(b[24],8);assert.equal(b[25],6);
- const hero=html.match(/<img class="wave26-approved-hero wave26-current-main"[^>]+>/)?.[0];assert(hero);assert(hero.includes('src="'+image+'"'));assert(hero.includes('width="1254" height="1254"'));assert(hero.includes('fetchpriority="high"'));
+ const hero=html.match(/<img class="wave26-approved-hero wave26-current-main"[^>]+>/)?.[0];assert(hero);assert(hero.includes('src="'+delivery+'"'));assert(hero.includes('width="1254" height="1254"'));assert(hero.includes('fetchpriority="high"'));
  assert(!html.includes('/brand/family03/'));assert.equal((html.match(/https:\/\/suno.com\/@wave26/g)||[]).length,2);
- const build=read('scripts/build-public-site.mjs');assert(build.includes("protectedPaths.push('"+image+"','"+css+"')"));
+ const build=read('scripts/build-public-site.mjs');assert(build.includes("protectedPaths.push('"+delivery+"','"+icon+"','"+css+"')"));
  const style=read(css);assert.match(style,/aspect-ratio:1;object-fit:contain/);assert.match(style,/clip-path:none;mask-image:none;border-radius:0/);assert(!style.includes('object-fit:cover'));
 });
 for(const route of ['wave-26.html','wave-26-gifts.html'])test('existing Wave navigation retains destinations and uses accessible raised26: '+route,()=>{
@@ -36,3 +39,8 @@ test('music art, scripts, view controls and unrelated links retain their accepte
  assert.match(html,/<button class="hero-story-btn" id="openWaveStory" aria-haspopup="dialog"/);assert.match(html,/<dialog class="story-dialog" id="waveStory">/);
  assert.match(read(css),/BodoniModa-Italic.ttf/);assert.match(read(css),/original raster lettering's font remains unidentified/);assert(!read(css).includes('Tide Display02'));
 });
+
+function projectionFixture(){const root=mkdtempSync(join(tmpdir(),'wave26-identity-'));for(const row of Object.values(wave26Identity)){const target=join(root,row.path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,readFileSync(new URL('../'+row.path,import.meta.url)));}writeFileSync(join(root,'wave-26.html'),read('wave-26.html'));writeFileSync(join(root,'legacy-unrelated.svg'),'existing original');return root;}
+test('new identity projection retains exact source in Git and removes only its unneeded full-size output copy',()=>{const root=projectionFixture();try{const r=projectCurrentWave26Identity(root);assert.equal(r.sourceOnly,image);assert(!existsSync(join(root,image)));for(const row of [wave26Identity.delivery,wave26Identity.icon])assert.equal(sha(readFileSync(join(root,row.path))),row.sha256);assert.equal(readFileSync(join(root,'legacy-unrelated.svg'),'utf8'),'existing original');assert.equal(sha(readFileSync(new URL('../'+image,import.meta.url))),wave26Identity.source.sha256);}finally{rmSync(root,{recursive:true,force:true});}});
+test('identity projection rejects a changed delivery body before removing its original output copy',()=>{const root=projectionFixture();try{writeFileSync(join(root,delivery),'changed');assert.throws(()=>projectCurrentWave26Identity(root),/Unreviewed Wave26 identity body/);assert(existsSync(join(root,image)));}finally{rmSync(root,{recursive:true,force:true});}});
+test('identity projection rejects dangling original references before output removal',()=>{const root=projectionFixture();try{writeFileSync(join(root,'wave-26.html'),read('wave-26.html')+'<img src="'+image+'">');assert.throws(()=>projectCurrentWave26Identity(root),/Unbound Wave26 identity delivery references/);assert(existsSync(join(root,image)));}finally{rmSync(root,{recursive:true,force:true});}});
