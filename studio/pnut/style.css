@@ -10,7 +10,7 @@
 body{font-weight:400}button,label,.external{font-weight:600}h1,h2,.dock strong{font-weight:800}
 .mark{display:flex;align-items:center;min-width:0;flex-shrink:0;padding:3px 0;line-height:0}.mark img{display:block;height:auto;max-width:100%}.mark .brand-full{width:240px}.mark .brand-compact{display:none;width:52px}.mark:hover,.mark:focus-visible{background:transparent;outline:2px solid var(--pnut-amber);outline-offset:3px}
 .welcome-mark{display:block;width:104px;height:auto;max-width:28vw;filter:none;margin:0 0 6px}.stage-copy .eyebrow{color:var(--pnut-cream)}.brand-listening{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--pnut-ink);padding:14px}.brand-listening summary{cursor:pointer;font-weight:600;color:var(--pnut-cream)}.brand-listening img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;margin-top:14px;border-radius:8px}
-@media(max-width:700px){.mark .brand-full{display:none}.mark .brand-compact{display:block}.header-actions{min-width:0;flex-wrap:wrap;justify-content:flex-end}.welcome-mark{width:96px}}
+@media(max-width:700px){.mark .brand-full{display:none}.mark .brand-compact{display:block}.header-actions{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-end}.welcome-mark{width:96px}}
 @media(max-width:360px){header{gap:6px;padding:8px}.mark .brand-compact{width:43px}.header-actions button{padding:7px 6px}}
 
 /* Immersive layout: hotspot coordinates use the visible 16:9 scene, not a tall letterbox. */
