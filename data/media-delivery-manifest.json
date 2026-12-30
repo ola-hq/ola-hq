@@ -38120,6 +38120,110 @@
       "sha256": "727b9c24a28a91a9f8ddaf6412c525d224fe810ba08039113421d397f702b046",
       "mime": "image/webp",
       "gitBlob": "a8307ee52c040c1e16f234c80a3c59078a4716e8"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
+      "bytes": 315364,
+      "sha256": "dc873e6b7c4404efea1081023534d9ca3b0ae802841303ce6fa778106d0db4b4",
+      "mime": "image/webp",
+      "gitBlob": "ca352f3b11ec67875efa2e1883b37c66f34ae467"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/audio/01-everybodys-glowing-christmas-funk-87a9fbf5.mp3",
+      "key": "site-media/v1/assets/wave26/christmas-2026/audio/01-everybodys-glowing-christmas-funk-87a9fbf5.mp3",
+      "bytes": 5280336,
+      "sha256": "87a9fbf52a82c70f614dd1308fa6bdfcb5a8865acf17b31f6f50b587c8822afb",
+      "mime": "audio/mpeg",
+      "gitBlob": "cf98e2666ac7cccb7079d68bf83af074231225c5"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-25afc53c.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-25afc53c.webp",
+      "bytes": 318944,
+      "sha256": "25afc53cc44daf195b598a64f65d61c9412884aeff3c4dbf2ce7dbbd0a285600",
+      "mime": "image/webp",
+      "gitBlob": "d6f6e13f092ce22377c0f983cba6e9e1f13f60dd"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-6ca9e653-thumb.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-6ca9e653-thumb.webp",
+      "bytes": 16546,
+      "sha256": "6ca9e6532789186e1827352e2d49357e4468a1fa114a3d54e96bd675a6b2944c",
+      "mime": "image/webp",
+      "gitBlob": "1a80a430c00b1a2927660ca530044dbe30ec78ed"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/audio/02-santas-running-late-22703b63.mp3",
+      "key": "site-media/v1/assets/wave26/christmas-2026/audio/02-santas-running-late-22703b63.mp3",
+      "bytes": 4866223,
+      "sha256": "22703b63a7ad939416edc154b46c9fb4762e87cd88ff41316c4eca4a368c658f",
+      "mime": "audio/mpeg",
+      "gitBlob": "7e16ca249c798d6d32f480ca39f155462e4795a1"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/02-santas-running-late-7cd74f1d.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/02-santas-running-late-7cd74f1d.webp",
+      "bytes": 313120,
+      "sha256": "7cd74f1d9fb92fbf59c133c268af55333bd00b57a3528ae838f45df8708ab0c0",
+      "mime": "image/webp",
+      "gitBlob": "7f72332a220bcdd470cdbb1d7390541c371c2272"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/02-santas-running-late-43d4e6fe-thumb.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/02-santas-running-late-43d4e6fe-thumb.webp",
+      "bytes": 16502,
+      "sha256": "43d4e6feaed8004b8b5f099e12cf8e6c99fc1e4ed2079107536e24d83cce5b73",
+      "mime": "image/webp",
+      "gitBlob": "745d793095ab3a007da350633c2110c7d2e09b4c"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/audio/03-otra-otra-69ece90e.mp3",
+      "key": "site-media/v1/assets/wave26/christmas-2026/audio/03-otra-otra-69ece90e.mp3",
+      "bytes": 5639910,
+      "sha256": "69ece90ec96838a604d9383228666385a0d62a1a5022d384e152713136b4287e",
+      "mime": "audio/mpeg",
+      "gitBlob": "b6bd025bfb80ca044fa245464e6c34066b43381d"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/03-otra-otra-25f23731.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/03-otra-otra-25f23731.webp",
+      "bytes": 326962,
+      "sha256": "25f2373129d3514d44bc41c417dc68f01d3cacf2b258cf8f4df6d072a8a436b5",
+      "mime": "image/webp",
+      "gitBlob": "4de08d6de7d174763657809d5e77c3223259fff9"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/03-otra-otra-c1bcc8df-thumb.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/03-otra-otra-c1bcc8df-thumb.webp",
+      "bytes": 16420,
+      "sha256": "c1bcc8dff0811be74d2f23b05f59284b0873b6ae94cfc89598dffa9a3ace0d99",
+      "mime": "image/webp",
+      "gitBlob": "09b3cc7323eb0b6cb1cb7b2f76e6d0d41fb573a2"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/audio/04-dont-turn-the-lights-off-00779a7c.mp3",
+      "key": "site-media/v1/assets/wave26/christmas-2026/audio/04-dont-turn-the-lights-off-00779a7c.mp3",
+      "bytes": 4487942,
+      "sha256": "00779a7cacd76e45697852548623852f638994f175afc78bae2be2cc65c81a81",
+      "mime": "audio/mpeg",
+      "gitBlob": "7db1a94680a55093019f0bb6f09fea2cc5e8495d"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-f81e41bc.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-f81e41bc.webp",
+      "bytes": 319650,
+      "sha256": "f81e41bc2426f9ac60383573cd7e2a400362b77df778bdb6f5d3017102b83782",
+      "mime": "image/webp",
+      "gitBlob": "5de65e8694aaf963df921cfe4f318983ab8588b2"
+    },
+    {
+      "path": "assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-bf954f0a-thumb.webp",
+      "key": "site-media/v1/assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-bf954f0a-thumb.webp",
+      "bytes": 15874,
+      "sha256": "bf954f0a759521fbd257e405d21d32a9613640c5932a089f477e69112b49b5e2",
+      "mime": "image/webp",
+      "gitBlob": "a786268699c9407d72f1c5ae7d57c5c590257a0b"
     }
   ]
 }

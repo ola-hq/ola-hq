@@ -124,7 +124,12 @@ export function compileMediaProjection(files,entries,{revision='local',protected
   else if(path.endsWith('.json')){const data=JSON.parse(text);jsonFields(path,data);const original=JSON.parse(text);if(JSON.stringify(data)!==JSON.stringify(original))result=JSON.stringify(data,null,2)+'\n';}
   else if(path==='assets/wave26/catalog.js'){
    const start=text.indexOf('{'),end=text.lastIndexOf('};');const catalog=JSON.parse(text.slice(start,end+1));
-   for(const row of catalog.tracks||[])if(typeof row.src==='string')row.src=map(row.src,SITE);
+   for(const row of catalog.tracks||[]){
+    if(typeof row.src==='string')row.src=map(row.src,SITE);
+    // Only the Christmas EP's approved artwork changes delivery; other collections are untouched.
+    if(row.albumId==='christmas-sessions-2026')for(const field of ['cover','songArt','songThumbnail'])if(typeof row[field]==='string')row[field]=map(row[field],SITE);
+   }
+   for(const row of catalog.albums||[])if(row.id==='christmas-sessions-2026'&&typeof row.art==='string')row.art=map(row.art,SITE);
    for(const list of ['films','relatedClips','rawVersions'])for(const row of catalog[list]||[])for(const field of ['src','poster'])if(typeof row[field]==='string')row[field]=map(row[field],SITE);
    result=text.slice(0,start)+JSON.stringify(catalog,null,2)+text.slice(end+1);
   }
