@@ -1,0 +1,3 @@
+/* Native signature-quote role: Lora Italic. Responsive sizes belong to existing review CSS. */
+@font-face{font-family:ClubSignatureQuote;src:url('./fonts/Lora-Italic-22d8d8854b53.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
+body[data-film-id] .film-layout .film-quote{font-family:ClubSignatureQuote,Georgia,serif}
