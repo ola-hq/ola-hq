@@ -28,7 +28,7 @@ test('Tonight preserves deduplication, removal and the existing nonrepeating rel
 test('valid prior vault bytes remain unchanged on bootstrap',()=>{
  const raw=JSON.stringify([{id:'saved-fixture',title:'Saved fixture',url:'',type:'idea',tags:[],notes:''}]);const b=boot({'pnut.vault.v1':raw});assert.equal(b.p.results(null).length,1);assert.equal(b.stored['pnut.vault.v1'],raw);assert.equal(b.writes.length,0);
 });
-for(const raw of ['{broken','null','{}','[null]','[{"id":"fixture","tags":null}]'])test('unreadable vault is preserved through a new contribution: '+raw,()=>{
+for(const raw of ['{broken','null','{}','[null]','[{"id":"fixture","tags":null}]','[{"id":"fixture","tags":[null]}]'])test('unreadable vault is preserved through a new contribution: '+raw,()=>{
  const b=boot({'pnut.vault.v1':raw});submitNote(b);assert.equal(b.stored['pnut.vault.v1'],raw);assert(!b.writes.includes('pnut.vault.v1'));assert.match(b.e.toast.textContent,/left unchanged/);assert.equal(b.e.drawer.hidden,false);
 });
 test('quota failure does not announce saved success or close the contribution form',()=>{
