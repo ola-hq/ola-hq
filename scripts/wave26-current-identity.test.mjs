@@ -35,7 +35,7 @@ test('all unrelated shared world headers remain byte-exact and PNUT remains exem
 test('music art, scripts, view controls and unrelated links retain their accepted source contract',()=>{
  const html=read('wave-26.html');
  const preserved=[...html.matchAll(/<img\b[^>]+>|<source\b[^>]+>|<script\b[^>]*>[\s\S]*?<\/script>|\b(?:data-open|data-back|id|href)="[^"]*"/g)].map(m=>m[0]).filter(t=>!t.includes('/brand/family03/')&&!t.includes('/brand/current/')&&!/https:\/\/suno.com\/@(?:ola_hq|wave26)/.test(t));
- assert.equal(sha(JSON.stringify(preserved)),'ae3dae953f4558091de4eb43a602c4a936936cbe89f9361f7b2cf49da1de312a');
+ assert.equal(sha(JSON.stringify(preserved)),'ed9018c1b512832f552663e3699fef6c2207d70cdbd8ea7e9089467f1d46a70e');
  assert.match(html,/<button class="hero-story-btn" id="openWaveStory" aria-haspopup="dialog"/);assert.match(html,/<dialog class="story-dialog" id="waveStory">/);
  assert.match(read(css),/BodoniModa-Italic.ttf/);assert.match(read(css),/original raster lettering's font remains unidentified/);assert(!read(css).includes('Tide Display02'));
 });
@@ -45,7 +45,7 @@ test('new identity projection retains exact source in Git and removes only its u
 test('identity projection rejects a changed delivery body before removing its original output copy',()=>{const root=projectionFixture();try{writeFileSync(join(root,delivery),'changed');assert.throws(()=>projectCurrentWave26Identity(root),/Unreviewed Wave26 identity body/);assert(existsSync(join(root,image)));}finally{rmSync(root,{recursive:true,force:true});}});
 test('identity projection rejects dangling original references before output removal',()=>{const root=projectionFixture();try{writeFileSync(join(root,'wave-26.html'),read('wave-26.html')+'<img src="'+image+'">');assert.throws(()=>projectCurrentWave26Identity(root),/Unbound Wave26 identity delivery references/);assert(existsSync(join(root,image)));}finally{rmSync(root,{recursive:true,force:true});}});
 
-test('active website, app and gifts placements use the current Wave26 identity without changing routes or artwork',()=>{
+test('active website, app and gifts placements use the current Wave26 identity without changing routes',()=>{
  const root=read('index.html'),app=read('app/index.html'),js=read('app/app.js'),gifts=read('wave-26-gifts.html'),style=read(css);
  const semantic='<span class="wave26-brand-name" aria-hidden="true"><span data-wave26-word="WAVE"><sup data-wave26-number="26"></sup></span></span><span class="launcher-brand-name">Wave26</span>';
  for(const [name,html,prefix] of [['root',root,''],['app',app,'../'],['gifts',gifts,'']]){
@@ -53,9 +53,9 @@ test('active website, app and gifts placements use the current Wave26 identity w
   assert(html.includes('href="'+prefix+css+'?v='+sha(style).slice(0,12)+'"'),name);
   assert.doesNotMatch(html,/assets\/wave26\/brand\/family03\//,name);
  }
- assert(root.includes('<a class="room" href="wave-26.html">'));assert(root.includes('src="assets/portals-20261124/wave26.jpg"'));
+ assert(root.includes('<a class="room" href="wave-26.html">'));assert(root.includes('src="assets/portals-20261124/wave26-f7b12fafa8f2.webp"'));
  assert(root.includes('<h2 class="launcher-brand-title">'+semantic+'</h2>'));
- assert(app.includes('data-world="wave26" data-tier="main" type="button"'));assert(app.includes('src="../assets/portals-20261124/wave26.jpg"'));
+ assert(app.includes('data-world="wave26" data-tier="main" type="button"'));assert(app.includes('src="../assets/portals-20261124/wave26-f7b12fafa8f2.webp"'));
  assert(app.includes('<strong class="launcher-brand-title">'+semantic+'</strong>'));
  assert(app.includes('app.js?v='+sha(js).slice(0,12)));assert.doesNotMatch(js,/assets\/wave26\/brand\/family03\//);
  assert.match(js,/wave26: \{ name: 'Wave26', path: 'wave-26\.html', parent: null \}/);
@@ -68,4 +68,23 @@ test('active website, app and gifts placements use the current Wave26 identity w
  assert.match(style,/\[data-wave26-number\]::before\{content:attr\(data-wave26-number\)\}/);
  assert.match(style,/#world-label\.has-world-brand>\.wave26-brand-name\{[^}]*white-space:nowrap/);
  assert.match(style,/\.w26-gift-brand>\.wave26-brand-name\{[^}]*font-size:/);
+});
+
+// Use the exact V2 raster glyphs rather than a visually similar typeface.
+test('V2 Wordmark04 uses untouched transparent artwork on light and dark surfaces',()=>{
+ const rows=[['assets/wave26/brand/current/wordmark04-navy-cb4437ea53ac.png','cb4437ea53ac52f4746b05470e1d45e6d813c198fb31301a2cd929bc95e8aff8',46058],['assets/wave26/brand/current/wordmark04-white-3eb7d5714c18.png','3eb7d5714c18a638e30f716df11133ec2a41ba64b5feb132813e771fc73f4882',32688]];
+ for(const [path,hash,bytes] of rows){const b=readFileSync(new URL('../'+path,import.meta.url));assert.equal(b.length,bytes);assert.equal(sha(b),hash);assert.equal(b.readUInt32BE(16),1280);assert.equal(b.readUInt32BE(20),340);assert.equal(b[25],6);assert(read('scripts/build-public-site.mjs').includes(path));}
+ const style=read(css);assert(style.includes('aspect-ratio:1280/340;background-image:url("./wordmark04-navy-cb4437ea53ac.png")'));assert(style.includes('background-image:url("./wordmark04-white-3eb7d5714c18.png")'));assert.match(style,/\.wave26-brand-name>span\{[^}]*clip-path:inset\(50%\)/);assert.match(style,/\.great-wave-banner h2>\.wave26-brand-name\{width:100%/);assert.match(style,/forced-colors:active/);assert(style.includes('.w26-gift-brand>.wave26-brand-name{background-image:url("./wordmark04-white-3eb7d5714c18.png")}'));
+});
+test('engraved listening-deck nameplate updated without modifying playback logic or geometry',()=>{
+ const art='assets/wave26/wave26-boombox-21375a4ef4e4.webp',old='assets/wave26/wave26-boombox-20261126.webp',player=read('assets/wave26/player.js'),file=readFileSync(new URL('../'+art,import.meta.url));
+ assert.equal(sha(file),'21375a4ef4e41bdc6dd09f49f9ec3fcc29d9b8c8d3139d903a95c3795c745052');assert.equal(file.length,658070);
+ assert.match(player,/boombox-art" src="assets\/wave26\/wave26-boombox-21375a4ef4e4\.webp" width="1672" height="941"/);
+ assert.equal(sha(readFileSync(new URL('../'+old,import.meta.url))),'b8c905dbef93efc8e7414766406887e41a481b670cf61df83e0315db94e83a94');
+ assert(read('scripts/build-public-site.mjs').includes(art));assert(read('wave-26.html').includes('player.js?v='+sha(player).slice(0,12)));
+ assert.equal(sha(player.replace(art,old)),'80a092bdbc4764788dfc3447a6623e9420bf65bca2cd2eef79a100e0f63a16cd');
+});
+
+test('home and app share the refreshed illustrated world entrance and preserve the original entrance art',()=>{
+ const art='assets/portals-20261124/wave26-f7b12fafa8f2.webp';assert.equal(sha(readFileSync(new URL('../'+art,import.meta.url))),'f7b12fafa8f239ef864d09b9d76984315f6969d10eebd6e8870811a5643a58ca');assert.equal(sha(readFileSync(new URL('../assets/portals-20261124/wave26.jpg',import.meta.url))),'4ec6e6bc1c1066cb71a35d2f4bfddda9e773f0d5b2dd2a7341151af5753b474d');assert(read('index.html').includes('src="'+art+'"'));assert(read('app/index.html').includes('src="../'+art+'"'));assert(read('scripts/build-public-site.mjs').includes(art));
 });

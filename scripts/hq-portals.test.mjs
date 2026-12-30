@@ -69,7 +69,7 @@ test('all existing worlds retain matching artwork in website and app without los
   assert.equal((deeper.match(/<h2(?: id="academy-card-title")?>/g)||[]).length,10);
   assert.equal((app.match(/class="world-card portal-card"/g)||[]).length,17);
   for(const key of ['la-ola','cinema','polaroid','wave26','fpl','collectibles','simulation','gdb','arsenal','offbrand','willpwr','wu-wei','homebase','capybara']) {
-    const path=key==='gdb'?'gdb-university/assets/gdb-selected-20261205/academics-ayybo-ola-mural.webp':key==='fpl'?'assets/la-ola-fc/clubhouse-entrance-20261202.jpg':'assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
+    const path=key==='gdb'?'gdb-university/assets/gdb-selected-20261205/academics-ayybo-ola-mural.webp':key==='fpl'?'assets/la-ola-fc/clubhouse-entrance-20261202.jpg':key==='wave26'?'assets/portals-20261124/wave26-f7b12fafa8f2.webp':'assets/portals-20261124/'+(key==='collectibles'?'collectibles-storefront-20261129':key)+'.jpg';
     if(key==='collectibles')assert.ok(read('collectibles/index.html').includes('OLA Collectibles'),'Collectibles destination remains');else assert.ok((home+deeper).includes(path),key+' website art'); assert.ok(app.includes('../'+path),key+' app art');
     assert.ok(existsSync(new URL('../'+path,import.meta.url)),key+' local asset');
   }
