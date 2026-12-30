@@ -1,5 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const source=fs.readFileSync(path.join(__dirname,'../studio/pnut/app.js'),'utf8');
+test('Labs entry is appended without changing any existing parent content',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../studio/index.html'),'utf8');const matches=[...html.matchAll(/<article class="project"[^>]*data-pnut-portal[\s\S]*?<\/article>/g)];assert.equal(matches.length,1);const card=matches[0][0];assert.match(card,/href="pnut\/"/);assert.match(card,/pnut-horizontal-cream\.svg/);assert.match(card,/Device-local preview/);assert.equal(new URL('pnut/','https://ola-hq.com/lab/').href,'https://ola-hq.com/lab/pnut/');const inverse=html.replace(card+'\n','');assert.equal(require('node:crypto').createHash('sha256').update(inverse).digest('hex'),'a89f320546d53c483dc0dbdae6ff08498ed82475435b87abaf57ba73e317fb20');
+});
+test('PNUT retains an explicit parent return at narrow widths',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../studio/pnut/index.html'),'utf8'),css=fs.readFileSync(path.join(__dirname,'../studio/pnut/style.css'),'utf8');assert.match(html,/class="labs-return" href="\.\.\/">OLA Labs<\/a>/);assert.doesNotMatch(css,/\.labs-return\s*\{[^}]*display\s*:\s*none/);assert.match(css,/\.labs-return\s*\{[^}]*min-height:44px/);
+});
 class El{
  constructor(tag){this.tag=tag;this.children=[];this.style={};this.dataset={};this.attrs={};this.value='';this.hidden=false;this.files=[];const classes=new Set();this.classList={add(...v){v.forEach(x=>classes.add(x))},remove(...v){v.forEach(x=>classes.delete(x))},toggle(v){if(classes.has(v)){classes.delete(v);return false}classes.add(v);return true},contains(v){return classes.has(v)}};}
  appendChild(x){this.children.push(x);x.parentNode=this;return x}removeChild(x){this.children=this.children.filter(n=>n!==x);x.parentNode=null}remove(){this.parentNode?.removeChild(this)}setAttribute(k,v){this.attrs[k]=String(v)}getAttribute(k){return this.attrs[k]??null}removeAttribute(k){delete this.attrs[k]}addEventListener(){}querySelectorAll(){return []}scrollIntoView(){}get lastChild(){return this.children.at(-1)}set innerHTML(v){this.children=[]}get innerHTML(){return ''}

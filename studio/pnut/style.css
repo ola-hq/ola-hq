@@ -65,4 +65,4 @@ button.firefly{position:absolute;width:42px;height:42px;padding:0;border:0;backg
 
 .gallery-web{width:100%;height:100%;display:flex;flex-direction:column;padding:8px;gap:5px}.gallery-web iframe{min-height:220px;flex:1;width:100%;border:0}.gallery-web .external{flex-shrink:0;margin:0}
 
-.labs-return{color:var(--muted);font-size:13px;text-decoration:none;padding:8px}.labs-return:hover,.labs-return:focus-visible{color:var(--brand-accent)}@media(max-width:600px){.labs-return{display:none}}
+.labs-return{color:var(--muted);font-size:13px;text-decoration:none;padding:8px}.labs-return:hover,.labs-return:focus-visible{color:var(--brand-accent)}.labs-return{display:inline-flex;align-items:center;min-height:44px}
