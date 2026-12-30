@@ -6,54 +6,61 @@ test('Background scrolling is coalesced and bounded, with no continuous render l
 test('Reduced motion, high contrast, hidden pages and data saving stop background movement',()=>{for(const key of ['motion','contrast','doc','connection']){const r=room(),target=r[key],flag=key==='doc'?'hidden':key==='connection'?'saveData':'matches',event=key==='doc'?'visibilitychange':'change';r.draw();target[flag]=true;target.dispatchEvent(new Event(event));assert.equal(r.sea.dataset.motion,'still',key);assert.equal(r.styles.has('--sea-offset'),false,key);r.scope.dispatchEvent(new Event('scroll'));assert.equal(r.pending.size,0,key);target[flag]=false;target.dispatchEvent(new Event(event));assert.equal(r.pending.size,1,key);r.module.dispose();assert.equal(r.pending.size,0);}});
 
 import {readFileSync} from 'node:fs';
-import {albumPalette,createAlbumTheme,loadArtworkPixels} from '../assets/wave26/album-theme.js';
+import {albumPalette,createAlbumTheme} from '../assets/wave26/album-theme.js';
 
-const swatch=(r,g,b)=>Uint8ClampedArray.from(Array.from({length:120},()=>[r,g,b,255]).flat());
+const albumIds=['christmas-sessions-2026','laola','oui','ai','lore','ground-control','too-much-lore','lore-runs-deep','la-ola-archive','singles'];
 function themeRoot(){
  const styles=new Map();
  return {dataset:{},style:{setProperty:(k,v)=>styles.set(k,v),removeProperty:k=>styles.delete(k)},styles};
 }
-test('actual cover colors influence the atmosphere; achromatic and missing art use distinct stable fallbacks',()=>{
- const warm=albumPalette(swatch(182,48,24),'laola'),cool=albumPalette(swatch(32,82,190),'laola');
- assert.notEqual(warm['--album-bg'],cool['--album-bg']);
- assert.notEqual(warm['--album-wash'],cool['--album-wash']);
- assert.deepEqual(albumPalette(swatch(120,120,120),'lore'),albumPalette(null,'lore'));
- assert.notDeepEqual(albumPalette(null,'ground-control'),albumPalette(null,'christmas-sessions-2026'));
- for(const palette of [warm,cool])for(const value of Object.values(palette))assert.match(value,/^hsl\(\d+ \d+% \d+%\)$/);
+const luminance=hex=>{
+ const c=hex.slice(1,7).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+ return .2126*c[0]+.7152*c[1]+.0722*c[2];
+};
+const contrast=(a,b)=>{
+ const [bright,dark]=[luminance(a),luminance(b)].sort((a,b)=>b-a);
+ return (bright+.05)/(dark+.05);
+};
+test('the ten current album covers have distinct curated palettes, with a neutral future fallback',()=>{
+ const backgrounds=albumIds.map(id=>albumPalette(id)['--album-bg']);
+ assert.equal(new Set(backgrounds).size,albumIds.length);
+ assert.equal(albumPalette('christmas-sessions-2026')['--album-bg'],'#123c34');
+ assert.equal(albumPalette('laola')['--album-bg'],'#193e76');
+ assert.equal(albumPalette('lore')['--album-bg'],'#dfcce9');
+ assert.equal(albumPalette('lore-runs-deep')['--album-bg'],'#243a52');
+ assert.equal(albumPalette('singles')['--album-bg'],'#d5eafb');
+ assert.deepEqual(albumPalette('unlisted'),albumPalette('__proto__'));
+ assert.equal(luminance(albumPalette('oui')['--album-bg'])>.65,true);
+ assert.equal(luminance(albumPalette('oui')['--album-bg'])>luminance(albumPalette('ai')['--album-bg']),true);
+ assert.notDeepEqual(albumPalette('oui'),albumPalette('ai'));
 });
-test('open album applies an instant theme, samples art once, and resets completely on leaving',async()=>{
- const root=themeRoot();let calls=0;
- const theme=createAlbumTheme({root,loadPixels:async src=>{calls++;assert.equal(src,'cover.webp');return swatch(185,75,38);},saveData:()=>false});
- const a={id:'ai',art:'cover.webp'};
- const pending=theme.open(a);assert.equal(root.dataset.albumTheme,'ai');assert.deepEqual(Object.fromEntries(root.styles),albumPalette(null,'ai'));
- await pending;assert.deepEqual(Object.fromEntries(root.styles),albumPalette(swatch(185,75,38),'ai'));
- await theme.open(a);assert.equal(calls,1);
+test('all album palettes meet 4.5:1 text and accent contrast on both panel and raised surfaces',()=>{
+ for(const id of [...albumIds,'future']){
+  const p=albumPalette(id);
+  for(const value of Object.values(p))assert.match(value,/^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/);
+  for(const fg of ['ink','muted','accent'])for(const bg of ['surface','raised']){
+   assert(contrast(p['--album-'+fg],p['--album-'+bg])>=4.5,id+': '+fg+'/'+bg);
+  }
+  for(const bg of ['bg','deep','glow','wash'])assert(contrast(p['--album-ink'],p['--album-'+bg])>=4.5,id+': ink/'+bg);
+  assert(contrast(p['--album-on-accent'],p['--album-accent'])>=4.5,id+': accent button');
+  assert(contrast('#fff9eb',p['--album-header'])>=4.5,id+': header');
+ }
+});
+test('opening each album applies its palette immediately, without sampling artwork or loading extra media',()=>{
+ const root=themeRoot(),theme=createAlbumTheme({root});
+ for(const id of albumIds){
+  const a={id,get art(){throw Error('Must not sample or read cover artwork');}};
+  theme.open(a);assert.equal(root.dataset.albumTheme,id);assert.deepEqual(Object.fromEntries(root.styles),albumPalette(id));
+ }
  theme.reset();assert.equal(root.dataset.albumTheme,undefined);assert.equal(root.styles.size,0);
 });
-test('rapid album switches and browser navigation cannot repaint the wrong room',async()=>{
- const root=themeRoot(),pending=new Map();
- const theme=createAlbumTheme({root,loadPixels:src=>new Promise(resolve=>pending.set(src,resolve)),saveData:()=>false});
- const old=theme.open({id:'ai',art:'old.webp'}),current=theme.open({id:'oui',art:'new.webp'});
- pending.get('old.webp')(swatch(190,45,30));await old;
- assert.equal(root.dataset.albumTheme,'oui');assert.deepEqual(Object.fromEntries(root.styles),albumPalette(null,'oui'));
- theme.reset();pending.get('new.webp')(swatch(20,130,150));await current;
- assert.equal(root.dataset.albumTheme,undefined);assert.equal(root.styles.size,0);
-});
-test('palette errors and data-saving mode preserve the accessible fallback without blocking navigation',async()=>{
- const root=themeRoot(),a={id:'lore',art:'broken.webp'};
- let calls=0;const theme=createAlbumTheme({root,loadPixels:async()=>{calls++;throw Error('CORS');},saveData:()=>false});
- await theme.open(a);assert.deepEqual(Object.fromEntries(root.styles),albumPalette(null,'lore'));
- const saver=createAlbumTheme({root,loadPixels:()=>{calls++;},saveData:()=>true});
- await saver.open(a);assert.equal(calls,1);saver.reset();
-});
-test('art sampling requests anonymous CORS before src and reads only a small canvas',async()=>{
- const pixels=swatch(210,140,40);let sample;
- class Img{set src(value){assert.equal(this.crossOrigin,'anonymous');assert.equal(value,'https://media.ola-hq.com/site-media/v1/test.webp');this.onload();}}
- const canvas={getContext(){return {drawImage:(img,x,y,w,h)=>{sample=[x,y,w,h];},getImageData:()=>({data:pixels})};}};
- const actual=await loadArtworkPixels('https://media.ola-hq.com/site-media/v1/test.webp',{doc:{createElement:()=>canvas},ImageClass:Img});
- assert.equal(actual,pixels);assert.deepEqual(sample,[0,0,36,36]);assert.equal(canvas.width,36);assert.equal(canvas.height,36);
- class Bad{set src(value){this.onerror();}}
- assert.equal(await loadArtworkPixels('bad.webp',{doc:{},ImageClass:Bad}),null);
+test('rapid album navigation and invalid album selections cannot retain the previous palette',()=>{
+ const root=themeRoot(),theme=createAlbumTheme({root});
+ theme.open({id:'ai'});theme.open({id:'oui'});assert.equal(root.dataset.albumTheme,'oui');
+ assert.deepEqual(Object.fromEntries(root.styles),albumPalette('oui'));
+ theme.open(null);assert.equal(root.dataset.albumTheme,undefined);assert.equal(root.styles.size,0);
+ theme.open({id:'future'});assert.deepEqual(Object.fromEntries(root.styles),albumPalette('future'));theme.reset();
+ assert.equal(root.styles.size,0);
 });
 test('the real player route enters only a valid album and resets on grid, library, home or invalid deep link',()=>{
  const source=readFileSync(new URL('../assets/wave26/player.js',import.meta.url),'utf8'),css=readFileSync(new URL('../assets/wave26/night-sea.css',import.meta.url),'utf8');
