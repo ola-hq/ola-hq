@@ -52,6 +52,7 @@ function matchWorld(url) {
   const u = new URL(url, ROOT);
   const path = u.pathname.substring(rootPath.length);
   if (path === '' || path === 'index.html') return 'hq';
+  if (path === 'wave-26-gifts.html') return 'wave26';
   if (/^la-ola-de-amor\/scan\//.test(path)) return 'la-ola';
   if (/^la-ola-de-amor\//.test(path)) return 'la-ola';
   if (/^la-ola-cinema-club\//.test(path)) return 'blockbuster';

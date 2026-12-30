@@ -62,3 +62,62 @@ groups.push({name:'Full precession/tube/glow 3D clearance with near-visible/far-
 
 assert.equal(groups.length,5);
 });
+
+test('Wave26 Gifts retains one live banner and the same persistent native mobile destinations',async()=>{
+ const {withWorldTopBar,withHQReturn}=await import('./shared-world-style.mjs');
+ const {createHash}=await import('node:crypto');
+ const pin=file=>createHash('sha256').update(text(file)).digest('hex').slice(0,12);
+ const gifts=text('wave-26-gifts.html'),style=text('assets/wave26/gifts/gifts.css'),shared=text('assets/shared/mobile-world-nav.css');
+ const compiled=withWorldTopBar(withHQReturn(gifts,'wave-26-gifts.html','a'.repeat(40)),'wave-26-gifts.html');
+ assert.equal((compiled.match(/data-ola-world-top /g)||[]).length,1);
+ assert.match(compiled,/<\/nav><header class="w26-gift-header">/);
+ assert.match(style,/nav\.ola-world-top\[data-ola-world-top\]\+\.w26-gift-header\{display:none\}/);
+ assert.match(gifts,/<a class="w26-gift-brand" href="#w26-gift-top" aria-label="WAVE26 song gifts">/);
+ assert.match(gifts,/<body[^>]*data-ola-mobile-world="wave26">/);
+ assert(gifts.includes('assets/wave26/gifts/gifts.css?v='+pin('assets/wave26/gifts/gifts.css')));
+ assert(gifts.includes('assets/shared/mobile-world-nav.css?v='+pin('assets/shared/mobile-world-nav.css')));
+ assert.match(style,/\.w26-gift-page \.ola-world-mobile-nav\{--ola-world-nav-count:5\}/);
+ assert.match(shared,/@media\(max-width:760px\)/);
+ assert.match(shared,/body\[data-ola-mobile-world\] \.ola-world-mobile-nav,body\[data-ola-mobile-world\] \.collectibles-mobile-nav\{position:fixed/);
+ assert.match(shared,/body\[data-ola-mobile-world\]\{--ola-world-dock-space:calc\(80px \+ env\(safe-area-inset-bottom,0px\)\);padding-bottom:var\(--ola-world-dock-space\)/);
+ assert.match(gifts,/Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"/);
+ const docks=[...gifts.matchAll(/<nav class="ola-world-mobile-nav"[^>]*>[\s\S]*?<\/nav>/g)];
+ assert.equal(docks.length,1);
+ const dock=docks[0][0];
+ assert(!dock.includes('style='));
+ assert.deepEqual([...dock.matchAll(/<a href="([^"]+)"[^>]*><span aria-hidden="true">[^<]*<\/span><span>([^<]+)<\/span><\/a>/g)].map(m=>m.slice(1)),[
+  ['wave-26.html','Home'],['wave-26.html#albums','Albums'],['wave-26.html#library','Library'],['wave-26.html#visuals','Films'],['wave-26-gifts.html','Gifts']
+ ]);
+ assert.match(dock,/<a href="wave-26-gifts\.html" aria-current="page">/);
+ assert.equal((dock.match(/aria-current="page"/g)||[]).length,1);
+ assert.match(gifts,/<a class="w26-gift-button" href="contact\.html#hq">Discuss a song gift<\/a>/);
+ assert.match(gifts,/<a class="w26-gift-button w26-gift-button-dark" href="contact\.html#hq">Discuss a song gift<\/a>/);
+ const appIndex=text('app/index.html'),appSource=text('app/app.js'),frameSource=text('app/frame-navigation.js');
+ assert(appIndex.includes('frame-navigation.js?v='+pin('app/frame-navigation.js')));
+ assert(appIndex.includes('app.js?v='+pin('app/app.js')));
+ // The embedding shell must own chrome on the same exact Gifts document, including its anchor links.
+ const frameContext={module:{exports:{}},URL};
+ vm.runInNewContext(frameSource,frameContext);
+ const {canOwnDocument}=frameContext.module.exports;
+ const home='https://site.test/';
+ for(const [url,world,expected]of [
+  ['https://site.test/wave-26.html','wave26',true],
+  ['https://site.test/wave-26-gifts.html','wave26',true],
+  ['https://site.test/wave-26-gifts.html#w26-gift-idea','wave26',true],
+  ['https://site.test/wave-26-gifts.html?draft=1','wave26',false],
+  ['https://site.test/wave-26-gifts-preview.html','wave26',false],
+  ['https://other.test/wave-26-gifts.html','wave26',false],
+  ['https://site.test/wave-26-gifts.html','polaroid',false]
+ ])assert.equal(canOwnDocument(url,home,world),expected,url);
+ assert(canOwnDocument('https://site.test/repo/wave-26-gifts.html','https://site.test/repo/','wave26'));
+ assert.match(text('assets/shared/hq-return.css'),/html\[data-ola-app-frame="owned"\] nav\.ola-world-top\[data-ola-world-top\]\{display:none\}/);
+ // Execute the actual app route classifier without requiring an existing selected world.
+ const start=appSource.indexOf('function isAllowed('),end=appSource.indexOf('function isWorldHome(',start);
+ assert(start!==-1&&end>start);
+ const classifier={URL,ROOT:new URL(home),rootPath:'/',worlds:{wave26:{path:'wave-26.html'}},current:null};
+ vm.runInNewContext(appSource.slice(start,end),classifier);
+ assert.equal(classifier.matchWorld(home+'wave-26-gifts.html'),'wave26');
+ assert.equal(classifier.matchWorld(home+'wave-26.html#albums'),'wave26');
+ assert.equal(classifier.matchWorld(home+'wave-26-gifts-preview.html'),null);
+ assert.equal(classifier.matchWorld('https://other.test/wave-26-gifts.html'),null);
+});

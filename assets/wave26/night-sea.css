@@ -60,23 +60,23 @@ body.wave26-sea-page{--paper:#f7edda;--white:#fff9eb;--ink:#13395c;--navy:#0b365
 /* An open album is its own room. Nothing here applies to the album grid,
    Music Library, Films or the landing page once data-album-theme is cleared. */
 body.wave26-sea-page[data-album-theme]{
- --paper:#f8eee1;--white:var(--album-surface);--ink:#fff7eb;
- --navy:var(--album-deep);--blue:var(--album-secondary);--teal:var(--album-accent);
- --muted:#e1d9d2;--line:var(--album-line);--gold:var(--album-accent);
+ --paper:var(--album-surface);--white:var(--album-surface);--ink:var(--album-ink);
+ --navy:var(--album-ink);--blue:var(--album-secondary);--teal:var(--album-accent);
+ --muted:var(--album-muted);--line:var(--album-line);--gold:var(--album-accent);
  color:var(--ink);background:var(--album-bg)
 }
 body.wave26-sea-page[data-album-theme] .wave26-night-sea{
- background:radial-gradient(ellipse at 15% 0,var(--album-glow),transparent 54%),
-  radial-gradient(ellipse at 90% 45%,var(--album-wash),transparent 64%),
+ background:radial-gradient(ellipse at 2% 0,var(--album-glow),transparent 42%),
+  radial-gradient(ellipse at 100% 30%,var(--album-wash),transparent 46%),
   linear-gradient(155deg,var(--album-bg),var(--album-deep))
 }
-body.wave26-sea-page[data-album-theme] .wave26-night-sea::before{opacity:.13;filter:grayscale(1);mix-blend-mode:screen}
-body.wave26-sea-page[data-album-theme] .wave26-night-sea::after{background:linear-gradient(180deg,transparent 12%,var(--album-deep));opacity:.36}
+body.wave26-sea-page[data-album-theme] .wave26-night-sea::before{opacity:.08;filter:grayscale(1);mix-blend-mode:soft-light}
+body.wave26-sea-page[data-album-theme] .wave26-night-sea::after{background:linear-gradient(180deg,transparent 12%,var(--album-deep));opacity:.2}
 body.wave26-sea-page[data-album-theme] > header,
 body.wave26-sea-page[data-album-theme] nav.ola-world-top{
- background:var(--album-deep);color:var(--ink);border-color:var(--album-line);box-shadow:none
+ background:var(--album-header);color:#fff9eb;border-color:var(--album-line);box-shadow:none
 }
-body.wave26-sea-page[data-album-theme] > header .topnav a{color:var(--ink)}
+body.wave26-sea-page[data-album-theme] > header .topnav a{color:#fff9eb}
 body.wave26-sea-page[data-album-theme] #albums .page-head{
  background:transparent;border-color:var(--album-line);color:var(--ink);border-radius:0
 }
@@ -84,18 +84,18 @@ body.wave26-sea-page[data-album-theme] #albums .page-head h1{
  background:none;color:var(--ink);border:0;box-shadow:none;padding-inline:0
 }
 body.wave26-sea-page[data-album-theme] #albums .page-head .back{
- background:#fff8e8;color:#13395c;border-color:var(--album-line)
+ background:var(--album-surface);color:var(--ink);border-color:var(--album-line)
 }
 body.wave26-sea-page[data-album-theme] .album-detail-grid>img{
  border:1px solid var(--album-line);border-radius:10px;
- box-shadow:0 24px 68px var(--album-deep),0 0 38px var(--album-wash)
+ box-shadow:0 16px 35px var(--album-shadow)
 }
 body.wave26-sea-page[data-album-theme] .album-detail-grid>div{
- color:var(--ink);background:linear-gradient(150deg,var(--album-raised),var(--album-surface));
- border:1px solid var(--album-line);outline:0;box-shadow:0 18px 48px var(--album-deep)
+ color:var(--ink);background:var(--album-surface);
+ border:1px solid var(--album-line);outline:0;box-shadow:0 16px 36px var(--album-shadow)
 }
 body.wave26-sea-page[data-album-theme] .album-detail .back{
- background:var(--album-deep);color:var(--album-accent);border:1px solid var(--album-line);
+ background:var(--album-raised);color:var(--album-accent);border:1px solid var(--album-line);
  border-radius:20px;padding:8px 14px
 }
 body.wave26-sea-page[data-album-theme] .album-detail .album-kicker,
@@ -112,7 +112,7 @@ body.wave26-sea-page[data-album-theme] .album-detail .track-play-total{color:var
 body.wave26-sea-page[data-album-theme] .album-detail .song-note-body a{color:var(--album-accent)}
 body.wave26-sea-page[data-album-theme] .album-mini,
 body.wave26-sea-page[data-album-theme] .wave26-dock{
- background:var(--album-deep);color:var(--ink);border-color:var(--album-line)
+ background:var(--album-raised);color:var(--ink);border-color:var(--album-line)
 }
 body.wave26-sea-page[data-album-theme] .album-mini :is(p,span),
 body.wave26-sea-page[data-album-theme] .wave26-dock span{color:var(--muted)}
@@ -122,16 +122,17 @@ body.wave26-sea-page[data-album-theme] .wave26-dock button{
  background:var(--album-raised);color:var(--ink);border-color:var(--album-line)
 }
 body.wave26-sea-page[data-album-theme] .album-detail :is(.mini-controls button[data-album-toggle],.playable-tracklist button.is-playing,.track-engagement button[aria-pressed=true]){
- color:#111722;background:var(--album-accent);border-color:var(--album-accent)
+ color:var(--album-on-accent);background:var(--album-accent);border-color:var(--album-accent)
 }
 body.wave26-sea-page[data-album-theme] :is(button,a,input,summary):focus-visible{outline-color:var(--album-secondary)}
 body.wave26-sea-page[data-album-theme] > footer{
- color:var(--muted);background:var(--album-deep);border-color:var(--album-line)
+ color:var(--muted);background:var(--album-surface);border-color:var(--album-line)
 }
 @media(max-width:760px){
  body.wave26-sea-page[data-album-theme] .ola-world-mobile-nav{
-  color:var(--ink);background:var(--album-deep);border-color:var(--album-line)
+  color:var(--ink);background:var(--album-surface);border-color:var(--album-line)
  }
+ body.wave26-sea-page[data-album-theme] .ola-world-mobile-nav a{color:var(--ink)}
  body.wave26-sea-page[data-album-theme] .ola-world-mobile-nav [aria-current=page]{background:var(--album-raised);color:var(--album-accent)}
 }
 @media(forced-colors:active){
