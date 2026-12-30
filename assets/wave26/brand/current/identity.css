@@ -1,0 +1,14 @@
+/* Approved Main06 is an unchanged whole raster, not a recreated logo or wide banner.
+   Text-only brand references use the site's existing, unmodified SIL OFL web face.
+   The original raster lettering's font remains unidentified. */
+@font-face{font-family:"Wave26 Current Brand";src:url("../../lettering/BodoniModa-Italic.ttf") format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+.wave26-brand-name{display:inline-flex;align-items:baseline;white-space:nowrap;font-family:"Wave26 Current Brand",Georgia,serif;font-weight:900;font-style:italic;font-synthesis:none;font-size:1em;line-height:1.05;letter-spacing:-.045em;text-transform:none;vertical-align:baseline}
+.wave26-brand-name>span{font:inherit;letter-spacing:inherit}
+.wave26-brand-name sup{position:relative;top:-.62em;margin-left:.025em;font:inherit;font-size:.46em;line-height:0;vertical-align:baseline;letter-spacing:-.04em}
+nav.ola-world-top .ola-world-top-brand>.wave26-brand-name{font-size:clamp(20px,4.9vw,27px);overflow-wrap:normal}
+body[data-ola-mobile-world="wave26"] .hero-image>img.wave26-current-main{display:block;width:min(100%,620px);max-width:100%;height:auto;max-height:none;aspect-ratio:1;object-fit:contain;object-position:center;margin-inline:auto;filter:none;transform:none;clip-path:none;mask-image:none;border-radius:0}
+body[data-ola-mobile-world="wave26"] .hero-caption>.wave26-brand-name{font-size:clamp(24px,3.5vw,34px);color:var(--navy)}
+body[data-ola-mobile-world="wave26"] .hero-caption .wave26-artist-badge>img{width:48px;height:48px;aspect-ratio:1;object-fit:contain;filter:none;clip-path:none;mask-image:none;border-radius:0}
+body[data-ola-mobile-world="wave26"] .hero-caption{gap:12px;flex-wrap:wrap}
+body[data-ola-mobile-world="wave26"] .story-dialog h2>.wave26-brand-name,body[data-ola-mobile-world="wave26"] .library-brand h2>.wave26-brand-name{font-size:1em}
+@media(max-width:620px){body[data-ola-mobile-world="wave26"] .hero-image>img.wave26-current-main{width:100%;height:auto;max-height:none}body[data-ola-mobile-world="wave26"] .hero-caption>.wave26-brand-name{font-size:26px}}

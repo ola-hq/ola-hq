@@ -77,6 +77,7 @@ protectedPaths.push('assets/wave26/night-sea.css','assets/wave26/night-sea.js','
 protectedPaths.push('assets/shared/photo-view.js','our-polaroid-project/portfolio.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/events/memory-gallery.js','shared/gallery/gallery.js','our-polaroid-project/events/curated-memory.js');
 protectedPaths.push('assets/wave26/engagement.js','assets/wave26/play-meter.js','analytics-privacy.html');
 protectedPaths.push('wave-26.html','assets/wave26/catalog.js','assets/wave26/player.js','assets/wave26/audio-session.js','assets/wave26/player.css');
+protectedPaths.push('assets/wave26/brand/current/main06-b589218e7875.png','assets/wave26/brand/current/identity.css');
 protectedPaths.push('assets/wave26/library.js',...['purple-wings','too-much-lore','lore-runs-deep','la-ola-archive','singles-side-roads'].map(name=>'assets/wave26/covers/'+name+'-20261201.webp'));
 // Retain the prior recording images for already-open and cached listening pages.
 const cachedWave26Artwork=[
