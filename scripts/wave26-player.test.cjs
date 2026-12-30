@@ -48,6 +48,7 @@ const originalAudio=new Map(Object.entries({
     "position": 11
   }
 }));
+const christmasAlbum='christmas-sessions-2026',christmasTrack=t=>t.albumId===christmasAlbum;
 const root=path.resolve(__dirname,'..'),assets=path.join(root,'assets/wave26');
 const code=n=>fs.readFileSync(path.join(assets,n),'utf8').replace(/^import .*\n/gm,'').replace(/export /g,'');
 // Dec15 owner-approved public recording cover assignments. Exact IDs, never title aliases.
@@ -85,14 +86,14 @@ function harness(){
  return{s,audio,catalog,ready,created:()=>created,handlers};
 }
 test('Every supplied recording has a unique real media file',()=>{
- const {catalog,s}=harness();assert.equal(catalog.tracks.length,125);assert.equal(new Set(catalog.tracks.map(t=>t.id)).size,125);assert.equal(new Set(catalog.tracks.map(t=>t.src)).size,125);assert.equal(catalog.tracks.filter(t=>!originalAudio.has(t.id)).length,118);
- for(const t of catalog.tracks){assert(t.duration>0);assert(t.src.startsWith('assets/wave26/audio/'));const p=path.join(root,t.src),data=fs.readFileSync(p);assert(data.length>100000);assert(data.length<32*1024*1024);const original=originalAudio.get(t.id);if(original){assert.equal(t.src,original.src);assert.equal(t.sourceSHA256,original.sourceSHA256);assert.equal(t.sourceFormat,'Visualizer-derived WAV');assert.equal(t.trackNumber,original.position);assert.equal(createHash('sha256').update(data).digest('hex'),original.sha256);assert.equal(data.subarray(4,8).toString(),'ftyp');assert(data.includes(Buffer.from('moov'))&&data.includes(Buffer.from('mdat')));}else assert(data.subarray(0,3).toString()==='ID3'||(data[0]===255&&(data[1]&224)===224));}
+ const {catalog,s}=harness();assert.equal(catalog.tracks.length,129);assert.equal(new Set(catalog.tracks.map(t=>t.id)).size,129);assert.equal(new Set(catalog.tracks.map(t=>t.src)).size,129);assert.equal(catalog.tracks.filter(t=>!christmasTrack(t)).length,125);assert.equal(catalog.tracks.filter(t=>!christmasTrack(t)&&!originalAudio.has(t.id)).length,118);
+ for(const t of catalog.tracks){assert(t.duration>0);assert(t.src.startsWith(christmasTrack(t)?'assets/wave26/christmas-2026/audio/':'assets/wave26/audio/'));const p=path.join(root,t.src),data=fs.readFileSync(p);assert(data.length>100000);assert(data.length<32*1024*1024);const original=originalAudio.get(t.id);if(original){assert.equal(t.src,original.src);assert.equal(t.sourceSHA256,original.sourceSHA256);assert.equal(t.sourceFormat,'Visualizer-derived WAV');assert.equal(t.trackNumber,original.position);assert.equal(createHash('sha256').update(data).digest('hex'),original.sha256);assert.equal(data.subarray(4,8).toString(),'ftyp');assert(data.includes(Buffer.from('moov'))&&data.includes(Buffer.from('mdat')));}else assert(data.subarray(0,3).toString()==='ID3'||(data[0]===255&&(data[1]&224)===224));}
  s.dispose();
 });
 test('Albums retain complete track order and only real recording associations',()=>{
- const {catalog,s}=harness();assert.deepEqual(Array.from(catalog.albums.slice(0,4),a=>a.tracks.length),[13,8,12,6]);let ready=0;
- for(const a of catalog.albums.slice(0,4)){assert.equal(a.trackEntries.length,a.tracks.length);a.trackEntries.forEach((t,i)=>{assert.equal(t.title,a.tracks[i]);if(t.recordingId){ready++;assert(catalog.tracks.some(r=>r.id===t.recordingId))}})}
- assert.equal(ready,39);assert.equal(catalog.showAudio.filter(t=>t.recordingId).length,5);assert.equal(catalog.showAudio.find(t=>t.title==='Night Frequency').title,'Night Frequency');assert(catalog.tracks.filter(t=>t.variant).length>=5);s.dispose();
+ const {catalog,s}=harness();assert.deepEqual(Array.from(catalog.albums.slice(0,5),a=>a.tracks.length),[4,13,8,12,6]);assert.equal(catalog.albums[0].id,christmasAlbum);let ready=0;
+ for(const a of catalog.albums.slice(0,5)){assert.equal(a.trackEntries.length,a.tracks.length);a.trackEntries.forEach((t,i)=>{assert.equal(t.title,a.tracks[i]);if(t.recordingId){ready++;assert(catalog.tracks.some(r=>r.id===t.recordingId))}})}
+ assert.equal(ready,43);assert.equal(catalog.showAudio.filter(t=>t.recordingId).length,5);assert.equal(catalog.showAudio.find(t=>t.title==='Night Frequency').title,'Night Frequency');assert(catalog.tracks.filter(t=>t.variant).length>=5);s.dispose();
 });
 test('To AI or Not is complete using existing official WAV masters',()=>{
  const {catalog,s}=harness(),album=catalog.albums.find(a=>a.id==='ai');
@@ -164,28 +165,28 @@ test('Song details use sourced lyrics and film playback remains separate from th
 
 
 test('Every album has distinct approved artwork, preserving La Ola artwork and the original song title',()=>{
- const {catalog,s}=harness();assert.equal(new Set(catalog.albums.map(a=>a.art)).size,9);
- assert.deepEqual(Array.from(catalog.albums.slice(0,4),a=>a.art),['assets/worlds/la-ola-track-01.png','assets/wave26/covers/oui-3754d5dc2c24.webp','assets/wave26/covers/ai-f3069823fd70.webp','assets/wave26/covers/lore-8d837032467b.webp']);
+ const {catalog,s}=harness();assert.equal(new Set(catalog.albums.map(a=>a.art)).size,10);assert.equal(new Set(catalog.albums.filter(a=>a.id!==christmasAlbum).map(a=>a.art)).size,9);
+ assert.deepEqual(Array.from(catalog.albums.slice(1,5),a=>a.art),['assets/worlds/la-ola-track-01.png','assets/wave26/covers/oui-3754d5dc2c24.webp','assets/wave26/covers/ai-f3069823fd70.webp','assets/wave26/covers/lore-8d837032467b.webp']);
  assert.equal(catalog.albums.find(a=>a.id==='oui').title,'Oui Sí Yes');assert(!JSON.stringify(catalog).includes('We See Yes'));assert.equal(catalog.albums.find(a=>a.id==='ground-control').title,'Purple Wings');assert(catalog.tracks.some(t=>t.title==='Mommy? Daddy? Ground Control.'));
- for(const a of catalog.albums.slice(4)){const bytes=fs.readFileSync(path.join(root,a.art));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<1024*1024)}s.dispose();
+ for(const a of catalog.albums.filter((a,i)=>i===0||i>=5)){const bytes=fs.readFileSync(path.join(root,a.art));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<1024*1024)}s.dispose();
 });
 
 
 test('Existing custom images remain distinct; exact public recordings use approved album covers',()=>{
  const {catalog,s}=harness(),art=new Set(),thumbs=new Set();
- for(const t of catalog.tracks){if(originalAudio.has(t.id)){assert.equal(t.cover,'assets/worlds/la-ola-track-01.png');assert.equal(t.songArt,undefined);assert.equal(t.songThumbnail,undefined);const fallback=fs.readFileSync(path.join(root,t.cover));assert.equal(fallback.subarray(1,4).toString(),'PNG');continue;}if(approvedRecordingCovers.has(t.sunoId)){assert.equal(t.sourceUrl,'https://suno.com/song/'+t.sunoId);assert.equal(t.songArt,approvedRecordingCovers.get(t.sunoId));assert.equal(t.songThumbnail,t.songArt);}else if(t.title==='Obviously, I Do'){assert.equal(t.songArt,t.cover);}else{assert(t.songArt?.startsWith('assets/wave26/song-art/'));assert.notEqual(t.songArt,t.cover);}assert(approvedRecordingCovers.has(t.sunoId)||t.songThumbnail?.startsWith('assets/wave26/song-art/'));art.add(t.songArt);thumbs.add(t.songThumbnail);
+ for(const t of catalog.tracks){if(originalAudio.has(t.id)){assert.equal(t.cover,'assets/worlds/la-ola-track-01.png');assert.equal(t.songArt,undefined);assert.equal(t.songThumbnail,undefined);const fallback=fs.readFileSync(path.join(root,t.cover));assert.equal(fallback.subarray(1,4).toString(),'PNG');continue;}if(approvedRecordingCovers.has(t.sunoId)){assert.equal(t.sourceUrl,'https://suno.com/song/'+t.sunoId);assert.equal(t.songArt,approvedRecordingCovers.get(t.sunoId));assert.equal(t.songThumbnail,t.songArt);}else if(t.title==='Obviously, I Do'){assert.equal(t.songArt,t.cover);}else{assert(t.songArt?.startsWith(christmasTrack(t)?'assets/wave26/christmas-2026/art/':'assets/wave26/song-art/'));assert.notEqual(t.songArt,t.cover);}assert(approvedRecordingCovers.has(t.sunoId)||t.songThumbnail?.startsWith(christmasTrack(t)?'assets/wave26/christmas-2026/art/':'assets/wave26/song-art/'));art.add(t.songArt);thumbs.add(t.songThumbnail);
   for(const [file,max] of [[t.songArt,t.title==='Obviously, I Do'?1000000:400000],[t.songThumbnail,approvedRecordingCovers.has(t.sunoId)?400000:65000]]){const bytes=fs.readFileSync(path.join(root,file));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert(bytes.length<max,file);}
  }
- assert.equal(art.size,102);assert.equal(thumbs.size,102);
+ assert.equal(art.size,106);assert.equal(thumbs.size,106);assert.equal([...art].filter(x=>!x.startsWith('assets/wave26/christmas-2026/')).length,102);assert.equal([...thumbs].filter(x=>!x.startsWith('assets/wave26/christmas-2026/')).length,102);
  const timeMachine=catalog.tracks.filter(t=>t.title==='La Máquina del Tiempo');assert.equal(timeMachine.length,2);assert.notEqual(timeMachine[0].songArt,timeMachine[1].songArt);assert.notEqual(timeMachine[0].id,timeMachine[1].id);
- assert.equal(new Set(catalog.albums.map(a=>a.art)).size,9);s.dispose();
+ assert.equal(new Set(catalog.albums.map(a=>a.art)).size,10);assert.equal(new Set(catalog.albums.filter(a=>a.id!==christmasAlbum).map(a=>a.art)).size,9);s.dispose();
 });
 
 
 test('Dec15 artwork assignments require exact public recording identity and keep unmatched IDs absent',()=>{
  const context={};vm.createContext(context);vm.runInContext(code('catalog.js')+';globalThis.data=catalog',context);const data=context.data;let matched=0,gaps=0;
  for(const [id,art] of approvedRecordingCovers){const rows=data.tracks.filter(t=>t.sunoId===id);if(!rows.length){gaps++;continue;}assert.equal(rows.length,1);const t=rows[0];assert.equal(t.sourceUrl,'https://suno.com/song/'+id);assert.equal(t.songArt,art);assert.equal(t.songThumbnail,art);assert.equal(t.cover,art);const b=fs.readFileSync(path.join(root,art));assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP');matched++;}
- assert.equal(matched,16);assert.equal(gaps,6);assert.equal(data.tracks.length,125);
+ assert.equal(matched,16);assert.equal(gaps,6);assert.equal(data.tracks.length,129);assert.equal(data.tracks.filter(t=>!christmasTrack(t)).length,125);
 });
 
 
@@ -193,5 +194,201 @@ test('Previous recording artwork stays in the protected publication set for cach
  const source=fs.readFileSync(path.join(root,'scripts/build-public-site.mjs'),'utf8');const block=source.match(/const cachedWave26Artwork=(\[[\s\S]*?\]);\nprotectedPaths\.push\(\.\.\.cachedWave26Artwork\);/);assert(block);const retained=JSON.parse(block[1]);assert.equal(retained.length,24);assert.equal(new Set(retained).size,24);
  const expectedStems=["htfdydt-20261202", "imfine-20261202", "mommydaddygroundcontrol-20261202", "nosubtitles-20261202", "onemoreplacebeforehome-20261202", "perdonpardonsorry-20261202", "themusicthatraisedus-20261202", "theshapeoffire-20261202", "untilitsoundslikeus-20261202", "waitingforanadult-20261202", "yase-20261202", "youwererighttowriteit-20261202"];
  for(const stem of expectedStems)for(const suffix of ['.webp','-thumb.webp'])assert(retained.includes('assets/wave26/song-art/'+stem+suffix));
- assert(source.includes('waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail].filter(Boolean))'));
+ assert(source.includes("waveCatalog.tracks.flatMap(t=>[t.songArt,t.songThumbnail,t.albumId==='christmas-sessions-2026'?t.cover:null])"));
+ assert(source.includes("waveCatalog.albums.find(a=>a.id==='christmas-sessions-2026')?.art"));
+ assert(source.includes('waveMediaLogicalByURL.get(path)||path'));
+ assert(source.includes('mediaProjection.hashes[path] || createHash'));
+});
+
+// Exact owner-selected Christmas EP source identities and R2 publication contract.
+const christmasTracks=[
+  {
+    "id": "everybodys-glowing-christmas-funk-87a9fbf5",
+    "title": "Everybody’s Glowing — Christmas Funk",
+    "sunoId": "1a624ebc-117a-403a-8f69-ee098460706f",
+    "sourceSHA256": "87a9fbf52a82c70f614dd1308fa6bdfcb5a8865acf17b31f6f50b587c8822afb",
+    "src": "assets/wave26/christmas-2026/audio/01-everybodys-glowing-christmas-funk-87a9fbf5.mp3",
+    "songArt": "assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-25afc53c.webp",
+    "songThumbnail": "assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-6ca9e653-thumb.webp",
+    "duration": 225.624,
+    "trackNumber": 1,
+    "cover": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp"
+  },
+  {
+    "id": "santas-running-late-22703b63",
+    "title": "Santa’s Running Late",
+    "sunoId": "b8117786-622d-4829-afd4-beab91246715",
+    "sourceSHA256": "22703b63a7ad939416edc154b46c9fb4762e87cd88ff41316c4eca4a368c658f",
+    "src": "assets/wave26/christmas-2026/audio/02-santas-running-late-22703b63.mp3",
+    "songArt": "assets/wave26/christmas-2026/art/02-santas-running-late-7cd74f1d.webp",
+    "songThumbnail": "assets/wave26/christmas-2026/art/02-santas-running-late-43d4e6fe-thumb.webp",
+    "duration": 200.712,
+    "trackNumber": 2,
+    "cover": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp"
+  },
+  {
+    "id": "otra-otra-69ece90e",
+    "title": "Otra, Otra!",
+    "sunoId": "d5332c91-6326-4260-86a6-772bbf8e3b87",
+    "sourceSHA256": "69ece90ec96838a604d9383228666385a0d62a1a5022d384e152713136b4287e",
+    "src": "assets/wave26/christmas-2026/audio/03-otra-otra-69ece90e.mp3",
+    "songArt": "assets/wave26/christmas-2026/art/03-otra-otra-25f23731.webp",
+    "songThumbnail": "assets/wave26/christmas-2026/art/03-otra-otra-c1bcc8df-thumb.webp",
+    "duration": 228.744,
+    "trackNumber": 3,
+    "cover": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp"
+  },
+  {
+    "id": "dont-turn-the-lights-off-00779a7c",
+    "title": "Don’t Turn the Lights Off",
+    "sunoId": "34403973-83ca-483d-958b-7632359ee45d",
+    "sourceSHA256": "00779a7cacd76e45697852548623852f638994f175afc78bae2be2cc65c81a81",
+    "src": "assets/wave26/christmas-2026/audio/04-dont-turn-the-lights-off-00779a7c.mp3",
+    "songArt": "assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-f81e41bc.webp",
+    "songThumbnail": "assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-bf954f0a-thumb.webp",
+    "duration": 187.344,
+    "trackNumber": 4,
+    "cover": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp"
+  }
+];
+const christmasObjects=[
+  {
+    "path": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
+    "sha256": "dc873e6b7c4404efea1081023534d9ca3b0ae802841303ce6fa778106d0db4b4",
+    "bytes": 315364,
+    "mime": "image/webp",
+    "gitBlob": "ca352f3b11ec67875efa2e1883b37c66f34ae467",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/00-album-dc873e6b.webp"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/audio/01-everybodys-glowing-christmas-funk-87a9fbf5.mp3",
+    "sha256": "87a9fbf52a82c70f614dd1308fa6bdfcb5a8865acf17b31f6f50b587c8822afb",
+    "bytes": 5280336,
+    "mime": "audio/mpeg",
+    "gitBlob": "cf98e2666ac7cccb7079d68bf83af074231225c5",
+    "key": "site-media/v1/assets/wave26/christmas-2026/audio/01-everybodys-glowing-christmas-funk-87a9fbf5.mp3"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-25afc53c.webp",
+    "sha256": "25afc53cc44daf195b598a64f65d61c9412884aeff3c4dbf2ce7dbbd0a285600",
+    "bytes": 318944,
+    "mime": "image/webp",
+    "gitBlob": "d6f6e13f092ce22377c0f983cba6e9e1f13f60dd",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-25afc53c.webp"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-6ca9e653-thumb.webp",
+    "sha256": "6ca9e6532789186e1827352e2d49357e4468a1fa114a3d54e96bd675a6b2944c",
+    "bytes": 16546,
+    "mime": "image/webp",
+    "gitBlob": "1a80a430c00b1a2927660ca530044dbe30ec78ed",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/01-everybodys-glowing-christmas-funk-6ca9e653-thumb.webp"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/audio/02-santas-running-late-22703b63.mp3",
+    "sha256": "22703b63a7ad939416edc154b46c9fb4762e87cd88ff41316c4eca4a368c658f",
+    "bytes": 4866223,
+    "mime": "audio/mpeg",
+    "gitBlob": "7e16ca249c798d6d32f480ca39f155462e4795a1",
+    "key": "site-media/v1/assets/wave26/christmas-2026/audio/02-santas-running-late-22703b63.mp3"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/art/02-santas-running-late-7cd74f1d.webp",
+    "sha256": "7cd74f1d9fb92fbf59c133c268af55333bd00b57a3528ae838f45df8708ab0c0",
+    "bytes": 313120,
+    "mime": "image/webp",
+    "gitBlob": "7f72332a220bcdd470cdbb1d7390541c371c2272",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/02-santas-running-late-7cd74f1d.webp"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/art/02-santas-running-late-43d4e6fe-thumb.webp",
+    "sha256": "43d4e6feaed8004b8b5f099e12cf8e6c99fc1e4ed2079107536e24d83cce5b73",
+    "bytes": 16502,
+    "mime": "image/webp",
+    "gitBlob": "745d793095ab3a007da350633c2110c7d2e09b4c",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/02-santas-running-late-43d4e6fe-thumb.webp"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/audio/03-otra-otra-69ece90e.mp3",
+    "sha256": "69ece90ec96838a604d9383228666385a0d62a1a5022d384e152713136b4287e",
+    "bytes": 5639910,
+    "mime": "audio/mpeg",
+    "gitBlob": "b6bd025bfb80ca044fa245464e6c34066b43381d",
+    "key": "site-media/v1/assets/wave26/christmas-2026/audio/03-otra-otra-69ece90e.mp3"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/art/03-otra-otra-25f23731.webp",
+    "sha256": "25f2373129d3514d44bc41c417dc68f01d3cacf2b258cf8f4df6d072a8a436b5",
+    "bytes": 326962,
+    "mime": "image/webp",
+    "gitBlob": "4de08d6de7d174763657809d5e77c3223259fff9",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/03-otra-otra-25f23731.webp"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/art/03-otra-otra-c1bcc8df-thumb.webp",
+    "sha256": "c1bcc8dff0811be74d2f23b05f59284b0873b6ae94cfc89598dffa9a3ace0d99",
+    "bytes": 16420,
+    "mime": "image/webp",
+    "gitBlob": "09b3cc7323eb0b6cb1cb7b2f76e6d0d41fb573a2",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/03-otra-otra-c1bcc8df-thumb.webp"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/audio/04-dont-turn-the-lights-off-00779a7c.mp3",
+    "sha256": "00779a7cacd76e45697852548623852f638994f175afc78bae2be2cc65c81a81",
+    "bytes": 4487942,
+    "mime": "audio/mpeg",
+    "gitBlob": "7db1a94680a55093019f0bb6f09fea2cc5e8495d",
+    "key": "site-media/v1/assets/wave26/christmas-2026/audio/04-dont-turn-the-lights-off-00779a7c.mp3"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-f81e41bc.webp",
+    "sha256": "f81e41bc2426f9ac60383573cd7e2a400362b77df778bdb6f5d3017102b83782",
+    "bytes": 319650,
+    "mime": "image/webp",
+    "gitBlob": "5de65e8694aaf963df921cfe4f318983ab8588b2",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-f81e41bc.webp"
+  },
+  {
+    "path": "assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-bf954f0a-thumb.webp",
+    "sha256": "bf954f0a759521fbd257e405d21d32a9613640c5932a089f477e69112b49b5e2",
+    "bytes": 15874,
+    "mime": "image/webp",
+    "gitBlob": "a786268699c9407d72f1c5ae7d57c5c590257a0b",
+    "key": "site-media/v1/assets/wave26/christmas-2026/art/04-dont-turn-the-lights-off-bf954f0a-thumb.webp"
+  }
+];
+
+test('Christmas EP has four exact approved audio recordings, matching distinct artwork and ordered album associations',async()=>{
+ const {catalog,s,audio,ready}=harness(),album=catalog.albums.find(a=>a.id===christmasAlbum);
+ assert.equal(album.kind,'EP');assert.equal(album.title,'Everybody’s Glowing — The Christmas Sessions 2026');assert.equal(album.suno,'https://suno.com/playlist/d13ccfdc-30f9-4cac-8ef6-1c988345cba3');
+ assert.equal(album.art,christmasTracks[0].cover);assert.equal(album.trackEntries.length,4);
+ const found=catalog.tracks.filter(christmasTrack);assert.equal(found.length,4);assert.deepEqual(Array.from(album.tracks),christmasTracks.map(t=>t.title));
+ for(const [i,expected] of christmasTracks.entries()){
+  const actual=found[i];for(const [key,value] of Object.entries(expected))assert.equal(actual[key],value,key);
+  assert.equal(actual.sourceSha256,expected.sourceSHA256);assert.equal(actual.sourceFormat,'MP3');assert.equal(actual.sourceUrl,'https://suno.com/song/'+expected.sunoId);assert(catalog.songbook.includes(expected.title));
+  const entry=album.trackEntries[i];assert.equal(entry.recordingId,expected.id);assert.equal(entry.title,expected.title);assert.equal(entry.originalTrackNumber,i+1);
+ }
+ const ids=christmasTracks.map(t=>t.id);for(const id of ids){await s.playTrack(id,ids);ready();assert.equal(s.state().track.id,id);assert(!audio.paused);}
+ s.dispose();
+});
+test('Every Christmas media byte and binding is exact; source projection removes only the approved EP binary copies',async()=>{
+ const registry=JSON.parse(fs.readFileSync(path.join(root,'data/media-delivery-manifest.json'),'utf8'));
+ const rows=registry.files.filter(row=>row.path.startsWith('assets/wave26/christmas-2026/'));
+ assert.equal(rows.length,13);assert.equal(rows.filter(r=>r.mime==='audio/mpeg').length,4);assert.equal(rows.filter(r=>r.mime==='image/webp').length,9);
+ for(const expected of christmasObjects){
+  const row=rows.find(r=>r.path===expected.path);assert.deepEqual(row,expected);
+  const bytes=fs.readFileSync(path.join(root,row.path));assert.equal(bytes.length,expected.bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),expected.sha256);
+  assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),expected.gitBlob);
+ }
+ const catalogPath='assets/wave26/catalog.js',source=fs.readFileSync(path.join(root,catalogPath),'utf8');
+ const {compileMediaProjection}=await import('./media-delivery-projection.mjs');
+ const plan=compileMediaProjection(new Map([[catalogPath,source]]),rows,{revision:'christmas-test'});
+ assert.equal(plan.excluded.length,13);assert.equal(plan.unresolvedLocal.length,0);
+ const parse=text=>JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('};')+1));
+ const projected=parse(plan.writes.get(catalogPath)),original=parse(source),remote='https://media.ola-hq.com/site-media/v1/';
+ assert.deepEqual(projected.tracks.filter(t=>!christmasTrack(t)),original.tracks.filter(t=>!christmasTrack(t)));
+ assert.deepEqual(projected.albums.slice(1),original.albums.slice(1));
+ assert.equal(projected.albums[0].art,remote+christmasTracks[0].cover);
+ for(const old of christmasTracks){const actual=projected.tracks.find(t=>t.id===old.id);for(const key of ['src','songArt','songThumbnail','cover'])assert.equal(actual[key],remote+old[key]);}
 });
