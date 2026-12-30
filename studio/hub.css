@@ -18,3 +18,31 @@ footer>a[aria-label="OLA HQ home"]{
   background:var(--navy);
   color:var(--paper);
 }
+
+/* Current Labs identity, with a clearer front door and project wayfinding. */
+.lab-welcome{grid-template-columns:1fr 1.08fr;gap:64px;padding:58px 0 52px;align-items:center}
+.lab-welcome h1{font-size:clamp(58px,6.3vw,84px)}
+.lab-window{min-width:0;transform:rotate(1deg);padding:10px 10px 0;border:1px solid var(--line);border-radius:12px;background:#fffaf0;box-shadow:0 16px 45px #102d5010}
+.lab-window>a{display:block;position:relative;text-decoration:none;border-radius:6px;overflow:hidden}
+.lab-window img{display:block;width:100%;height:auto;aspect-ratio:1586/992;object-fit:contain}
+.window-label{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:var(--paper);padding:15px 17px;font-size:10px;letter-spacing:.06em}
+.lab-window figcaption{padding:12px 7px 14px;color:var(--muted);font-size:11px;line-height:1.5}
+.lab-doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0 20px}
+.lab-doors>a{display:flex;align-items:center;gap:12px;min-height:90px;padding:17px 14px;border:1px solid var(--line);border-radius:8px;background:#fffaf0;text-decoration:none}
+.door-number{align-self:flex-start;color:#8a692b;font-size:10px;padding-top:4px}
+.lab-doors strong{display:block;font-size:13px;font-weight:600;line-height:1.4}
+.lab-doors small{display:block;font-size:10px;line-height:1.5;color:var(--muted);margin-top:5px}
+.door-arrow{margin-left:auto;color:#8a692b}
+.lab-play{display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--navy);color:var(--paper);padding:26px 28px;border-radius:9px;text-decoration:none;margin:0 0 22px}
+.lab-play>span:first-child{display:grid;gap:8px;min-width:0}.lab-play small{font-size:9px;letter-spacing:.12em;color:var(--gold)}
+.lab-play strong{font:400 31px/1.1 Georgia,serif;letter-spacing:-.04em}.lab-play>span>span{font-size:12px;line-height:1.6;color:#e2d9c5}
+.play-action{font-size:12px;white-space:nowrap;border-bottom:1px solid var(--gold);padding:12px 0}
+.project{border-radius:9px}.project-top{padding:18px 22px}.project-copy{padding:26px 24px}
+.project h3,.project[id],.project-copy[id]{scroll-margin-top:28px}
+.project-study{background:#f8f3e8}.project-study .project-copy{padding:32px}.project-study .rendering-intro{max-width:65ch}
+.study-mode{padding:17px;border:1px solid var(--line);border-radius:7px;background:#fffaf0}.study-mode>p{font-size:12px}
+.filters{gap:10px;flex-wrap:wrap}.filters button{border:1px solid var(--line);border-radius:24px;padding:11px 17px;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--navy);color:var(--paper);border-color:var(--navy)}.filters button[aria-pressed=true]:after{display:none}
+@media(hover:hover){.lab-doors>a:hover{border-color:#9d7831;background:#fffdf7}.lab-play:hover .play-action{text-decoration:underline}}
+@media(max-width:950px){.lab-welcome{gap:30px}.lab-doors{grid-template-columns:repeat(3,minmax(0,1fr))}.study-mode{padding:12px}.study-modes{gap:14px}}
+@media(max-width:650px){.lab-welcome{grid-template-columns:1fr;gap:30px;padding:32px 0 36px}.lab-welcome h1{font-size:clamp(49px,13vw,65px)}.lab-window{transform:none}.window-label{font-size:9px;padding:14px}.lab-doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:24px}.lab-doors>a{padding:13px 10px;gap:8px;min-height:94px}.lab-doors strong{font-size:12px}.lab-doors small{font-size:10px}.door-number{font-size:9px}.door-arrow{display:none}.lab-play{flex-direction:column;align-items:flex-start;gap:10px;padding:24px}.lab-play strong{font-size:31px}.play-action{min-height:44px}.project-study .project-copy{padding:24px 18px}.study-mode{padding:17px}.project-top{padding:18px 20px}.filters{gap:8px}.filters button{font-size:11px;padding:10px 14px}}
