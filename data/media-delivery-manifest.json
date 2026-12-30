@@ -47200,6 +47200,70 @@
       "sha256": "9b09dcf7a9d91b40662ef45684a2a910352d2fdfb3d40bc59b3fcb5cc4447708",
       "mime": "image/jpeg",
       "gitBlob": "8527bf6b1df04cee6ccc559134dea4a736044598"
+    },
+    {
+      "path": "our-polaroid-project/assets/intro/approved-opening80-3072.mp4",
+      "key": "site-media/v1/our-polaroid-project/assets/intro/approved-opening80-3072.mp4",
+      "bytes": 7147811,
+      "sha256": "1ba1e09f619e7b800819d62f2ec97de9495be289ddc9a391f4961c875a6a514d",
+      "mime": "video/mp4",
+      "gitBlob": "f5b2f12298fe72c658b506a660c2709060e3e5f7"
+    },
+    {
+      "path": "our-polaroid-project/assets/intro/approved-opening80-2560.mp4",
+      "key": "site-media/v1/our-polaroid-project/assets/intro/approved-opening80-2560.mp4",
+      "bytes": 4990962,
+      "sha256": "df9751f47e8907ed9709ea0c9d831416c6ac3fbc7a701c5ef90a6f4c952495d6",
+      "mime": "video/mp4",
+      "gitBlob": "da2d921f4c7ac3373f919d1fbfe4473cc3b930cc"
+    },
+    {
+      "path": "our-polaroid-project/assets/intro/approved-opening80-poster.jpg",
+      "key": "site-media/v1/our-polaroid-project/assets/intro/approved-opening80-poster.jpg",
+      "bytes": 344370,
+      "sha256": "9cdd18ad4c4dc2e42fbdccde93aaa898137b9ed6489f8edc403e5e1877bc409d",
+      "mime": "image/jpeg",
+      "gitBlob": "5acd0b13b534a9fa9823140178ff700d1a0d2ff9"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/living-world/ocean-desktop.mp4",
+      "key": "site-media/v1/la-ola-cinema-club/assets/living-world/ocean-desktop.mp4",
+      "bytes": 5208824,
+      "sha256": "871e9c28cb54e03c776970abc7ba98a5385573237aa3954af9a7da7748e44ff2",
+      "mime": "video/mp4",
+      "gitBlob": "9715356599fb46482133368f127888add5e41d51"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/living-world/ocean-mobile.mp4",
+      "key": "site-media/v1/la-ola-cinema-club/assets/living-world/ocean-mobile.mp4",
+      "bytes": 4829556,
+      "sha256": "7108c7406ec1d164696d221efe5ed478d9f739fcf6346fa9b57d1de95f489c97",
+      "mime": "video/mp4",
+      "gitBlob": "532e70ef687e2207e6f6ecbadbfc453a9c78ecbe"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/living-world/ocean-desktop.jpg",
+      "key": "site-media/v1/la-ola-cinema-club/assets/living-world/ocean-desktop.jpg",
+      "bytes": 198154,
+      "sha256": "2919aa654e051c357726d5d60764be6dde6c4e84a0ac705ed2d0ebb9f4253000",
+      "mime": "image/jpeg",
+      "gitBlob": "553a13d2652d6520d6e40004de502addab95982b"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/living-world/ocean-mobile.jpg",
+      "key": "site-media/v1/la-ola-cinema-club/assets/living-world/ocean-mobile.jpg",
+      "bytes": 190808,
+      "sha256": "8bd31bc59bfbde87ccf31f891add99135a7da1b5c905754f7c52bb2b197764fd",
+      "mime": "image/jpeg",
+      "gitBlob": "c77d07deb4ddaabd05f879593943d8b73993301e"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/la-ola-wave-banner-v3.webp",
+      "key": "site-media/v1/la-ola-cinema-club/assets/la-ola-wave-banner-v3.webp",
+      "bytes": 213248,
+      "sha256": "fee4a6540c309a6f51de7c9cad6446b13daa4e1fbb87c9507c517849345bbbed",
+      "mime": "image/webp",
+      "gitBlob": "5a7a7d97bcaf275d466cef09605c741075005764"
     }
   ]
 }
