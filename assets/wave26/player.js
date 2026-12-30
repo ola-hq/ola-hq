@@ -7,6 +7,7 @@ import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-202
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
 import {esc,musicClock as clock} from './utils.js?v=wave26-show-20261126';
 import {createAlbumTheme} from './album-theme.js?v=b4eb95265174';
+import {buildVisualEntries,visualGroups,visualKindLabel,filmHash,filmRoute,createVisualRoom} from './visual-room.js?v=61a40c12a6cf';
 
 const isShowAudio=t=>t.collection==='Show Audio';
 const songTracks=catalog.tracks.filter(t=>!isShowAudio(t));
@@ -95,7 +96,7 @@ seek.onpointerup=e=>{if(pointer===e.pointerId){seekAt(e);seek.releasePointerCapt
 seek.onpointercancel=seek.onblur=endScrub;seek.oninput=e=>session.seek(+e.target.value/100);seek.onchange=endScrub;
 window.addEventListener('pointerup',endScrub);window.addEventListener('pointercancel',endScrub);
 
-function navigate(view,album=null,{replace=false}={}){
+function navigate(view,album=null,{replace=false,preserveHash=false}={}){
  // Only an open, valid album owns the page atmosphere; any other route restores the world.
  const selectedAlbum=view==='albums'?albumById.get(album):null;
  album=selectedAlbum?.id??null;
@@ -105,11 +106,30 @@ function navigate(view,album=null,{replace=false}={}){
   if(album)openAlbum(album);else{$('albumGrid').style.display='grid';$('albumDetail').classList.remove('active');$('albumDetail').innerHTML='';albumId=null;}
  }
  const hash=album?'#album-'+album:view==='landing'?'':'#'+view;
- if(location.hash!==hash)history[replace?'replaceState':'pushState'](null,'',location.pathname+location.search+hash);
+ if(!preserveHash&&location.hash!==hash)history[replace?'replaceState':'pushState'](null,'',location.pathname+location.search+hash);
  window.scrollTo({top:0,behavior:'instant'});
  update(session.state());window.dispatchEvent(new Event('wave26:layout'));
 }
-function restore(){const hash=location.hash.slice(1);if(hash.startsWith('album-'))navigate('albums',hash.slice(6),{replace:true});else navigate(['albums','library','visuals'].includes(hash)?hash:'landing',null,{replace:true});}
+function restore(){
+ const route=filmRoute(location.hash,visualRoom.byId);
+ if(route){
+  if(!visualRoom.isOpen()){
+   const origin=history.state?.wave26FilmOrigin;roomOrigin=origin||null;
+   restoreBase(origin?.hash||'#visuals',true);
+   if(origin)window.scrollTo({top:origin.y||0,behavior:'instant'});
+  }
+  watchFilm(route,{fromRoute:true});return;
+ }
+ const origin=roomOrigin;roomOrigin=null;
+ if(visualRoom.isOpen())closeFilm();
+ if(origin&&location.hash===origin.hash){window.scrollTo({top:origin.y||0,behavior:'instant'});window.dispatchEvent(new Event('wave26:layout'));return;}
+ restoreBase(location.hash);
+}
+function restoreBase(value,preserveHash=false){
+ const hash=value.slice(1),options={replace:true,preserveHash};
+ if(hash.startsWith('album-'))navigate('albums',hash.slice(6),options);
+ else navigate(hash.startsWith('film-')?'visuals':['albums','library','visuals'].includes(hash)?hash:'landing',null,options);
+}
 window.addEventListener('popstate',restore);
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>navigate(b.dataset.open));
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>navigate(b.dataset.back));
@@ -162,29 +182,47 @@ search.addEventListener('input',renderSongs);collection.addEventListener('change
 const showCuts=t=>catalog.tracks.filter(c=>isShowAudio(c)&&normal(c.title)===normal(t.title)).sort((a,b)=>Number(b.id===t.recordingId)-Number(a.id===t.recordingId));
 const showQueue=catalog.showAudio.flatMap(t=>showCuts(t).map(c=>c.id));
 $('showGrid').innerHTML=catalog.showAudio.map(t=>{const primary=trackById.get(t.recordingId),alternates=showCuts(t).filter(c=>c.id!==t.recordingId);return `<article class="show-card"><div class="show-copy">${primary?songThumb(primary):''}<h3>${esc(t.title)}</h3>${primary?.variant?`<p class="show-cut">${esc(primary.variant)}</p>`:''}${alternates.length?`<details class="show-cuts"><summary>${alternates.length} alternate cut</summary>${alternates.map(c=>`<div class="cut-option"><span>${esc(c.variant)} · ${clock(c.duration)}</span><button type="button" data-play="${c.id}" data-show-audio aria-label="Play ${esc(label(c))}">${deviceIcon('play')}</button></div>${engagement.markup(c.id)}`).join('')}</details>`:''}</div><div class="show-action">${primary?`<span class="show-time">${clock(primary.duration)}</span><button type="button" data-play="${primary.id}" data-show-audio aria-label="Play ${esc(label(primary))}">${deviceIcon('play')}</button>`:'<span class="audio-needed">Recording to add</span>'}</div>${primary?engagement.markup(primary.id):''}</article>`;}).join('');
-const allVisuals=[...catalog.films,...(catalog.relatedClips||[])];
+const allVisuals=buildVisualEntries(catalog);
 const filmsById=new Map(allVisuals.map(f=>[f.id,f]));
-for(const row of catalog.showAudio){const film=filmsById.get(row.filmId);if(!film)continue;const card=[...$('showGrid').children].find(card=>card.querySelector('h3')?.textContent===row.title);card.insertAdjacentHTML('beforeend',`<div class="show-visual"><button type="button" class="watch-film" data-film="${film.id}"><img src="${film.poster}" alt="" loading="lazy"><span>Watch the finished intro</span></button></div>`);}
-const vaultSearch=$('visualSearch'),vaultKind=$('visualKind');
+for(const row of catalog.showAudio){const film=filmsById.get(row.filmId);if(!film)continue;const card=[...$('showGrid').children].find(card=>card.querySelector('h3')?.textContent===row.title);card?.insertAdjacentHTML('beforeend',`<div class="show-visual"><button type="button" class="watch-film" data-film="${esc(film.id)}"><img src="${esc(film.poster)}" alt="" loading="lazy"><span>Watch the finished intro</span></button></div>`);}
+const vaultSearch=$('visualSearch'),vaultKind=$('visualKind'),vaultAlbum=$('visualAlbum');
+for(const a of albums){const option=document.createElement('option');option.value=a.id;option.textContent=a.title;vaultAlbum.append(option);}
 function renderVisualVault(){
- const films=filterFilms(allVisuals,vaultKind.value||'all',vaultSearch.value);
- $('visualResults').textContent=films.length+' '+(films.length===1?'visual':'visuals');
- $('visualGrid').innerHTML=films.map(f=>`<article class="film-card"><button type="button" class="visual-cover" data-film="${esc(f.id)}" aria-label="Watch ${esc(f.title)}"><img src="${esc(f.poster)}" alt="" loading="lazy" width="640" height="360"><span aria-hidden="true">${deviceIcon('play')}</span></button><div class="visual-copy"><small>${filmKindLabel(f.kind)} · ${clock(f.duration)}${f.silent?' · Silent loop':''}</small><h2>${esc(f.title)}</h2><button type="button" class="watch-film" data-film="${esc(f.id)}">Watch visual</button></div></article>`).join('');
- $('visualEmpty').hidden=!!films.length;
+ const groups=visualGroups(allVisuals,{kind:vaultKind.value||'all',albumId:vaultAlbum.value||'all',query:vaultSearch.value});
+ const count=groups.reduce((n,g)=>n+g.entries.length,0);
+ $('visualResults').textContent=groups.length+' '+(groups.length===1?'visual':'visuals')+(count>groups.length?' · '+count+' recordings and studies':'');
+ $('visualGrid').innerHTML=groups.map(({representative:f,entries})=>`<article class="film-card${f.kind==='artwork'?' visual-art-card':''}"><button type="button" class="visual-cover" data-film="${esc(f.id)}" aria-label="Open ${esc(f.title)} in the viewing room"><img src="${esc(f.poster)}" alt="" loading="lazy" width="640" height="360"><span aria-hidden="true">${deviceIcon('play')}</span></button><div class="visual-copy"><small>${esc(visualKindLabel(f.kind))} · ${clock(f.duration)}${f.silent?' · Silent loop':''}</small><h2>${esc(f.title)}</h2>${f.kind==='artwork'?'<p>'+esc(f.recordingTitle)+'</p>':f.albumTitle?'<p>'+esc(f.albumTitle)+'</p>':''}${entries.length>1?'<p class="visual-shared-cover">'+entries.length+' recordings sharing this cover</p>':''}<button type="button" class="watch-film" data-film="${esc(f.id)}">Open viewing room</button></div></article>`).join('');
+ $('visualEmpty').hidden=!!groups.length;
 }
-vaultSearch.addEventListener('input',renderVisualVault);vaultKind.addEventListener('change',renderVisualVault);renderVisualVault();
+vaultSearch.addEventListener('input',renderVisualVault);vaultKind.addEventListener('change',renderVisualVault);vaultAlbum.addEventListener('change',renderVisualVault);renderVisualVault();
 const moments=catalog.films.filter(f=>f.kind==='moment').sort((a,b)=>a.order-b.order);
 $('showGrid').insertAdjacentHTML('afterend',`<h3 class="show-moments-heading">Moments from the night</h3><div class="show-film-grid">${moments.map(f=>`<article class="film-card"><img src="${f.poster}" alt="${esc(f.title)} visual" loading="lazy"><h3>${esc(f.title)}</h3><button type="button" class="watch-film" data-film="${f.id}">${f.silent?'Watch silent loop':'Watch film'}</button></article>`).join('')}</div>`);
-const filmDialog=document.createElement('dialog');filmDialog.className='film-dialog';filmDialog.setAttribute('aria-labelledby','film-title');filmDialog.innerHTML=`<header><h2 id="film-title"></h2><button type="button" data-close-film>Close</button></header><video controls playsinline preload="none"></video><p id="film-status" role="status"></p>`;document.body.append(filmDialog);
-const filmVideo=filmDialog.querySelector('video');let filmLoad=0,filmDescription='';
-function closeFilm(){filmLoad++;filmDialog.dataset.state='idle';filmVideo.pause();filmVideo.removeAttribute('src');filmVideo.load();}
-filmDialog.querySelector('[data-close-film]').onclick=()=>filmDialog.close();filmDialog.addEventListener('close',closeFilm);filmDialog.addEventListener('click',e=>{if(e.target===filmDialog)filmDialog.close();});
-filmVideo.addEventListener('play',()=>session.pause());
-filmVideo.addEventListener('waiting',()=>{if(filmDialog.open){filmDialog.dataset.state='loading';$('film-status').textContent='Loading video…';}});
-filmVideo.addEventListener('playing',()=>{if(filmDialog.open){filmDialog.dataset.state='playing';$('film-status').textContent=filmDescription;}});
-filmVideo.addEventListener('pause',()=>{if(filmDialog.open&&filmDialog.dataset.state!=='error')filmDialog.dataset.state='paused';});
-filmVideo.addEventListener('error',()=>{if(filmDialog.open){filmDialog.dataset.state='error';$('film-status').textContent='This film could not load. Close it and try again.';}});
-function watchFilm(id){const f=filmsById.get(id);if(!f)return;const load=++filmLoad;session.pause();$('film-title').textContent=f.title;filmVideo.src=f.src;filmVideo.poster=f.poster;filmVideo.loop=!!f.silent;filmDialog.dataset.kind=f.kind;filmDescription=filmPlaybackDescription(f);filmDialog.dataset.state='loading';$('film-status').textContent='Loading '+f.title+'…';filmDialog.showModal();filmVideo.play().catch(()=>{if(load===filmLoad&&filmDialog.open){filmDialog.dataset.state='paused';$('film-status').textContent='Press Play in the video controls to begin.';}});}
+let roomOrigin=null,artworkQueue=null;
+const visualRoom=createVisualRoom({entries:allVisuals,session,
+ playTrack:(id,ids,title)=>{if(!artworkQueue)artworkQueue={ids:[...activeQueue],label:queueLabel};playTrack(id,ids,title);},
+ onArtworkRelease:()=>{if(!artworkQueue)return;const previous=artworkQueue;artworkQueue=null;const selected=session.state().track?.id;const ids=[...new Set([...previous.ids,...(trackById.has(selected)?[selected]:[])])];queueLabel=previous.label;session.setQueue(ids);setQueueMenu(ids);update(session.state());},
+ onSelect:id=>watchFilm(id),onExit:exitFilm});
+const filmVideo=visualRoom.video;
+function closeFilm(){visualRoom.dismiss();}
+function exitFilm(){
+ const origin=roomOrigin;closeFilm();
+ if(origin&&history.state?.wave26FilmOrigin){history.back();return;}
+ roomOrigin=null;navigate('visuals',null,{replace:true});
+}
+function watchFilm(id,{fromRoute=false}={}){
+ if(!filmsById.has(id))return false;
+ if(!visualRoom.isOpen()||visualRoom.currentId()!==id){
+  if(!visualRoom.open(id))return false;
+ }
+ if(!fromRoute){
+  const hash=filmHash(id);
+  if(location.hash!==hash){
+   if(location.hash.startsWith('#film-'))history.replaceState(history.state,'',location.pathname+location.search+hash);
+   else{roomOrigin={hash:location.hash,y:window.scrollY||0};history.pushState({wave26FilmOrigin:roomOrigin},'',location.pathname+location.search+hash);}
+  }
+ }
+ return true;
+}
 
 const versions=songTracks.filter(t=>t.variant&&normal(t.title)!=='pictureportal');
 $('versionGrid').innerHTML=versions.map(t=>`<div class="version-family">${songThumb(t)}<b>${esc(t.title)}</b><span>${esc(t.variant)}</span><button type="button" data-play="${t.id}" aria-label="Play ${esc(label(t))}">Play cut</button></div>`).join('')+`<p class="version-note">Different cuts are kept separate; no version is silently promoted to a final master.</p>`;
@@ -217,6 +255,7 @@ function updateMini(s){
 }
 function update(s){
  const t=s.track;if(!t)return;if(s.wantPlaying)filmVideo.pause();
+ visualRoom.update(s);
  const message=s.error?'Tap Play to retry':s.interrupted?'Interrupted · tap Play':s.pendingSeek?'Seeking…':s.waiting?'Loading…':s.playing?'Playing':'Ready when you are';
  const activeEngagement=$('deck-track-engagement');if(activeEngagement.dataset.track!==t.id){activeEngagement.dataset.track=t.id;activeEngagement.innerHTML=engagement.markup(t.id);engagement.mount();}
  $('track-title').textContent=label(t);$('track-counter').textContent=queueLabel==='All songs'?queueLabel+' · '+t.collection:queueLabel;$('audio-state').textContent=message;
