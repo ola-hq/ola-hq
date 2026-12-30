@@ -25,7 +25,7 @@ for(const route of ['wave-26.html','wave-26-gifts.html'])test('existing Wave nav
  assert(out.includes('role="img" aria-label="Wave26"'));assert(out.includes('WAVE<sup>26</sup>'));
  assert.equal((out.match(/data-wave26-current-type/g)||[]).length,1);assert(out.includes(css+'?v='+sha(read(css)).slice(0,12)));
  assert.equal(withWorldTopBar(out,route),out);
- const authored=read('wave-26.html'),compiled=withWorldTopBar(withHQReturn(authored,route,'a'.repeat(40)),route);assert.equal((compiled.match(/data-wave26-current-type/g)||[]).length,1);
+ const authored=read(route),compiled=withWorldTopBar(withHQReturn(authored,route,'a'.repeat(40)),route);assert.equal((compiled.match(/data-wave26-current-type/g)||[]).length,1);
 });
 test('all unrelated shared world headers remain byte-exact and PNUT remains exempt',()=>{
  const expected={'collectibles/index.html':'9128b9fe4a28ab42fe50c3fb8a3d11ea02571438122743bea96a4f418023d974','simulation-wave/index.html':'be3d4bd41a690ce49680107fc759197037dcad548186f4edeafd0c725f2f0737','gdb-university/index.html':'5fbc6c00a3b82cbd46f0a00a7af54e4f93f2f3f5f05b49f674ca4770e415d2c2','gdb-university/faculty.html':'5fbc6c00a3b82cbd46f0a00a7af54e4f93f2f3f5f05b49f674ca4770e415d2c2','la-ola-cinema-club/films/example/index.html':'9c8200e2542654844d87ad1cc1fd683116da9d90e46350657d0234d8b7e782c4','lab/pnut/index.html':'5fbc6c00a3b82cbd46f0a00a7af54e4f93f2f3f5f05b49f674ca4770e415d2c2','la-ola-de-amor/index.html':'abb90fe38ee5a85e346e5366e205b377d48867cdd283da9a8a6d6f6d3a16f3de','fpl-wave.html':'de4071341a96b923c987198f725b2919d1d0a8e2de7de7ae07c172862b2633f9'};
@@ -44,3 +44,26 @@ function projectionFixture(){const root=mkdtempSync(join(tmpdir(),'wave26-identi
 test('new identity projection retains exact source in Git and removes only its unneeded full-size output copy',()=>{const root=projectionFixture();try{const r=projectCurrentWave26Identity(root);assert.equal(r.sourceOnly,image);assert(!existsSync(join(root,image)));for(const row of [wave26Identity.delivery,wave26Identity.icon])assert.equal(sha(readFileSync(join(root,row.path))),row.sha256);assert.equal(readFileSync(join(root,'legacy-unrelated.svg'),'utf8'),'existing original');assert.equal(sha(readFileSync(new URL('../'+image,import.meta.url))),wave26Identity.source.sha256);}finally{rmSync(root,{recursive:true,force:true});}});
 test('identity projection rejects a changed delivery body before removing its original output copy',()=>{const root=projectionFixture();try{writeFileSync(join(root,delivery),'changed');assert.throws(()=>projectCurrentWave26Identity(root),/Unreviewed Wave26 identity body/);assert(existsSync(join(root,image)));}finally{rmSync(root,{recursive:true,force:true});}});
 test('identity projection rejects dangling original references before output removal',()=>{const root=projectionFixture();try{writeFileSync(join(root,'wave-26.html'),read('wave-26.html')+'<img src="'+image+'">');assert.throws(()=>projectCurrentWave26Identity(root),/Unbound Wave26 identity delivery references/);assert(existsSync(join(root,image)));}finally{rmSync(root,{recursive:true,force:true});}});
+
+test('active website, app and gifts placements use the current Wave26 identity without changing routes or artwork',()=>{
+ const root=read('index.html'),app=read('app/index.html'),js=read('app/app.js'),gifts=read('wave-26-gifts.html'),style=read(css);
+ const semantic='<span class="wave26-brand-name" role="img" aria-label="Wave26"><span aria-hidden="true">WAVE<sup>26</sup></span></span>';
+ for(const [name,html,prefix] of [['root',root,''],['app',app,'../'],['gifts',gifts,'']]){
+  assert.equal((html.match(/data-wave26-current-type/g)||[]).length,1,name);
+  assert(html.includes('href="'+prefix+css+'?v='+sha(style).slice(0,12)+'"'),name);
+  assert.doesNotMatch(html,/assets\/wave26\/brand\/family03\//,name);
+ }
+ assert(root.includes('<a class="room" href="wave-26.html">'));assert(root.includes('src="assets/portals-20261124/wave26.jpg"'));
+ assert(root.includes('<h2 class="launcher-brand-title">'+semantic+'</h2>'));
+ assert(app.includes('data-world="wave26" data-tier="main" type="button"'));assert(app.includes('src="../assets/portals-20261124/wave26.jpg"'));
+ assert(app.includes('<strong class="launcher-brand-title">'+semantic+'</strong>'));
+ assert(app.includes('app.js?v='+sha(js).slice(0,12)));assert.doesNotMatch(js,/assets\/wave26\/brand\/family03\//);
+ assert.match(js,/wave26: \{ name: 'Wave26', path: 'wave-26\.html', parent: null \}/);
+ assert(gifts.includes('href="#w26-gift-top" aria-label="WAVE26 song gifts"'));
+ assert(gifts.includes('<span class="wave26-brand-name" aria-hidden="true"><span aria-hidden="true">WAVE<sup>26</sup></span></span>'));
+ assert(gifts.includes('<link rel="icon" type="image/png" sizes="180x180" href="'+icon+'">'));
+ assert(gifts.includes('<link rel="apple-touch-icon" sizes="180x180" href="'+icon+'">'));
+ assert.match(style,/\.launcher-brand-title>\.wave26-brand-name\{[^}]*color:inherit/);
+ assert.match(style,/#world-label\.has-world-brand>\.wave26-brand-name\{[^}]*white-space:nowrap/);
+ assert.match(style,/\.w26-gift-brand>\.wave26-brand-name\{[^}]*font-size:/);
+});
