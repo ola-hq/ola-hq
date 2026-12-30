@@ -47264,6 +47264,102 @@
       "sha256": "fee4a6540c309a6f51de7c9cad6446b13daa4e1fbb87c9507c517849345bbbed",
       "mime": "image/webp",
       "gitBlob": "5a7a7d97bcaf275d466cef09605c741075005764"
+    },
+    {
+      "path": "assets/wave26/covers/oui-3754d5dc2c24.webp",
+      "key": "site-media/v1/assets/wave26/covers/oui-3754d5dc2c24.webp",
+      "bytes": 275706,
+      "sha256": "6ded8e877b44b7fc228528d72c82ff32329cf04582d176836ad397f80e95365b",
+      "mime": "image/webp",
+      "gitBlob": "58a2a52cbcf9c14440ac91b1bf52a4f86ccc5c40"
+    },
+    {
+      "path": "assets/wave26/covers/ai-f3069823fd70.webp",
+      "key": "site-media/v1/assets/wave26/covers/ai-f3069823fd70.webp",
+      "bytes": 244840,
+      "sha256": "c54689d7a4cae77e42b5a80224a3d8f36509209e470562cc33131b9391014d32",
+      "mime": "image/webp",
+      "gitBlob": "e79fbeac9dce1be3ae79f72d69992e79e32e134d"
+    },
+    {
+      "path": "assets/wave26/covers/lore-8d837032467b.webp",
+      "key": "site-media/v1/assets/wave26/covers/lore-8d837032467b.webp",
+      "bytes": 234896,
+      "sha256": "d85ac0756e782edd454389e366b83195a97ad78fb09030a9c67f5b2fc4900616",
+      "mime": "image/webp",
+      "gitBlob": "c2d7305f2c2d15ddc6ecba1b877a6449e0e19555"
+    },
+    {
+      "path": "assets/wave26/covers/too-much-lore-85ca4d49df9e.webp",
+      "key": "site-media/v1/assets/wave26/covers/too-much-lore-85ca4d49df9e.webp",
+      "bytes": 227272,
+      "sha256": "a2e55578ee50645d8d2cfa0ae31957598a95b1a89c967e6d351a16c55b5c4394",
+      "mime": "image/webp",
+      "gitBlob": "592e0af34e9bbca8aec8cbad38b8a08b54cfd687"
+    },
+    {
+      "path": "assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+      "key": "site-media/v1/assets/wave26/covers/lore-runs-deep-2a46386b3218.webp",
+      "bytes": 226988,
+      "sha256": "9dae44fc126c07c61c2089dab0cf9f3113bd8ff1e78410bde01c28989bda3393",
+      "mime": "image/webp",
+      "gitBlob": "b4e688cd4cfd4d46730f2753ef34810da4005004"
+    },
+    {
+      "path": "assets/wave26/song-art/say-it-again-f03585eb-f73d48f8702f.webp",
+      "key": "site-media/v1/assets/wave26/song-art/say-it-again-f03585eb-f73d48f8702f.webp",
+      "bytes": 211618,
+      "sha256": "e5b6c13b12d6fcccbbc1db05dad4631653f0b7c3fa5764dc754b75c1e789f59d",
+      "mime": "image/webp",
+      "gitBlob": "03d522e0b9646c8485b4847124f62efde35fe806"
+    },
+    {
+      "path": "assets/wave26/covers/ground-control-2718e036b627.webp",
+      "key": "site-media/v1/assets/wave26/covers/ground-control-2718e036b627.webp",
+      "bytes": 200396,
+      "sha256": "22bd4ba88d725d68893c2a281ca42d3296857dbe021ad359eebc8eb6c03ebdbe",
+      "mime": "image/webp",
+      "gitBlob": "50987ac66ec910a82b56a6496c229ea56241cb62"
+    },
+    {
+      "path": "assets/wave26/song-art/i-accept-443d97e9-a0b2aa465fe5.webp",
+      "key": "site-media/v1/assets/wave26/song-art/i-accept-443d97e9-a0b2aa465fe5.webp",
+      "bytes": 168748,
+      "sha256": "71e29bcb3a3e493ab1e0f0bb55c88f88170b6ab0995ec264cb37a5db8a21de01",
+      "mime": "image/webp",
+      "gitBlob": "c1de4cd29564b5122670eee42aeeeefbc3e3c1ad"
+    },
+    {
+      "path": "assets/wave26/song-art/oui-si-yes-a9d35216-f5892c5bb99e.webp",
+      "key": "site-media/v1/assets/wave26/song-art/oui-si-yes-a9d35216-f5892c5bb99e.webp",
+      "bytes": 125866,
+      "sha256": "ceceacbd71cb809174a3b1e4b8de676d5ff16ae66fd071a97711b8eb5070cf81",
+      "mime": "image/webp",
+      "gitBlob": "84dccfba0d9c3c90cd7b06199afb1257dc8f7cfa"
+    },
+    {
+      "path": "assets/wave26/song-art/say-it-again-f03585eb-thumb-f73d48f8702f.webp",
+      "key": "site-media/v1/assets/wave26/song-art/say-it-again-f03585eb-thumb-f73d48f8702f.webp",
+      "bytes": 4458,
+      "sha256": "8d2b0a032fb317106402baf7299f5f966a7ff9540b04ebb62008da3f470961d5",
+      "mime": "image/webp",
+      "gitBlob": "06f1f0edce874e1b441a95c86474d877e7ceb40c"
+    },
+    {
+      "path": "assets/wave26/song-art/i-accept-443d97e9-thumb-a0b2aa465fe5.webp",
+      "key": "site-media/v1/assets/wave26/song-art/i-accept-443d97e9-thumb-a0b2aa465fe5.webp",
+      "bytes": 4278,
+      "sha256": "8c7fec369b34eeb921d8dcc278b2c0b29761618d147c35b1d5a4ef52bdd88c88",
+      "mime": "image/webp",
+      "gitBlob": "2ff0b733ef9b5115335cdbee8f79400fe74cb448"
+    },
+    {
+      "path": "assets/wave26/song-art/oui-si-yes-a9d35216-thumb-f5892c5bb99e.webp",
+      "key": "site-media/v1/assets/wave26/song-art/oui-si-yes-a9d35216-thumb-f5892c5bb99e.webp",
+      "bytes": 3554,
+      "sha256": "3d24961fb8bb65517bc59d2476a5c691e794eac770b075946c23046139586644",
+      "mime": "image/webp",
+      "gitBlob": "36e1febf26b2d4349c5e4ffa2198873292522096"
     }
   ]
 }
