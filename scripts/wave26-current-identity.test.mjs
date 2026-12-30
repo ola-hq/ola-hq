@@ -47,7 +47,7 @@ test('identity projection rejects dangling original references before output rem
 
 test('active website, app and gifts placements use the current Wave26 identity without changing routes or artwork',()=>{
  const root=read('index.html'),app=read('app/index.html'),js=read('app/app.js'),gifts=read('wave-26-gifts.html'),style=read(css);
- const semantic='<span class="wave26-brand-name" role="img" aria-label="Wave26"><span aria-hidden="true">WAVE<sup>26</sup></span></span>';
+ const semantic='<span class="wave26-brand-name" aria-hidden="true"><span data-wave26-word="WAVE"><sup data-wave26-number="26"></sup></span></span><span class="launcher-brand-name">Wave26</span>';
  for(const [name,html,prefix] of [['root',root,''],['app',app,'../'],['gifts',gifts,'']]){
   assert.equal((html.match(/data-wave26-current-type/g)||[]).length,1,name);
   assert(html.includes('href="'+prefix+css+'?v='+sha(style).slice(0,12)+'"'),name);
@@ -64,6 +64,8 @@ test('active website, app and gifts placements use the current Wave26 identity w
  assert(gifts.includes('<link rel="icon" type="image/png" sizes="180x180" href="'+icon+'">'));
  assert(gifts.includes('<link rel="apple-touch-icon" sizes="180x180" href="'+icon+'">'));
  assert.match(style,/\.launcher-brand-title>\.wave26-brand-name\{[^}]*color:inherit/);
+ assert.match(style,/\[data-wave26-word\]::before\{content:attr\(data-wave26-word\)\}/);
+ assert.match(style,/\[data-wave26-number\]::before\{content:attr\(data-wave26-number\)\}/);
  assert.match(style,/#world-label\.has-world-brand>\.wave26-brand-name\{[^}]*white-space:nowrap/);
  assert.match(style,/\.w26-gift-brand>\.wave26-brand-name\{[^}]*font-size:/);
 });

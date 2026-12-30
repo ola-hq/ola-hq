@@ -90,7 +90,7 @@ export function withWorldTopBar(html,path) {
   if(name==='OLA Collectibles') brand=`<img class="ola-world-top-brand-image" data-ola-brand="collectibles" src="${at('assets/brand/collectibles-horizontal-20261215/collectibles-horizontal-on-dark-79c74d7eff52.png')}" width="1800" height="800" alt="OLA Collectibles">`;
   if(name==='WAVE26'){
     brand='<span class="wave26-brand-name" role="img" aria-label="Wave26"><span aria-hidden="true">WAVE<sup>26</sup></span></span>';
-    if(!html.includes('data-wave26-current-type')) html=html.replace(/<\/head\s*>/i,`<link rel="stylesheet" data-wave26-current-type href="${at('assets/wave26/brand/current/identity.css')}?v=5c4273cbc673"></head>`);
+    if(!html.includes('data-wave26-current-type')) html=html.replace(/<\/head\s*>/i,`<link rel="stylesheet" data-wave26-current-type href="${at('assets/wave26/brand/current/identity.css')}?v=f03b211843b8"></head>`);
   }
   const bar=`<nav class="ola-world-top" data-ola-world-top aria-label="World navigation"><a class="ola-world-top-parent" href="${at('index.html')}" aria-label="Back to OLA HQ">OLA HQ</a><a class="ola-world-top-home" href="${home}"${isHome?' aria-current="page"':''}>Home</a><a class="ola-world-top-brand" href="${home}" aria-label="${name} home">${brand}</a></nav>`;
   // Keep any skip link first in the focus order.
