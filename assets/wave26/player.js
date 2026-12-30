@@ -6,7 +6,7 @@ import {initDJStudio} from './dj-studio.js?v=wave26-show-20261126';
 import {createBoomboxVisualizer} from './boombox-visualizer.js?v=wave26-show-20261126';
 import {deviceIcon,setDeviceIcon} from './device-icons.js?v=wave26-show-20261126';
 import {esc,musicClock as clock} from './utils.js?v=wave26-show-20261126';
-import {createAlbumTheme} from './album-theme.js?v=album-atmosphere-20261230';
+import {createAlbumTheme} from './album-theme.js?v=3f9de7542ef5';
 
 const isShowAudio=t=>t.collection==='Show Audio';
 const songTracks=catalog.tracks.filter(t=>!isShowAudio(t));
