@@ -68,6 +68,24 @@ export function withWorldTopBar(html,path) {
   if(!door || !html.includes('data-ola-hq-return-style') || html.includes('data-ola-world-top') ||
      /(?:^|\/)(?:scan|private|embed|draft|preview|screenings)(?:\/|$)|pdf-viewer\.html$/.test(path) ||
      !/<header\b/i.test(html))return html;
+  // These exact routes already provide both parent/world identity and section navigation.
+  // Fall back to the shared row if an authored parent link or native menu disappears.
+  const depthShell=/^(?:wu-wei|willpwr|offbrand|capybara)-wave\.html$/.test(path);
+  const polaroidShell=/^our-polaroid-project\/(?:index\.html|favorites\/index\.html)$/.test(path);
+  if(depthShell||polaroidShell){
+    const parent=html.match(/<div class="hq-return">[\s\S]*?<\/div>/)?.[0]||'';
+    if(depthShell){
+      const header=html.match(/<header class="world-head">[\s\S]*?<\/header>/)?.[0]||'';
+      if(parent.includes('href="index.html"')&&parent.includes('href="more-waves.html"')&&
+         header.includes('class="world-name" href="'+path+'"')&&/<nav\b[^>]*>[\s\S]*?<a\b[^>]*href=/i.test(header))return html;
+    }else{
+      const header=html.match(/<header>[\s\S]*?<\/header>/)?.[0]||'';
+      const parentHref=path.endsWith('favorites/index.html')?'../../':'../';
+      const localHref=path.endsWith('favorites/index.html')?'../':'#home';
+      if(parent.includes('href="'+parentHref+'"')&&/\bOLA HQ\b/.test(parent)&&
+         header.includes('class="brand" href="'+localHref+'"')&&header.includes('class="opw-site-navigation"'))return html;
+    }
+  }
   // The campus homepage has its own announcement, menu and footer return.
   if(path.startsWith('gdb-university/')){
     if(path==='gdb-university/index.html')return html;
@@ -91,6 +109,12 @@ export function withWorldTopBar(html,path) {
   if(name==='WAVE26'){
     brand='<span class="wave26-brand-name" role="img" aria-label="Wave26"><span aria-hidden="true">WAVE<sup>26</sup></span></span>';
     if(!html.includes('data-wave26-current-type')) html=html.replace(/<\/head\s*>/i,`<link rel="stylesheet" data-wave26-current-type href="${at('assets/wave26/brand/current/identity.css')}?v=5316986ce4ba"></head>`);
+  }
+  // On these three audited Cinema pages, the legacy utility strip is exactly
+  // the two links supplied by the shared row. Preserve any altered/richer strip.
+  if(/^la-ola-cinema-club\/(?:stats|guide|what-if)\/index\.html$/.test(path)){
+    const oldStrip='<div class="cinema-entry-links"><a class="hq-return" href="../../">OLA HQ</a><a class="cinema-home-return" href="../">Cinema Home</a></div>';
+    html=html.replace(oldStrip,'');
   }
   const bar=`<nav class="ola-world-top" data-ola-world-top aria-label="World navigation"><a class="ola-world-top-parent" href="${at('index.html')}" aria-label="Back to OLA HQ">OLA HQ</a><a class="ola-world-top-home" href="${home}"${isHome?' aria-current="page"':''}>Home</a><a class="ola-world-top-brand" href="${home}" aria-label="${name} home">${brand}</a></nav>`;
   // Keep any skip link first in the focus order.

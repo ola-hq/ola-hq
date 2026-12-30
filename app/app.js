@@ -36,7 +36,7 @@ const heroWorldJump = document.querySelector('#hero-world-jump');
 let current = null;
 let deferredInstall = null;
 let frameNavBridge = null;
-function bindFrameChrome(){frameNavBridge?.destroy();frameNavBridge=null;if(!current||experience.hidden||!['fpl','polaroid','wave26','la-ola','collectibles'].includes(current.world))return;try{const doc=frame.contentDocument,nav=window.OLAAppFrameNavigation;if(nav?.canOwnDocument(doc?.URL,ROOT.href,current.world))frameNavBridge=nav.install(doc,ROOT.href);}catch{}}
+function bindFrameChrome(){frameNavBridge?.destroy();frameNavBridge=null;if(!current||experience.hidden||!['fpl','polaroid','wave26','la-ola','collectibles','wu-wei','willpwr','offbrand','capybara'].includes(current.world))return;try{const doc=frame.contentDocument,nav=window.OLAAppFrameNavigation;if(nav?.canOwnDocument(doc?.URL,ROOT.href,current.world))frameNavBridge=nav.install(doc,ROOT.href);}catch{}}
 let frameTimer = null;
 let frameNavigating = false;
 

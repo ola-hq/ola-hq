@@ -160,7 +160,7 @@ test('Finished films are real on-demand MP4s with posters and exact song associa
 });
 test('Song details use sourced lyrics and film playback remains separate from the shared deck',()=>{
  const {catalog,s}=harness();const lyrical=catalog.tracks.filter(t=>t.lyrics);assert.equal(lyrical.length,91);assert(lyrical.every(t=>t.sunoId&&t.lyricsSource==='Suno song lyrics'&&t.lyrics.length>100));
- const ui=fs.readFileSync(path.join(assets,'player.js'),'utf8');assert(ui.includes('class="song-notes"'));assert(ui.includes('filmDialog.showModal()'));assert(ui.includes("filmVideo.addEventListener('play',()=>session.pause())"));assert(ui.includes('filmVideo.removeAttribute(\'src\')'));assert(ui.includes('playsinline preload="none"'));s.dispose();
+ const ui=fs.readFileSync(path.join(assets,'player.js'),'utf8');assert(ui.includes('class="song-notes"'));const room=fs.readFileSync(path.join(assets,'visual-room.js'),'utf8');assert(room.includes('filmDialog.showModal()'));assert(room.includes("filmVideo.addEventListener('play',()=>{if(current&&current.kind!=='artwork')session.pause();})"));assert(room.includes('filmVideo.removeAttribute(\'src\')'));assert(room.includes('playsinline preload="none"'));s.dispose();
 });
 
 
@@ -360,7 +360,7 @@ const christmasObjects=[
 
 test('Christmas EP has four exact approved audio recordings, matching distinct artwork and ordered album associations',async()=>{
  const {catalog,s,audio,ready}=harness(),album=catalog.albums.find(a=>a.id===christmasAlbum);
- assert.equal(album.kind,'EP');assert.equal(album.title,'Everybody’s Glowing — The Christmas Sessions 2026');assert.equal(album.suno,'https://suno.com/playlist/d13ccfdc-30f9-4cac-8ef6-1c988345cba3');
+ assert.equal(album.kind,'EP');assert.equal(album.title,'Everybody’s Glowing — The Christmas Sessions 2026');assert.equal(album.suno,'https://suno.com/album/eb818287-0b7d-4578-8f78-a38578066134');
  assert.equal(album.art,christmasTracks[0].cover);assert.equal(album.trackEntries.length,4);
  const found=catalog.tracks.filter(christmasTrack);assert.equal(found.length,4);assert.deepEqual(Array.from(album.tracks),christmasTracks.map(t=>t.title));
  for(const [i,expected] of christmasTracks.entries()){

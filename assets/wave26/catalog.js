@@ -2299,7 +2299,7 @@ export const catalog = {
       "id": "christmas-sessions-2026",
       "title": "Everybody’s Glowing — The Christmas Sessions 2026",
       "art": "assets/wave26/christmas-2026/art/00-album-dc873e6b.webp",
-      "suno": "https://suno.com/playlist/d13ccfdc-30f9-4cac-8ef6-1c988345cba3",
+      "suno": "https://suno.com/album/eb818287-0b7d-4578-8f78-a38578066134",
       "desc": "Four songs. Four different ways to celebrate Christmas. From French-touch house and festive funk to Mexican cumbia and vintage holiday soul, The Christmas Sessions captures the joy, chaos, warmth and togetherness of the season. A musical snapshot of WΛVE²⁶ in 2026.",
       "tracks": [
         "Everybody’s Glowing — Christmas Funk",
@@ -3116,7 +3116,7 @@ export const catalog = {
       "title": "Everybody’s Glowing — The Christmas Sessions 2026",
       "desc": "Four songs. Four different ways to celebrate Christmas. From French-touch house and festive funk to Mexican cumbia and vintage holiday soul, The Christmas Sessions captures the joy, chaos, warmth and togetherness of the season. A musical snapshot of WΛVE²⁶ in 2026.",
       "albumId": "christmas-sessions-2026",
-      "suno": "https://suno.com/playlist/d13ccfdc-30f9-4cac-8ef6-1c988345cba3"
+      "suno": "https://suno.com/album/eb818287-0b7d-4578-8f78-a38578066134"
     },
     {
       "title": "Purple Wings",

@@ -35,7 +35,9 @@ test('all unrelated shared world headers remain byte-exact and PNUT remains exem
 test('music art, scripts, view controls and unrelated links retain their accepted source contract',()=>{
  const html=read('wave-26.html'),player=read('assets/wave26/player.js'),sea=read('assets/wave26/night-sea.css');
  assert(html.includes('player.js?v='+sha(player).slice(0,12)));assert(html.includes('night-sea.css?v='+sha(sea).slice(0,12)));
- const preservedHtml=html.replace('player.js?v='+sha(player).slice(0,12),'player.js?v=9f1a8a832145').replace('night-sea.css?v='+sha(sea).slice(0,12),"night-sea.css?v=c22b7af5a9a8");
+ const playerStyle=read('assets/wave26/player.css'),albumFilter='<label for="visualAlbum">Album <select id="visualAlbum"><option value="all">All albums and shows</option></select></label>';
+ assert(html.includes('player.css?v='+sha(playerStyle).slice(0,12)));assert(html.includes(albumFilter));
+ const preservedHtml=html.replace('player.js?v='+sha(player).slice(0,12),'player.js?v=9f1a8a832145').replace('night-sea.css?v='+sha(sea).slice(0,12),"night-sea.css?v=c22b7af5a9a8").replace('player.css?v='+sha(playerStyle).slice(0,12),'player.css?v=wave26-source-clips-20261203').replace(albumFilter,'');
  const preserved=[...preservedHtml.matchAll(/<img\b[^>]+>|<source\b[^>]+>|<script\b[^>]*>[\s\S]*?<\/script>|\b(?:data-open|data-back|id|href)="[^"]*"/g)].map(m=>m[0]).filter(t=>!t.includes('/brand/family03/')&&!t.includes('/brand/current/')&&!/https:\/\/suno.com\/@(?:ola_hq|wave26)/.test(t));
  assert.equal(sha(JSON.stringify(preserved)),'ed9018c1b512832f552663e3699fef6c2207d70cdbd8ea7e9089467f1d46a70e');
  assert.match(html,/<button class="hero-story-btn" id="openWaveStory" aria-haspopup="dialog"/);assert.match(html,/<dialog class="story-dialog" id="waveStory">/);
@@ -93,8 +95,22 @@ test('engraved listening-deck nameplate updated without modifying playback logic
   " if(!selectedAlbum)albumTheme.reset();else void albumTheme.open(selectedAlbum);"
  ];
  const lines=player.split('\n');for(const line of additions)assert.equal(lines.filter(x=>x===line).length,1,line);
- const prior=lines.filter(line=>!additions.includes(line)).join('\n');
- assert.equal(sha(prior.replace(art,old)),'80a092bdbc4764788dfc3447a6623e9420bf65bca2cd2eef79a100e0f63a16cd');
+ // The new Visual Vault owns only its old render/route regions. The accepted
+ // deck, playback controls, song lists and event handlers stay byte-identical.
+ assert(player.includes('visual-room.js?v='+sha(read('assets/wave26/visual-room.js')).slice(0,12)));
+ assert(player.includes('catalog.js?v='+sha(read('assets/wave26/catalog.js')).slice(0,12)));assert(player.includes('audio-session.js?v='+sha(read('assets/wave26/audio-session.js')).slice(0,12)));
+ assert(read('assets/wave26/catalog.js').includes('https://suno.com/album/eb818287-0b7d-4578-8f78-a38578066134'));
+ const stable=[
+  player.slice(0,player.indexOf('function navigate(')).replace(/^import \{buildVisualEntries,visualGroups,visualKindLabel,filmHash,filmRoute,createVisualRoom\} from '\.\/visual-room\.js\?v=[a-f0-9]+';\n/m,''),
+  player.slice(player.indexOf("window.addEventListener('popstate',restore);"),player.indexOf('const allVisuals=')),
+  player.slice(player.indexOf('const versions='),player.indexOf('function update(s){')),
+  player.slice(player.indexOf('function update(s){')).replace('\n visualRoom.update(s);','')
+ ];
+ // Only the two version pins and the album/playlist label changed in these slices.
+ const normalized=stable.map(s=>s.replace('catalog.js?v='+sha(read('assets/wave26/catalog.js')).slice(0,12),'catalog.js?v=0bf8c4dda8b3').replace('audio-session.js?v='+sha(read('assets/wave26/audio-session.js')).slice(0,12),'audio-session.js?v=7931499ebf0d').replace("data-external-listen>${a.suno.startsWith('https://suno.com/album/')?'Suno album':'Suno playlist'}</a>",'data-external-listen>Suno playlist</a>'));
+ assert.deepEqual(normalized.map(sha),['1284dc0fe109d740a382b885dba95761b9d5fe0e918ab3167e4353d122b05f08','832911a25a73f024f48fc9b88543adb5b571eb68e26f0b2e7c5b4bded1bed941','e8605098b6870aa9baf9ebe931db4aa78320ca92ea3c3538771ba0f5f9d92f00','5eedad097a3a578ddb90cf2f0793ed27ebe5ab8990f1bcc59ff692e220f8fb85']);
+ const route=player.slice(player.indexOf('function navigate('),player.indexOf('function restore(')).replace('replace=false,preserveHash=false','replace=false').replace('if(!preserveHash&&location.hash!==hash)','if(location.hash!==hash)');
+ assert.equal(sha(route),'c2b7a0c3a4a189c179d613287aa5e04ee1631670dc60def0c732354c1693b1e0');
 });
 
 test('home and app share the refreshed illustrated world entrance and preserve the original entrance art',()=>{

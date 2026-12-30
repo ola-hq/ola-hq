@@ -159,3 +159,21 @@ test('new LA OLA FC cover filename keeps its FPL portal, queries and real destin
  let entered=0;r.api.enter(r.card,()=>entered++);r.tasks[0]();assert.equal(entered,1);
  }
 });
+
+const text=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('Audited native and shared world chrome plus League mobile destinations',async()=>{
+ const {withWorldTopBar,withHQReturn}=await import('./shared-world-style.mjs');
+ const {createHash}=await import('node:crypto');
+ const pin=p=>createHash('sha256').update(text(p)).digest('hex').slice(0,12);
+ const build=(p,s=text(p))=>withWorldTopBar(withHQReturn(s,p,'a'.repeat(40)),p);
+ for(const p of ['wu-wei-wave.html','willpwr-wave.html','offbrand-wave.html','capybara-wave.html','our-polaroid-project/index.html','our-polaroid-project/favorites/index.html']){
+  const s=text(p),strip=s.match(/<div class="hq-return">[\s\S]*?<\/div>/)?.[0];assert(strip,p);assert.equal(build(p),withHQReturn(s,p,'a'.repeat(40)),p);assert.equal((build(p,s.replace(strip,'')).match(/data-ola-world-top /g)||[]).length,1,p);
+ }
+ for(const p of ['la-ola-cinema-club/stats/index.html','la-ola-cinema-club/guide/index.html','la-ola-cinema-club/what-if/index.html']){
+  const strip='<div class="cinema-entry-links"><a class="hq-return" href="../../">OLA HQ</a><a class="cinema-home-return" href="../">Cinema Home</a></div>',s=text(p),out=build(p),header=s.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];assert(s.includes(strip));assert(!out.includes(strip));assert.equal((out.match(/data-ola-world-top /g)||[]).length,1);assert(out.includes(header));const extra=strip.replace('</div>','<a href="#extra">More</a></div>');assert(build(p,s.replace(strip,extra)).includes(extra));
+ }
+ for(const p of ['our-polaroid-project/events/index.html','wave-26.html','wave-26-gifts.html','collectibles/index.html','simulation-wave/index.html','fpl-wave.html','fpl-league-hq.html','arsenal-wave.html'])assert.equal((build(p).match(/data-ola-world-top /g)||[]).length,1,p);
+ const league=text('fpl-league-hq.html'),dock=league.match(/<nav class="ola-world-mobile-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];assert(dock);assert(league.includes('assets/shared/mobile-world-nav.css?v='+pin('assets/shared/mobile-world-nav.css')));assert(league.includes('data-ola-mobile-world="lofc"'));assert(league.includes('class="league-side-nav"'));assert.deepEqual([...dock.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),['fpl-wave.html#club','fpl-wave.html#season-2026','fpl-league-hq.html','fpl-wave.html#squad','arsenal-wave.html']);assert.match(dock,/<a href="fpl-league-hq\.html" aria-current="page">/);assert(text('app/index.html').includes('frame-navigation.js?v='+pin('app/frame-navigation.js')));assert(text('app/index.html').includes('app.js?v='+pin('app/app.js')));
+ const frameCtx={module:{exports:{}},URL};vm.runInNewContext(text('app/frame-navigation.js'),frameCtx);const {canOwnDocument}=frameCtx.module.exports,home='https://site.test/';for(const [p,w]of [['fpl-league-hq.html','fpl'],['wu-wei-wave.html','wu-wei'],['willpwr-wave.html','willpwr'],['offbrand-wave.html','offbrand'],['capybara-wave.html','capybara']]){assert(canOwnDocument(home+p,home,w));assert(canOwnDocument(home+p+'#section',home,w));assert(!canOwnDocument(home+p+'?draft=1',home,w));assert(!canOwnDocument('https://else.test/'+p,home,w));assert(!canOwnDocument(home+p,home,'polaroid'));}
+ assert(!canOwnDocument(home+'fpl-publication.html?issue=fantasy2026',home,'fpl'));assert(!canOwnDocument(home+'arsenal-wave.html',home,'arsenal'));
+});
