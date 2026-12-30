@@ -30,7 +30,7 @@ const CINEMA_ROOT=new URL('la-ola-cinema-club/',SITE);
 const BLOCKBUSTER_ROOT=new URL('blockbuster-wave/',SITE);
 const cinemaDataFiles=new Set(['films','archives','artwork','recaps-2026','recaps-history','guide'].map(name=>'la-ola-cinema-club/data/'+name+'.json'));
 const cinemaDataConsumers=new Set(['club.js','stats.js','genre-page.js','cinema-mascot.js','journal-comparison.js'].map(name=>'la-ola-cinema-club/assets/'+name));
-const runtimeFiles=new Set([...cinemaDataFiles,...cinemaDataConsumers,'tools.js','la-ola-cinema-club/assets/club.js','la-ola-cinema-club/assets/screenings.js','la-ola-cinema-club/assets/cinema-screening-viewer.js','la-ola-cinema-club/data/screenings.json','assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js','our-polaroid-project/favorites-model.js','our-polaroid-project/favorites.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/favorites/favorites-page.js','our-polaroid-project/events/memory-gallery.js','our-polaroid-project/portfolio.js','our-polaroid-project/site-navigation.js','shared/gallery/gallery.js','simulation-wave/app.js','simulation-wave/catalog.json']);
+const runtimeFiles=new Set(['our-polaroid-project/intro.js','la-ola-cinema-club/assets/living-world.js',...cinemaDataFiles,...cinemaDataConsumers,'tools.js','la-ola-cinema-club/assets/club.js','la-ola-cinema-club/assets/screenings.js','la-ola-cinema-club/assets/cinema-screening-viewer.js','la-ola-cinema-club/data/screenings.json','assets/shared/media-delivery.js','assets/shared/media-delivery-core.js','assets/wave26/catalog.js','assets/wave26/audio-session.js','assets/wave26/sound-pads.js','assets/wave26/player.js','our-polaroid-project/film-source.js','our-polaroid-project/film-playback.js','our-polaroid-project/film-room.js','our-polaroid-project/evo/evo-model.js','our-polaroid-project/evo/evo.js','our-polaroid-project/favorites-model.js','our-polaroid-project/favorites.js','our-polaroid-project/memory-viewer.js','our-polaroid-project/favorites/favorites-page.js','our-polaroid-project/events/memory-gallery.js','our-polaroid-project/portfolio.js','our-polaroid-project/site-navigation.js','shared/gallery/gallery.js','simulation-wave/app.js','simulation-wave/catalog.json']);
 const immutableLocal=path=>path.startsWith('collectibles/')||path.startsWith('assets/shared/cursor-charms-')||path.startsWith('assets/models/')||path.startsWith('assets/living-sky-')||path.startsWith('labs/lore-preview/')||path.startsWith('worlds-beta/');
 export function validateConfig(config){
  if(config?.schema!=='ola-public-media-delivery-v1'||typeof config.enabled!=='boolean'||config.origin!==MEDIA_ORIGIN)throw Error('Invalid media delivery configuration');
@@ -181,6 +181,38 @@ export function compileMediaProjection(files,entries,{revision='local',protected
   }
   // Cache pins use each known consumer's actual Cinema document root.
   if(cinemaDataConsumers.has(path))result=result.replace(/(['"])(data\/(?:films|archives|artwork|recaps-2026|recaps-history|guide)\.json(?:\?[^'"]*)?)\1/g,(_whole,quote,value)=>quote+pin(value,CINEMA_ROOT)+quote);
+
+  // These two public entrances assemble media URLs at runtime. Enumerate only
+  // the reviewed variants, resolve them against their actual document roots,
+  // and require exact source anchors before selecting any remote bytes.
+  const exactRuntime=(value,anchor,replacement,label)=>{
+   if(value.split(anchor).length!==2)throw Error('Unreviewed runtime media consumer: '+label);
+   return value.replace(anchor,replacement);
+  };
+  const projected=(value,root)=>map(value,root);
+  if(path==='our-polaroid-project/intro.js'){
+   const introBase=new URL('our-polaroid-project/',SITE);
+   const mobile=projected('assets/intro/approved-opening80-2560.mp4',introBase),desktop=projected('assets/intro/approved-opening80-3072.mp4',introBase),poster=projected('assets/intro/approved-opening80-poster.jpg',introBase);
+   if([mobile,desktop,poster].some(value=>value.startsWith(MEDIA_ORIGIN))){
+    result=exactRuntime(result,"video.poster=new URL('assets/intro/approved-opening80-poster.jpg',ROOT).href;",'video.poster=new URL('+JSON.stringify(poster)+',ROOT).href;',path+' poster');
+    result=exactRuntime(result,"video.src=new URL(matchMedia('(max-width:700px)').matches?'assets/intro/approved-opening80-2560.mp4':'assets/intro/approved-opening80-3072.mp4',ROOT).href;","video.src=new URL(matchMedia('(max-width:700px)').matches?"+JSON.stringify(mobile)+':'+JSON.stringify(desktop)+',ROOT).href;',path+' responsive source');
+    result=exactRuntime(result,"video=document.createElement('video');","video=document.createElement('video');video.crossOrigin='anonymous';",path+' CORS before source');
+   }
+  }
+  if(path==='la-ola-cinema-club/assets/living-world.js'){
+   const oceanBase=new URL('la-ola-cinema-club/',SITE);
+   const vmobile=projected('assets/living-world/ocean-mobile.mp4',oceanBase),vdesktop=projected('assets/living-world/ocean-desktop.mp4',oceanBase),imobile=projected('assets/living-world/ocean-mobile.jpg',oceanBase),idesktop=projected('assets/living-world/ocean-desktop.jpg',oceanBase),banner=projected('assets/la-ola-wave-banner-v3.webp',oceanBase);
+   if([vmobile,vdesktop,imobile,idesktop,banner].some(value=>value.startsWith(MEDIA_ORIGIN))){
+    const pickJpg="variant==='mobile'?"+JSON.stringify(imobile)+':'+JSON.stringify(idesktop),pickMp4="variant==='mobile'?"+JSON.stringify(vmobile)+':'+JSON.stringify(vdesktop);
+    result=exactRuntime(result,"source=new URL('assets/living-world/ocean-'+variant+'.mp4',base).href;",'source=new URL('+pickMp4+',base).href;',path+' responsive motion source');
+    result=exactRuntime(result,"still.src=new URL(originalWallpaper?'assets/la-ola-wave-banner-v3.webp':'assets/living-world/ocean-'+variant+'.jpg',base);",'still.src=new URL(originalWallpaper?'+JSON.stringify(banner)+':('+pickJpg+'),base);',path+' responsive still');
+    result=exactRuntime(result,"video.poster=new URL('assets/living-world/ocean-'+variant+'.jpg',base).href;",'video.poster=new URL('+pickJpg+',base).href;',path+' video poster');
+    result=exactRuntime(result,"scene.poster=new URL('assets/living-world/ocean-'+(innerWidth<=700?'mobile':'desktop')+'.jpg',base).href;",'scene.poster=new URL(innerWidth<=700?'+JSON.stringify(imobile)+':'+JSON.stringify(idesktop)+',base).href;',path+' entrance poster');
+    result=exactRuntime(result,"const video=document.createElement('video');","const video=document.createElement('video');video.crossOrigin='anonymous';",path+' video CORS');
+    result=exactRuntime(result,"const scene=document.createElement('video');","const scene=document.createElement('video');scene.crossOrigin='anonymous';",path+' entrance video CORS');
+    result=exactRuntime(result,"const still=document.createElement('img');","const still=document.createElement('img');still.crossOrigin='anonymous';",path+' still CORS');
+   }
+  }
   if(path.endsWith('.js'))result=result.replace(/\b(from\s*|import\s*\(\s*|import\s+)(["'])([^"']+)\2/g,(whole,prefix,quote,value)=>prefix+quote+pin(value,base)+quote);
   // This actual classic-gallery call resolves from ROOT (the site), not its JS folder.
   if(path==='shared/gallery/gallery.js')result=result.replace(/(import\(new URL\()(['"])(our-polaroid-project\/events\/memory-gallery\.js(?:\?[^'"]*)?)\2(?=,ROOT\)\))/,(_whole,prefix,quote,value)=>prefix+quote+pin(value,SITE)+quote);
