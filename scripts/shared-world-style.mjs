@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { createRequire } from 'node:module';
+import {withCinemaSignatureQuote} from './cinema-signature-quote.mjs';
 const {familyForPath}=createRequire(import.meta.url)('../assets/shared/world-cursor.js');
 
 // All public HTML worlds, including nested albums/reviews and the app's own
@@ -24,7 +25,7 @@ export function addSharedWorldStyle(output, revision) {
       if (!entry.name.endsWith('.html')) continue;
       const html = readFileSync(file, 'utf8');
       const path=relative(output,file).split('\\').join('/');
-      const next = withWorldTopBar(withHQReturn(withWorldCursor(html,path,revision),path,revision),path);
+      const next = withCinemaSignatureQuote(withWorldTopBar(withHQReturn(withWorldCursor(html,path,revision),path,revision),path),path,revision);
       if (next !== html) { writeFileSync(file, next); count++; }
     }
   }
