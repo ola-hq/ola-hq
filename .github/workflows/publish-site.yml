@@ -162,7 +162,7 @@ jobs:
               global retry_wait_seconds
               binding=release.get('media_delivery',{}).get(path)
               if binding:
-                  assert re.fullmatch(r'(?:[-A-Za-z0-9_.]+/)*[-A-Za-z0-9_.]+\.(?:jpe?g|png|webp|mp3|mp4|m3u8|ts|zip)',path), 'Invalid remote media path'
+                  assert re.fullmatch(r'(?:[-A-Za-z0-9_.]+/)*[-A-Za-z0-9_.]+\.(?:jpe?g|png|webp|mp3|m4a|mp4|m3u8|ts|zip)',path), 'Invalid remote media path'
                   assert all(part not in ('.','..') for part in path.split('/')), 'Invalid remote media traversal'
                   assert path in card_delivery_paths or not path.startswith(('collectibles/','assets/shared/cursor-charms-','assets/models/','assets/living-sky-','labs/lore-preview/','worlds-beta/')), 'Retained local media cannot move'
                   assert binding['url']=='https://media.ola-hq.com/site-media/v1/'+path, 'Unapproved remote delivery URL'

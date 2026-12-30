@@ -343,3 +343,34 @@ test('actual Polaroid entry/parent/module pins resolve one active Favorites grap
  for(const [page,entry] of [['our-polaroid-project/index.html','portfolio.js'],['our-polaroid-project/events/index.html','gallery.js'],['our-polaroid-project/evo/index.html','evo.js'],['our-polaroid-project/favorites/index.html','favorites-page.js']])assert.ok(projected(page).includes(entry+'?v=same-active-revision'),page);
  assert.ok(projected('shared/gallery/gallery.js').includes('event.publicationStatus===\'approved\'&& p.publicationStatus===\'approved\'')||projected('shared/gallery/gallery.js').includes("this.event.publicationStatus==='approved' && p.publicationStatus==='approved'"));
 });
+
+test('Simulation Wave preserves art identities, atlas coordinates, navigation and cache pinning while delivering reviewed R2 media',()=>{
+ const paths=['simulation-wave/app.js','simulation-wave/index.html','simulation-wave/catalog.json'];
+ const files=new Map(paths.map(p=>[p,read(p)]));
+ const entries=JSON.parse(read('data/media-delivery-manifest.json')).files.filter(r=>/^simulation-wave\/assets\/(?:art|covers)\//.test(r.path));
+ const plan=compileMediaProjection(files,entries,{revision:'simulation-r2-verified'});
+ const source=JSON.parse(files.get(paths[2])),projected=JSON.parse(plan.writes.get(paths[2]));
+ assert.equal(plan.excluded.length,132);assert.equal(plan.unresolvedLocal.length,0);
+ assert.equal(Object.keys(projected.assets).length,1933);assert.deepEqual(Object.keys(projected.assets),Object.keys(source.assets));assert.deepEqual(projected.groups,source.groups);assert.deepEqual(projected.nodes,source.nodes);assert.deepEqual(projected.counts,source.counts);
+ for(const [id,a] of Object.entries(projected.assets)){const b=source.assets[id],key=a.image.atlas?'atlas':'uri';assert.equal(a.image[key],MEDIA_ORIGIN+'simulation-wave/'+b.image[key]);assert.deepEqual({...a.image,[key]:b.image[key]},b.image);}
+ for(const k of ['worlds','projects'])for(let i=0;i<source[k].length;i++){const a=source[k][i],b=projected[k][i];assert.equal(b.cover,MEDIA_ORIGIN+'simulation-wave/'+a.cover);assert.deepEqual({...b,cover:a.cover},a);}
+ assert.match(plan.writes.get(paths[0]),/fetch\('catalog\.json\?v=simulation-r2-verified'\)/);assert.match(plan.writes.get(paths[1]),/app\.js\?v=simulation-r2-verified/);
+ assert.match(files.get(paths[0]),/if\(new URL\(uri,location\.href\)\.origin==='https:\/\/media\.ola-hq\.com'\)i\.crossOrigin='anonymous';i\.onload=.*?i\.src=uri/); // Canvas readback remains untainted.
+});
+test('approved original Wave26 M4A recordings and Dean video use exact R2 bindings, with local source identities intact',()=>{
+ const paths=['assets/wave26/catalog.js','gdb-university/index.html'];const files=new Map(paths.map(p=>[p,read(p)]));
+ const entries=JSON.parse(read('data/media-delivery-manifest.json')).files.filter(r=>/^assets\/wave26\/audio\/laola-original-.*\.m4a$/.test(r.path)||r.path==='gdb-university/assets/pop-quiz/pop-quiz-dean.mp4');
+ assert.equal(entries.length,8);assert.ok(entries.filter(r=>r.path.endsWith('.m4a')).every(r=>r.mime==='audio/x-m4a'));
+ const plan=compileMediaProjection(files,entries,{revision:'legacy-r2-verified'});assert.equal(plan.excluded.length,8);assert.equal(plan.unresolvedLocal.length,0);
+ for(const r of entries){assert.ok([...plan.writes.values()].some(t=>t.includes(MEDIA_ORIGIN+r.path)));}
+ assert.match(plan.writes.get('gdb-university/index.html'),/<video\b[^>]*crossorigin="anonymous"/i);
+});
+
+test('current Wave26 artwork uses exact approved bindings without changing album identity, titles or unbound art',()=>{
+ const path='assets/wave26/catalog.js',approved='assets/wave26/song-art/owned.webp',unbound='assets/wave26/song-art/new.webp',cover='assets/wave26/covers/owned.png';
+ const catalog={tracks:[{id:'track1',albumId:'other-album',title:'Original',cover, songArt:approved,songThumbnail:unbound}],albums:[{id:'other-album',title:'Original Album',art:cover}]};
+ const source='export const catalog = '+JSON.stringify(catalog)+';\nexport const approvedTracks=catalog.tracks;';
+ const plan=compileMediaProjection(new Map([[path,source]]),[row(approved,'one','image/webp'),row(cover,'two','image/png')]);
+ assert.equal(plan.excluded.length,2);const output=plan.writes.get(path),out=JSON.parse(output.slice(output.indexOf('{'),output.lastIndexOf('};')+1));
+ assert.deepEqual(out,{tracks:[{...catalog.tracks[0],cover:MEDIA_ORIGIN+cover,songArt:MEDIA_ORIGIN+approved}],albums:[{...catalog.albums[0],art:MEDIA_ORIGIN+cover}]});
+});
