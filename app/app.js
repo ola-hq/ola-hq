@@ -84,12 +84,27 @@ function upTarget() {
 const WORLD_BRAND_MARKS = Object.freeze({
   'blockbuster': { path: 'la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp', width: 2087, height: 753, emblem: 'la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp', emblemWidth: 1254, emblemHeight: 1254 },
   'polaroid': { path: 'assets/brand-entries/polaroid-wordmark-white.svg', width: 718, height: 160, emblem: 'our-polaroid-project/assets/brand16/crest-512.png', emblemWidth: 512, emblemHeight: 512 },
-  'wave26': { path: 'assets/wave26/brand/family03/wave26-05-horizontal-white.svg', width: 1500, height: 420, whole: true },
   'la-ola': { path: 'assets/brand/approved-20261215/amor-05-8b8ee64874f5.webp', width: 1800, height: 500, whole: true },
   'collectibles': { path: 'assets/brand/collectibles-horizontal-20261215/collectibles-horizontal-on-dark-79c74d7eff52.png', width: 1800, height: 800, whole: true },
   fpl: { path: 'assets/brand/approved-20261215/fc-05-c87e4a454338.webp', width: 1600, height: 430, whole: true }
 });
 function renderWorldIdentity(world) {
+  if (world === 'wave26') {
+    label.classList.toggle('has-world-brand', true);
+    const mark = document.createElement('span');
+    mark.className = 'wave26-brand-name';
+    mark.setAttribute('role', 'img');
+    mark.setAttribute('aria-label', worlds[world].name);
+    const lettering = document.createElement('span');
+    lettering.setAttribute('aria-hidden', 'true');
+    lettering.textContent = 'WAVE';
+    const number = document.createElement('sup');
+    number.textContent = '26';
+    lettering.append(number);
+    mark.append(lettering);
+    label.replaceChildren(mark);
+    return;
+  }
   const brand = Object.prototype.hasOwnProperty.call(WORLD_BRAND_MARKS, world) ? WORLD_BRAND_MARKS[world] : null;
   label.classList.toggle('has-world-brand', Boolean(brand));
   if (!brand) { label.textContent = worlds[world].name; return; }
