@@ -77,7 +77,7 @@ test('actual App classifiers preserve query, Arcade Up and separate Labs tracker
  const worldLiteral=source.slice(source.indexOf('const worlds ='),source.indexOf('const rootPath'));
  for(const origin of ['https://ola-hq.com/','https://ola-hq.github.io/ola-hq/']){
   const ctx=vm.createContext({URL});vm.runInContext('const ROOT=new URL('+JSON.stringify(origin)+');'+worldLiteral+'const rootPath=ROOT.pathname;let current=null;const urlFor=key=>new URL(worlds[key].path,ROOT);'+definitions+';this.classify=matchWorld;this.home=isWorldHome;this.setCurrent=v=>current=v;this.up=upTarget;',ctx);
-  for(const family of ['lab','studio'])for(const route of ['games/','wave-relay/','wave-relay-pocket/?edition=ordered','flight/'])assert.equal(ctx.classify(new URL(family+'/'+route,origin).href),'arcade');
+  for(const family of ['lab','studio'])for(const route of ['games/','wave-relay/','wave-relay-pocket/?edition=ordered','flight/','homeward/'])assert.equal(ctx.classify(new URL(family+'/'+route,origin).href),'arcade');
   for(const route of ['lab/arcade/','studio/arcade/','lab/games-extra/','lab/','lab/pnut/'])assert.equal(ctx.classify(new URL(route,origin).href),'labs');
   for(const route of ['capybara-wave.html','gdb-university/','fpl-wave.html'])assert.notEqual(ctx.classify(new URL(route,origin).href),'arcade');
   const requested=new URL('app/?path=lab%2Fwave-relay-pocket%2F%3Fedition%3Dordered',origin).searchParams.get('path'),url=new URL(requested,origin).href;assert.equal(new URL(url).search,'?edition=ordered');assert.equal(ctx.classify(url),'arcade');ctx.setCurrent({world:'arcade',url});assert.equal(ctx.up(),'arcade');ctx.setCurrent({world:'arcade',url:new URL('lab/games/',origin).href});assert.equal(ctx.up(),null);
@@ -91,5 +91,19 @@ test('registry pins the complete public games, excludes private input and finger
  }
  const html=read('studio/games/index.html');assert(html.includes('cabinet.js?v='+createHash('sha256').update(cab).digest('hex').slice(0,12)));
  assert.deepEqual(routes.publicFiles.filter(p=>p.startsWith('wave-relay-pocket/')),['wave-relay-pocket/index.html']);
- assert.doesNotMatch(pocket,/\/Users\/|\/Volumes\/|Integration\.json|HANDOFF|\.gbc\b|\.m4a\b|\.wav\b/);
+ assert.doesNotMatch(pocket,/\/Users\/|\/Volumes\/|Integration\.json|HANDOFF|\.gbc\b|\.wav\b/);
+ assert.equal(Object.keys(routes.publicAudio).length,4);
+ for(const [path,binding]of Object.entries(routes.publicAudio)){const bytes=readFileSync(new URL('../studio/'+binding.source,import.meta.url));assert.equal(bytes.length,binding.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),binding.sha256);assert.equal(binding.mime,'audio/mp4');assert.equal(path,'lab/'+binding.source);}
+});
+
+test('updated App Arcade classifier has exact source cache identity',()=>{const source=read('app/app.js'),html=read('app/index.html');assert(html.includes('app.js?v='+createHash('sha256').update(source).digest('hex').slice(0,12)));});
+
+test('Homeward shares exact navigation helper and returns only from validated same-tab launch',()=>{
+ assert.equal(fragment(read('studio/homeward/index.html')),navSource);
+ for(const prefix of ['', '/ola-hq'])for(const family of ['lab','studio']){
+  const s=harness('https://example.test'+prefix+'/'+family+'/games/'),saved={v:1,scope:s.nav.scope,item:'homeward',launch:prefix+'/lab/homeward/',y:440,at:s.time.now};s.shared[s.nav.key]=JSON.stringify(saved);
+  const game=harness('https://example.test'+prefix+'/'+family+'/homeward/',s.shared,s.time);assert.equal(game.nav.destination,prefix+'/lab/games/');game.nav.markReturn({});assert.equal(s.nav.takeHint(saved),true);assert.equal(s.nav.takeHint(saved),false);
+  for(const suffix of ['?edition=original','#x','extra/']){harness('https://example.test'+prefix+'/'+family+'/homeward/'+suffix,s.shared,s.time).nav.markReturn({});assert.equal(s.nav.takeHint(saved),false);}
+  game.nav.markReturn({metaKey:true});assert.equal(s.nav.takeHint(saved),false);game.nav.markReturn({});s.time.now+=60000;assert.equal(s.nav.takeHint(saved),false);
+ }
 });

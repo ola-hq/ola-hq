@@ -10,7 +10,8 @@
     "games/index.html",
     "flight/index.html",
     "pnut/index.html",
-    "wave-relay-pocket/index.html"
+    "wave-relay-pocket/index.html",
+    "homeward/index.html"
   ],
   "publicFiles": [
     "001/index.html",
@@ -159,26 +160,31 @@
     "wave-relay/index.html",
     "world-routes.mjs",
     "worlds.css",
-    "wave-relay-pocket/index.html"
+    "wave-relay-pocket/index.html",
+    "homeward/index.html",
+    "games/music/golden-hour-8b04726091b9.m4a",
+    "games/music/six-step-program-ffde2628192f.m4a",
+    "games/music/shape-of-fire-4ebcb8d639b8.m4a",
+    "games/music/welcome-to-our-world-d537f009cb04.m4a"
   ],
   "arcadeManifestSHA256": "2b0dfdbb7587eecb19e9b1dcb6d86a0a0f399ed69f0e52f1d3da7c74b81a5499",
   "policy": "Canonical Lab; legacy hub/study redirects, functional legacy Arcade; no private/test/docs export; exact app bytes on both routes.",
   "publicGames": {
     "lab/wave-relay/index.html": {
       "source": "wave-relay/index.html",
-      "bytes": 1188302,
-      "sha256": "4cbe1e7ebb30e5f19ff731f66c5c505636f515bf7076168e89961ee39a1c7319",
-      "privacy": "Exact original Classic revision with real HQ vessel projections, continuous worlds and device-only Classic scores/progress; Back returns to games, Flight remains separate. No injected shared runtime or journal caching."
+      "bytes": 1197238,
+      "sha256": "e4d17fd1c8f009a9c065b7b64e317fbcc5eb0f68525c3cbac654f5bd625772fa",
+      "privacy": "Exact OLA-authored browser game; only four approved supplied-loop derivatives, gesture-gated playing-state music with independent mute and memory-only offsets, exact scoped shelf return. Existing title-specific saves remain distinct; Homeward fiction/log stays in memory. No ROM, masters, remote game code or injected shared runtime."
     },
     "lab/games/index.html": {
       "source": "games/index.html",
-      "bytes": 29752,
-      "sha256": "1895b8eb6fa263c3861428252321e573d875e565c6e72671a79e04fb6e048f52",
-      "privacy": "Three clearly labeled Pocket browser adaptations, Classic, experimental Flight and five quick plays. Explicit preview/Open, UI-only canonical same-tab return hints; game engines and score keys unchanged. Online-only, no ROMs, audio or shared tracking runtime.",
+      "bytes": 168377,
+      "sha256": "162f0a04f64614d01411298f90d68eb4a610d5e2e269c6d7cb1afe9d2a0bdbc1",
+      "privacy": "Exact OLA-authored browser game; only four approved supplied-loop derivatives, gesture-gated playing-state music with independent mute and memory-only offsets, exact scoped shelf return. Existing title-specific saves remain distinct; Homeward fiction/log stays in memory. No ROM, masters, remote game code or injected shared runtime.",
       "assets": {
         "cabinet.js": {
-          "bytes": 26239,
-          "sha256": "86ebd56118294bb36496d173a77a8aa4db35787dcc028aa6b5e1d2bdbc9cebfe"
+          "bytes": 27073,
+          "sha256": "417b1aabc428e838ed07f74f82a0aaa1eef54b2500cc753844a13a89e4324199"
         },
         "hq.webp": {
           "bytes": 682566,
@@ -188,15 +194,47 @@
     },
     "lab/flight/index.html": {
       "source": "flight/index.html",
-      "bytes": 1192382,
-      "sha256": "65f93e7559b0dd5760ed6b97bbc6478d012299a6c94cb88a91267a0fe415937b",
-      "privacy": "Separate experimental Flight, never an original-game replacement. Exact declared standalone body; no shared runtime, tracking or journal caching; separate device-only circuit progress key."
+      "bytes": 1201392,
+      "sha256": "e918889b073f20b6ea637eeab7b11b3f3d585c8f45c49971327dfdbed27bb8e5",
+      "privacy": "Exact OLA-authored browser game; only four approved supplied-loop derivatives, gesture-gated playing-state music with independent mute and memory-only offsets, exact scoped shelf return. Existing title-specific saves remain distinct; Homeward fiction/log stays in memory. No ROM, masters, remote game code or injected shared runtime."
     },
     "lab/wave-relay-pocket/index.html": {
       "source": "wave-relay-pocket/index.html",
-      "bytes": 198482,
-      "sha256": "72b0ce558b1252f7de5079a037a1b82735fe4bb794e8f5b8044d12c1d644a28a",
-      "privacy": "Self-contained OLA-authored browser adaptations: Original, Ordered Campaign, Link Run; distinct from handheld ROMs, Browser Classic and Flight. Explicit Start and edition-specific local record keys; no audio, ROM payload or remote game code. UI-only bounded same-tab return hint. Online-only; no worker/cache or injected shared runtime."
+      "bytes": 207862,
+      "sha256": "cc8342e54f7a2f4e89f3dac689fb9ce3a3e16dcf2feea2bedf0bf90922b2d4c5",
+      "privacy": "Exact OLA-authored browser game; only four approved supplied-loop derivatives, gesture-gated playing-state music with independent mute and memory-only offsets, exact scoped shelf return. Existing title-specific saves remain distinct; Homeward fiction/log stays in memory. No ROM, masters, remote game code or injected shared runtime."
+    },
+    "lab/homeward/index.html": {
+      "source": "homeward/index.html",
+      "bytes": 2677172,
+      "sha256": "db6cff240d6c123a26ba5cddc8640f007d1e990c57aa1c5c8baadccf63aa428d",
+      "privacy": "Exact OLA-authored browser game; only four approved supplied-loop derivatives, gesture-gated playing-state music with independent mute and memory-only offsets, exact scoped shelf return. Existing title-specific saves remain distinct; Homeward fiction/log stays in memory. No ROM, masters, remote game code or injected shared runtime."
+    }
+  },
+  "publicAudio": {
+    "lab/games/music/golden-hour-8b04726091b9.m4a": {
+      "source": "games/music/golden-hour-8b04726091b9.m4a",
+      "bytes": 1447567,
+      "sha256": "8b04726091b99c1d34bc63a8fb3bf0aaf145eb7f40d138f0289e18a1e4e82356",
+      "mime": "audio/mp4"
+    },
+    "lab/games/music/six-step-program-ffde2628192f.m4a": {
+      "source": "games/music/six-step-program-ffde2628192f.m4a",
+      "bytes": 1339745,
+      "sha256": "ffde2628192f65416612f183484dcb4a65af469f928c873e0179acd01058bbb5",
+      "mime": "audio/mp4"
+    },
+    "lab/games/music/shape-of-fire-4ebcb8d639b8.m4a": {
+      "source": "games/music/shape-of-fire-4ebcb8d639b8.m4a",
+      "bytes": 1558800,
+      "sha256": "4ebcb8d639b8a401aa178dcbfa44ba1c7e8c5ba4527c8aa505adb92286dac6db",
+      "mime": "audio/mp4"
+    },
+    "lab/games/music/welcome-to-our-world-d537f009cb04.m4a": {
+      "source": "games/music/welcome-to-our-world-d537f009cb04.m4a",
+      "bytes": 1579381,
+      "sha256": "d537f009cb046488969d2f1ea51fb7323779be6a070c5f813a37317a9f451983",
+      "mime": "audio/mp4"
     }
   }
 }

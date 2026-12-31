@@ -60,7 +60,7 @@ function matchWorld(url) {
   if (/^blockbuster-wave\//.test(path)) return 'blockbuster';
   if (/^our-polaroid-(?:project|wave)\//.test(path)) return 'polaroid';
   if (/^collectibles\//.test(path)) return 'collectibles';
-  if (/^(?:lab|studio)\/(?:games|wave-relay|wave-relay-pocket|flight)(?:\/|$)/.test(path)) return 'arcade';
+  if (/^(?:lab|studio)\/(?:games|wave-relay|wave-relay-pocket|flight|homeward)(?:\/|$)/.test(path)) return 'arcade';
   if (/^(?:lab|studio)(?:\/|$)/.test(path)) return 'labs';
   if (/^worlds-beta\//.test(path)) return 'worlds';
   if (/^simulation-wave\//.test(path) || path === 'simulation-wave.html') return 'simulation';

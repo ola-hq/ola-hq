@@ -53,6 +53,30 @@ button:hover{filter:brightness(1.13)}#player{max-width:960px;margin:auto}
  #place,#meters{min-height:26px;font-size:11px;padding:5px}#panel h2{font-size:21px}#note,.keys{display:none}#detail{font-size:13px;margin:5px 0}label{margin-top:6px}
 }
 @media(pointer:coarse){.keys{display:none}}
+</style><style>
+ #ola-music{cursor:pointer;font-weight:800;touch-action:manipulation;font-family:system-ui,sans-serif}
+ #ola-music[aria-pressed=true]{color:#80ffdf;background:#103b43;border-color:#61cfbb}
+ #ola-music[aria-pressed=false]{color:#ffcbc3;background:#362436;border-color:#c9908f}
+ #ola-music:focus-visible,.flight-link:focus-visible{outline:3px solid #ffdc7c;outline-offset:2px}
+ #ola-music.song-key{border:1px solid;border-radius:10px;padding:7px 11px;font-size:13px;line-height:1.25;min-height:38px;white-space:nowrap}
+ #ola-music.icon{font-size:clamp(15px,2.4cqw,25px);line-height:1;padding:0}
+ .ola-mixer{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0;font:600 13px/1.3 system-ui;color:#d4ddff}
+ .ola-mixer a{margin-left:auto;color:#ffdd92}
+ #arena nav{flex-wrap:wrap;gap:6px}
+ #arena nav button,#arena nav #ola-music{font-size:clamp(12px,2vw,15px);padding-inline:8px}
+ .flight-link{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:18px 0 30px;padding:18px 5%;background:radial-gradient(ellipse at 80% 140%,#683f88,transparent 63%),#101c3d;color:#fff1cf;border:1px solid #506394;border-radius:16px}
+ .flight-link strong{display:block;font:900 clamp(23px,4vw,35px)/1.2 system-ui;letter-spacing:-.04em}
+ .flight-link small{display:block;color:#96ffe0;letter-spacing:.09em;font-weight:750;margin-bottom:4px}
+ .flight-link b{border-radius:24px;background:#88fce1;color:#10193d;padding:12px 17px}
+ #player header{flex-wrap:wrap}
+ #player #ola-music{font-size:12px;padding:6px 8px}
+
+ .flight-link img{width:clamp(110px,19vw,194px);height:auto;border-radius:12px}
+ .flight-link span{flex:1 1 210px;line-height:1.45}
+ .flight-link strong{margin-bottom:5px}
+ .flight-link:hover,.flight-link:focus-visible{border-color:#79fada}
+ #preview-art img[alt="The orbital ferry over Azure Keys"]{max-width:100%;width:auto;height:auto;max-height:205px;border-radius:12px}
+ @media(max-width:620px){.flight-link{display:grid;grid-template-columns:35% 1fr;padding:12px;gap:9px 14px}.flight-link span{font-size:13px}.flight-link img{width:100%;grid-row:1/3}.flight-link b{grid-column:2;justify-self:start;padding:9px 14px;font-size:13px}}
 </style></head>
 <body><main>
 <section id="shelf">
@@ -63,7 +87,7 @@ button:hover{filter:brightness(1.13)}#player{max-width:960px;margin:auto}
  <footer>Keyboard or touch &nbsp; / &nbsp; <span id="storage">Progress stays in this browser</span></footer>
 </section>
 <section id="player" hidden>
- <header><button id="back">‹ Editions</button><strong id="edition"></strong><button id="pause">Pause</button></header>
+ <header><button id="back">‹ Editions</button><strong id="edition"></strong><button type="button" id="ola-music" class="song-key" aria-label="Music" aria-pressed="true">♫</button><button id="pause">Pause</button></header>
  <div id="cockpit">
   <div class="view">
    <div id="place"><span id="world"></span><span id="counter"></span></div>
@@ -89,19 +113,150 @@ button:hover{filter:brightness(1.13)}#player{max-width:960px;margin:auto}
 <noscript>Enable JavaScript to play Wave Relay.</noscript>
 </main>
 <script>
+// OLA Arcade · four supplied game mixes. No request until active gameplay.
+(()=>{
+'use strict';
+const mixes=[{"src":"../games/music/golden-hour-8b04726091b9.m4a","title":"Golden Hour","frames":2727049,"guard":12288,"padding":887,"priming":1024,"bytes":1447567},{"src":"../games/music/six-step-program-ffde2628192f.m4a","title":"Six-Step Program","frames":2459629,"guard":12288,"padding":19,"priming":1024,"bytes":1339745},{"src":"../games/music/shape-of-fire-4ebcb8d639b8.m4a","title":"The Shape of Fire","frames":2959961,"guard":12288,"padding":423,"priming":1024,"bytes":1558800},{"src":"../games/music/welcome-to-our-world-d537f009cb04.m4a","title":"Welcome to Our World","frames":2976522,"guard":12288,"padding":246,"priming":1024,"bytes":1579381}];
+const button=document.getElementById('ola-music'),caption=document.getElementById('ola-cue');
+const pref='ola.arcade.music.v1';
+let ctx=null,current=null,stored=null,loading=null,desired=-1,held=false,mark=0,on=true,error=false;
+try{on=localStorage.getItem(pref)!=='off'}catch{}
+function label(){
+ const song=mixes[desired]?.title||'';
+ const state=error?'Retry music':!on?'Music off':held&&song?'Music paused':'Music on';
+ const hint=state+(song?' · '+song:'')+' (N)';
+ button.title=hint;button.setAttribute('aria-label',hint);
+ button.setAttribute('aria-pressed',String(on&&!error));
+ button.textContent=button.classList.contains('icon')?(error?'!':on?'♫':'♩̸'):state;
+ if(caption)caption.textContent=error?'Tap to retry':on?song||'Plays during flight':'';
+}
+function prepareLoop(b,m){
+ // Browsers may honor the MP4 edit list or retain the initial AAC delay.
+ const scale=b.sampleRate/48000;
+ const extra=b.length/scale-m.frames-2*m.guard;
+ const lengths=[0,m.padding,m.priming,m.priming+m.padding];
+ const pick=lengths.reduce((a,x)=>Math.abs(x-extra)<Math.abs(a-extra)?x:a);
+ if(Math.abs(pick-extra)>6||b.numberOfChannels!==2)throw Error('Unexpected audio layout');
+ const start=Math.round((m.guard+(pick>=m.priming?m.priming:0))*scale);
+ const end=start+Math.round(m.frames*scale),fade=Math.round(480*scale);
+ if(start<fade||end>b.length)throw Error('Incomplete game track');
+ for(let ch=0;ch<2;ch++){
+  const x=b.getChannelData(ch);
+  for(let j=0;j<fade;j++){
+   const w=(1-Math.cos(Math.PI*j/(fade-1)))*.5;
+   x[end-fade+j]+=(x[start-fade+j]-x[end-fade+j])*w;
+  }
+ }
+ return {b,lo:start/b.sampleRate,hi:end/b.sampleRate};
+}
+function retire(seconds,remember){
+ if(!current){if(!remember)mark=0;return}
+ const {node,vol,started,offset,lo,hi}=current,now=ctx.currentTime;
+ mark=remember&&current.i===desired?(offset+Math.max(0,now-started))%(hi-lo):0;
+ current=null;
+ if(vol.gain.cancelAndHoldAtTime)vol.gain.cancelAndHoldAtTime(now);
+ else{const v=vol.gain.value;vol.gain.cancelScheduledValues(now);vol.gain.setValueAtTime(v,now)}
+ vol.gain.linearRampToValueAtTime(0,now+seconds);node.stop(now+seconds);
+}
+function cancel(){
+ if(loading){loading.abort();loading=null}
+}
+function release(){
+ cancel();retire(.04,false);stored=null;
+ const prev=ctx;ctx=null;
+ if(prev){prev.onstatechange=null;setTimeout(()=>{try{prev.close().catch(()=>{})}catch{}},65)}
+}
+function fail(){error=true;cancel();retire(.04,true);label()}
+function audible(){return desired>=0&&!held&&on&&!error&&!document.hidden}
+async function sync(){
+ if(!audible()||ctx?.state!=='running'||current?.i===desired||loading)return;
+ const i=desired,m=mixes[i],owner=ctx;
+ const ticket=loading=new AbortController();
+ const timer=setTimeout(()=>{if(ticket===loading)fail()},20000);
+ try{
+  if(stored?.i!==i){
+   const url=new URL(m.src,location.href);
+   if(url.origin!==location.origin||!/^https?:$/.test(url.protocol))throw Error('Bad music location');
+   const r=await fetch(url,{signal:ticket.signal,mode:'same-origin',credentials:'omit',redirect:'error'});
+   if(!r.ok||r.status!==200)throw Error('Music unavailable');
+   const type=(r.headers?.get('content-type')||'').split(';',1)[0].trim().toLowerCase();
+   if(type!=='audio/mp4')throw Error('Music MIME unavailable');
+   const bytes=await r.arrayBuffer();
+   if(bytes.byteLength!==m.bytes||ticket!==loading)throw Error('Incomplete music');
+   const b=await owner.decodeAudioData(bytes);
+   if(ticket!==loading)return;
+   stored={i,...prepareLoop(b,m)};
+  }
+  if(ticket!==loading||ctx!==owner||!audible()||desired!==i||ctx.state!=='running')return;
+  const {b,lo,hi}=stored,now=ctx.currentTime,node=ctx.createBufferSource(),vol=ctx.createGain();
+  const overlap=!!current;
+  if(current)retire(.38,false);
+  node.buffer=b;node.loop=true;node.loopStart=lo;node.loopEnd=hi;
+  node.connect(vol);vol.connect(ctx.destination);
+  node.onended=()=>{node.disconnect();vol.disconnect()};
+  vol.gain.setValueAtTime(0,now);vol.gain.linearRampToValueAtTime(.60,now+(overlap ? .38 : .065));
+  const offset=mark%(hi-lo);
+  node.start(now,lo+offset);current={node,vol,i,started:now,offset,lo,hi};mark=0;
+ }catch{if(ticket===loading)fail()}
+ finally{clearTimeout(timer);if(ticket===loading)loading=null}
+}
+function cue(i=-1,paused=false){
+ if(!Number.isInteger(i)||i<0||i>=mixes.length)i=-1;
+ if(i===desired&&paused===held)return;
+ if(i!==desired){cancel();mark=0}
+ desired=i;held=paused;
+ if(i<0){release();error=false}
+ else if(held){cancel();retire(.035,current?.i===i)}
+ label();sync();
+}
+function unlock(e){
+ if(!e.isTrusted||e.ctrlKey||e.metaKey||e.altKey||!audible())return;
+ try{
+  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();ctx.onstatechange=sync}
+  const owner=ctx;
+  if(ctx.state!=='running')ctx.resume().then(sync).catch(()=>{if(ctx===owner)fail()});
+  else sync();
+ }catch{fail()}
+}
+function toggle(e){
+ if(error){error=false;on=true}else on=!on;
+ try{localStorage.setItem(pref,on?'on':'off')}catch{}
+ if(!on){cancel();retire(.035,true)}else unlock(e);
+ label();
+}
+button.addEventListener('click',e=>{toggle(e);button.blur()});
+// Game handlers run at the target or document. The bubbled launch gesture unlocks audio.
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const type of ['click','keydown','pointerup','touchend'])window.addEventListener(type,unlock);
+},{once:true});
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key.toLowerCase()==='n'&&e.target?.tagName!=='SELECT'){
+  e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)toggle(e);
+ }else if(e.target===button&&['Enter',' '].includes(e.key))e.stopImmediatePropagation();
+},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();retire(.035,true)}else sync()});
+window.addEventListener('pagehide',()=>{desired=-1;held=false;release();label()});
+window.olaScore=cue;
+label();
+})();
+
+</script>
+<script>
 'use strict';
 // Shared, UI-only return contract. Embedded identically to keep Pocket self-contained.
 function arcadeReturnNavigation(href, storage, clock=()=>Date.now()){
- const url=new URL(href),owned=/^(\/ola-hq)?\/(?:lab|studio)\/(games|wave-relay-pocket)\/(?:index\.html)?$/;
+ const url=new URL(href),owned=/^(\/ola-hq)?\/(?:lab|studio)\/(games|wave-relay-pocket|homeward)\/(?:index\.html)?$/;
  const match=owned.exec(url.pathname),prefix=match?.[1]||'',scope=match?prefix+'/lab/games/':url.pathname.replace(/index\.html$/,'');
  const key='ola.arcade.shelf-return.v1:'+scope,hintKey='ola.arcade.shelf-return-hint.v1:'+scope;
  const editions=['original','ordered','link'];
- const launch=item=>editions.includes(item)?prefix+'/lab/wave-relay-pocket/?edition='+item:null;
- const valid=s=>!!s&&s.v===1&&s.scope===scope&&editions.includes(s.item)&&s.launch===launch(s.item)&&Number.isInteger(s.y)&&s.y>=0&&s.y<=1000000&&Number.isSafeInteger(s.at)&&s.at<=clock()&&clock()-s.at<7200000;
+ const launch=item=>item==='homeward'?prefix+'/lab/homeward/':editions.includes(item)?prefix+'/lab/wave-relay-pocket/?edition='+item:null;
+ const valid=s=>!!s&&s.v===1&&s.scope===scope&&(editions.includes(s.item)||s.item==='homeward')&&s.launch===launch(s.item)&&Number.isInteger(s.y)&&s.y>=0&&s.y<=1000000&&Number.isSafeInteger(s.at)&&s.at<=clock()&&clock()-s.at<7200000;
  const read=k=>{try{const text=storage().getItem(k);return typeof text==='string'&&text.length<=512?JSON.parse(text):null}catch{return null}};
  const remove=k=>{try{storage().removeItem(k)}catch{}};
  const values=[...url.searchParams];
- const entry=match?.[2]==='wave-relay-pocket'&&/^https?:$/.test(url.protocol)&&!url.hash&&values.length===1&&values[0][0]==='edition'&&editions.includes(values[0][1])?values[0][1]:null;
+ const entry=match?.[2]==='homeward'&&/^https?:$/.test(url.protocol)&&!url.search&&!url.hash?'homeward':
+  match?.[2]==='wave-relay-pocket'&&/^https?:$/.test(url.protocol)&&!url.hash&&values.length===1&&values[0][0]==='edition'&&editions.includes(values[0][1])?values[0][1]:null;
  function markReturn(e){
   // Native modified-click/new-tab behavior never carries a same-tab return hint.
   if(!entry||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -348,7 +503,7 @@ const ctx=$('screen').getContext('2d');
 const text=(el,v)=>{if($(el).textContent!==v)$(el).textContent=v};
 const show=(el,on)=>{$(el).hidden=!on};
 function toTop(){window.scrollTo(0,0)}
-function shelf(){
+function shelf(){window.olaScore();
  mode='shelf';run=null;show('player',false);show('shelf',true);
  if(location.protocol!=='file:'&&new URL(location.href).searchParams.has('edition')){
   const u=new URL(location.href);u.searchParams.delete('edition');history.replaceState(history.state,'',u);
@@ -379,15 +534,19 @@ function preview(){
  }
 }
 const rule=w=>w>=12?' Burst through walls and rings.':w>=8?' Burst as the ring approaches.':w>=4?' Burst through the red wall.':' A delivery repairs one heart.';
+function pocketCue(){
+ const live=mode==='play'||mode==='pause'||mode==='clear';
+ window.olaScore(live?(id===1?run.level:run.world>>2):-1,mode==='pause'||mode==='clear');
+}
 function panel(state){
- mode=state;text('back',state==='ready'?'‹ Editions':'‹ Game menu');show('back',true);show('panel',true);show('pad',false);show('pause',false);
+ mode=state;pocketCue();text('back',state==='ready'?'‹ Editions':'‹ Game menu');show('back',true);show('panel',true);show('pad',false);show('pause',false);
  show('choice',state==='ready'&&id!==1&&!rush);show('alt',state==='ready'&&id===2);
  const r=run;
  let title,detail,action,tag;
  if(state==='ready'){
   tag='Browser adaptation / '+badges[id].slice(5);title=rush?'Score Rush':titles[id];
   detail=rush?'Keep flying as the gates speed up. Grab gold bolts and burst through drones for a chain bonus.':id===0?'Dodge red drones. A gold bolt adds a charge. Burst to smash through a blocked lane.':'Start with Coast + Culture. Dodge red obstacles and collect gold bolts. Burst through danger. Lose three hearts and retry the current level.';
-  action=rush?'Start Rush →':id===1?'Start level 1 →':'Play '+titles[id]+' →';
+  action=rush?'Start Rush →':id===1?'Start level 1 →':id===2?'Play campaign →':'Play '+titles[id]+' →';
   text('alt',rush?'Play deliveries instead':'Try Score Rush');
  }else if(state==='pause'){
   tag='Paused / '+worlds[r.world];title='Take a breather';detail='Tap a lane or steer with the arrows. Gold bolts recharge Burst.'+(id===2&&!rush?rule(r.world):'');action='Resume →';
@@ -424,7 +583,7 @@ function pause(){
 }
 function back(){if(mode==='play')pause();else if(mode==='ready')shelf();else menu(id,rush)}
 function render(){
- const r=run;draw(ctx,r);
+ pocketCue();const r=run;draw(ctx,r);
  text('world',pad(r.world+1)+' · '+worlds[r.world]);
  text('counter',rush?'Rush '+(r.sector+1):id===2?r.delivered+'/3 linked':id===1?'L'+(r.level+1)+' · '+(r.n+1)+'/12':(r.n+1)+'/48');
  text('lives','♥ '.repeat(r.life)+'♡ '.repeat(3-r.life));
