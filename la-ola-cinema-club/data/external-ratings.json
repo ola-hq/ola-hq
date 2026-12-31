@@ -5,16 +5,20 @@
   "mode": "dated-source-snapshots",
   "scorePolicy": "Native scales; no blended outside average. IMDb is a verified title link, not a numeric feed.",
   "coverage": {
-    "collection": 243,
-    "eligibleMovieReviews": 242,
+    "collection": 246,
+    "eligibleMovieReviews": 245,
     "withRatings": 242,
     "liveEventExcluded": 1,
     "letterboxd": 235,
     "rtCritics": 237,
     "metacritic": 218,
     "rtAudience": 235,
-    "withoutRatings": 0,
-    "withoutRatingsFilmIDs": []
+    "withoutRatings": 3,
+    "withoutRatingsFilmIDs": [
+      "club-avengers-doomsday",
+      "club-pendulum",
+      "club-the-debut"
+    ]
   },
   "films": {
     "cinema2025-51": {

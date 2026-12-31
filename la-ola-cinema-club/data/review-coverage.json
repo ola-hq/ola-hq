@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "authorizedOn": "2026-11-27",
-  "totalFilms": 243,
-  "fullReviews": 243,
+  "totalFilms": 246,
+  "fullReviews": 246,
   "archiveReviewsToRecover": 0,
   "reviews": [
     {
@@ -2095,7 +2095,31 @@
       "reviewSha256": "b4d9a7ad2ca32a6b324aa721fa08483ce3f06d5c7bfb150455851c1704e4bcc3",
       "captionSha256": "a3268fccabdc461545f4afeb42d6ae9e9e5485d037a8b515ac4b4c35685f337f",
       "paragraphs": 3
+    },
+    {
+      "filmId": "club-avengers-doomsday",
+      "title": "Avengers: Doomsday",
+      "slug": "avengers-doomsday-club-avengers-doomsday",
+      "reviewSha256": "fdffd4b623004e547cb3a867502735bb86b8b33bd2f69574ffad1cbadcda2a5f",
+      "captionSha256": "36a5b891b1c15f1572bb28897785fbe0f667a78e039d4da4bc0c44d37904aaa8",
+      "paragraphs": 2
+    },
+    {
+      "filmId": "club-pendulum",
+      "title": "Pendulum",
+      "slug": "pendulum-club-pendulum",
+      "reviewSha256": "f39a986613dce80a1ed7a6271e02321ec1d5eaa20ea307e42046c1a6978fc294",
+      "captionSha256": "e4f37fdde4affc715f9fe6697d30aeacef9a139c90ba92eeea085fe498a79d68",
+      "paragraphs": 2
+    },
+    {
+      "filmId": "club-the-debut",
+      "title": "The Debut",
+      "slug": "the-debut-club-the-debut",
+      "reviewSha256": "66a87e2416a31de007726a7a1a362b5ba092f7b5a8775ac98151d690614e3ec8",
+      "captionSha256": "a2eee13a2694c85a98db5a111eb27ac5166544eff67ed289f0df43b7e70486a4",
+      "paragraphs": 2
     }
   ],
-  "updatedOn": "2026-12-02"
+  "updatedOn": "2026-12-31"
 }
