@@ -21,6 +21,7 @@ const worlds = {
   willpwr: { name: 'Willpwr Wave', path: 'willpwr-wave.html', parent: null },
   offbrand: { name: 'Offbrand Wave', path: 'offbrand-wave.html', parent: null },
   capybara: { name: 'Capybara Wave', path: 'capybara-wave.html', parent: null },
+  arcade: { name: 'OLA Arcade', path: 'lab/games/', parent: null },
   labs: { name: 'OLA Labs Beta', path: 'lab/', parent: null },
   'what-wave': { name: "What's Your Wave?", path: 'what-wave.html', parent: null }
 };
@@ -59,6 +60,7 @@ function matchWorld(url) {
   if (/^blockbuster-wave\//.test(path)) return 'blockbuster';
   if (/^our-polaroid-(?:project|wave)\//.test(path)) return 'polaroid';
   if (/^collectibles\//.test(path)) return 'collectibles';
+  if (/^(?:lab|studio)\/(?:games|wave-relay|wave-relay-pocket|flight)(?:\/|$)/.test(path)) return 'arcade';
   if (/^(?:lab|studio)(?:\/|$)/.test(path)) return 'labs';
   if (/^worlds-beta\//.test(path)) return 'worlds';
   if (/^simulation-wave\//.test(path) || path === 'simulation-wave.html') return 'simulation';

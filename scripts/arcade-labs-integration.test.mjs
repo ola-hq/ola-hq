@@ -306,3 +306,6 @@ test('actual reviewed worker verifies immutable bytes and preserves exact scope,
  for(const wrongScope of ['https://ola-hq.com/studio/other/','https://ola-hq.github.io/ola-hq/studio/arcade/']){const wrong=environment(wrongScope);await wrong.lifecycle('install');assert(wrong.unregistered);assert.equal((await wrong.request(scope)).handled,false);}
  const broken=environment();broken.setBad(true);await assert.rejects(broken.lifecycle('install'),/hash mismatch/);
 });
+
+// The normal Arcade verification job also checks its public peer entrances and return contract.
+import './arcade-world.test.mjs';

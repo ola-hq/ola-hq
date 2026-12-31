@@ -14,7 +14,7 @@ function run(script,blocked=false){
  const canvas=new Proxy({},{get:()=>()=>canvas}),els={}
  function el(id){return els[id]??={style:canvas,children:[{style:canvas},{style:canvas},{style:canvas}],getContext:()=>canvas,getBoundingClientRect:()=>({width:1280,height:720}),clientHeight:720,offsetHeight:80,
  classList:canvas,addEventListener(){},setAttribute(){},append(){},appendChild(){},replaceChildren(){},focus(){},firstChild:{getContext:()=>canvas}}}
- const env=vm.createContext({performance:{now:()=>0},location:{pathname:'/lab/games/',href:'https://ola-hq.com/lab/games/'},requestAnimationFrame(){},document:{getElementById:el,createElement:el,querySelector:el,addEventListener(){}},HTMLButtonElement:class{},matchMedia:()=>({matches:false}),addEventListener(){},console,assert,innerWidth:1280,localStorage:{getItem(k){if(blocked===true||blocked.read)throw Error('no storage');return Object.hasOwn(store,k)?store[k]:null},setItem(k,v){if(blocked===true||blocked.write)throw Error('no storage');store[k]=v}}})
+ const env=vm.createContext({URL,performance:{now:()=>0},location:{pathname:'/lab/games/',href:'https://ola-hq.com/lab/games/'},requestAnimationFrame(){},document:{getElementById:el,createElement:el,querySelector:el,addEventListener(){}},HTMLButtonElement:class{},matchMedia:()=>({matches:false}),addEventListener(){},console,assert,innerWidth:1280,localStorage:{getItem(k){if(blocked===true||blocked.read)throw Error('no storage');return Object.hasOwn(store,k)?store[k]:null},setItem(k,v){if(blocked===true||blocked.write)throw Error('no storage');store[k]=v}}})
  env.window=env;env.globalThis=env;vm.runInContext(script,env)
  return s=>vm.runInContext(s,env,{timeout:14000})
 }

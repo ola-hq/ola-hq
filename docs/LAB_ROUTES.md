@@ -40,3 +40,9 @@ Arcade Play links to the browser games shelf at the same-window native `../../la
 The exact single public HTML is source-bound in `lab-routes.json`; its inline artwork, script and style stay unchanged through compilation. Only that canonical game document is separately excluded from shared cursor/HQ/analytics/frontend injection. This does not broaden the two Arcade app classifiers; lookalikes receive ordinary transforms. `verifyPublicGames` fails if any compiled game byte changes. The legacy game alias is a fixed redirect.
 
 The only game storage is the local best-score key `ola.wave.relay.v3`. A completed run offers user-chosen local SVG medal and JSON replay downloads. It has no account, uploads, journal data, email/win notification, physical-prize entitlement or fulfillment backend. Its digital keepsake message is not a merchandise promise. The game is online-only; Arcade offline acceptance does not imply offline game availability.
+
+## OLA Arcade World
+
+`/lab/games/` is the playable hub. `/lab/arcade/` remains the separate Round One journal and tracker. `/lab/wave-relay-pocket/` offers three OLA-authored browser adaptations with explicit edition queries: `original`, `ordered`, `link`. These are not handheld ROMs or replacements for Browser Classic or experimental Flight. They require an online connection; the journal cache does not include these games.
+
+Home, Deeper Waves and App Worlds open the same hub. The globe discovers its peer card. App classifies the hub, Classic, Flight and Pocket pages as Arcade while the journal stays in Labs. Ordinary in-page Pocket return can carry a one-shot, 60-second same-tab hint tied to the original allowlisted edition, shelf scope and two-hour launch record; it contains no scores or journal records. Modified clicks and unavailable storage retain a usable canonical shelf link. History/referrer recovery remains available.

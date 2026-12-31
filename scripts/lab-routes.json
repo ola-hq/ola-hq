@@ -9,7 +9,8 @@
     "wave-relay/index.html",
     "games/index.html",
     "flight/index.html",
-    "pnut/index.html"
+    "pnut/index.html",
+    "wave-relay-pocket/index.html"
   ],
   "publicFiles": [
     "001/index.html",
@@ -157,7 +158,8 @@
     "pnut/wave.js",
     "wave-relay/index.html",
     "world-routes.mjs",
-    "worlds.css"
+    "worlds.css",
+    "wave-relay-pocket/index.html"
   ],
   "arcadeManifestSHA256": "2b0dfdbb7587eecb19e9b1dcb6d86a0a0f399ed69f0e52f1d3da7c74b81a5499",
   "policy": "Canonical Lab; legacy hub/study redirects, functional legacy Arcade; no private/test/docs export; exact app bytes on both routes.",
@@ -170,13 +172,13 @@
     },
     "lab/games/index.html": {
       "source": "games/index.html",
-      "bytes": 8764,
-      "sha256": "6c1324437d57d174c846418f9c42f2e5c87358ca5e16faef00d03650a5db40e4",
-      "privacy": "Seven preview choices: five existing Canvas games, Browser Classic and separate Experimental Flight. Explicit Open, UI-only session return state, unchanged game/score engines. Online-only outside the journal worker/cache; no tracking/shared injection, ROMs or remote game code.",
+      "bytes": 29752,
+      "sha256": "1895b8eb6fa263c3861428252321e573d875e565c6e72671a79e04fb6e048f52",
+      "privacy": "Three clearly labeled Pocket browser adaptations, Classic, experimental Flight and five quick plays. Explicit preview/Open, UI-only canonical same-tab return hints; game engines and score keys unchanged. Online-only, no ROMs, audio or shared tracking runtime.",
       "assets": {
         "cabinet.js": {
-          "bytes": 22757,
-          "sha256": "5a5c288f2203a18ee1bdaa3fe7eb028125d81c3bb315e3ba7214b113dea5ca11"
+          "bytes": 26239,
+          "sha256": "86ebd56118294bb36496d173a77a8aa4db35787dcc028aa6b5e1d2bdbc9cebfe"
         },
         "hq.webp": {
           "bytes": 682566,
@@ -189,6 +191,12 @@
       "bytes": 1192382,
       "sha256": "65f93e7559b0dd5760ed6b97bbc6478d012299a6c94cb88a91267a0fe415937b",
       "privacy": "Separate experimental Flight, never an original-game replacement. Exact declared standalone body; no shared runtime, tracking or journal caching; separate device-only circuit progress key."
+    },
+    "lab/wave-relay-pocket/index.html": {
+      "source": "wave-relay-pocket/index.html",
+      "bytes": 198482,
+      "sha256": "72b0ce558b1252f7de5079a037a1b82735fe4bb794e8f5b8044d12c1d644a28a",
+      "privacy": "Self-contained OLA-authored browser adaptations: Original, Ordered Campaign, Link Run; distinct from handheld ROMs, Browser Classic and Flight. Explicit Start and edition-specific local record keys; no audio, ROM payload or remote game code. UI-only bounded same-tab return hint. Online-only; no worker/cache or injected shared runtime."
     }
   }
 }

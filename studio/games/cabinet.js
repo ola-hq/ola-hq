@@ -77,28 +77,58 @@ $('scores').onclick=()=>{
 $('done').onclick=()=>$('scoresheet').close();
 $('sound').onclick=()=>{try{audio=audio||new AudioContext();audio.resume();sound=!sound;tone();$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound)}catch{$('sound').textContent='Silent'}};
 // Shelf navigation only. The journal, game engines and score keys own their own state.
+// Shared, UI-only return contract. Embedded identically to keep Pocket self-contained.
+function arcadeReturnNavigation(href, storage, clock=()=>Date.now()){
+ const url=new URL(href),owned=/^(\/ola-hq)?\/(?:lab|studio)\/(games|wave-relay-pocket)\/(?:index\.html)?$/;
+ const match=owned.exec(url.pathname),prefix=match?.[1]||'',scope=match?prefix+'/lab/games/':url.pathname.replace(/index\.html$/,'');
+ const key='ola.arcade.shelf-return.v1:'+scope,hintKey='ola.arcade.shelf-return-hint.v1:'+scope;
+ const editions=['original','ordered','link'];
+ const launch=item=>editions.includes(item)?prefix+'/lab/wave-relay-pocket/?edition='+item:null;
+ const valid=s=>!!s&&s.v===1&&s.scope===scope&&editions.includes(s.item)&&s.launch===launch(s.item)&&Number.isInteger(s.y)&&s.y>=0&&s.y<=1000000&&Number.isSafeInteger(s.at)&&s.at<=clock()&&clock()-s.at<7200000;
+ const read=k=>{try{const text=storage().getItem(k);return typeof text==='string'&&text.length<=512?JSON.parse(text):null}catch{return null}};
+ const remove=k=>{try{storage().removeItem(k)}catch{}};
+ const values=[...url.searchParams];
+ const entry=match?.[2]==='wave-relay-pocket'&&/^https?:$/.test(url.protocol)&&!url.hash&&values.length===1&&values[0][0]==='edition'&&editions.includes(values[0][1])?values[0][1]:null;
+ function markReturn(e){
+  // Native modified-click/new-tab behavior never carries a same-tab return hint.
+  if(!entry||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const s=read(key);if(!valid(s)||s.item!==entry||s.launch!==launch(entry))return;
+  const hint={v:1,scope,item:s.item,launch:s.launch,recordAt:s.at,at:clock()};
+  try{storage().setItem(hintKey,JSON.stringify(hint))}catch{}
+ }
+ function takeHint(s){
+  const h=read(hintKey);remove(hintKey);
+  return valid(s)&&!!h&&h.v===1&&h.scope===scope&&h.item===s.item&&h.launch===s.launch&&h.recordAt===s.at&&Number.isSafeInteger(h.at)&&h.at>=s.at&&h.at<=clock()&&clock()-h.at<60000;
+ }
+ return {scope,key,launch,markReturn,takeHint,dropHint:()=>remove(hintKey),destination:match&&/^https?:$/.test(url.protocol)?scope:null};
+}
+
 function makeShelf(){
- const scope=location.pathname.replace(/index\.html$/,'');
- const key='ola.arcade.shelf-return.v1:'+scope;
+ const navigation=arcadeReturnNavigation(location.href,()=>sessionStorage);
+ const scope=navigation.scope,key=navigation.key;
  const ids=['sun-break','orbit-run','twin-prints','la-ola-fc','night-beat'];
+ const pocket=['original','ordered','link'];
  const external={
+  original:['Wave Relay Original','Pocket · Browser adaptation','Choose a starting world and clear 48 gates. Steer with the arrows or tap a lane. Collect gold bolts to recharge Burst.','../wave-relay-pocket/?edition=original'],
+  ordered:['Ordered Campaign','Pocket · Browser adaptation','Dodge obstacles on your board. Each set of 12 gates locks in your score. Retry from the last checkpoint.','../wave-relay-pocket/?edition=ordered'],
+  link:['Link Run','Pocket · Browser adaptation','Bring a blue diamond to the green ring. Three deliveries restore each world. Choose Score Rush for a short run.','../wave-relay-pocket/?edition=link'],
   classic:['Wave Relay','Browser Classic','Switch lanes, dodge drones and collect lightning to power your shield.','../wave-relay/index.html'],
   flight:['Flight','Experimental','A separate flight experiment. Work in progress.','../flight/']
  };
  const preview=$('preview'),more=$('preview-art'),launch=$('preview-launch'),go=$('preview-route');
  let chosen=null,inArena=null,serial=0;
- const nodeOf=k=>$(k==='classic'?'classic-link':k==='flight'?'flight-bonus':'pick-'+k);
+ const nodeOf=k=>$(pocket.includes(k)?'pocket-'+k:k==='classic'?'classic-link':k==='flight'?'flight-bonus':'pick-'+k);
  function valid(s){
   return !!s && s.v===1 && s.scope===scope && typeof s.item==='string' &&
-   (ids.includes(s.item)||Object.hasOwn(external,s.item)) &&
+   (ids.includes(s.item)||Object.hasOwn(external,s.item)) && (!pocket.includes(s.item)||s.launch===navigation.launch(s.item)) &&
    Number.isInteger(s.y) && s.y>=0 && s.y<=1000000 && Number.isSafeInteger(s.at) &&
    s.at<=Date.now() && Date.now()-s.at<7200000;
  }
  function remember(item){
-  return {v:1,scope,item,y:Math.max(0,Math.min(1000000,Math.round(window.scrollY))),at:Date.now()};
+  return {v:1,scope,item,y:Math.max(0,Math.min(1000000,Math.round(window.scrollY))),at:Date.now(),...(pocket.includes(item)?{launch:navigation.launch(item)}:{})};
  }
  function mark(item){
-  for(const k of [...ids,'classic','flight']){
+  for(const k of [...ids,'classic','flight',...pocket]){
    const el=nodeOf(k);
    if(el)el.classList.toggle('previewed',k===item);
   }
@@ -114,20 +144,21 @@ function makeShelf(){
    node.focus({preventScroll:true});window.scrollTo(0,s.y);
   });
  }
- function discard(){try{sessionStorage.removeItem(key)}catch{}}
+ function discard(){try{sessionStorage.removeItem(key)}catch{}navigation.dropHint()}
  function resume(e){
   let saved;
   try{const text=sessionStorage.getItem(key);if(text&&text.length<=512)saved=JSON.parse(text)}catch{}
+  const hinted=navigation.takeHint(saved);
   discard();
   if(!valid(saved)||!Object.hasOwn(external,saved.item))return;
   const href=new URL(external[saved.item][3],location.href);
   let fromGame=false;
   if(document.referrer){
    const from=new URL(document.referrer);
-   const norm=p=>p.replace(/index\.html$/,'');
-   fromGame=from.origin===href.origin&&norm(from.pathname)===norm(href.pathname);
+   const norm=p=>p.replace(/index\.html$/,'').replace(/^(\/ola-hq)?\/studio\//,'$1/lab/');
+   fromGame=from.origin===href.origin&&norm(from.pathname)===norm(href.pathname)&&(!pocket.includes(saved.item)||!from.search||(from.searchParams.size===1&&from.searchParams.get('edition')===saved.item));
   }
-  if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward'||fromGame)restore(saved);
+  if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward'||fromGame||(!document.referrer&&hinted))restore(saved);
  }
  function select(item,source){
   if(mode!=='lobby'||preview.open)return;
@@ -138,13 +169,17 @@ function makeShelf(){
   $('preview-kind').textContent=tag+' • Online only';
   $('preview-copy').textContent=help;
   more.replaceChildren();
+  if(pocket.includes(item)){
+   const art=$('art-'+item);
+   if(art?.cloneNode){const copy=art.cloneNode(true);copy.removeAttribute('id');more.append(copy)}
+  }
   const canvas=i<0?(item==='classic'?$('cover'):null):source.firstChild;
   if(canvas){
    const art=document.createElement('canvas');art.width=canvas.width;art.height=canvas.height;
    art.setAttribute('aria-hidden','true');art.getContext('2d').drawImage(canvas,0,0);more.append(art);
   }
   launch.hidden=i<0;go.hidden=i>=0;
-  if(i<0){go.href=href;go.textContent=item==='classic'?'Open Classic':'Open Flight'}
+  if(i<0){go.href=href;go.textContent=pocket.includes(item)?'Open '+title:item==='classic'?'Open Classic':'Open Flight'}
   else{go.removeAttribute('href');launch.textContent='Open '+title}
   preview.showModal();$('preview-close').focus({preventScroll:true});
  }
@@ -196,6 +231,7 @@ function makeShelf(){
   el.textContent=item==='classic'?'Preview Classic':'Preview Flight';
   attach(el,item);
  }
+ for(const item of pocket)attach(nodeOf(item),item);
  return {bind:(el,i)=>attach(el,ids[i])};
 }
 const shelf=makeShelf();
