@@ -1164,6 +1164,12 @@
       "path": "assets/ola-worlds/card-sound.js",
       "sourceGitBlob": "435768a5243f71143baf970a6979795e24e53777",
       "sourceSHA256": "4bca7d4c7790d13814da30c8c0e7a23fa2622974f07e2bee4fa9a37a43a79e8e"
+    },
+    {
+      "path": "assets/brand/hq-approved-20261213/tide-display05-908a9f4f5377.woff",
+      "sourceGitBlob": "70ad096c59634fdd1194d399955a19fb1ed699d6",
+      "sourceSHA256": "908a9f4f53777d7a0e880a8a575127b6416f5e6af9d5d3c6cd55db8b8590f9d2",
+      "sourceBytes": 51320
     }
   ],
   "documentFiles": [

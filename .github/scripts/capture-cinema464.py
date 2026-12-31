@@ -8,6 +8,7 @@ MAX_BODY=2097152
 MAX_PAYLOAD=60*1024*1024
 MAX_FILES=320
 MAX_URLS=2000
+EXACT_FONT='assets/brand/hq-approved-20261213/tide-display05-908a9f4f5377.woff'
 TEXT={'.html','.css','.js','.mjs','.json','.svg'}
 KINDS={'.html','.css','.js','.mjs','.json','.svg','.png','.jpg','.jpeg','.webp','.woff','.woff2','.ttf','.otf'}
 def digest(b):return hashlib.sha256(b).hexdigest()
@@ -41,11 +42,13 @@ def public_allowed(path,seeds,documents):
  safe_path(path);ext=PurePosixPath(path).suffix.lower()
  if ext not in KINDS:return False
  legacy={'blockbuster-wave/blockbuster-wave-full-art/2025/258.webp','blockbuster-wave/blockbuster-wave-thumbs/cinema2025-258.jpg','blockbuster-wave/blockbuster-wave-100-art/71.webp','blockbuster-wave/blockbuster-wave-thumbs/cinema2025-71.jpg'}
- if not (path.startswith(('la-ola-cinema-club/','assets/shared/','assets/ola-worlds/'))or path=='analytics.js'or path in legacy):return False
+ if not (path.startswith(('la-ola-cinema-club/','assets/shared/','assets/ola-worlds/'))or path=='analytics.js'or path in legacy or path==EXACT_FONT):return False
  if any(x in {'private','draft','embed'}for x in path.split('/')):return False
  if ext=='.html':return path in documents
  if path in seeds:return True
  return path=='analytics.js' or path.startswith(('assets/shared/','assets/ola-worlds/','la-ola-cinema-club/assets/'))
+def validate_exact_font(data,row):
+ if not row or row.get('sourceBytes')!=len(data)or row.get('sourceSHA256')!=digest(data)or row.get('sourceGitBlob')!=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest():raise ValueError('Exact approved font identity mismatch')
 def validate_body(data,binding,protected=None):
  h=digest(data)
  if len(data)>MAX_BODY:raise ValueError('Single body bound')
@@ -112,7 +115,7 @@ def capture(source,out,spec,context):
     add_url(origin+'/'+path+('?' +u.query if u.query else ''),path)
     if u.netloc==urllib.parse.urlsplit(origin).netloc:return path
     add_url(absolute,path);return path
-  raise ValueError('Automatic dependency outside approved public closure: '+base)
+  raise ValueError('Automatic dependency outside approved public closure: base='+base+' reference='+value)
  try:
   out.mkdir(parents=True)
   while pending:
@@ -129,6 +132,7 @@ def capture(source,out,spec,context):
     row=seeds[path]
     blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
     if blob!=row['sourceGitBlob']:raise ValueError('Source fallback not exact reviewed Git blob')
+   if path==EXACT_FONT:validate_exact_font(data,seeds.get(path))
    h=validate_body(data,binding if fallback else None,protected.get(path))
    total+=len(data)
    if total>MAX_PAYLOAD or len(bodies)>=MAX_FILES:raise ValueError('Total closure bound')
