@@ -1506,6 +1506,13 @@
       "sourceSHA256": "a5dc789459795141695a0aeb8bef379b4e1259610d47bc109ee0015220569b1a",
       "sourceBytes": 140936,
       "sourceMIME": "image/webp"
+    },
+    {
+      "path": "assets/brand/hq-approved-20261215/horizontal-cc708d747cc1.webp",
+      "sourceGitBlob": "c98a50c3f98679c942c5605b3b321ebca05ae983",
+      "sourceSHA256": "cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee",
+      "sourceBytes": 682566,
+      "sourceMIME": "image/webp"
     }
   ],
   "documentFiles": [
@@ -1577,6 +1584,861 @@
     "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-120.jpg",
     "blockbuster-wave/blockbuster-wave-100-art/56.webp",
     "blockbuster-wave/blockbuster-wave-100-art/58.webp",
-    "blockbuster-wave/blockbuster-wave-100-art/116.webp"
-  ]
+    "blockbuster-wave/blockbuster-wave-100-art/116.webp",
+    "assets/brand/hq-approved-20261215/horizontal-cc708d747cc1.webp"
+  ],
+  "dynamicScriptReviews": {
+    "analytics.js": {
+      "source": {
+        "sha256": "fd36796b55ba43169c486c600f5d5df03f70368460bf5195533e591f6b7edc75",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "fd36796b55ba43169c486c600f5d5df03f70368460bf5195533e591f6b7edc75",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "assets/ola-worlds/card-sound.js": {
+      "source": {
+        "sha256": "4bca7d4c7790d13814da30c8c0e7a23fa2622974f07e2bee4fa9a37a43a79e8e",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "4bca7d4c7790d13814da30c8c0e7a23fa2622974f07e2bee4fa9a37a43a79e8e",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "assets/ola-worlds/card-viewer.js": {
+      "source": {
+        "sha256": "24f26686b29456b278a92230b72b5ef017733fa24198ba3922224790a6b9ffaa",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "24f26686b29456b278a92230b72b5ef017733fa24198ba3922224790a6b9ffaa",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "assets/shared/hq-return.js": {
+      "source": {
+        "sha256": "a3836e19b13926d119e7d897a32aa15adfd1f5850989b110745d90ad98ba73cf",
+        "literalCount": 2,
+        "literalSetSHA256": "48a5f8b21777c5eae1e75931ebedc9dffefc1181bb36aa4b7705a36936a4828d",
+        "requiredPaths": [
+          "assets/brand/hq-approved-20261215/horizontal-cc708d747cc1.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "a3836e19b13926d119e7d897a32aa15adfd1f5850989b110745d90ad98ba73cf",
+        "literalCount": 2,
+        "literalSetSHA256": "48a5f8b21777c5eae1e75931ebedc9dffefc1181bb36aa4b7705a36936a4828d",
+        "requiredPaths": [
+          "assets/brand/hq-approved-20261215/horizontal-cc708d747cc1.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "assets/shared/media-delivery-core.js": {
+      "source": {
+        "sha256": "6b7bbec61d4b57b4c7b7892cdadc4f36ff782ece1e59c1d29fee69bfe1ab7d36",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "6b7bbec61d4b57b4c7b7892cdadc4f36ff782ece1e59c1d29fee69bfe1ab7d36",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "assets/shared/media-delivery.js": {
+      "source": {
+        "sha256": "b6b4551458161e40fa9b338fa810dec01f806f881cd6adc79988900a1498b3b4",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact global delivery lookup table; strings do not initiate requests. Only independently admitted initial-action URLs are captured."
+      },
+      "compiled": {
+        "sha256": "45c929304ae3b245f7b548b2a610c0281bb2b2882c93960f9fe58982fa872435",
+        "literalCount": 9440,
+        "literalSetSHA256": "3632e6b617ef5b99875015687aa9c2b86153fc71d7e210c54f60c506ce633619",
+        "requiredPaths": [],
+        "role": "Exact global delivery lookup table; strings do not initiate requests. Only independently admitted initial-action URLs are captured."
+      }
+    },
+    "assets/shared/world-cursor.js": {
+      "source": {
+        "sha256": "814b2eb903a050ae57cfd7affef6b4f9638cdcf7ae048d595b2426a21b00d3b3",
+        "literalCount": 2,
+        "literalSetSHA256": "995921e698500f3ecf3c24f90b7cb845d32393f807fd6384f10ed29b5a517999",
+        "requiredPaths": [
+          "assets/shared/cursor-charms-v13/cinema-active.png",
+          "assets/shared/cursor-charms-v13/cinema-key.png",
+          "assets/shared/cursor-charms-v13/cinema.png",
+          "assets/shared/cursor-charms-v13/heart-active.png",
+          "assets/shared/cursor-charms-v13/heart-key.png",
+          "assets/shared/cursor-charms-v13/heart.png",
+          "assets/shared/cursor-charms-v13/hq-active.png",
+          "assets/shared/cursor-charms-v13/hq.png",
+          "assets/shared/cursor-charms-v13/key.png",
+          "assets/shared/cursor-charms-v13/note-active.png",
+          "assets/shared/cursor-charms-v13/note-key.png",
+          "assets/shared/cursor-charms-v13/note.png",
+          "assets/shared/cursor-charms-v13/polaroid-active.png",
+          "assets/shared/cursor-charms-v13/polaroid.png",
+          "assets/shared/cursor-charms-v13/trophy-active.png",
+          "assets/shared/cursor-charms-v13/trophy-key.png",
+          "assets/shared/cursor-charms-v13/trophy.png",
+          "assets/shared/cursor-charms-v13/wave-active.png",
+          "assets/shared/cursor-charms-v13/wave.png"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "814b2eb903a050ae57cfd7affef6b4f9638cdcf7ae048d595b2426a21b00d3b3",
+        "literalCount": 2,
+        "literalSetSHA256": "995921e698500f3ecf3c24f90b7cb845d32393f807fd6384f10ed29b5a517999",
+        "requiredPaths": [
+          "assets/shared/cursor-charms-v13/cinema-active.png",
+          "assets/shared/cursor-charms-v13/cinema-key.png",
+          "assets/shared/cursor-charms-v13/cinema.png",
+          "assets/shared/cursor-charms-v13/heart-active.png",
+          "assets/shared/cursor-charms-v13/heart-key.png",
+          "assets/shared/cursor-charms-v13/heart.png",
+          "assets/shared/cursor-charms-v13/hq-active.png",
+          "assets/shared/cursor-charms-v13/hq.png",
+          "assets/shared/cursor-charms-v13/key.png",
+          "assets/shared/cursor-charms-v13/note-active.png",
+          "assets/shared/cursor-charms-v13/note-key.png",
+          "assets/shared/cursor-charms-v13/note.png",
+          "assets/shared/cursor-charms-v13/polaroid-active.png",
+          "assets/shared/cursor-charms-v13/polaroid.png",
+          "assets/shared/cursor-charms-v13/trophy-active.png",
+          "assets/shared/cursor-charms-v13/trophy-key.png",
+          "assets/shared/cursor-charms-v13/trophy.png",
+          "assets/shared/cursor-charms-v13/wave-active.png",
+          "assets/shared/cursor-charms-v13/wave.png"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/archive-board.js": {
+      "source": {
+        "sha256": "5911b329df6524fa804712b17453291871c43c434a34943993b5ebc883dbf73c",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "5911b329df6524fa804712b17453291871c43c434a34943993b5ebc883dbf73c",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/art-viewer.js": {
+      "source": {
+        "sha256": "fcd9639b20ffaafc156ea272859a46c62101cb44b439d022a4759dfd4fbbee85",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "edbe4d0b02452a9f61f121ba6eaf2d9ba8b2997e24d0c442987543b04378a400",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/browse-context.js": {
+      "source": {
+        "sha256": "92f978683751bdc413cc7b32bfe157cd135bf4282ce691e588e0fdceb2d2087d",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "92f978683751bdc413cc7b32bfe157cd135bf4282ce691e588e0fdceb2d2087d",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-card-viewer.js": {
+      "source": {
+        "sha256": "6640b26bd59bfc22f22093fa7961ccd66ed391d5b35c482c826ab07c879b5350",
+        "literalCount": 3,
+        "literalSetSHA256": "9b7dc21fd922c53a268b52fea032fe0d6aea78f6724f3ec7d0deed27bd10a85f",
+        "requiredPaths": [
+          "assets/portal-interiors-20261125/cinema-interior.webp",
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+          "la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "6640b26bd59bfc22f22093fa7961ccd66ed391d5b35c482c826ab07c879b5350",
+        "literalCount": 3,
+        "literalSetSHA256": "9b7dc21fd922c53a268b52fea032fe0d6aea78f6724f3ec7d0deed27bd10a85f",
+        "requiredPaths": [
+          "assets/portal-interiors-20261125/cinema-interior.webp",
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+          "la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-events.js": {
+      "source": {
+        "sha256": "06792350cb7f145e51db51d6ddb0217d5ec2553268f8e133a2eff66ce49ac6bf",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "06792350cb7f145e51db51d6ddb0217d5ec2553268f8e133a2eff66ce49ac6bf",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-gestures.js": {
+      "source": {
+        "sha256": "3b43c2928dd8c1a627cf2784ee395abc5d00a33f4961a5285be69bc18b1bc65a",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "3b43c2928dd8c1a627cf2784ee395abc5d00a33f4961a5285be69bc18b1bc65a",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-mascot.js": {
+      "source": {
+        "sha256": "171223dc4c86196a1fcf63f4fb7a45d903beaad42d5dcd8c45c0e23653afd88b",
+        "literalCount": 1,
+        "literalSetSHA256": "d94b6bc4fd2181205e3ce167676184b6357d994db14dadbe28c815a4bb04df2c",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/cinema-mascot.png"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "e433d93ca7c4f691cdea2baff9b77bec79b3b585211571887d3d1cea8919d301",
+        "literalCount": 1,
+        "literalSetSHA256": "d94b6bc4fd2181205e3ce167676184b6357d994db14dadbe28c815a4bb04df2c",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/cinema-mascot.png"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-motion-sound.js": {
+      "source": {
+        "sha256": "aff6d029d4c5c2016f29b7436012bbd1a12dd0c335e8d4887a64beb53db23ee1",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "aff6d029d4c5c2016f29b7436012bbd1a12dd0c335e8d4887a64beb53db23ee1",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-room-scene.js": {
+      "source": {
+        "sha256": "778e4a6755b8e41e99746c50d0fc90abcadbb40c5fc72a9c7e3fd6af0f0415c2",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "778e4a6755b8e41e99746c50d0fc90abcadbb40c5fc72a9c7e3fd6af0f0415c2",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-screening-viewer.js": {
+      "source": {
+        "sha256": "85b37dea73c45af9b1c331c4d8a1f7267b89b2a744d6ae32927605a841bac32d",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "fb6684e4fa862170a6ea693e3baa2e364728896c69d74323772dade9449eac73",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-trackpad.js": {
+      "source": {
+        "sha256": "65dbb56817c80073cd9205d8cfcabe1803bab868912605725659484cea510552",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "65dbb56817c80073cd9205d8cfcabe1803bab868912605725659484cea510552",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/club-navigation.js": {
+      "source": {
+        "sha256": "d6588eee41843397d877f81e4291e59b63c9f2b74395bf15b2cf56d8ef896043",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "d6588eee41843397d877f81e4291e59b63c9f2b74395bf15b2cf56d8ef896043",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/club.js": {
+      "source": {
+        "sha256": "c15d6881df9950c19a23dfd1e2d4e7a1c072188406eb7acf01bbfec04634f24c",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "0132f58d34e74c797d00e8eefe4f90e57af29a6bbfc61f38f4218d2e0cd99893",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/collection-controls.js": {
+      "source": {
+        "sha256": "ab08ee373be459bd6501f788405e640c88752bca7b8af7b3a1049823a4376196",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "ab08ee373be459bd6501f788405e640c88752bca7b8af7b3a1049823a4376196",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/collection-data.js": {
+      "source": {
+        "sha256": "d63e8e6d64b7393fb308a217e75ecc9f162a7a7159a8f6ce14a03dfc698d9a28",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "d63e8e6d64b7393fb308a217e75ecc9f162a7a7159a8f6ce14a03dfc698d9a28",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/community-config.js": {
+      "source": {
+        "sha256": "f58c8179c6595c5ded9acb462eae7abb84e7ca50da02c7562d78062dcd00e579",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "f58c8179c6595c5ded9acb462eae7abb84e7ca50da02c7562d78062dcd00e579",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/contact-sheet.js": {
+      "source": {
+        "sha256": "635d39691bca0362bc40c3ef9542758f3c1218ecabd83622d898af9cc7f79e70",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "635d39691bca0362bc40c3ef9542758f3c1218ecabd83622d898af9cc7f79e70",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/discovery-data.js": {
+      "source": {
+        "sha256": "0b817d8d882296c180eb0aae86f05d4340b8ee3299988f5da6235fb3336795a7",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "0b817d8d882296c180eb0aae86f05d4340b8ee3299988f5da6235fb3336795a7",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/discovery-editorial.js": {
+      "source": {
+        "sha256": "527be8a90a333fd88c450814a15e66fb738b3c2fd748503cff6d559c3f766c5d",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "527be8a90a333fd88c450814a15e66fb738b3c2fd748503cff6d559c3f766c5d",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/discovery-wheel.js": {
+      "source": {
+        "sha256": "cf45e6ee84792e70b461f7e6c05832dc976b9fe51d46e2ea0082eb0eca2b5197",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "cf45e6ee84792e70b461f7e6c05832dc976b9fe51d46e2ea0082eb0eca2b5197",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/favorites-store.js": {
+      "source": {
+        "sha256": "b1abebcd4eeac7dbfcf12fcaa46d78a24ba09e4b15a8c957db895babb707a8f0",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "b1abebcd4eeac7dbfcf12fcaa46d78a24ba09e4b15a8c957db895babb707a8f0",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/film-feedback.js": {
+      "source": {
+        "sha256": "06aef923ba5acf79b705b9e4d9d53f41774d3fb8391430dd5ffcd991585860b2",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "06aef923ba5acf79b705b9e4d9d53f41774d3fb8391430dd5ffcd991585860b2",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/film-search.js": {
+      "source": {
+        "sha256": "cce56299e1b7b6fcce8b15354cfa7006917bad78415b4026d1bf6a9867bae11e",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "cce56299e1b7b6fcce8b15354cfa7006917bad78415b4026d1bf6a9867bae11e",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/home-deck.js": {
+      "source": {
+        "sha256": "905bb72e4afbdd84b2e1503b44b7a12beb7545311cdcc726e245a5e0e7dc9f55",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "905bb72e4afbdd84b2e1503b44b7a12beb7545311cdcc726e245a5e0e7dc9f55",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/journal-comparison-data.js": {
+      "source": {
+        "sha256": "90e7a813b2d23ed1bb95c2af8bb49e5a4acba52380407bb76225d569a648a359",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "90e7a813b2d23ed1bb95c2af8bb49e5a4acba52380407bb76225d569a648a359",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/journal-comparison.js": {
+      "source": {
+        "sha256": "ecc7d2039de84321b9a52cf0cb34712007946d02e6143015ce70a835e4aa7ae9",
+        "literalCount": 1,
+        "literalSetSHA256": "607714b8dcfadd3c24db282479fda79fa45246e522bcd60f2bdd4c5cb5db6c89",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "78a69ff2e20ce8f8c78a5247d4c56fbe853d2752480bdc28e3e316117896d005",
+        "literalCount": 1,
+        "literalSetSHA256": "607714b8dcfadd3c24db282479fda79fa45246e522bcd60f2bdd4c5cb5db6c89",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/journal-viewer.js": {
+      "source": {
+        "sha256": "b25a1f243eea372bce44f334563d2933e3412bb068cea450dd88fb85bfe353d6",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "b25a1f243eea372bce44f334563d2933e3412bb068cea450dd88fb85bfe353d6",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/journey-options.js": {
+      "source": {
+        "sha256": "55d255daa6dc2f694a43a9ddae01b0469bc83131d72284bb875d2b5b78d455e2",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "55d255daa6dc2f694a43a9ddae01b0469bc83131d72284bb875d2b5b78d455e2",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/living-world.js": {
+      "source": {
+        "sha256": "cd3b5d814af258e972ef179e5df73884f090549ec7ba25602695b5dab4d4f44e",
+        "literalCount": 3,
+        "literalSetSHA256": "92adec3baa9c50b439250a25e59b35aa6e5d628d4f085130fc307d283018772b",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+          "la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp",
+          "la-ola-cinema-club/assets/la-ola-wave-banner-v3.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "051e0ce97e1ff735a43d49e474bb38bed2be7f787049b365bc2182882963541a",
+        "literalCount": 5,
+        "literalSetSHA256": "53ac91f979e8e55a201a2346e4e820b7f7337d6e38cf96cd7d87aff6cb35c983",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+          "la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp",
+          "la-ola-cinema-club/assets/la-ola-wave-banner-v3.webp",
+          "la-ola-cinema-club/assets/living-world/ocean-desktop.jpg",
+          "la-ola-cinema-club/assets/living-world/ocean-mobile.jpg"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/mobile-navigation.js": {
+      "source": {
+        "sha256": "cd010f4f979950f2941402aba414320e6cefc4156aae1d76fb9937a6313c6441",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "cd010f4f979950f2941402aba414320e6cefc4156aae1d76fb9937a6313c6441",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/ocean-layout.js": {
+      "source": {
+        "sha256": "709ecefe42dc5aed78ab8549329c68f0db4ac6f4c7ac73f8189ded4512b6ae19",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "709ecefe42dc5aed78ab8549329c68f0db4ac6f4c7ac73f8189ded4512b6ae19",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/rating-comparison.js": {
+      "source": {
+        "sha256": "70f3077c654d3cee87e008bfb30b40090cbf411345f6c6f1b24ed2f246759f18",
+        "literalCount": 2,
+        "literalSetSHA256": "a41866111df2d317957c83e3f1accf6205b78e8b887d39df556fcc9f43813064",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+          "la-ola-cinema-club/assets/brand/la-ola-horizontal-tan-v97.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "70f3077c654d3cee87e008bfb30b40090cbf411345f6c6f1b24ed2f246759f18",
+        "literalCount": 2,
+        "literalSetSHA256": "a41866111df2d317957c83e3f1accf6205b78e8b887d39df556fcc9f43813064",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+          "la-ola-cinema-club/assets/brand/la-ola-horizontal-tan-v97.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/recaps.js": {
+      "source": {
+        "sha256": "8660fc018a1aed16566a2aed529a56f933da5a62bad357a526b88d1f87c1b24b",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "30102be4b5254d87df63ef52ba8c5882013cf6b24a587bd4401916fd7815baab",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/review-header.js": {
+      "source": {
+        "sha256": "db74486a696a25d98207d763b9a213cafde05c8c47ecd364d69351af957e38c0",
+        "literalCount": 3,
+        "literalSetSHA256": "74160a667b123495999f27eabb736fa78c526cdb528710c117aa67e2dd1689fc",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+          "la-ola-cinema-club/assets/review-header/brain-v97.webp",
+          "la-ola-cinema-club/assets/review-header/heart-v97.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "db74486a696a25d98207d763b9a213cafde05c8c47ecd364d69351af957e38c0",
+        "literalCount": 3,
+        "literalSetSHA256": "74160a667b123495999f27eabb736fa78c526cdb528710c117aa67e2dd1689fc",
+        "requiredPaths": [
+          "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+          "la-ola-cinema-club/assets/review-header/brain-v97.webp",
+          "la-ola-cinema-club/assets/review-header/heart-v97.webp"
+        ],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/review-navigation.js": {
+      "source": {
+        "sha256": "64f382630f46cb43aaf18625a49489089203febd005fc4fd18d6e945a2b48c28",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "64f382630f46cb43aaf18625a49489089203febd005fc4fd18d6e945a2b48c28",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/screenings.js": {
+      "source": {
+        "sha256": "3a6122b062236264c1c426101e54880b725b9ce04b0e273427a3761da2af7606",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "01119c07fd3345ae399342f833718fd29cdb8f378d9706b8363f841e88e0ee3b",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/stats-data.js": {
+      "source": {
+        "sha256": "2d908e8cbfac7b2ef40f6d4c7ca9f830958935a843124a61f2ec507882c14ef2",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "2d908e8cbfac7b2ef40f6d4c7ca9f830958935a843124a61f2ec507882c14ef2",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/assets/stats.js": {
+      "source": {
+        "sha256": "045f9fec2360a0df5ce8d11b6f9479cb0ab9fc70eaffe5be3b90378d80fc599f",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "f79f6ea917cdd56a5f1d2ca053ac2da758d61b38c542b9efa87bba96146e2a04",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/films/avengers-doomsday-club-avengers-doomsday/index.html#inline:0": {
+      "source": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/films/pendulum-club-pendulum/index.html#inline:0": {
+      "source": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    },
+    "la-ola-cinema-club/films/the-debut-club-the-debut/index.html#inline:0": {
+      "source": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      },
+      "compiled": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "literalCount": 0,
+        "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "requiredPaths": [],
+        "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    }
+  }
 }

@@ -127,14 +127,37 @@ class Resources(HTMLParser):
  def handle_endtag(self,tag):
   if tag=='script'and self.script is not None:self.inline.append(''.join(self.script));self.script=None
   if tag=='style'and self.style is not None:self.refs.extend(css_references(''.join(self.style)));self.style=None
-def references(path,data):
+def asset_literals(text):
+ # Conservative lexical inventory, not application execution or symbolic evaluation.
+ # Whole-script SHA pins bind comments/strings as well; no token is an automatic admission.
+ if len(text.encode())>MAX_BODY:raise ValueError('Dynamic script size bound')
+ values=sorted(set(value for _,value in re.findall(r'''(["'])([^"'\n]{1,2048})\1''',text)if '/'in value and not value.startswith('data:')and re.search(r'\.(?:webp|png|jpe?g|svg|woff2?|ttf|otf)(?:[?#].*)?$',value)))
+ if len(values)>12000:raise ValueError('Dynamic literal inventory bound')
+ return values
+def dynamic_asset_references(path,data,spec,phase='compiled'):
+ reviews=spec.get('dynamicScriptReviews',{})
+ row=reviews.get(path,{}).get(phase)
+ if not row or row.get('sha256')!=digest(data):raise ValueError('Unreviewed dynamic script identity: '+path+' phase='+phase)
+ values=asset_literals(data.decode('utf8'))
+ if len(values)!=row.get('literalCount')or digest(json.dumps(values,separators=(',',':'),ensure_ascii=False).encode())!=row.get('literalSetSHA256'):raise ValueError('Unreviewed dynamic asset literal: '+path)
+ targets=row.get('requiredPaths',[]);seeds={r['path']:r for r in spec['inputs']}
+ if len(targets)!=len(set(targets))or len(targets)>MAX_URLS:raise ValueError('Dynamic dependency target bound')
+ for target in targets:
+  if target not in seeds or not public_allowed(target,seeds,spec['documentFiles'],spec.get('exactPublicDependencies',[])):raise ValueError('Unpinned dynamic asset dependency: script='+path+' target='+target)
+ # Exact reviewed lookup/legacy-comparison strings are recorded but are not fetched.
+ # A changed script, inline block or literal inventory fails before capture/export.
+ return ['/'+target for target in targets]
+
+def references(path,data,spec=None,phase='compiled'):
  text=data.decode('utf8')
  if path.endswith(('.html','.svg')):
   h=Resources();h.feed(text)
-  for script in h.inline:h.refs.extend(module_references(script))
+  for i,script in enumerate(h.inline):
+   h.refs.extend(module_references(script))
+   if spec is not None:h.refs.extend(dynamic_asset_references(path+'#inline:'+str(i),script.encode(),spec,phase))
   return h.refs,h.inline
  if path.endswith('.css'):return css_references(text),[]
- if path.endswith(('.js','.mjs')):return module_references(text),[]
+ if path.endswith(('.js','.mjs')):return module_references(text)+(dynamic_asset_references(path,data,spec,phase)if spec is not None else[]),[]
  return [],[]
 def git(root,*args):
  return subprocess.run(['git',*args],cwd=root,check=True,text=True,capture_output=True).stdout.strip()
@@ -202,7 +225,7 @@ def capture(source,out,spec,context):
    if binding:
     add_url(binding['url'],path);u=urllib.parse.urlsplit(binding['url']);media_origins.add(u.scheme+'://'+u.netloc)
    if PurePosixPath(path).suffix.lower()in TEXT:
-    refs,scripts=references(path,data)
+    refs,scripts=references(path,data,spec)
     for raw in scripts:
      if raw.strip():inline.add(__import__('base64').b64encode(hashlib.sha256(raw.encode()).digest()).decode())
     for value in refs:
