@@ -1,0 +1,1191 @@
+{
+  "schema": 1,
+  "reviewedHead": "531b96f54ffcaf5bc32ccdd3105eccba16a34d3c",
+  "reviewedTree": "1be8b26d58c7dc830afaaa76c09fc0239dbe18b2",
+  "compiledCommit": "7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+  "origin": "https://cinema464-candidate.invalid",
+  "inputs": [
+    {
+      "path": "la-ola-cinema-club/index.html",
+      "sourceGitBlob": "044cf72501a6849072e278be7bd1443318bb6caf",
+      "sourceSHA256": "e97a1b90dc6d0e966d09e85eaf10a8847423fd574e8cf2f5c19d0296f160eac9"
+    },
+    {
+      "path": "la-ola-cinema-club/reviews/index.html",
+      "sourceGitBlob": "29ff6241b1d08d3527f3d8ce93f77e41e7c50d97",
+      "sourceSHA256": "0d62b0c82cbd54daf9bb6e00c46a310d7c6cce9fbd2de22cce07e5af8c132167"
+    },
+    {
+      "path": "la-ola-cinema-club/stats/index.html",
+      "sourceGitBlob": "505016c990eb1fc782460e7cae0e5a232c958211",
+      "sourceSHA256": "3b690ced7b256345eed6619738633153c16d1047c8ea699d91997708f46f2593"
+    },
+    {
+      "path": "la-ola-cinema-club/recaps/index.html",
+      "sourceGitBlob": "17d0a9336a7e94aa7f4686ceda67dee0390e50cd",
+      "sourceSHA256": "7978031aae19abc636b62f80064d595d9dee01db4e25ef317ba4db7b84a8613f"
+    },
+    {
+      "path": "la-ola-cinema-club/films/avengers-doomsday-club-avengers-doomsday/index.html",
+      "sourceGitBlob": "7b5aa4ee727c3702bd77da110eb026217fc6bae2",
+      "sourceSHA256": "eff1e0227de05c04bbcb8112d263e2711ea41e3bc100b4fddc69c0ad64864ea1"
+    },
+    {
+      "path": "la-ola-cinema-club/films/pendulum-club-pendulum/index.html",
+      "sourceGitBlob": "2522b1290b4b8a7cb7a47b47a1bc5b6a02e9b5e4",
+      "sourceSHA256": "c8cb0971def7ed8b473eed151c2b0e4e2225e8cd3ec197dc1b0a719dc8981c82"
+    },
+    {
+      "path": "la-ola-cinema-club/films/the-debut-club-the-debut/index.html",
+      "sourceGitBlob": "1b0fa3d1e33e12201fc15d5db9d9f5b164a0f006",
+      "sourceSHA256": "12af218e6b417aa6d4d65534d408a9c69aedf5de06d3c8481a5c43bc6372dce6"
+    },
+    {
+      "path": "la-ola-cinema-club/data/films.json",
+      "sourceGitBlob": "b89adc44091addb9ab4d7210421490c1cdb3013e",
+      "sourceSHA256": "5519ade33a9e28083b1ae2ceca51d72bf54ece455530f8ec936735766a491e01"
+    },
+    {
+      "path": "la-ola-cinema-club/data/artwork.json",
+      "sourceGitBlob": "01d6a1c1d00cb4a4bfeb030c4aff8d1b03056ed5",
+      "sourceSHA256": "e97f56d0a9c88699e7f7260d37042d87ecb9409a425580681b68d7b98cf52939"
+    },
+    {
+      "path": "la-ola-cinema-club/data/external-ratings.json",
+      "sourceGitBlob": "a9d7407555a3e0cdf3d8566a17511767cf4ebe7e",
+      "sourceSHA256": "41575c6a0322adf998f88bdb00e1f06031963950b88a1c2c348dc32471e0fc27"
+    },
+    {
+      "path": "la-ola-cinema-club/data/review-coverage.json",
+      "sourceGitBlob": "fa5d46c6007ac2f4110210ba3db8fb32f6ed117a",
+      "sourceSHA256": "38fac83fa82b7ecf84fe25518b6dd591e60ed4316289c2f6b4f9a7bdfc915972"
+    },
+    {
+      "path": "la-ola-cinema-club/data/recaps-2026.json",
+      "sourceGitBlob": "ed25ef4a5618c6150ca2e6ee3dada04ec9ebd774",
+      "sourceSHA256": "02e52d6351521d38af594697f1d0ac1cec636452d46c8535230c0de3e67bc37c"
+    },
+    {
+      "path": "la-ola-cinema-club/data/recaps-history.json",
+      "sourceGitBlob": "fc5fc34928d67c9ce12cae88aef25cf9901bc04d",
+      "sourceSHA256": "6f8b2e1d54b15cb522087cd1bb5426832e6f4631b0c4e5e16ac69f891b7295b3"
+    },
+    {
+      "path": "la-ola-cinema-club/data/guide.json",
+      "sourceGitBlob": "bb83066a81c459d7667058e6161c75bb1d2a3cca",
+      "sourceSHA256": "fac9bf433ee7c54f0688b046842e15d47cb1a0c6dc2b6300a24db122b8d5955e"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-club-kid.webp",
+      "sourceGitBlob": "940fa66e5f34694bfad5f652afe45ea92db9282b",
+      "sourceSHA256": "7a3465c15310d8a883119b63a17650cbbfdb9ba7725e4f5bf60954e33b653ab3"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-you-can-see-everything.webp",
+      "sourceGitBlob": "3e61f68d5b8c772191074d95ecf7b66c54d56482",
+      "sourceSHA256": "b0f8b76ec8c133ea66f9668ffcad1bb31a9bb6f15309da5b0df6893afb7021e2"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d.webp",
+      "sourceGitBlob": "8a474ce7c6b838d9101cc768e772c35dd4b04ffe",
+      "sourceSHA256": "4f42b9e727f345f3b5e28a41050bfdc6d26c3d100ab40139bfce2244f274e434"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-michael.webp",
+      "sourceGitBlob": "0c41b8b6158c82f73c30e318282d28966c926e42",
+      "sourceSHA256": "31632114e3810b4f8a96d391730528e3cc61a54295313ce343ab5403d3185f29"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/258.webp",
+      "sourceGitBlob": "e5e3c43d14ad60684bfec7dc966398300acae4cf",
+      "sourceSHA256": "57d103222fc4b8e4727e6312a5c7ae0d46d586f6e68876797c730aef6b82f35a"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/cinema2025-258.jpg",
+      "sourceGitBlob": "0f54cf11926153085793f6ce74853ab3c6487a57",
+      "sourceSHA256": "90aaf5ae180f2bef5cd937102a257a53f8a09340e3acf31e635482e22f290c37"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/71.webp",
+      "sourceGitBlob": "0704cc9858e7313b431af01de8d83f4f2e65051c",
+      "sourceSHA256": "12e32f4f03c06cffd3f5575fd048ec7129d62a4cb574bc863a9c55f50aae42ca"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/cinema2025-71.jpg",
+      "sourceGitBlob": "d7b8964d9ff935b0bf8cb05a9c360af6cd6f7805",
+      "sourceSHA256": "870744a895a636c02e40e7a60600b3f4f1da7cd49f62d115a964370c2ebbfbda"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-the-debut-approved-v20261231.png",
+      "sourceGitBlob": "34336800ddb189b25eb120fd3f7c91b44fcf3f31",
+      "sourceSHA256": "1a3c21f91183e07849fd81709c42a1e394c6e15d42464459b0928cfed6fda572"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-i-play-rocky-v20261204-historical.webp",
+      "sourceGitBlob": "0db2a2d3151040c3505dbf625e4dff0820b60411",
+      "sourceSHA256": "6850c7d652c75c2866f377847a2bb1f9c0605a029072bee405ddf5cae4e156a2"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-the-hunger-games-sunrise-on-the-reaping.webp",
+      "sourceGitBlob": "9a2ddd0803fa96a0ed766c4dbb065703362b0abf",
+      "sourceSHA256": "67b3b1730c267ffa284cd1b0162441771c93880939cb5dfc30ff415b5d5a6094"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-idiots.webp",
+      "sourceGitBlob": "407a491b58f95471d60b9a84607b4851749c65cb",
+      "sourceSHA256": "15e8a8e2b3a77beed0c8b6ed04ad6f06770b1703e32141ef8a75bb9fe8e55cab"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stamps/cinema-banger.webp",
+      "sourceGitBlob": "eec875f04b5706f4fb9a2fb6668b754e070bd8e5",
+      "sourceSHA256": "feb427b495071aceff9e14e2c4426aa05b9c169ed799623a61821de3676aadd8"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stamps/hits-home.webp",
+      "sourceGitBlob": "155e5d802f91d079c3643718da47750a3e6a475d",
+      "sourceSHA256": "5299a0e58b1a9c65040dc05af9d2e914c20023e38e3ed1f9a95da8b6285085a9"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stamps/food-for-thought.webp",
+      "sourceGitBlob": "a245dcbe330e750fd098877bb75cca4f3f3a13c2",
+      "sourceSHA256": "57c2ba8fa931f56740cb1b7c9d8954d34a9a2ad851a80d63e8f0df5bed9c9cf4"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stamps/pure-vibes.webp",
+      "sourceGitBlob": "12594ad28212435edb392da6f8cf3a16beff7021",
+      "sourceSHA256": "02533305c5109b43e6408a12e7fe0e9c96234d6d72802d8a2d55df6e29bc5f28"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stamps/mixed-bag.webp",
+      "sourceGitBlob": "574046a4106fbc3a44c5f12eba0834bc9b5e68a5",
+      "sourceSHA256": "9b01f61f326ffe8e3e78606a9f6a7d812f4315ba7502b7402c8205ff39ed983c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stamps/messy-fun.webp",
+      "sourceGitBlob": "d9654b220ef86351a9b24420acf53ec65f34e31a",
+      "sourceSHA256": "7c711719a792d337999b0a3367ad5af3f5d5e7e9d691aa976b92fa621723e11c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stamps/not-for-us.webp",
+      "sourceGitBlob": "03921bd1bb07943e69bb68829ea0d920a736ed64",
+      "sourceSHA256": "cd88ea9a3fb1c36d42bf1f90bd436accdd86d28e717ec88148449bcbf327d89d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stamps/skip-it.webp",
+      "sourceGitBlob": "0715605ccce11c845ba1e9d2843d022e268a4cc4",
+      "sourceSHA256": "795c6c2a09d05c92f843b8d6046cbf060909cb591a474151e18524af79b1cbc2"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/living-world/ocean-mobile.jpg",
+      "sourceGitBlob": "c77d07deb4ddaabd05f879593943d8b73993301e",
+      "sourceSHA256": "8bd31bc59bfbde87ccf31f891add99135a7da1b5c905754f7c52bb2b197764fd"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/living-world/ocean-desktop.jpg",
+      "sourceGitBlob": "553a13d2652d6520d6e40004de502addab95982b",
+      "sourceSHA256": "2919aa654e051c357726d5d60764be6dde6c4e84a0ac705ed2d0ebb9f4253000"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/la-ola-wave-banner-v3.webp",
+      "sourceGitBlob": "5a7a7d97bcaf275d466cef09605c741075005764",
+      "sourceSHA256": "fee4a6540c309a6f51de7c9cad6446b13daa4e1fbb87c9507c517849345bbbed"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-mascot.png",
+      "sourceGitBlob": "3bc4fbbfe14413c3e0eb558ea6bf922b4e1b8f14",
+      "sourceSHA256": "74f4c02c71c1b57b9960cf2b3e9f1f31b780ca18f849188f0d71f8d68057b0a3"
+    },
+    {
+      "path": "assets/shared/world-cursor.js",
+      "sourceGitBlob": "c639cf5b7168e6b2aef1479d9c2818ad501e77c2",
+      "sourceSHA256": "814b2eb903a050ae57cfd7affef6b4f9638cdcf7ae048d595b2426a21b00d3b3"
+    },
+    {
+      "path": "assets/shared/world-cursor.css",
+      "sourceGitBlob": "ea0c5500626d287c76c3eb37843262135b7ac597",
+      "sourceSHA256": "a07a87f492509dda86c8aaf5c9ca241eabd96c189e9a38a74b3e9a178bac53e0"
+    },
+    {
+      "path": "assets/shared/hq-return.js",
+      "sourceGitBlob": "f10a93e9f26f89fa894c9b227e20ddea0c44e63c",
+      "sourceSHA256": "a3836e19b13926d119e7d897a32aa15adfd1f5850989b110745d90ad98ba73cf"
+    },
+    {
+      "path": "assets/shared/hq-return.css",
+      "sourceGitBlob": "1bc6581e1bf725f42e5898dc760f236a7f1d1c12",
+      "sourceSHA256": "86eb35444bd1ea1ca6e09b9080cdfa81874d773921c6362e8bc2819f545d6c36"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/brand/01-emblem-unchanged-transparent.png",
+      "sourceGitBlob": "819a82659d2e99395dc25bea95340a7fec937fb6",
+      "sourceSHA256": "e6bcc8ea22c45cb47a4ddbaae64ad09f07619dd2837e2812af93666188e4a04a"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/club.css",
+      "sourceGitBlob": "e7671ccb98b52955e8cc4e9e053ee5c8705d8e31",
+      "sourceSHA256": "84d06d7d78da26d4935fe1620646164918d9f9ec7a12f98dda2f3e684b65653b"
+    },
+    {
+      "path": "assets/ola-worlds/card-viewer.css",
+      "sourceGitBlob": "6c992b3d2e1b43280d6bb6723c900738e8df00cb",
+      "sourceSHA256": "b42ac9dbc4aae0395974a1994112a1930bb9c8b73b56e807366695b8827944d3"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-card-viewer.css",
+      "sourceGitBlob": "b43454689bd10346f172769dc4011e43a96b7e27",
+      "sourceSHA256": "0b1f5de34c1e352eebd4c65852438a37e60dec025379834fc9b63fbf3a5f2b81"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/club.js",
+      "sourceGitBlob": "e5090b349e0dd90cc92e5fa8be0dbab73993e9bb",
+      "sourceSHA256": "c15d6881df9950c19a23dfd1e2d4e7a1c072188406eb7acf01bbfec04634f24c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/living-world.js",
+      "sourceGitBlob": "3c9dc91b2fe3ec73b1faf983453316d640e198e8",
+      "sourceSHA256": "cd3b5d814af258e972ef179e5df73884f090549ec7ba25602695b5dab4d4f44e"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/ocean-composition.css",
+      "sourceGitBlob": "3edf2198f3df1319fb34b89ff0ec11c486630db5",
+      "sourceSHA256": "97787a6dcb2ae72df453b26391c1bf4a1de2a32bd430b5fea7cb7cbade34cbdc"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps.css",
+      "sourceGitBlob": "8ed60df5d9cc562cc289b7c00834a3b43c56e1d4",
+      "sourceSHA256": "2a8ea1e5e218564d640a6ecf99e1385fe43ff8012ec76a9a6cd22bfd2f1e2d76"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/screenings.css",
+      "sourceGitBlob": "488c63ad9f14d3dab8d9cc18c1565d33e1db36e1",
+      "sourceSHA256": "615fe52c5713d9822f3d242334f84640e735c6d1cc24c66647f977bfa34e0a35"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/discovery-home.css",
+      "sourceGitBlob": "1d67aff2dbf138141ea212dd248ee95e692536a5",
+      "sourceSHA256": "32b4f9ac346ea4ead9e694353702de71c324be81365f286d9568c3986d51b13d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-mascot.css",
+      "sourceGitBlob": "61f180c3f883fda071cc8de13663ca81c7f4d7d4",
+      "sourceSHA256": "61355514f08713ca960b19df55e0bcfcf7b1888d1c78f684318db84c00f4c5c5"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-mascot.js",
+      "sourceGitBlob": "748c29398a39daa1d54ba7910639e54c32065c3d",
+      "sourceSHA256": "171223dc4c86196a1fcf63f4fb7a45d903beaad42d5dcd8c45c0e23653afd88b"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/presentation.css",
+      "sourceGitBlob": "2a251a8c4f01c82b52defc892ce5d2e42ebb9737",
+      "sourceSHA256": "f79c787ed7dfe4aaa18e21256e3381af1abf88a0aa886085ab36bcaa1b58a2ef"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/compact-header.css",
+      "sourceGitBlob": "370f5939239a99f4417526d0da425fd8da324744",
+      "sourceSHA256": "42913d3fa06afd46a3a49bd1eae64e6186581f183b48e7e8ee2c20445b3d187c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/brand/la-ola-emblem-v2.webp",
+      "sourceGitBlob": "d0257dbcc2a1feeaf67663e3b2606f3295c892d3",
+      "sourceSHA256": "696be616684ac0fadeb95c286732419cf265ea2cc9b6537d9d4eaf8b41465906"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/brand/la-ola-wordmark-official-v2.webp",
+      "sourceGitBlob": "dc0bf32c0b2ba02554f7d57cfc934c7c8eb134f0",
+      "sourceSHA256": "ea83d43f111089899b0fca6b64589cac85167fc60cab32463efb3c7d9251a532"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/real-cinema-marquee-v11.webp",
+      "sourceGitBlob": "0eac1859966b38901d752ad5c782786cd5451274",
+      "sourceSHA256": "4ae1b77111b560afe2f6439d3bf55b47ffd58da3ec36ee1a15c029d630930557"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-avengers-doomsday-approved-v20261231.png",
+      "sourceGitBlob": "ccb2e11aff48709cbff4c80044602cf6eca50c6a",
+      "sourceSHA256": "2ea2cb7bad3db779a142607b2eb1694943c7e2b419f7abf68d347b9ed8409369"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-pendulum-approved-v20261231.png",
+      "sourceGitBlob": "928acc617932e5f2d9b2d0374b26049be01d2b1d",
+      "sourceSHA256": "1e301a3f8d10d044b8ae9e5ae5be8573bc2c48c6897eea7c355d9ac5ba3f6a48"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/2026/q4-01.jpg",
+      "sourceGitBlob": "0587fa0da0a08abbf0ab9d1eb6932a19860de7f6",
+      "sourceSHA256": "2885403644e099064feebc9cf677d98fdab632e9cc188e36c7bd89e6632c308c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/screenings/a-feeling-for-film.jpg",
+      "sourceGitBlob": "4138e4d7cf532d85f6876a7a87b198940fe5519a",
+      "sourceSHA256": "58d618966f5566b4064c8e78393238d38ba59c9a7ac77c12fe7bbf3f903cf6d4"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stats.js",
+      "sourceGitBlob": "bb9a2b213afdd556f7e5c2b27ce9c41bdfb077d8",
+      "sourceSHA256": "045f9fec2360a0df5ce8d11b6f9479cb0ab9fc70eaffe5be3b90378d80fc599f"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps.js",
+      "sourceGitBlob": "302ca317139f15f095645ca73a11e38ef2031221",
+      "sourceSHA256": "8660fc018a1aed16566a2aed529a56f933da5a62bad357a526b88d1f87c1b24b"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2024-q4/01.jpg",
+      "sourceGitBlob": "d96bb4af92bbba6deb77577d524400e369c17b33",
+      "sourceSHA256": "46c1552654214743a92972791a0b15c9aabaf3fdd73f3411a674a1fe671d3279"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q4/01.jpg",
+      "sourceGitBlob": "33576e6448a0b3c6dd0bcc50b1a93024bb09d749",
+      "sourceSHA256": "5a02024b314cf017253ad88203b0cd6f032f0580c3222c354cbb8feb32cd145c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4/01.jpg",
+      "sourceGitBlob": "6fb12b551db219660af6d0c44c7e266aa6b8bde5",
+      "sourceSHA256": "b0818072aaa3da78a0c59bf9a8d8e15058e4a2111d89991c074d02f2559d9fd0"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q1/01.jpg",
+      "sourceGitBlob": "5631c6cd0b6b32e799ffb1ef66a8ad08ead82330",
+      "sourceSHA256": "5a1e1e99a76b41999cf5a09f758451118f863494760f558fc7907d236374f3f2"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q2/01.jpg",
+      "sourceGitBlob": "9c6c216dfde305effaaa927694572ffecea3e5f5",
+      "sourceSHA256": "9b76ef10b88ea3f3eb6001b3729bf0865d206812eaea005c20029dcdad6459bf"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q3/01.jpg",
+      "sourceGitBlob": "69bea6db53fcdf2d157a4edd3f5c83cab88e9ae5",
+      "sourceSHA256": "b2a90fc86ed86dcbbef10defe7426c6e6e4e3254653eaa4be47419854ca4eb82"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q1/01.jpg",
+      "sourceGitBlob": "77204cdd258f19145c8a157d0487d87307da9b9a",
+      "sourceSHA256": "f26808a232bd7fd1a7d225e170e63c67f7cb9bdb40e0bc65a6853d673eaea66e"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q2/01.jpg",
+      "sourceGitBlob": "2614c7e96c60847bf87462cd7e7fa70de54e33ee",
+      "sourceSHA256": "8b17e89f9d555e7e1c43f38674b309bfc676ef0804ec5cbc083beb159a0a92bf"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q3/01.jpg",
+      "sourceGitBlob": "83f42f623f0dfc0716c4f8067d23b7939e4cc75e",
+      "sourceSHA256": "ccbac4981d8818c21c079b37a4d324aaf87f3658b3b1806e75b99ac84e1c3817"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2024-q4/02.jpg",
+      "sourceGitBlob": "f8e2e40798d4530a968cf08aa23a00afb202bd58",
+      "sourceSHA256": "f2371638d7335f0a3af5a5a39ee694bead037668420311a13d56b9bbf288daaa"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2024-q4/03.jpg",
+      "sourceGitBlob": "193b58ddd1a30d155986021c26915b89fa9065c2",
+      "sourceSHA256": "f3e0c17736f321433228e6032ab9a0716e48feb557e97ab00377924046ea71bf"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2024-q4/04.jpg",
+      "sourceGitBlob": "29a10be84adeabf3b7b58918cb90d15c304e4ad3",
+      "sourceSHA256": "d7aa8e0e902b515fd419cbe692c3b39ce0d62c2cc98828dd616fe66095ef8ec6"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2024-q4/05.jpg",
+      "sourceGitBlob": "7249217450671c7e3a00733d52acea3c1fec1fda",
+      "sourceSHA256": "2fea25470a349b2e72ed08a78b85c907c5a7f95039fd204c67f80c49f970379a"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2024-q4/06.jpg",
+      "sourceGitBlob": "f7972d2e46be66e229aa8f68d2b47b702ed1b92f",
+      "sourceSHA256": "d479e180258c92f691d160447634a3f45b388eb4691926aa909180b2fda9d4a0"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2024-q4/07.jpg",
+      "sourceGitBlob": "1b1a4eb45128faac6d80ec6399a0f480001b01ab",
+      "sourceSHA256": "1686e5e80f836b52b1067a014ce9e5034332b08a56813966ba5309b01d5ff0b6"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2024-q4/08.jpg",
+      "sourceGitBlob": "47d44503630f93af4eaefdcec6572b3c06eaf819",
+      "sourceSHA256": "88c54a82bf41b71cba0b2a9717a16a3d24a79a6c51f9338e87eb9deb14be3372"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q1/02.jpg",
+      "sourceGitBlob": "a6006775649f721fbae75bb18bebaf4756520527",
+      "sourceSHA256": "939ae098b3f80c62f42db2f4af4c152f721c45be8d690ab4b373bc273c8d2d72"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q1/03.jpg",
+      "sourceGitBlob": "94b84b56aadbe15b3367eb38bca0166560498d16",
+      "sourceSHA256": "863e7cdbba4da0c22da83c7ed0b4219943b7c351740f2ba99a0d5288237c2dee"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q1/04.jpg",
+      "sourceGitBlob": "a8733827fba498e89114f4e3ce0751ca2615960b",
+      "sourceSHA256": "33d978bed4709c1f93e4ed631cf892b1caeb69aee1e1b15b6282a333f9baf590"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q1/05.jpg",
+      "sourceGitBlob": "d8c20a136d2d971911ca2ff728679849f545e10d",
+      "sourceSHA256": "83ed2acb8bf11fa69800cfaeaf0c14bf398ec4638c08bb9b66c5724c9e7d3e3d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q1/06.jpg",
+      "sourceGitBlob": "b6f72d802e1ec61fa7b92a4415996092a5b0eb7b",
+      "sourceSHA256": "5484e155247b3d73722eaf52f636991e52eb845e67ea9d846cbeebfe2787c1e1"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q1/07.jpg",
+      "sourceGitBlob": "2092ac9d4a36d771dab4a7eb91eafcd7c3d5a19d",
+      "sourceSHA256": "472d38b50b0d121375ce5b8b032282f7fe105c7ccb12537da85824f7884942e1"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q1/08.jpg",
+      "sourceGitBlob": "e8b0fc644c89add2c6947269fd18b8c58707dbd4",
+      "sourceSHA256": "fd4c10d9985505b6a210a87a256f04dab7e333b3047bddd5346286b878fb4bde"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q2/02.jpg",
+      "sourceGitBlob": "0dd8fa89626fc491d31c21e96b7b526d344d22ea",
+      "sourceSHA256": "b4737663b4c0407b6b7cccb5f8a8dc6d3c243a683318a1e1523aa410b94fb4c7"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q2/03.jpg",
+      "sourceGitBlob": "4077b001dae02a1408a70294943aec4a20f5fad7",
+      "sourceSHA256": "2b73bba6c71cdcf827157a9e8af44819d2d3e10499b7af163ac236a53ff11a07"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q2/04.jpg",
+      "sourceGitBlob": "347f8d29f248f6dba82523d3f09b34ef959e7b0d",
+      "sourceSHA256": "1445227aa8dbd9655c694705eab8e9da9a481dadd6a45730518f4a2718e6d4f6"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q2/05.jpg",
+      "sourceGitBlob": "76b616b4f394b6267a9335fa5dbfd65bf7ff8803",
+      "sourceSHA256": "0f74d538381ac64cfc6b3ea23c218443af908a0b8ebd6af32d608b2b7567edf5"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q2/06.jpg",
+      "sourceGitBlob": "a06ce3b94e81c271eb9cbb425ac29ca0b552d891",
+      "sourceSHA256": "94a7ebbc79b693cd36cd72d33e3cdf632afe3ccb5df0999255d42c2c460a63f3"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q2/07.jpg",
+      "sourceGitBlob": "cc2aada4bba8cce5ab0c844ffab85ac928966d5d",
+      "sourceSHA256": "a43f29dac7b8cf75f1f6a804af4127e52b102ad20d4b70b8b55a5fd86ba031f9"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q2/08.jpg",
+      "sourceGitBlob": "ad012a966d14b3741200db63860f0af56c50b61d",
+      "sourceSHA256": "4407b833564eed1868fc3436c4781c038cfef263f8d476c4a48115a3ea8a7782"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q3/02.jpg",
+      "sourceGitBlob": "363fcdfa99537a2920946e76183efd0bf5812597",
+      "sourceSHA256": "1f8b5b24fe74b5ff5b2f57aba8aaf46591c2c1a7f4231df9db5234b277d29356"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q3/03.jpg",
+      "sourceGitBlob": "ff7bc0c9c480159cc6c9f53275c31f2df066a1ad",
+      "sourceSHA256": "6b7a48a4ab0be94054e565e0035c46fba71fac507562eba92d2ef6e41e12316a"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q3/04.jpg",
+      "sourceGitBlob": "942d0fd467c5a8ee432c3ec55182e8f10809ab8a",
+      "sourceSHA256": "467084f4992c3ea45baa100012998c436b471063767e457f41d04df0cdc92a19"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q3/05.jpg",
+      "sourceGitBlob": "a2b0f9c45fddf51981f0b5189df3a32c51e1cd90",
+      "sourceSHA256": "703bf1c43b42f7a23dd93b6c55c9649276d7a82ae894716f8d54bb786c815710"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q3/06.jpg",
+      "sourceGitBlob": "972bae15466ff96a89cc45ffe17dba6440ca1759",
+      "sourceSHA256": "ee762999de197acf473b09161cc9135cdfa82203ae94ece17140d3c023578aad"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q3/07.jpg",
+      "sourceGitBlob": "802a6539ecbc9a2bfa4ca98238024b0d8a3e8dde",
+      "sourceSHA256": "1c00601f4c79701df3772b9df915328ec87805ed968aaf80603efc90aa9a9bcf"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q3/08.jpg",
+      "sourceGitBlob": "0f4d39b4d265f3ec4f353c510660f0aab57dcbe6",
+      "sourceSHA256": "6fd5e93eeab06e286ad92ae2540566b5b594e7ed1e1ba989d9fbb0d0fc1d6511"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q4/02.jpg",
+      "sourceGitBlob": "bdbd24ee0e43e6793fb079ada7eb9f501c1b69f9",
+      "sourceSHA256": "89e046a9e13f4eced7dc53b9bf946297668968825595c3dd2de0989d8bdd75ec"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q4/03.jpg",
+      "sourceGitBlob": "df73d6fed22c92130e699eb314cb9324ca37468d",
+      "sourceSHA256": "18ff62b32d8a1121f034f8682bb496d8fc31b4ec65018cc68bcf3e293e51a28e"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q4/04.jpg",
+      "sourceGitBlob": "84f07e6db2d51273010d6bb006f22ac2d9fb072f",
+      "sourceSHA256": "3af0015e95dbbb7eab86634b391e8a2e97f73d58da9ba484252495b908da6f9c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q4/05.jpg",
+      "sourceGitBlob": "eb91173eeb94be0c410254b5fddceba2727e468d",
+      "sourceSHA256": "6a24a80e58ecebf1767a9d9a462b580d9da7ede08ac77d8654451bb042c70215"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q4/06.jpg",
+      "sourceGitBlob": "df10e29d5c2e42fc4464cc28cddef80186674553",
+      "sourceSHA256": "eaa5ba0b67f2aa1dd92a1b471e5b4cacae3914e28e0b7eb33a99e7427bc3e892"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q4/07.jpg",
+      "sourceGitBlob": "7c99ccc0ff850a7a029b876a8d6334e049f7dfb3",
+      "sourceSHA256": "8d9cedf1cf339694222ef2a0a252a6d781e64f790a41bcffd83d0569537a57ab"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2025-q4/08.jpg",
+      "sourceGitBlob": "2df2712e4b6f5d949ce80267117ab2ccb557b848",
+      "sourceSHA256": "4091cfd4e0c11c2b0c97181e5c0e1b73a65659923b6190b6dd37f41316cb0c8d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q1/02.jpg",
+      "sourceGitBlob": "43b0cfd43e453e7ed18c22d0b3986ca0639850ea",
+      "sourceSHA256": "90181a2b3796150d69081e36dc6b40ba86dfc2d6d6e4c28eb1a3854ccfa2a22d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q1/03.jpg",
+      "sourceGitBlob": "7a73fab9124606a8624fa7df97ffd895fbf31e49",
+      "sourceSHA256": "1a1d424582c648ef9f6d084d6c13e8550543025ac48f1b664004390ff797a302"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q1/04.jpg",
+      "sourceGitBlob": "1b3f7a4a27fda4834a5da7a250e4ccb482b76d61",
+      "sourceSHA256": "5a79bf017b1d9d0661d07311dadc2a047ba72f33e083359a728d5c045ac8ed99"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q1/05.jpg",
+      "sourceGitBlob": "be371a13f651da5d070a11aed93e7908630fff3c",
+      "sourceSHA256": "32c498165b5d3be65df75dafb52e24d316bf1d3420701076d555313c2023ede3"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q1/06.jpg",
+      "sourceGitBlob": "12924f96349d634bef328c545c7fc84f43404395",
+      "sourceSHA256": "c2f080aab0f0b4333083d09d43880c2d317cd4bb5c9c792c2ee5ee34e36f7ddc"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q1/07.jpg",
+      "sourceGitBlob": "46cd181653605a40b85377679ffad72e1cfb9b19",
+      "sourceSHA256": "b68607d2f3d67330abe736413943ec1b94f291203115f660481ee87c5975ca60"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q1/08.jpg",
+      "sourceGitBlob": "3ee1a324b74fa9e2059514734b99bcdf27a6c011",
+      "sourceSHA256": "071f1360e9f8ad6a35cdfbe18d14da6f66d8154c2d1262421436353fbf7ef410"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/cinema2026-14.webp",
+      "sourceGitBlob": "2bc3260bad47b2253cf55e619e81e4dce611f53b",
+      "sourceSHA256": "e72448a08e49c58bf5cf1ddfeec70c1afdfa76cda30fc11d2b758933f9a5c2ff"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/cinema2026-27.webp",
+      "sourceGitBlob": "f2ff59152026f1bf0ec4df973cfb3aa499294bfc",
+      "sourceSHA256": "c1d3adab4b43ebbaf996add299fa7799cb5007bd411b252f3d928a49f4f23f51"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/cinema2026-29.webp",
+      "sourceGitBlob": "8afa4cbf30c19065e869ce7d39450f0badd461e5",
+      "sourceSHA256": "ccfa8089d8a460adccb0bee4774ff11153bb00f6601a11c18e5bf5baf0307967"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/cinema2026-22.webp",
+      "sourceGitBlob": "42fd34efd3c6f7dfa06ea324d68ee038410ac6d6",
+      "sourceSHA256": "e7ccceeb3269cc116076614fbf526f07a796132a664151e1cfee7def43b327d3"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q2/02.jpg",
+      "sourceGitBlob": "620c1d8b0631c8b910a108fb1f80be25cda90503",
+      "sourceSHA256": "4ceb65c1edfa7fb20b1a9b761d032f5938a6be7039dbf26112cb061b2fb58b18"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q2/03.jpg",
+      "sourceGitBlob": "2a0b127cd24326f4dce76d9c110f8124eb4e8e30",
+      "sourceSHA256": "b30c077879da80d5ba039474434b06bf071220e8b7960b2f858cd9159df12505"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q2/04.jpg",
+      "sourceGitBlob": "692c8cabc3fbd0daf81aef31f07afe107c6ebc34",
+      "sourceSHA256": "5f98bea219c293d95a1a2d86224faf0e446405728b379a5e8dad8c927c718751"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q2/05.jpg",
+      "sourceGitBlob": "4f2ac32eb7529400507e0402314329ad4e2d93a7",
+      "sourceSHA256": "9e277fb004b6684306e9c266edd8b1a8b40c3d7faf6fa9bf1950c4eac5218dfb"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q2/06.jpg",
+      "sourceGitBlob": "cfdec80c2b3fbd6ef53b901e468cd629ecb8e9a0",
+      "sourceSHA256": "043789e09c0ff5b2797a80bcd924ebe735e5b09d75d2ec4c1f89dc506e8d524c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q2/07.jpg",
+      "sourceGitBlob": "b6525c19a7ff3f9f63541581f1e0cd08cd3e13a4",
+      "sourceSHA256": "0d336ac9a37aa9e207865c3f5d0194923fe506a1edb9cef52f953253eb85592a"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q2/08.jpg",
+      "sourceGitBlob": "019a358c2e574317de06a2fe3b255a97fe0e8ca2",
+      "sourceSHA256": "fb160d44bac68aa118d48b17ea8e5c42e3179ae93f8395a47d1ce4d22ede7af0"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-obsession.webp",
+      "sourceGitBlob": "ceeb7681e51e9045d7fe4b308afa019def9ef8a4",
+      "sourceSHA256": "a5063468367778000891ed76550b7e41b603080327276686a23a043987e10556"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/cinema2026-51.webp",
+      "sourceGitBlob": "2964500f284781bd492ae4cc711ee8f00cae1d2e",
+      "sourceSHA256": "d7893bf7e66a8e6d510a282302ec9bceb56de23d9639c288222bdb876abba57b"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/cinema2026-52.webp",
+      "sourceGitBlob": "1937d6d4539cad2e3f6d317b55fd98dd8c2f8919",
+      "sourceSHA256": "d5662a933d812772568abf06cb8e44a791921453588a6311a59a0e5dec073b47"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/cinema2026-57.webp",
+      "sourceGitBlob": "3b2273593c3c0f295e635294e51572469b5751b7",
+      "sourceSHA256": "8a0b7a5c4cd16954e48292d092be3ce63f084410bdf49255db1a3635ea3a1480"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q3/02.jpg",
+      "sourceGitBlob": "baa0d5cc4687fb8c3f32737f236cc1a679f6ac9d",
+      "sourceSHA256": "ac247da381fb1175c03aeaaa15818a9aef1220cc42160c2b956c65e9777fdd8f"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q3/03.jpg",
+      "sourceGitBlob": "71ce1685affaadca605d824fa66edff59078835d",
+      "sourceSHA256": "6146faf29f2b1f8586c368f36eab8db6d66662776d9c4cc8fa67dbce3b3e879a"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q3/04.jpg",
+      "sourceGitBlob": "5bb6b81119a75f3a07e2290fed6f100f978a6fdf",
+      "sourceSHA256": "041df7585d2655f22b5c57fbbf404d1d48d54bc2acc896e0bd8b70f692ba4e9f"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q3/05.jpg",
+      "sourceGitBlob": "896d23a7702a6fc57d183416d4871d4c423d8b3f",
+      "sourceSHA256": "28b1bbc4eff725926cb415d34e91e57387f9e706af735f41e0fee62b5e82794b"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q3/06.jpg",
+      "sourceGitBlob": "9d8c960039dc3cc6b211a7b85ba7adc4d2d8c50f",
+      "sourceSHA256": "6a4a768f1d9e56c8732e3654b4ace0330d11e112573a53257e389cfb64890564"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q3/07.jpg",
+      "sourceGitBlob": "176e506ccfd73de6955c58e4d69cc7d4c60829ad",
+      "sourceSHA256": "d2752fa8c28d8330b5dd57ddbda18454edf9603c76a048a5512df247569de445"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q3/08.jpg",
+      "sourceGitBlob": "eae27c5de372a221eb6fe27b09c7e028d65ce60d",
+      "sourceSHA256": "8f62c1b8812cc67f35938427f8d64d8eca3629e2f84945a9d2c2db6b64adc8bb"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-the-invite.webp",
+      "sourceGitBlob": "484ece99ef76dd115d5c621ba81c0d907a5c4c07",
+      "sourceSHA256": "bb66478d7452dd35e52ca7cc4ef987d98e3ae1b59b97738602368e5df3032f40"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-spider-man-brand-new-day.webp",
+      "sourceGitBlob": "32557ad92c765833ba62016e023cf71116aea5fa",
+      "sourceSHA256": "3b23f08d28a62bc9eb05fcc44bda24b3f8b8dcfa8725d3dfb7711fdc1629f309"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-her-private-hell.webp",
+      "sourceGitBlob": "05befbac9b0d19af8d8a0356c681fdc3ce1d05d7",
+      "sourceSHA256": "6656aadc0d3c6f292a51e8cca8911066b9c506ca183e63e1fe94f1ec45294b25"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-practical-magic-2.webp",
+      "sourceGitBlob": "eec8891c1270b5bfe7b2784c0e098f0c72099a6b",
+      "sourceSHA256": "0b8f7dd2331b3acaa6870ab44500c3f29ba9262c4cc02ff7543097f0148d0f66"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-minions-monsters.webp",
+      "sourceGitBlob": "23953cd782bb1ce31cabb7a83a7658a42cb5d8bd",
+      "sourceSHA256": "4d0e42dd1f5360796b6954a2ab4a3c88a03bc2e046a9e5ab70cde638c3f291bf"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4/02.jpg",
+      "sourceGitBlob": "4c0b0f3fd67469157d48c2ab65d6211f6145af97",
+      "sourceSHA256": "f7ca53933d17951b6ce02a490debd3124e293ac7cd79f2a77578996caef253a5"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4/03.jpg",
+      "sourceGitBlob": "97fbf92a8c588405876f9f476c0127f08bc826ba",
+      "sourceSHA256": "4e507d0e8559b5acece027bd5043686227b16fc42b65e8625df55e896a18b4f4"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4/04.jpg",
+      "sourceGitBlob": "2475d208ac131d09a5625f2d40e7e69c8ec90566",
+      "sourceSHA256": "d4589568d23e42d8b0e0ba50b98470c594099cf74d080ce613a7df84d807ddce"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4/05.jpg",
+      "sourceGitBlob": "7ab0885085994d2bce606221d7550bf3434d29f9",
+      "sourceSHA256": "7ca877c916c119dffdf5cdfa3d030acc4de6235f11a416652bf32a905b48692d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4/06.jpg",
+      "sourceGitBlob": "f82b6c766fa7ec89fb00ec74d4de2686055b876e",
+      "sourceSHA256": "4c91e9182db5169fe3810c731167e4b0834884d0b90020be3e9b1dc77a43308d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4/07.jpg",
+      "sourceGitBlob": "5ecb488e213e6707176a1c1cc5939d875589103f",
+      "sourceSHA256": "1dd963eab2c8e7ba277bcd4b0f610da1fc94ea868367ea8dac42ac4e6dfc6406"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4/08.jpg",
+      "sourceGitBlob": "15faddefdc251f1bec9c45b1214fa9d21b46eb65",
+      "sourceSHA256": "6597efef20aebbd9ce5fd0990e883f9ba587028f95a5c37bb7c8e82d2a23cefe"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-heart-of-the-beast.webp",
+      "sourceGitBlob": "704b797e26fa76229a53c17b81699d392f165515",
+      "sourceSHA256": "fc730c4a43a0ec7109d60fe8edba682ea3a84e8a01bd6eb40e0adf8b0a68652a"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-above-the-below-approved-v20261212.png",
+      "sourceGitBlob": "0c0571eb95dc56517e054fffa15b7bdf97d7327b",
+      "sourceSHA256": "ffdcedc37e7e1fa18a905d7255382f6e4bda81e82a17006b709cdfba07d69b64"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-godzilla-minus-zero.webp",
+      "sourceGitBlob": "007ac1aeb44aa1c4983963b20f6dfb76a0c126ea",
+      "sourceSHA256": "12d062fbf492b6fcac8962f2076d3a8f9a1d69812092aaacf8a4466bcc8cdacb"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/review-layout.css",
+      "sourceGitBlob": "5b3438793c4dc8aef9e38851570a9d4a86614477",
+      "sourceSHA256": "e2cd1526c4bbb5d42dd9200fc314dad256de133c8bba76ef68997051497767fe"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/review-header.css",
+      "sourceGitBlob": "211f742489a5441159802b430fd05acc4faddaeb",
+      "sourceSHA256": "88faab978c74e4c6abf3d768ee5ee731fa3a93d1adfec065311760a08f82f894"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-the-holiday-approved-v20261212.png",
+      "sourceGitBlob": "5fd47e06a1d9bc4a8a62573f4958cc25c378e8ab",
+      "sourceSHA256": "c44ae7002dcaa924341a45820596e2e3040a69f3b2ca4fdb3f528512868396f1"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-josephine-approved-v20261212.png",
+      "sourceGitBlob": "4eb1b525ab8549fbf4614013bac9da4baceb9c47",
+      "sourceSHA256": "3ca921c4b1ffa31ad13c4a530019e2efb425e0c8870f994c67ad09dd65dca9a9"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-the-gallerist-approved-v20261212.png",
+      "sourceGitBlob": "800eb80a124f117611d85ddff25e9fc15715674e",
+      "sourceSHA256": "0c3f6595f9d26b2e2bfbf0829432b3cd5b0579e3ba1ccba87afcc7bfbdbd89d7"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-november-1963-approved-v20261212.png",
+      "sourceGitBlob": "b91808d74aa71536bba6af4bd4db501b9a656fec",
+      "sourceSHA256": "6fab676aec000fe3c562b9ef19299dab4f55a3cd184da4f5d53ac3c3327b3425"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-behemoth-drama-music-v20261205.png",
+      "sourceGitBlob": "2e4549f592d158a59d1822479ed53e97eaa048bc",
+      "sourceSHA256": "aef4b890d3de64ce3cf98d95977f2586136e6290963e438fdf4c47b2817f3b20"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cards/club-focker-in-law.webp",
+      "sourceGitBlob": "84be2cb84e2065a35c4a507d9d8a45067734f885",
+      "sourceSHA256": "6a53e027867e2b22492deb4fa575ee55983d7d6360f50311b6165e1594713909"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/hq.png",
+      "sourceGitBlob": "db876de1353d6a264f9e643273871525efcdee54",
+      "sourceSHA256": "bacbfeb3e47ba11d4609a3c5ae6bb51822e57e82d92e14fe8fca9b0196868904"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/hq-active.png",
+      "sourceGitBlob": "2093566cda2c063d96fc42cc774e50d8e870db0e",
+      "sourceSHA256": "866541476b1a52ad2c697bc5abb7ed268e5d25eee2b2c5f05c204024f31ff17e"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/key.png",
+      "sourceGitBlob": "8342f068938ad123e3ec27b24d4f64fa5244af28",
+      "sourceSHA256": "67712de873be16ccbf5c4f5d2901a1950b6ff7122f20281cc62a1f1b87ad7d8b"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/heart.png",
+      "sourceGitBlob": "9e333acf07b18cae1993c523a27f529fbaf9e956",
+      "sourceSHA256": "2de52a6b95499185d7793d189a3d0ea02c848ada1c4fa989426b84a4ca7a51d1"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/heart-active.png",
+      "sourceGitBlob": "a602d60fbc147d304045e17a0ecfeeb229a42d2c",
+      "sourceSHA256": "f62b5a45ed6006f77169d8a50f7c2cc8284555f4cc3fb4235e7de9358a0fbc27"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/heart-key.png",
+      "sourceGitBlob": "e6ccce965fefee638cdd52698474eb7e3e823d9f",
+      "sourceSHA256": "cda7aab77ea017d593772565c925747f6053f82445039af8ee6f6bbe82f1acc5"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/polaroid.png",
+      "sourceGitBlob": "13cbfb249bba17ba55ea15e2c038f0a195004f21",
+      "sourceSHA256": "9250fb2fffa61a0aae6c89bd798374e6d6f918554542773eff0dc433b0e3be6f"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/polaroid-active.png",
+      "sourceGitBlob": "3a13adf8a5cfb12f73e2445fd1f2cfd54a978c70",
+      "sourceSHA256": "ddccf16628f11f916cead8639db806832ac82012e7ff4aea42c6a3275c761c88"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/cinema.png",
+      "sourceGitBlob": "ae26f1db98a68a710e12773a055377c4aa76ae20",
+      "sourceSHA256": "9cd41676bcf95a76472756ed2a3e6c311ad7c6f91e2d02f8d62de62faf2a3bb1"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/cinema-active.png",
+      "sourceGitBlob": "e7b4a8d1264ba52a27e1f7408f264475b0b8263c",
+      "sourceSHA256": "a788a30ec8a85f57853851780d4c65d0d8c12da47b561e1fc9143054ec656f1a"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/cinema-key.png",
+      "sourceGitBlob": "db754c73df999745324127366330daccbc979b70",
+      "sourceSHA256": "7b55a0430761d9a5a6442baa37b000782ca8d05dfb0643d58eec8446d744f910"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/note.png",
+      "sourceGitBlob": "e2b25538e474bda72baf60ed4953cb69d22224c8",
+      "sourceSHA256": "f7ebff06511954d8a169a3cb6db0bbf12c96f74a71fb6dd99d5e46159d9de914"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/note-active.png",
+      "sourceGitBlob": "8950288ebfb25ecfe230080d68a0cd48cc997439",
+      "sourceSHA256": "0f88630a85485502c76bf6bb2692c7203cbc8eebfc70e0f05967323187d20a45"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/note-key.png",
+      "sourceGitBlob": "bc21e415404631e62d4e4fb66f2e1a8165b8de58",
+      "sourceSHA256": "a246665073c7694a66a8b75f5c2fa1f1575b6d19a0cb351d08b2d12b110cdd5e"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/trophy.png",
+      "sourceGitBlob": "1fcde76c985b38b45f915971a8329fb6c02b80c9",
+      "sourceSHA256": "3ad4b009b89651bc254722279f573e226de8512847d7d120554f20f4b83d536d"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/trophy-active.png",
+      "sourceGitBlob": "40d843c857832220bd607900087ef5b399a2d229",
+      "sourceSHA256": "1be84e287040b887096d8a5a7217022066e0e3c8e2a427e51344e85056998195"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/trophy-key.png",
+      "sourceGitBlob": "9369fa15971d447e5aaa3a0d833e836de7fb4e81",
+      "sourceSHA256": "6a52ce237bc917ede116046daa26dc3e62fc3ccd2aefb0aa5def3ee442b8f79c"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/wave.png",
+      "sourceGitBlob": "6be2f87da9cb0df53f5bf975234815ebae2e3035",
+      "sourceSHA256": "1151adf7977de96d7cd5d83eccde0401fdf3f8d31c4b025ccd1bcbd3666870c8"
+    },
+    {
+      "path": "assets/shared/cursor-charms-v13/wave-active.png",
+      "sourceGitBlob": "42d6b1bfb8df2f2d222d6028c18462aab6ec1806",
+      "sourceSHA256": "a91001ebd9f121218f0041db1de68e0e20bcdf925d823f23eade16a25c4304a7"
+    },
+    {
+      "path": "assets/shared/hq-identity.css",
+      "sourceGitBlob": "86a634ccce35167df40e24d9d7653e707e4ab06e",
+      "sourceSHA256": "8537b7d3fdc6bed97a7b0dfb994893be24951c058f079cd2cd85e73e6509c2bb"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/DMSerifDisplay-Regular.ttf",
+      "sourceGitBlob": "bc5ed0cea657f264ea9c2a11a54da62ed619c5da",
+      "sourceSHA256": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/DMSerifDisplay-Italic.ttf",
+      "sourceGitBlob": "5369414a2df59bf462a88aa0f04a81ff18f1eb80",
+      "sourceSHA256": "df74c0ac387baeaeb0fe4f2324e1668e6a3ed8c09cd9796fe162c71753e19e45"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/concept-feast-scene-v4.webp",
+      "sourceGitBlob": "6783caf69e171eadb4250e76a7a3fa26edfc1ad6",
+      "sourceSHA256": "554ba82fe198e594e4003d961f58af6d0979cdf0d31c28458c78f51ec3b75b3e"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/concept-inheritance-scene-v4.webp",
+      "sourceGitBlob": "574ada84cbd5a1ba4fc26978a0702440083ec0c8",
+      "sourceSHA256": "cbe5c86744a29f1cc7f22068db74e3b6b1272ed9be4b5a889b96d12e96a71c65"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/journey-options.js",
+      "sourceGitBlob": "0b36990e47dbda429be9cba1eb7e75f55a90e8a6",
+      "sourceSHA256": "55d255daa6dc2f694a43a9ddae01b0469bc83131d72284bb875d2b5b78d455e2"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/discovery-wheel.js",
+      "sourceGitBlob": "60bf97562b5c8b0bdb710458433c2d3550059443",
+      "sourceSHA256": "cf45e6ee84792e70b461f7e6c05832dc976b9fe51d46e2ea0082eb0eca2b5197"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/discovery-data.js",
+      "sourceGitBlob": "29dda4bb84e61f63d24b6bfee8a378115026f8dd",
+      "sourceSHA256": "0b817d8d882296c180eb0aae86f05d4340b8ee3299988f5da6235fb3336795a7"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/mobile-navigation.js",
+      "sourceGitBlob": "28ace8260d0903a82780c9f378cd7cc493593378",
+      "sourceSHA256": "cd010f4f979950f2941402aba414320e6cefc4156aae1d76fb9937a6313c6441"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/collection-controls.js",
+      "sourceGitBlob": "7919e12fd61c06c90889ca917971b637688574e5",
+      "sourceSHA256": "ab08ee373be459bd6501f788405e640c88752bca7b8af7b3a1049823a4376196"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/favorites-store.js",
+      "sourceGitBlob": "de78f173a745fd54fa9029a595df12d1f49d2ef4",
+      "sourceSHA256": "b1abebcd4eeac7dbfcf12fcaa46d78a24ba09e4b15a8c957db895babb707a8f0"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/review-header.js",
+      "sourceGitBlob": "fa85423d185b5178d03fd9e3906421ef489f98cb",
+      "sourceSHA256": "db74486a696a25d98207d763b9a213cafde05c8c47ecd364d69351af957e38c0"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/rating-comparison.js",
+      "sourceGitBlob": "9fd9c1dad64a14aa8f8def1756bbb9b38ad01502",
+      "sourceSHA256": "70f3077c654d3cee87e008bfb30b40090cbf411345f6c6f1b24ed2f246759f18"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/home-deck.js",
+      "sourceGitBlob": "ba5d88d1ffbb5f0637dd15af17374fd06dd33f43",
+      "sourceSHA256": "905bb72e4afbdd84b2e1503b44b7a12beb7545311cdcc726e245a5e0e7dc9f55"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/screenings.js",
+      "sourceGitBlob": "c915c623a6572e4184ab019023a86cabf014e91b",
+      "sourceSHA256": "3a6122b062236264c1c426101e54880b725b9ce04b0e273427a3761da2af7606"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/film-search.js",
+      "sourceGitBlob": "0ef2a2464bf0d01f486339f46ed96df1e039b8cc",
+      "sourceSHA256": "cce56299e1b7b6fcce8b15354cfa7006917bad78415b4026d1bf6a9867bae11e"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/club-navigation.js",
+      "sourceGitBlob": "6d456ee7bdfb94a0c518c3e7f19d1043efe246a5",
+      "sourceSHA256": "d6588eee41843397d877f81e4291e59b63c9f2b74395bf15b2cf56d8ef896043"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/film-feedback.js",
+      "sourceGitBlob": "a1a0b7c44b5ebad2e08c79c17dc33a15ee590aab",
+      "sourceSHA256": "06aef923ba5acf79b705b9e4d9d53f41774d3fb8391430dd5ffcd991585860b2"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/review-navigation.js",
+      "sourceGitBlob": "31935e5951cc191a52d9078e763a7ebd9ec99883",
+      "sourceSHA256": "64f382630f46cb43aaf18625a49489089203febd005fc4fd18d6e945a2b48c28"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-events.js",
+      "sourceGitBlob": "2baef7bb3079e6acbe7041677601042f176b59e3",
+      "sourceSHA256": "06792350cb7f145e51db51d6ddb0217d5ec2553268f8e133a2eff66ce49ac6bf"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/contact-sheet.js",
+      "sourceGitBlob": "20e5d0212103abdfc2506c2eaec69458a7a3d49d",
+      "sourceSHA256": "635d39691bca0362bc40c3ef9542758f3c1218ecabd83622d898af9cc7f79e70"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/collection-data.js",
+      "sourceGitBlob": "49238f7f91ebcd58eed508673f9708dcde1d5b4d",
+      "sourceSHA256": "d63e8e6d64b7393fb308a217e75ecc9f162a7a7159a8f6ce14a03dfc698d9a28"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/art-viewer.js",
+      "sourceGitBlob": "9e5c67792d99ed4749a49a4afa1c8795c026bb97",
+      "sourceSHA256": "fcd9639b20ffaafc156ea272859a46c62101cb44b439d022a4759dfd4fbbee85"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/stats-data.js",
+      "sourceGitBlob": "89996b5200d0e885b3d56467345ac6971ff95e2b",
+      "sourceSHA256": "2d908e8cbfac7b2ef40f6d4c7ca9f830958935a843124a61f2ec507882c14ef2"
+    },
+    {
+      "path": "la-ola-cinema-club/data/archives.json",
+      "sourceGitBlob": "86c2971bfd010d0a850907f5a94782d8aab9604e",
+      "sourceSHA256": "984fedb7c1d073997c9e213b33e5ec73d1723b2e7b61eab7e1c4c28309d9dab3"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/ocean-layout.js",
+      "sourceGitBlob": "b49e756a3f430e01b21e05a9f8acc30c701f7694",
+      "sourceSHA256": "709ecefe42dc5aed78ab8549329c68f0db4ac6f4c7ac73f8189ded4512b6ae19"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/recaps/journal76/2026-q4-scene.jpg",
+      "sourceGitBlob": "c257fb92e18def127db77a4c60473ad59d1682b2",
+      "sourceSHA256": "7b27d7676f3870de7d575f43f482dd5344a321543e6ab5c3e652a10d09c70d3c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/surfaces/journal-foil-v106.webp",
+      "sourceGitBlob": "1d775385505122f0530d7cbcbd811df8d30153e2",
+      "sourceSHA256": "e723365391cbcdf81b00ae14711f4e7f4c9205485d81f3ec1b62df704db66d94"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/surfaces/latest-glass-v106.webp",
+      "sourceGitBlob": "6ffd53c55799c7dc3d9cbd1bbd1932448c72a248",
+      "sourceSHA256": "50f662ce8898b1f477ca5d057467bcba22dcbfcf78acae15f340e5da04490846"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/journal-comparison.js",
+      "sourceGitBlob": "562ff3cd093eae227d4320b688e68f25591b7eb1",
+      "sourceSHA256": "ecc7d2039de84321b9a52cf0cb34712007946d02e6143015ce70a835e4aa7ae9"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/journal-viewer.js",
+      "sourceGitBlob": "cddaa84cacd5774e6d86881d32748355c4a878b7",
+      "sourceSHA256": "b25a1f243eea372bce44f334563d2933e3412bb068cea450dd88fb85bfe353d6"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/fonts/BerkshireSwash-Regular.ttf",
+      "sourceGitBlob": "0b673f442bdb6faacc40de90f36808a38acd2b08",
+      "sourceSHA256": "f0c80837dc6f32b89b10894a7e39295db4a00ab697cada682a3f5942c342fe00"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/discovery-editorial.js",
+      "sourceGitBlob": "bb6cfaa6358ba90da6f1247e636713df3cba2477",
+      "sourceSHA256": "527be8a90a333fd88c450814a15e66fb738b3c2fd748503cff6d559c3f766c5d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/review-header/brain-v97.webp",
+      "sourceGitBlob": "301ef869c5b0e4e7acbd63e70d88c883a7bcfdaa",
+      "sourceSHA256": "4bfc82d9e72b6b33664b07b45275c0b92b16ac1995b032f1584a44405b5b3e7a"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/review-header/heart-v97.webp",
+      "sourceGitBlob": "07c4cb9f0fef1b1025664fc1c9d47de9cdbd37f0",
+      "sourceSHA256": "e26ccacf80165221a0e1452d73c0c13f2cee70dcb72fc03a77a4dfa62df97f19"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/brand/la-ola-horizontal-tan-v97.webp",
+      "sourceGitBlob": "743a1cda7d3f2785471e0bc871c0ebb199c4278d",
+      "sourceSHA256": "7f02289ce7f3851daefc51b56e7933486d35e409b39112df7db5e0be127a1872"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/archive-board.js",
+      "sourceGitBlob": "fd81d6ffa2a4bea512307a897521fb6c194ee46f",
+      "sourceSHA256": "5911b329df6524fa804712b17453291871c43c434a34943993b5ebc883dbf73c"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-screening-viewer.js",
+      "sourceGitBlob": "84c8c19cda3a05ba58abfaca3d1b801fdc947a57",
+      "sourceSHA256": "85b37dea73c45af9b1c331c4d8a1f7267b89b2a744d6ae32927605a841bac32d"
+    },
+    {
+      "path": "la-ola-cinema-club/data/screenings.json",
+      "sourceGitBlob": "80410e691e44a86511d930ea6d8fca4aa71da340",
+      "sourceSHA256": "dc6494620b992e1586d688ec9fdef859dcf85788da40bd63b0c1c48805f17071"
+    },
+    {
+      "path": "la-ola-cinema-club/data/club-introduction.json",
+      "sourceGitBlob": "be08f2da12236e0103f01d667c0c24794b023a84",
+      "sourceSHA256": "df818694162231cb80930965ba6583ac1d87ee28170001d363c6cd2d001d1dc3"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/community-config.js",
+      "sourceGitBlob": "e12cfc10aa257d581a17404fcc50572ca4ed47f4",
+      "sourceSHA256": "f58c8179c6595c5ded9acb462eae7abb84e7ca50da02c7562d78062dcd00e579"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/browse-context.js",
+      "sourceGitBlob": "14ce8e8f4cec17c28cdc8c05f4997950e28664ce",
+      "sourceSHA256": "92f978683751bdc413cc7b32bfe157cd135bf4282ce691e588e0fdceb2d2087d"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-card-viewer.js",
+      "sourceGitBlob": "09af129f94810ee045e936a8e3bd0df7752d743a",
+      "sourceSHA256": "6640b26bd59bfc22f22093fa7961ccd66ed391d5b35c482c826ab07c879b5350"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/journal-comparison-data.js",
+      "sourceGitBlob": "6a2c8ed14908120bf410fb5eb31c7ee95f0e68c7",
+      "sourceSHA256": "90e7a813b2d23ed1bb95c2af8bb49e5a4acba52380407bb76225d569a648a359"
+    },
+    {
+      "path": "assets/shared/media-delivery.js",
+      "sourceGitBlob": "81ca3e181ad9e88eeb324852b1b20da29034e6ea",
+      "sourceSHA256": "b6b4551458161e40fa9b338fa810dec01f806f881cd6adc79988900a1498b3b4"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-gestures.js",
+      "sourceGitBlob": "b28a35e6923a453cc110dc1021913514a221c93c",
+      "sourceSHA256": "3b43c2928dd8c1a627cf2784ee395abc5d00a33f4961a5285be69bc18b1bc65a"
+    },
+    {
+      "path": "assets/ola-worlds/card-viewer.js",
+      "sourceGitBlob": "39323f50de116bde0a7e02b5e5238aced7144c8d",
+      "sourceSHA256": "24f26686b29456b278a92230b72b5ef017733fa24198ba3922224790a6b9ffaa"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-motion-sound.js",
+      "sourceGitBlob": "f38b2ada93621c3c159c57a4fbd559584e6cb267",
+      "sourceSHA256": "aff6d029d4c5c2016f29b7436012bbd1a12dd0c335e8d4887a64beb53db23ee1"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-room-scene.js",
+      "sourceGitBlob": "ab185ae7e410ded47e347ab6bbf35bf54624dbe5",
+      "sourceSHA256": "778e4a6755b8e41e99746c50d0fc90abcadbb40c5fc72a9c7e3fd6af0f0415c2"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/cinema-trackpad.js",
+      "sourceGitBlob": "e761a0ecdf95bdee40c3a115b1619498f3adc772",
+      "sourceSHA256": "65dbb56817c80073cd9205d8cfcabe1803bab868912605725659484cea510552"
+    },
+    {
+      "path": "assets/shared/media-delivery-core.js",
+      "sourceGitBlob": "649e9f1e3dd810caa2440ce465bdccf8a8da5b4c",
+      "sourceSHA256": "6b7bbec61d4b57b4c7b7892cdadc4f36ff782ece1e59c1d29fee69bfe1ab7d36"
+    },
+    {
+      "path": "assets/ola-worlds/card-sound.js",
+      "sourceGitBlob": "435768a5243f71143baf970a6979795e24e53777",
+      "sourceSHA256": "4bca7d4c7790d13814da30c8c0e7a23fa2622974f07e2bee4fa9a37a43a79e8e"
+    }
+  ],
+  "documentFiles": [
+    "la-ola-cinema-club/index.html",
+    "la-ola-cinema-club/films/avengers-doomsday-club-avengers-doomsday/index.html",
+    "la-ola-cinema-club/films/pendulum-club-pendulum/index.html",
+    "la-ola-cinema-club/films/the-debut-club-the-debut/index.html",
+    "la-ola-cinema-club/reviews/index.html",
+    "la-ola-cinema-club/stats/index.html",
+    "la-ola-cinema-club/recaps/index.html"
+  ],
+  "documentRoutes": [
+    "/la-ola-cinema-club/",
+    "/la-ola-cinema-club/films/avengers-doomsday-club-avengers-doomsday/?details=1",
+    "/la-ola-cinema-club/films/pendulum-club-pendulum/?details=1",
+    "/la-ola-cinema-club/films/the-debut-club-the-debut/?details=1",
+    "/la-ola-cinema-club/reviews/",
+    "/la-ola-cinema-club/stats/",
+    "/la-ola-cinema-club/recaps/"
+  ],
+  "additionalPaths": [
+    "analytics.js"
+  ],
+  "scope": "Seven public changed surfaces and bounded initial-action resources; not all collection images or other worlds"
+}

@@ -1,0 +1,194 @@
+"""Capture only the reviewed public Cinema action closure after the unchanged normal build.
+No network client; no source reconstruction; this module has no top-level Git or capture action.
+"""
+import argparse,hashlib,json,os,re,stat,subprocess,urllib.parse
+from html.parser import HTMLParser
+from pathlib import Path,PurePosixPath
+MAX_BODY=2097152
+MAX_PAYLOAD=60*1024*1024
+MAX_FILES=320
+MAX_URLS=2000
+TEXT={'.html','.css','.js','.mjs','.json','.svg'}
+KINDS={'.html','.css','.js','.mjs','.json','.svg','.png','.jpg','.jpeg','.webp','.woff','.woff2','.ttf','.otf'}
+def digest(b):return hashlib.sha256(b).hexdigest()
+def safe_path(value):
+ if not isinstance(value,str)or not re.fullmatch(r'[A-Za-z0-9_./-]+',value)or value.startswith('/')or any(x in ('','..','.')for x in value.split('/')):raise ValueError('Unsafe relative path')
+ return value
+def read_regular(root,relative,cap=MAX_BODY):
+ relative=safe_path(relative);root=Path(root).resolve();parts=PurePosixPath(relative).parts
+ current=root
+ for part in parts:
+  current=current/part
+  if current.is_symlink():raise ValueError('Symlink rejected')
+ if current.resolve().parent!=root and root not in current.resolve().parents:raise ValueError('Path outside root')
+ st=current.lstat()
+ if not stat.S_ISREG(st.st_mode)or st.st_size>cap:raise ValueError('Member size/type bound')
+ fd=os.open(current,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ try:
+  st=os.fstat(fd)
+  if not stat.S_ISREG(st.st_mode)or st.st_size>cap:raise ValueError('Member size/type bound')
+  parts=[];n=0
+  while True:
+   b=os.read(fd,65536)
+   if not b:break
+   n+=len(b)
+   if n>cap:raise ValueError('Growing member')
+   parts.append(b)
+  if n!=st.st_size:raise ValueError('Changed/oversize member')
+  return b''.join(parts)
+ finally:os.close(fd)
+def public_allowed(path,seeds,documents):
+ safe_path(path);ext=PurePosixPath(path).suffix.lower()
+ if ext not in KINDS:return False
+ legacy={'blockbuster-wave/blockbuster-wave-full-art/2025/258.webp','blockbuster-wave/blockbuster-wave-thumbs/cinema2025-258.jpg','blockbuster-wave/blockbuster-wave-100-art/71.webp','blockbuster-wave/blockbuster-wave-thumbs/cinema2025-71.jpg'}
+ if not (path.startswith(('la-ola-cinema-club/','assets/shared/','assets/ola-worlds/'))or path=='analytics.js'or path in legacy):return False
+ if any(x in {'private','draft','embed'}for x in path.split('/')):return False
+ if ext=='.html':return path in documents
+ if path in seeds:return True
+ return path=='analytics.js' or path.startswith(('assets/shared/','assets/ola-worlds/','la-ola-cinema-club/assets/'))
+def validate_body(data,binding,protected=None):
+ h=digest(data)
+ if len(data)>MAX_BODY:raise ValueError('Single body bound')
+ if binding is not None and (binding['bytes']!=len(data)or binding['sha256']!=h):raise ValueError('Normal media/source identity mismatch')
+ if protected is not None and protected!=h:raise ValueError('Protected compiled body mismatch')
+ return h
+class Resources(HTMLParser):
+ def __init__(self):super().__init__();self.refs=[];self.inline=[];self.script=None
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if tag in ('img','source')and a.get('src'):self.refs.append(a['src'])
+  if tag=='script':
+   if a.get('src'):self.refs.append(a['src'])
+   elif a.get('type','').lower()not in ('application/json','application/ld+json'):self.script=[]
+  if tag=='link'and a.get('rel','').lower()in ('stylesheet','icon','preload')and a.get('href'):self.refs.append(a['href'])
+ def handle_data(self,data):
+  if self.script is not None:self.script.append(data)
+ def handle_endtag(self,tag):
+  if tag=='script'and self.script is not None:self.inline.append(''.join(self.script));self.script=None
+def references(path,data):
+ text=data.decode('utf8')
+ if path.endswith('.html'):
+  h=Resources();h.feed(text);return h.refs,h.inline
+ if path.endswith('.css'):
+  refs=[a or b for a,b in re.findall(r'url\(\s*(?:["\']([^"\']*)["\']|([^\s)]+))\s*\)',text)]
+  return refs,[]
+ if path.endswith(('.js','.mjs')):
+  refs=re.findall(r'(?:from\s*|import\s*\(\s*|import\s*)["\']([^"\']+)["\']',text)
+  return refs,[]
+ return [],[]
+def git(root,*args):
+ return subprocess.run(['git',*args],cwd=root,check=True,text=True,capture_output=True).stdout.strip()
+def capture(source,out,spec,context):
+ source=Path(source).resolve();site=source/'.site';out=Path(out)
+ if out.exists():raise ValueError('Output already exists; no overwrite/retry')
+ seeds={x['path']:x for x in spec['inputs']};documents=spec['documentFiles'];origin=spec['origin']
+ release_raw=read_regular(site,'release.json',16*1024*1024);release=json.loads(release_raw)
+ if release.get('source_sha')!=spec['compiledCommit']or str(release.get('workflow_run_id'))!=context['run']:raise ValueError('Normal build/run identity mismatch')
+ if 'media_delivery'not in release:raise ValueError('Expected normal enabled media/budget pipeline')
+ delivery=release['media_delivery'];protected=release['protected_sha256']
+ reverse={row['url']:path for path,row in delivery.items()}
+ paths=set(seeds)|set(spec['additionalPaths']);pending=list(sorted(paths));bodies={};folded={};urls={};inline=set();media_origins=set();total=0
+ def add_url(url,path):
+  u=urllib.parse.urlsplit(url)
+  if u.scheme!='https'or u.username or u.password:raise ValueError('Unsafe captured URL')
+  url=urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,u.query,''))
+  if len(url.encode())>2048 or (len(urls)>=MAX_URLS and url not in urls):raise ValueError('URL bound')
+  old=urls.setdefault(url,path)
+  if old!=path:raise ValueError('Ambiguous URL mapping')
+ def resolve(value,base):
+  if not value or value.startswith(('#','data:')):return None
+  u=urllib.parse.urlsplit(urllib.parse.urljoin(origin+'/'+base,value));absolute=urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,u.query,''))
+  normal=urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,'',''))
+  if normal in reverse:
+   path=reverse[normal]
+   if path in seeds:
+    add_url(absolute,path);media_origins.add(u.scheme+'://'+u.netloc);return path
+   return None # Dynamic media outside the bounded action allowlist is not acquired.
+  if u.netloc in (urllib.parse.urlsplit(origin).netloc,'ola-hq.com','ola-hq.github.io'):
+   path=urllib.parse.unquote(u.path.lstrip('/'))
+   if u.netloc=='ola-hq.github.io'and path.startswith('ola-hq/'):path=path[7:]
+   if path.endswith('/'):path+='index.html'
+   if public_allowed(path,seeds,documents):
+    add_url(origin+'/'+path+('?' +u.query if u.query else ''),path)
+    if u.netloc==urllib.parse.urlsplit(origin).netloc:return path
+    add_url(absolute,path);return path
+  raise ValueError('Automatic dependency outside approved public closure: '+base)
+ try:
+  out.mkdir(parents=True)
+  while pending:
+   path=pending.pop(0)
+   if path in bodies:continue
+   if not public_allowed(path,seeds,documents):raise ValueError('Path outside public scope')
+   if path.casefold()in folded and folded[path.casefold()]!=path:raise ValueError('Casefold collision')
+   folded[path.casefold()]=path
+   binding=delivery.get(path);fallback=False
+   try:data=read_regular(site,path)
+   except FileNotFoundError:
+    if path not in seeds or binding is None or not binding['mime'].startswith(('image/','font/')):raise ValueError('Missing compiled dependency, no approved source-image/font binding')
+    data=read_regular(source,path);validate_body(data,binding);fallback=True
+    row=seeds[path]
+    blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+    if blob!=row['sourceGitBlob']:raise ValueError('Source fallback not exact reviewed Git blob')
+   h=validate_body(data,binding if fallback else None,protected.get(path))
+   total+=len(data)
+   if total>MAX_PAYLOAD or len(bodies)>=MAX_FILES:raise ValueError('Total closure bound')
+   file='body/'+path;target=out/file;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+   bodies[path]={'path':path,'file':file,'bytes':len(data),'sha256':h,'origin':'normal-source-image-proven-by-release-binding'if fallback else'normal-compiled-output'}
+   add_url(origin+'/'+path,path)
+   if binding:
+    add_url(binding['url'],path);u=urllib.parse.urlsplit(binding['url']);media_origins.add(u.scheme+'://'+u.netloc)
+   if PurePosixPath(path).suffix.lower()in TEXT:
+    refs,scripts=references(path,data)
+    for raw in scripts:
+     if raw.strip():inline.add(__import__('base64').b64encode(hashlib.sha256(raw.encode()).digest()).decode())
+    for value in refs:
+     resolved=resolve(value,path)
+     if resolved and resolved not in bodies:pending.append(resolved)
+    # Literal Cinema-root data fetch URLs/cache pins (never arbitrary JSON media enumeration).
+    if path.endswith(('.js','.mjs')):
+     for value in re.findall(r'["\'](data/[^"\'\n]+\.json(?:\?[^"\']*)?)["\']',data.decode()):
+      resolved=resolve(value,'la-ola-cinema-club/index.html')
+      if resolved and resolved not in bodies:pending.append(resolved)
+  for route,path in zip(spec['documentRoutes'],documents):add_url(origin+route,path)
+  # Reproduce only the normal artwork revision query for already captured/allowlisted art.
+  artpath='la-ola-cinema-club/data/artwork.json'
+  art=json.loads(read_regular(out,bodies[artpath]['file']))
+  for row in art['films'].values():
+   for field in ('image','thumbnail'):
+    value=row.get(field)
+    if not isinstance(value,str):continue
+    u=urllib.parse.urlsplit(urllib.parse.urljoin(origin+'/la-ola-cinema-club/',value))
+    key=urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,'',''))
+    path=reverse.get(key)or urllib.parse.unquote(u.path.lstrip('/'))
+    if path not in bodies:continue
+    pairs=urllib.parse.parse_qsl(u.query,keep_blank_values=True);pairs=[(k,v)for k,v in pairs if k!='art'];pairs.append(('art',str(row['revision'])))
+    add_url(urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,urllib.parse.urlencode(pairs),'')),path)
+  if len(bodies)>MAX_FILES or len(urls)>MAX_URLS:raise ValueError('Final closure bound')
+  closure={'schema':'normal-cinema464-capture-v1','complete':not context.get('synthetic',False),'fullProjectionVerified':not context.get('synthetic',False),'classification':'FULL_NORMAL_CHANGED_SURFACE_OFFLINE_PROJECTION','head':spec['reviewedHead'],'tree':spec['reviewedTree'],'compiledMergeRef':spec['compiledCommit'],'documents':spec['documentRoutes'],'files':list(bodies.values()),'urls':[{'url':u,'file':bodies[p]['file']}for u,p in sorted(urls.items())],'mediaOrigins':sorted(media_origins),'inlineScriptHashes':sorted(inline),'bytes':total}
+  put=lambda name,obj:(out/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
+  put('CLOSURE.json',closure)
+  evidence={'source_sha':release['source_sha'],'workflow_run_id':release['workflow_run_id'],'built_at':release.get('built_at'),'releaseSHA256':digest(release_raw),'releaseMetadataBytes':len(release_raw),'localMetadataReadCapBytes':16*1024*1024,'protectedTotalInBuild':len(protected),'protected':{p:protected[p]for p in bodies if p in protected},'mediaDelivery':{p:delivery[p]for p in bodies if p in delivery},'budget':'Unchanged normal enabled media/budget build completed; exact margin not separately logged','notServedVerification':True}
+  put('RELEVANT-RELEASE-EVIDENCE.json',evidence)
+  receipt={'source':spec['reviewedHead'],'sourceTree':spec['reviewedTree'],'compiledMergeRef':spec['compiledCommit'],'normalProjectionParity':not context.get('synthetic',False),'syntheticFixture':context.get('synthetic',False),'mode':'NEW_NORMAL_REBUILD_OF_FIXED_REF_NOT_ORIGINAL3675_ARTIFACT','referenceCIRun':52912957188,'captureRun':context['run'],'workflowHead':context['workflowHead'],'workflowRef':context['workflowRef'],'helperSHA256':context['helperSHA256'],'specSHA256':context['specSHA256'],'releaseSHA256':digest(release_raw),'closureSHA256':digest((out/'CLOSURE.json').read_bytes()),'frontend':'custom-root https://ola-hq.com/','bodyFiles':len(bodies),'bodyBytes':total,'noProviderResponseDump':True,'noPrivateProducerBodies':True}
+  put('CAPTURE-RECEIPT.json',receipt)
+  records=[]
+  for f in sorted(out.rglob('*')):
+   if f.is_symlink():raise ValueError('Unexpected output symlink')
+   if f.is_file():
+    if f.stat().st_size>MAX_BODY:raise ValueError('Artifact metadata/member exceeds2MiB')
+    records.append({'path':str(f.relative_to(out)),'bytes':f.stat().st_size,'sha256':digest(f.read_bytes())})
+  put('ARTIFACT-CONTENTS.json',{'members':records,'uncompressedBytes':sum(x['bytes']for x in records),'limits':{'memberBytes':MAX_BODY,'payloadBytes':MAX_PAYLOAD,'files':MAX_FILES+4,'downloadZIPBytes':64*1024*1024},'notPublicDeployment':True})
+  if sum(f.stat().st_size for f in out.rglob('*')if f.is_file())>64*1024*1024:raise ValueError('Artifact64MiB bound')
+  return {'files':len(bodies),'bodyBytes':total,'urls':len(urls),'closureSHA256':receipt['closureSHA256']}
+ except Exception:
+  # Fail closed: no upload step runs after failure; do not delete/retry or widen.
+  raise
+def main():
+ a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--output',required=True);a.add_argument('--spec',required=True);x=a.parse_args()
+ if os.environ.get('GITHUB_ACTIONS')!='true'or os.environ.get('GITHUB_REPOSITORY')!='ola-hq/ola-hq'or os.environ.get('GITHUB_REF')!='refs/heads/capture/cinema464-7cb63d2df528':raise ValueError('Only the reviewed artifact-only workflow context')
+ spec_raw=Path(x.spec).read_bytes();spec=json.loads(spec_raw)
+ if git(x.source,'rev-parse','HEAD')!=spec['compiledCommit']or git(x.source,'rev-parse','HEAD^{tree}')!=spec['reviewedTree']:raise ValueError('Exact complete source/ref guard')
+ if git(x.source,'status','--porcelain','--untracked-files=no'):raise ValueError('Tracked source changed')
+ context={'run':os.environ['GITHUB_RUN_ID'],'workflowHead':os.environ['GITHUB_SHA'],'workflowRef':os.environ['GITHUB_WORKFLOW_REF'],'helperSHA256':digest(Path(__file__).read_bytes()),'specSHA256':digest(spec_raw)}
+ print(json.dumps(capture(x.source,x.output,spec,context)))
+if __name__=='__main__':main()
