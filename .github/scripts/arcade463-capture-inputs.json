@@ -6490,5 +6490,14 @@
     "scripts": 95,
     "edges": 583,
     "missing": 0
+  },
+  "captureRequest": {
+    "predecessorRun": 52971022968,
+    "predecessorHead": "047a52105663cb31537f37ef063f99c839b3e2a4",
+    "predecessorAttempt": 1,
+    "classification": "NORMAL_BUILD_INITIAL_MEDIA_FETCH_TIMEOUT_ASSET_UNIDENTIFIED",
+    "requestedOperation": "ONE_NEW_NONPUBLISHING_PUSH_RUN_NOT_RERUN_API",
+    "standardTimeoutMsUnchanged": 120000,
+    "providerGuardsUnchanged": true
   }
 }
