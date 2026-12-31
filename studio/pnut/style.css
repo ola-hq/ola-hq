@@ -66,3 +66,39 @@ button.firefly{position:absolute;width:42px;height:42px;padding:0;border:0;backg
 .gallery-web{width:100%;height:100%;display:flex;flex-direction:column;padding:8px;gap:5px}.gallery-web iframe{min-height:220px;flex:1;width:100%;border:0}.gallery-web .external{flex-shrink:0;margin:0}
 
 .labs-return{color:var(--muted);font-size:13px;text-decoration:none;padding:8px}.labs-return:hover,.labs-return:focus-visible{color:var(--brand-accent)}.labs-return{display:inline-flex;align-items:center;min-height:44px}
+
+
+/* PNUT immediate experiences — unobtrusive, room-native links */
+.pn-experiences{margin:0 0 20px}
+.pn-experiences h2{font-size:15px;margin:0 0 9px;color:var(--paper)}
+.pn-experience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px}
+.pn-experience{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 30px 12px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel,#252421);color:var(--paper);text-decoration:none;min-height:65px;justify-content:center}
+.pn-experience strong{font-size:14px}.pn-experience small{font-size:12px;color:var(--muted);line-height:1.4}
+.pn-experience-arrow{position:absolute;right:12px;top:12px;color:var(--pnut-amber,#f1bd7c)}
+.pn-experience:hover,.pn-experience:focus-visible{border-color:var(--pnut-amber,#f1bd7c);background:var(--ui-hover,#493927);outline-offset:3px}
+
+
+/* V7: selected-room preview and quiet navigation; PNUT artwork and palette retained. */
+#roomChooser{margin:12px auto 0;max-width:1180px}
+#roomChooser .room-dock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;gap:6px}
+#roomChooser .dock{display:flex;justify-content:center;gap:5px;min-height:44px;padding:8px 5px;text-align:center;font-size:12px}
+#roomChooser .dock i{flex-shrink:0}
+#roomChooser .dock strong{overflow-wrap:anywhere}
+#roomChooser .dock[aria-pressed=true]{border-color:var(--pnut-amber);background:#443328;color:var(--pnut-cream)}
+.gateway-preview{display:flex;align-items:center;gap:14px;margin-top:8px;border:1px solid var(--chrome-line);background:var(--panel);padding:8px;border-radius:10px}
+.gateway-preview img{width:clamp(92px,17vw,180px);aspect-ratio:16/9;object-fit:contain;border-radius:5px}
+.gateway-preview-copy{flex:1;min-width:0}.gateway-preview h2,.gateway-child h2{font-size:17px;margin:0 0 4px}.gateway-preview p{font-size:13px;margin:0;color:var(--muted)}
+.gateway-preview button{min-height:44px;flex-shrink:0}
+#gatewayToggle{display:none}.ambient #gatewayToggle{display:block}
+.ambient #roomChooser{display:none}.ambient.gateway-expanded #roomChooser{display:block;padding:0 8px 12px}
+.ambient.gateway-expanded #roomChooser .room-dock{display:grid}
+.gateway-child{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--chrome-line);padding:10px 14px;border-radius:10px;margin:0 0 14px}
+.gateway-child-art{width:clamp(88px,17vw,180px);height:100px;object-fit:contain;object-position:center;flex-shrink:0}
+.gateway-child-copy{min-width:0;flex:1}.gateway-child-copy .external{display:inline-block;margin:0;padding:9px 12px}
+#room a:focus-visible,#roomChooser button:focus-visible,#back:focus-visible,#gatewayToggle:focus-visible{outline:2px solid var(--pnut-amber);outline-offset:3px}
+body[data-active-room=screen] #room{border-color:#F1BD7C66}
+body[data-active-room=sound] #room{border-color:#F1BD7C66}
+body[data-active-room=gallery] #room{border-color:#F5EAD566}
+#room .screen img{object-fit:contain}
+@media(max-width:620px){#roomChooser .room-dock{grid-template-columns:repeat(3,minmax(0,1fr))}.gateway-preview{flex-wrap:wrap}.gateway-preview button{width:100%}.gateway-child{gap:9px;padding:8px}.gateway-child-art{height:76px;width:90px}.gateway-child h2{font-size:15px}.gateway-child-copy .external{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.object-zone .zone-label,.stage-footer,#roomChooser button{transition:none}}

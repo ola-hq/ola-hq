@@ -11,10 +11,10 @@ var rooms=[
 var moods={Chill:['Zen','Rain','Nostalgia','Dreamy','Ambient','Late night'],Play:['Funny','Competitive','Chaotic','Party','Arcade','Random'],Explore:['Curious','Psychological','Spiritual','Documentary','Mind-blowing','Educational'],Create:['DJ session','Art','Experiment','Jam session','Brainstorm','Inspiration'],More:['Cinema night','Throwback','Conversation','Romantic','Deep thoughts','Surprise me']};
 var types=['music','audio','playlist','video','movie','short','image','art','visualizer','game','story','reflection','idea','tool','link'];
 var unreadableKeys=Object.create(null);
-var state=read(KEY,[]),pref=read(PREF,{group:'Chill',mood:'Chill'}),current=null, search='',filter='all',category='',roomMode={},selectedID=null,localFiles={},cam=null;
+var state=read(KEY,[]),pref=read(PREF,{group:'Chill',mood:'Chill'}),current=null, search='',filter='all',category='',roomMode={},selectedID=null,localFiles={},cam=null,vaultRevision=0;
 function read(k,f){try{var raw=localStorage.getItem(k);if(raw===null)return f;var value=JSON.parse(raw);if(k===KEY&&(!Array.isArray(value)||value.some(function(r){return !r||typeof r!=='object'||typeof r.id!=='string'||!Array.isArray(r.tags)||r.tags.some(function(t){return typeof t!=='string'})})))throw Error('Invalid saved vault');if(k===QUEUE&&(!Array.isArray(value)||value.some(function(id){return typeof id!=='string'})))throw Error('Invalid saved queue');if(k===PREF&&(!value||typeof value!=='object'||typeof value.group!=='string'||typeof value.mood!=='string'||!Object.prototype.hasOwnProperty.call(moods,value.group)))throw Error('Invalid saved mood');if((k===LOOK||k===JOURNAL)&&typeof value!=='string')throw Error('Invalid saved preference');return value}catch(e){unreadableKeys[k]=true;return f}}
 function write(k,value){if(unreadableKeys[k]){toast('Saved data could not be read and has been left unchanged.');return false}try{localStorage.setItem(k,JSON.stringify(value));return true}catch(e){toast('Could not save. Changes remain in this tab only; export your vault before closing.');return false}}
-function save(){$('count').textContent=state.length;return write(KEY,state)}
+function save(){vaultRevision++;$('count').textContent=state.length;return write(KEY,state)}
 function toast(t){var el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.style.display='none'},3800)}
 var queue=read(QUEUE,[]);if(!Array.isArray(queue))queue=[];var queueAt=0;
 function saveQueue(){return write(QUEUE,queue)}
@@ -98,16 +98,87 @@ var relayPrompts=[
 ];var relayDeck=[],relayScores=[0,0],relayCard='';function nextRelay(){if(!relayDeck.length)relayDeck=relayPrompts.slice();var i=Math.floor(Math.random()*relayDeck.length);relayCard=relayDeck.splice(i,1)[0];return relayCard}
 function relayGame(){var s=tool('After Hours — prompt relay'),card=node('div','party-card',relayCard||'Draw a prompt'),score=node('div','party-score'),bar=node('div','toolbar');function redraw(){score.textContent='Team 1  '+relayScores[0]+'   /   '+relayScores[1]+'  Team 2'}function award(i){relayScores[i]++;redraw();card.textContent=nextRelay()}redraw();append(bar,btn('Draw next',function(){card.textContent=nextRelay()},'accent'),btn('Team 1 +1',function(){award(0)}),btn('Team 2 +1',function(){award(1)}),btn('Reset scores',function(){relayScores=[0,0];redraw()}));append(s,node('p','note','Take turns. Give a point for a creative answer, or pass. No personal questions required.'),card,score,bar);return s}
 function fireflyGame(){var s=tool('Firefly — catch the light'),arena=node('div','firefly-arena'),spot=btn('✦',function(){if(!running)return;hits++;counter.textContent=hits+' catches';place()},'firefly'),counter=node('p','party-score','0 catches'),timer=node('p','note','15 seconds'),start=btn('Start round',begin,'accent'),running=false,hits=0,end=0;spot.hidden=true;function place(){spot.style.left=(8+Math.random()*78)+'%';spot.style.top=(9+Math.random()*65)+'%'}function tick(){if(!running)return;if(arena.isConnected===false){running=false;return}var left=Math.max(0,Math.ceil((end-Date.now())/1000));timer.textContent=left+' seconds';if(!left){running=false;spot.hidden=true;start.disabled=false;timer.textContent='Round over · '+hits+' catches';return}setTimeout(tick,120)}function begin(){if(running)return;hits=0;counter.textContent='0 catches';end=Date.now()+15000;running=true;start.disabled=true;spot.hidden=false;place();tick()}append(arena,spot);append(s,node('p','note','Catch the moving light as many times as possible before time runs out.'),arena,counter,timer,start);return s}
-function arcadeRoom(room,p){var mode=modeTabs(p,room,[['party','Play now'],['web','Online games'],['ola','Our games'],['drive','Drive & installed'],['create','Create & experiment']],'party');if(mode==='party'){append(p,relayGame(),fireflyGame());return}var s=tool(({web:'Free browser games',ola:'Built by OLA',drive:'Your local game library',create:'Game workshop'})[mode]);if(mode==='web'){append(s,link('Codenames — official free browser game','https://codenames.game/'),link('Board Game Arena — free tier','https://en.boardgamearena.com/'),node('p','note','Play through the original providers; optional accounts or paid features may exist.'))}else if(mode==='ola'){append(s,link('OLA browser games','https://ola-hq.com/lab/games/'),link('OLA Arcade','https://ola-hq.com/lab/arcade/'),link('Wave Relay','https://ola-hq.com/lab/wave-relay/'),node('p','note','Original games and their existing storage are preserved.'))}else if(mode==='drive'){append(s,node('p','','Use the installed OLA Arcade launcher or your drive’s existing authorized games. PNUT cannot launch arbitrary native executables from a website.'),btn('＋ Catalog a local game',function(){openAdd(null,{type:'game',tag:'Drive games'})}),node('p','note','Add a title and local location to the notes; launch the original from Finder or OLA Arcade. No ROMs are uploaded.'))}else{append(s,btn('＋ New game idea',function(){openAdd(null,{type:'idea',tag:'Game workshop'})}),link('OLA Worlds','https://ola-hq.com/worlds-beta/'))};append(p,s);collection(room,p)}
+function arcadeRoom(room,p){var mode=modeTabs(p,room,[['party','Play now'],['web','Online games'],['ola','Our games'],['drive','Drive & installed'],['create','Create & experiment']],'party');if(mode==='party'){append(p,relayGame(),fireflyGame());return}var s=tool(({web:'Free browser games',ola:'Built by OLA',drive:'Your local game library',create:'Game workshop'})[mode]);if(mode==='web'){append(s,link('Codenames — official free browser game','https://codenames.game/'),link('Board Game Arena — free tier','https://en.boardgamearena.com/'),node('p','note','Play through the original providers; optional accounts or paid features may exist.'))}else if(mode==='ola'){append(s,link('Play OLA browser games','https://ola-hq.com/lab/games/'),link('Round One tracker','https://ola-hq.com/lab/arcade/'),link('Wave Relay — Browser Classic','https://ola-hq.com/lab/wave-relay/'),link('Flight — experimental','https://ola-hq.com/lab/flight/'),node('p','note','Native Original and Ordered GBC are separate editions; browser availability does not imply those editions are playable.'))}else if(mode==='drive'){append(s,node('p','','Use the installed OLA Arcade launcher or your drive’s existing authorized games. PNUT cannot launch arbitrary native executables from a website.'),btn('＋ Catalog a local game',function(){openAdd(null,{type:'game',tag:'Drive games'})}),node('p','note','Add a title and local location to the notes; launch the original from Finder or OLA Arcade. No ROMs are uploaded.'))}else{append(s,btn('＋ New game idea',function(){openAdd(null,{type:'idea',tag:'Game workshop'})}),link('OLA Worlds','https://ola-hq.com/worlds-beta/'))};append(p,s);collection(room,p)}
 function workshopRoom(room,p){var make=tool('Make something tonight'),idea=textArea('','A video, game, story, song idea, or something ridiculous…');append(make,idea,btn('Save idea to PNUT',function(){if(!idea.value.trim()){toast('Write an idea first.');return}var text=idea.value.trim();if(add({title:text.slice(0,80),notes:text,type:'idea',tags:['Workshop','Tonight'],contributor:'PNUT'})){save();idea.value='';toast('Idea saved to the Vault')}} ,'accent'));append(p,make);var s=tool('Open a creative space');append(s,link('GDB University','https://ola-hq.com/gdb-university/'),link('Arsenal Academy','https://ola-hq.github.io/arsenal-academy-worlds/'),link('OLA Worlds','https://ola-hq.com/worlds-beta/'),link('WΛVE²⁶ studio','https://ola-hq.com/wave-26.html'));append(p,s);collection(room,p)}
 function stopCam(){if(cam){cam.getTracks().forEach(function(t){t.stop()});cam=null}}
 var zones={sound:[0,49,28,49],gallery:[19,21,17,31],screen:[37,20,26,28],arcade:[64,35,13,26],treehouse:[78,6,22,47],workshop:[79,54,21,42]};
 var galleryZones=[['Memory lane',23,22,9,18],['Wedding',53,10,15,20],['Funny photos',41,33,13,13],['Group photos',55,31,14,15],['AI art',39,10,10,22],['Photo booth',28,41,13,12]];
 function zoneButton(label,rect,action){var h=btn('',action,'object-zone');h.setAttribute('aria-label','Open '+label);h.style.left=rect[0]+'%';h.style.top=rect[1]+'%';h.style.width=rect[2]+'%';h.style.height=rect[3]+'%';append(h,node('span','zone-label',label));return h}
-function renderRoom(r){stopMedia($('roomContent'));stopMedia($('roomBackdrop'));stopCam();current=r;document.body.classList.add('room-open');$('roomShade').hidden=false;$('clubhouse').hidden=false;$('room').hidden=false;$('roomName').textContent=r.name;$('roomKicker').textContent='PNUT / '+r.short.toUpperCase();$('roomDesc').textContent=r.desc;var backdrop=$('roomBackdrop');backdrop.innerHTML='';backdrop.style.backgroundImage='url(assets/'+r.id+'.jpg),url(assets/clubhouse.jpg)';backdrop.className='room-backdrop room-'+r.id;var p=$('roomContent');p.innerHTML='';if(r.id==='screen')screenRoom(r,p);else if(r.id==='gallery'){galleryRoom(r,p);galleryZones.forEach(function(g){append(backdrop,zoneButton(g[0],g.slice(1),function(){category=g[0];renderRoom(r);$('roomContent').scrollIntoView({block:'start',behavior:'smooth'})}))})}else if(r.id==='sound')soundRoom(r,p);else if(r.id==='treehouse')treeRoom(r,p);else if(r.id==='arcade')arcadeRoom(r,p);else workshopRoom(r,p)}
-function home(){stopMedia($('roomContent'));stopMedia($('roomBackdrop'));stopCam();current=null;$('roomContent').innerHTML='';$('room').hidden=true;$('roomShade').hidden=true;$('clubhouse').hidden=false;document.body.classList.remove('room-open')}
-rooms.forEach(function(r){var open=function(){search='';filter='all';category='';renderRoom(r)};append($('hotspots'),zoneButton(r.short,zones[r.id],open));var d=btn('',open,'dock');append(d,node('i','',r.icon),append(node('span'),node('strong','',r.short),node('small','',r.id==='sound'?'WΛVE²⁶':'Enter room')));append($('roomDock'),d)});
+// PNUT public experiences: original provider links; no embeds, tracking, private vault writes, or copied assets.
+var experiences={
+ sound:[['Poolsuite FM','Retro radio','https://poolsuite.net/'],['Radio Garden','Explore radio worldwide','https://radio.garden/'],['YOUDJ','Open the DJ mixer','https://you.dj/en/info']],
+ screen:[['MyRetroTVs','Channel-surf the decades','https://www.myretrotvs.com/'],['Watch2Gether','Watch and queue together','https://w2g.tv/en/']],
+ arcade:[['Neal.fun','Games and internet curiosities','https://neal.fun/'],['Codenames','Team word game','https://codenames.game/'],['Board Game Arena','Online tabletop games','https://en.boardgamearena.com/']],
+ gallery:[['Metasteps','Walk through virtual exhibitions','https://metasteps.com/explore']],
+ treehouse:[['Lo-Fi Player','Make a musical atmosphere','https://magenta.github.io/lofi-player/'],['Desk Tones','Mix room ambience','https://www.desktones.com/'],['WindowSwap','Look out a different window','https://www.window-swap.com/']]
+};
+function experienceShelf(room,p){
+ var entries=experiences[room.id];if(!entries)return;
+ var shelf=node('section','pn-experiences'),grid=node('div','pn-experience-grid');
+ append(shelf,node('h2','','Open & enjoy'));
+ entries.forEach(function(e){
+  var a=link('',e[2]);a.className='pn-experience';a.textContent='';
+  append(a,node('strong','',e[0]),node('small','',e[1]),node('span','pn-experience-arrow','↗'));
+  a.setAttribute('aria-label','Open '+e[0]+' in a new tab');append(grid,a)
+ });
+ append(shelf,grid);append(p,shelf)
+}
+// V7 gateway: select without entering; existing room tools remain authoritative.
+var selectedRoom=rooms[0],roomOrigin=null,homeScroll=0,retainedSound=false,retainedRevision=-1,retainedScroll=0,roomNav={};
+var childDestinations={
+ sound:{title:'WΛVE²⁶',action:'Open WΛVE²⁶',url:'https://ola-hq.com/wave-26.html',art:'../../assets/wave26/brand/current/main06-d55cdd38d937.webp',alt:'Approved whole WΛVE²⁶ Main 06 identity'},
+ screen:{title:'La Ola Cinema Club',action:'Open Cinema Club',url:'https://ola-hq.com/la-ola-cinema-club/',art:'assets/gateway/cinema-scene-717d81a8-360.webp',alt:'La Ola Cinema Club fictional theater scene with complete identity'},
+ gallery:{title:'Memory Lane',action:'Open La Ola de Amor',url:'https://ola-hq.com/la-ola-de-amor/',art:'../../assets/brand-entries/polaroid-cutout-5817e84d33f7.png',alt:'Selected open wave and photo prints illustration'},
+ arcade:{title:'OLA Games',action:'Play browser games',url:'https://ola-hq.com/lab/games/'}
+};
+function selectGateway(r){
+ selectedRoom=r;document.body.dataset.selectedRoom=r.id;
+ $('gatewayTitle').textContent=r.short;$('gatewayDescription').textContent=r.desc;
+ $('gatewayScene').src='assets/'+r.id+'.jpg';$('gatewayEnter').textContent='Enter '+r.short;
+ Array.prototype.forEach.call($('roomDock').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.room===r.id))});
+}
+function roomEntrance(r,p){
+ var data=childDestinations[r.id];if(!data)return;
+ var panel=node('section','gateway-child'),copy=node('div','gateway-child-copy');
+ if(data.art){var img=node('img','gateway-child-art');img.src=data.art;img.alt=data.alt;append(panel,img)}
+ append(copy,node('h2','',data.title),link(data.action,data.url));append(panel,copy);append(p,panel)
+}
+function focusElement(el){if(el&&typeof el.focus==='function'){try{el.focus({preventScroll:true})}catch(e){el.focus()}}}
+function restoreHomeScroll(){if(typeof window.scrollTo==='function')window.scrollTo(0,homeScroll)}
+function enterGateway(r,origin){
+ roomOrigin=origin||$('gatewayEnter');homeScroll=Number(window.scrollY)||0;selectGateway(r);
+ if(r.id==='sound'&&retainedSound&&retainedRevision===vaultRevision){
+  current=r;document.body.classList.add('room-open');document.body.dataset.activeRoom=r.id;
+  $('roomShade').hidden=false;$('room').hidden=false;$('clubhouse').inert=true;$('room').scrollTop=retainedScroll;
+ }else{
+  var nav=roomNav[r.id]||{search:'',filter:'all',category:'',scroll:0};search=nav.search;filter=nav.filter;category=nav.category;
+  renderRoom(r);$('room').scrollTop=nav.scroll;
+ }
+ retainedSound=false;focusElement($('back'))
+}
+function renderRoom(r){stopMedia($('roomContent'));stopMedia($('roomBackdrop'));stopCam();current=r;retainedSound=false;document.body.classList.add('room-open');document.body.dataset.activeRoom=r.id;$('roomShade').hidden=false;$('clubhouse').hidden=false;$('clubhouse').inert=true;$('room').hidden=false;$('roomName').textContent=r.name;$('roomKicker').textContent='PNUT / '+r.short.toUpperCase();$('roomDesc').textContent=r.desc;var backdrop=$('roomBackdrop');backdrop.innerHTML='';backdrop.style.backgroundImage='url(assets/'+r.id+'.jpg),url(assets/clubhouse.jpg)';backdrop.className='room-backdrop room-'+r.id;var p=$('roomContent');p.innerHTML='';roomEntrance(r,p);experienceShelf(r,p);if(r.id==='screen')screenRoom(r,p);else if(r.id==='gallery'){galleryRoom(r,p);galleryZones.forEach(function(g){append(backdrop,zoneButton(g[0],g.slice(1),function(){category=g[0];renderRoom(r);$('roomContent').scrollIntoView({block:'start',behavior:'smooth'})}))})}else if(r.id==='sound')soundRoom(r,p);else if(r.id==='treehouse')treeRoom(r,p);else if(r.id==='arcade')arcadeRoom(r,p);else workshopRoom(r,p)}
+function home(){
+ if(!current)return;
+ // A return from Sound leaves the actual deck mounted, not a recreated player.
+ retainedSound=current.id==='sound';retainedRevision=vaultRevision;retainedScroll=$('room').scrollTop||0;roomNav[current.id]={search:search,filter:filter,category:category,scroll:retainedScroll};
+ if(!retainedSound){stopMedia($('roomContent'));stopMedia($('roomBackdrop'));$('roomContent').innerHTML='';$('roomBackdrop').innerHTML=''}
+ stopCam();current=null;$('room').hidden=true;$('roomShade').hidden=true;$('clubhouse').hidden=false;$('clubhouse').inert=false;
+ document.body.classList.remove('room-open');delete document.body.dataset.activeRoom;
+ restoreHomeScroll();focusElement(roomOrigin);roomOrigin=null
+}
+rooms.forEach(function(r,i){
+ var h=zoneButton(r.short,zones[r.id],function(){enterGateway(r,h)});append($('hotspots'),h);
+ var d=btn('',function(){selectGateway(r)},'dock');d.dataset.room=r.id;
+ d.setAttribute('aria-label','Select '+r.short);d.onkeydown=function(e){
+  var direction=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
+  if(direction){e.preventDefault();var next=(i+direction+rooms.length)%rooms.length;selectGateway(rooms[next]);focusElement($('roomDock').children[next])}
+ };
+ append(d,node('i','',r.icon),node('strong','',r.short));append($('roomDock'),d)
+});
+$('gatewayEnter').onclick=function(){enterGateway(selectedRoom,$('gatewayEnter'))};
+$('gatewayToggle').onclick=function(){var open=document.body.classList.toggle('gateway-expanded');$('gatewayToggle').setAttribute('aria-expanded',String(open));if(open)focusElement($('roomDock').children[rooms.indexOf(selectedRoom)])};
+selectGateway(rooms[0]);
 $('roomShade').onclick=home;$('tonight').onclick=openTonight;$('ambientTonight').onclick=openTonight;
-$('home').onclick=home;$('back').onclick=home;$('vibe').onclick=openMood;$('vault').onclick=function(){search='';filter='all';category='';openVault()};$('submit').onclick=function(){openAdd()};$('closeDrawer').onclick=close;$('scrim').onclick=close;function exitAmbient(){document.body.classList.remove('ambient');$('ambient').textContent='Ambient view ⤢'}$('look').onclick=openLook;$('ambient').onclick=function(){if(document.body.classList.contains('ambient')){exitAmbient();return}document.body.classList.add('ambient');$('ambient').textContent='Exit ambient view'};$('labels').onclick=function(){document.body.classList.toggle('no-labels');var hidden=document.body.classList.contains('no-labels');$('labels').textContent=hidden?'Show labels':'Hide labels';$('labels').setAttribute('aria-pressed',String(hidden))};document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('drawer').hidden)close();else if(current)home();else if(document.body.classList.contains('ambient'))$('ambient').click()}});renderMood();renderLook();$('count').textContent=state.length;if(unreadableKeys[KEY])toast('Saved vault data could not be read and has been left unchanged.');
+$('home').onclick=home;$('back').onclick=home;$('vibe').onclick=openMood;$('vault').onclick=function(){search='';filter='all';category='';openVault()};$('submit').onclick=function(){openAdd()};$('closeDrawer').onclick=close;$('scrim').onclick=close;function exitAmbient(){document.body.classList.remove('ambient','gateway-expanded');$('gatewayToggle').setAttribute('aria-expanded','false');$('ambient').textContent='Ambient view ⤢'}$('look').onclick=openLook;$('ambient').onclick=function(){if(document.body.classList.contains('ambient')){exitAmbient();return}document.body.classList.add('ambient');$('ambient').textContent='Exit ambient view'};$('labels').onclick=function(){document.body.classList.toggle('no-labels');var hidden=document.body.classList.contains('no-labels');$('labels').textContent=hidden?'Show labels':'Hide labels';$('labels').setAttribute('aria-pressed',String(hidden))};document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('drawer').hidden)close();else if(current)home();else if(document.body.classList.contains('ambient'))$('ambient').click()}});renderMood();renderLook();$('count').textContent=state.length;if(unreadableKeys[KEY])toast('Saved vault data could not be read and has been left unchanged.');
 window.PNUTTest={canonical:canonical,classify:classify,cleanRecord:cleanRecord,add:add,results:results,read:read,enqueue:enqueue,removeQueue:removeQueue,queueItems:queueItems,nextRelay:nextRelay};
 })();
