@@ -5,12 +5,13 @@
  try{if(new URL(location.href).searchParams.get('olaPortalPreview')==='1'||window.frameElement?.dataset.olaPortalPreview==='true'){window.__olaAnalyticsLoaded=true;return}}catch{}
  if(window.__olaAnalyticsLoaded)return;
  window.__olaAnalyticsLoaded=true;
- const PORTAL=location.origin==='https://wheres-ayybo.ola-hq.chatgpt.site',ROOT=PORTAL||location.origin==='https://ola-hq.com'?'/':'/ola-hq/',GDB=PORTAL||location.pathname.startsWith(ROOT+'gdb-university/'),API='https://fgtowzonkmirmugnzlsf.supabase.co/functions/v1/ola-analytics';
+ const PORTAL_ORIGINS=['https://wheres-ayybo.ola-hq.chatgpt.site','https://wheresayybo.ola-hq.com','https://wheres-ayybo.ola-hq.com'];
+ const PORTAL=PORTAL_ORIGINS.includes(location.origin),ROOT=PORTAL||location.origin==='https://ola-hq.com'?'/':'/ola-hq/',GDB=PORTAL||location.pathname.startsWith(ROOT+'gdb-university/'),API='https://fgtowzonkmirmugnzlsf.supabase.co/functions/v1/ola-analytics';
  const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZndG93em9ua21pcm11Z256bHNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1MTk5MDIsImV4cCI6MjEwNzA5NTkwMn0.XgVqz_1hvkHv-TptiAXou5RTQMCi8kkJUQjJ6wS3gQc';
  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
  const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
  const disabled=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||read('olaAnalyticsDisabled',false);
- if(!['https://ola-hq.github.io','https://ola-hq.com','https://wheres-ayybo.ola-hq.chatgpt.site'].includes(location.origin)||!location.pathname.startsWith(ROOT)||(ROOT==='/'&&location.pathname.startsWith('/ola-hq/'))||location.pathname.startsWith(ROOT+'analytics')||disabled())return;
+ if(!['https://ola-hq.github.io','https://ola-hq.com',...PORTAL_ORIGINS].includes(location.origin)||!location.pathname.startsWith(ROOT)||(ROOT==='/'&&location.pathname.startsWith('/ola-hq/'))||location.pathname.startsWith(ROOT+'analytics')||disabled())return;
  const id=()=>crypto.randomUUID();
  let visitor=read('olaAnalyticsVisitor',null);
  if(!/^[a-f0-9-]{36}$/i.test(visitor||'')){visitor=id();write('olaAnalyticsVisitor',visitor)}

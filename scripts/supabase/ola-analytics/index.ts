@@ -1,8 +1,8 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.95.3';
 
 const SITE='https://ola-hq.github.io';
-const PORTAL='https://wheres-ayybo.ola-hq.chatgpt.site';
-const SITES=new Set([SITE,'https://ola-hq.com',PORTAL]);
+const PORTALS=new Set(['https://wheres-ayybo.ola-hq.chatgpt.site','https://wheresayybo.ola-hq.com','https://wheres-ayybo.ola-hq.com']);
+const SITES=new Set([SITE,'https://ola-hq.com',...PORTALS]);
 const secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'';
 const db=createClient(Deno.env.get('SUPABASE_URL')||'',secret,{auth:{persistSession:false,autoRefreshToken:false}});
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
@@ -24,7 +24,7 @@ Deno.serve(async req=>{
   let body;try{body=JSON.parse(raw)}catch{return reply({error:'INVALID_JSON'},400)}
   if(!body||typeof body!=='object'||Array.isArray(body))return reply({error:'INVALID_INPUT'},400);
   if(body.action==='report'){
-   if(origin===PORTAL)return reply({error:'NOT_AUTHORIZED'},403);
+   if(PORTALS.has(origin||''))return reply({error:'NOT_AUTHORIZED'},403);
    const token=req.headers.get('x-loda-moderator-token')||'';
    if(!/^[a-f0-9]{64}$/i.test(token))return reply({error:'NOT_AUTHORIZED'},401);
    const hash=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)));
@@ -77,7 +77,7 @@ Deno.serve(async req=>{
   for(const e of body.events){
    if(!e||!uuid.test(e.id)||!uuid.test(e.visitor_id)||!uuid.test(e.session_id))return reply({error:'INVALID_EVENT'},400);
    const path=safePath(e.path);
-   if(origin===PORTAL&&(!path||!path.startsWith('/ola-hq/gdb-tracker/')))return reply({error:'INVALID_EVENT'},400);
+   if(PORTALS.has(origin||'')&&(!path||!path.startsWith('/ola-hq/gdb-tracker/')))return reply({error:'INVALID_EVENT'},400);
    if(!path||!['page_view','click','app_install','engagement','file_open','file_download','media_play','media_progress','media_complete','scroll_depth','js_error','photo_view'].includes(e.event_name)||!['browser','standalone'].includes(e.mode))return reply({error:'INVALID_EVENT'},400);
    if(path.startsWith('/ola-hq/analytics'))return reply({error:'INVALID_EVENT'},400);
    const target=typeof e.target==='string'?e.target:'';

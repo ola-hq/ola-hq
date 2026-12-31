@@ -123,3 +123,16 @@ import './gdb-engagement.test.mjs';
    b.context.location=new URL('https://wheres-ayybo.ola-hq.chatgpt.site/'+route+'?room=listen&listen=sets&email=PRIVATE');b.events['ola:gdb-route']();await tick();assert.equal(b.requests.at(-1).events[0].path,'/ola-hq/gdb-tracker/rooms.html#room/listen/sets');assert(!JSON.stringify(b.requests).includes('PRIVATE'));
   }
  });
+
+ test('bound AYYBO custom hosts keep the same namespace, privacy and report boundaries',async()=>{
+  for(const origin of ['https://wheresayybo.ola-hq.com','https://wheres-ayybo.ola-hq.com']){
+   const b=browser({url:origin+'/rooms?room=listen&listen=sets&email=PRIVATE'});await tick();assert.equal(b.requests[0].events[0].path,'/ola-hq/gdb-tracker/rooms.html#room/listen/sets');assert(!JSON.stringify(b.requests).includes('PRIVATE'));
+   assert.equal(browser({url:origin+'/',dnt:'1'}).storage.size,0);assert.equal(browser({url:origin+'/',saved:{olaAnalyticsDisabled:'true'}}).requests.length,0);
+   const s=server(),e={...sample(),path:'/ola-hq/gdb-tracker/rooms.html#room/view'};
+   assert.equal((await s.request({action:'collect',events:[e]},{origin})).status,200);
+   assert.equal((await s.request({action:'collect',events:[sample()]},{origin})).status,400);
+   assert.equal((await s.request({action:'report'},{origin,'x-loda-moderator-token':'a'.repeat(64)})).status,403);
+   assert.equal((await s.request({action:'collect',events:[e]},{origin:origin+'.evil.invalid'})).status,403);
+   assert.equal(browser({url:origin+'.evil.invalid/'}).storage.size,0);
+  }
+ });
