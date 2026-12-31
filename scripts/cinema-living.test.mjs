@@ -81,7 +81,7 @@ test('homepage retains its approved composition while showing the latest three o
  for(const cls of ['home-sky-window','home-ocean-stats','home-ocean-fresh','home-ocean-lanes'])assert.ok(html.includes(cls));
  const stack=html.match(/<div class="stage-cards"[^>]*>(.*?)<div class="stage-footer">/s)[1];
  const ids=[...stack.matchAll(/data-film-id="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(ids,filterFilms(films).slice(0,3).reverse().map(f=>f.id));assert.match(html,/Our latest three reviews/);assert.match(stack,/datetime="2026-12-08"/);
+ const latest=filterFilms(films).slice(0,3).reverse();assert.deepEqual(ids,latest.map(f=>f.id));assert.match(html,/Our latest three reviews/);for(const f of latest)assert.ok(stack.includes('datetime="'+filmDate(f).value+'"'),f.id+' latest watched day');
 });
 
 test('immersive flicks animate exactly one card and activation targets the selected review',async()=>{
@@ -751,7 +751,7 @@ test('two new approved reviews retain exact owner ratings, watched days, art app
  const f=films.find(f=>f.id===id),a=manifest.films[id];assert.equal(f.brain,b);assert.equal(f.heart,h);assert.equal(f.clubScore,b+h);assert.equal(filmDate(f).value,date);assert.equal(a.status,'approved');assert.equal(a.pendingRefresh,false);assert.deepEqual(a.dimensions,[1000,1500]);assert.equal(a.sourceDesign,'DAHAZmy7qts');assert.equal(a.sourcePage,id==='club-focker-in-law'?103:98);assert.equal(a.masterTransferVerified,true);assert.equal(createHash('sha256').update(readFileSync('la-ola-cinema-club/'+a.image)).digest('hex'),a.sha256);
  const page=readFileSync('la-ola-cinema-club/films/'+f.slug+'/index.html','utf8');assert.ok(page.includes(f.title));assert.ok(page.includes(date));assert.ok(!page.includes('Brain 5/5, Heart 5/5, Club 10/10.'));
  }
- const bank=films.find(f=>f.id==='club-how-to-rob-a-bank');assert.ok(bank.order>films.find(f=>f.id==='club-wicker').order);assert.ok(bank.order<films.find(f=>f.id==='club-ebenezer').order);assert.equal(filterFilms(films)[0].id,'club-the-holiday');
+ const bank=films.find(f=>f.id==='club-how-to-rob-a-bank');assert.ok(bank.order>films.find(f=>f.id==='club-wicker').order);assert.ok(bank.order<films.find(f=>f.id==='club-ebenezer').order);assert.equal(filterFilms(films)[0].id,'club-the-debut');
  const original=JSON.parse(execFileSync('git',['show','b87fea47:la-ola-cinema-club/data/films.json'],{encoding:'utf8'}));for(const f of original){const current=beforeDateRefinement(films.find(x=>x.id===f.id));for(const key of ['id','title','order','dates','genre','secondaryGenre','sourceRefs','sourceConflict'])assert.deepEqual(current[key],f[key],'original identity/diary preserved: '+f.id+' '+key);}
 });
 

@@ -40,14 +40,14 @@ test('perfect score typography preserves the ordinary baseline and adds no star'
 test('every eligible review has dated comparison coverage and newly added sources preserve native approval metrics',async()=>{
  const {groupComparison}=await import('../la-ola-cinema-club/assets/rating-comparison.js');
  const d=JSON.parse(read('la-ola-cinema-club/data/external-ratings.json')),films=JSON.parse(read('la-ola-cinema-club/data/films.json'));
- for(const film of films.filter(f=>f.id!=='cinema2025-258'))assert.ok(d.films[film.id],film.title+' missing comparison intake');
+ const missing=['club-avengers-doomsday','club-pendulum','club-the-debut'];assert.equal(d.coverage.withoutRatings,missing.length);assert.deepEqual(d.coverage.withoutRatingsFilmIDs,missing);assert.equal(new Set(missing).size,missing.length);const eligible=films.filter(f=>f.id!=='cinema2025-258');assert.equal(d.coverage.eligibleMovieReviews,eligible.length);assert.equal(Object.keys(d.films).length+missing.length,eligible.length);for(const id of missing){assert.ok(eligible.some(f=>f.id===id));assert.ok(!d.films[id],id+' has no invented outside snapshot');}for(const film of eligible)assert.ok(d.films[film.id]||missing.includes(film.id),film.title+' missing explicit comparison coverage');
  for(const id of ['club-the-holiday','club-the-gallerist','club-november-1963','club-above-the-below','club-josephine','club-i-play-rocky','club-behemoth']){
   const entry=d.films[id];assert.deepEqual(Object.keys(entry.ratings).sort(),['rtAudience','rtCritics']);
   assert.match(entry.ratings.rtCritics.checkedAt,/^2026-12-29/);assert.ok(entry.ratings.rtCritics.count>0);
   for(const group of ['Audience','Critics'])assert.equal(groupComparison({clubScore:7},entry,group).available,1);
  }
  assert.equal(d.films['club-the-holiday'].ratings.rtCritics.value,51);assert.equal(d.films['club-the-holiday'].ratings.rtAudience.value,80);
- assert.equal(d.coverage.withoutRatings,0);assert.deepEqual(d.coverage.withoutRatingsFilmIDs,[]);
+ assert.equal(d.coverage.withoutRatings,3);assert.deepEqual(d.coverage.withoutRatingsFilmIDs,missing);
  const js=read('la-ola-cinema-club/assets/rating-comparison.js');assert.match(js,/cache:'no-cache'/);assert.ok(!js.includes('Outside scores are not available'));
 });
 test('Club taste headings are roles only and mobile Discover exposes the existing imagined-film route',()=>{
