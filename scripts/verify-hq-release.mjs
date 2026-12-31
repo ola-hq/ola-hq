@@ -14,25 +14,49 @@ const failures = [];
 const requireThat = (ok, description) => { if (!ok) failures.push(description); };
 const count = (source, pattern) => [...source.matchAll(pattern)].length;
 
-const worldSection = home.match(/<section class="rooms world-entrances home-six-waves"[\s\S]*?<\/section>/)?.[0] ?? '';
-requireThat(Boolean(worldSection), 'Missing the canonical six-wave homepage section');
-requireThat(count(worldSection, /<a class="room(?: [^"]*)?" href="[^"]+"/g) === 6, 'Homepage must retain six clickable world cards');
-const namedWorldCards = [...worldSection.matchAll(/<a class="room(?: [^"]*)?" href="([^"]+)"[\s\S]*?<div class="room-copy"><h2(?:\s[^>]*)?>([\s\S]*?)<\/h2>/g)].map(m => ({href:m[1], name:m[2].replace(/<[^>]+>/g,'')}));
-const approvedWorldNames = ['La Ola Cinema Club','Our Polaroid Wave','Wave26','GDB University','La Ola de Amor','LA OLA FC'];
-requireThat(JSON.stringify(namedWorldCards.map(card => card.name)) === JSON.stringify(approvedWorldNames), 'Homepage must retain six named world cards');
-requireThat(count(worldSection, /<span class="portal-label">[^<]+<\/span>/g) === 6, 'All six homepage banner labels must exist');
-const approvedLabels = [
-  'CINEMA · REVIEWS · COLLECTION',
-  'INSTANT FILM · REAL MOMENTS',
-  'MUSIC · ALBUMS · EXPERIMENTS',
-  'CAMPUS · SOUND · STUDIES',
-  'LOVE · PLACES · MEMORIES',
-  'FANTASY FOOTBALL · THE CLUB',
-];
-const visibleLabels = [...worldSection.matchAll(/<span class="portal-label">([^<]+)<\/span>/g)].map(m => m[1]);
-requireThat(JSON.stringify(visibleLabels) === JSON.stringify(approvedLabels), 'Homepage banner label content or order changed');
+// HOME_WORLD_CONTRACT_BEGIN
+function checkHomepageWorlds(home){
+ const attr=(tag,name)=>{
+  const matches=[...tag.matchAll(/\s([-A-Za-z0-9_:]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g)].filter(m=>m[1].toLowerCase()===name);
+  return matches.length===1?(matches[0][2]??matches[0][3]??matches[0][4]):null;
+ };
+ const hasClass=(tag,name)=>(attr(tag,'class')||'').split(/\s+/).includes(name);
+ const text=s=>s.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+ const sections=[...home.matchAll(/(<section\b(?:[^>"']|"[^"]*"|'[^']*')*>)[\s\S]*?<\/section\s*>/gi)].filter(m=>['rooms','world-entrances','home-six-waves'].every(c=>hasClass(m[1],c)));
+ const worldSection=sections.length===1?sections[0][0]:'';
+ const rows=[...worldSection.matchAll(/(<a\b(?:[^>"']|"[^"]*"|'[^']*')*>)([\s\S]*?)<\/a\s*>/gi)].filter(m=>hasClass(m[1],'room')).map(m=>{
+  const headings=[...m[2].matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2\s*>/gi)];
+  const labels=[...m[2].matchAll(/(<span\b[^>]*>)([\s\S]*?)<\/span\s*>/gi)].filter(n=>hasClass(n[1],'portal-label'));
+  const images=[...m[2].matchAll(/<img\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)].map(n=>n[0]);
+  return {href:attr(m[1],'href'),name:headings.length===1?text(headings[0][1]):null,label:labels.length===1?text(labels[0][2]):null,tag:m[1],images};
+ });
+ const expected=[
+  ['la-ola-cinema-club/','La Ola Cinema Club','CINEMA · REVIEWS · COLLECTION'],
+  ['our-polaroid-wave/','Our Polaroid Wave','INSTANT FILM · REAL MOMENTS'],
+  ['wave-26.html','Wave26','MUSIC · ALBUMS · EXPERIMENTS'],
+  ['gdb-university/','GDB University','CAMPUS · SOUND · STUDIES'],
+  ['la-ola-de-amor/','La Ola de Amor','LOVE · PLACES · MEMORIES'],
+  ['fpl-wave.html','LA OLA FC','FANTASY FOOTBALL · THE CLUB'],
+  ['lab/games/','OLA Arcade','OLA ORIGINALS · BROWSER PLAY']
+ ];
+ const failures=[];
+ if(sections.length!==1)failures.push('Exactly one canonical homepage wave section must exist');
+ if(rows.length!==7)failures.push('Homepage must contain exactly seven complete clickable world cards');
+ if(JSON.stringify(rows.map(r=>[r.href,r.name,r.label]))!==JSON.stringify(expected))failures.push('Homepage seven-card canonical targets, names, labels or order changed (LA OLA FC sixth; OLA Arcade seventh)');
+ const labels=[...worldSection.matchAll(/<span\b[^>]*>/gi)].filter(m=>hasClass(m[0],'portal-label'));
+ if(labels.length!==7)failures.push('Exactly seven homepage banner labels must exist inside their own cards');
+ const arcade=rows[6],art=arcade?.images[0];
+ if(!arcade||!hasClass(arcade.tag,'arcade-entrance')||attr(arcade.tag,'data-hq-portal')!=='arcade'||arcade.images.length!==1||!art||attr(art,'src')!=='lab/arcade/assets/wave-relay-classic.d2a1f73c836e.jpg'||attr(art,'width')!=='1280'||attr(art,'height')!=='720'||attr(art,'alt')!=='Wave Relay Classic gameplay, one of OLA Arcade’s browser games')failures.push('Arcade seventh card must retain its canonical portal and exact whole Classic artwork role');
+ return {worldSection,namedWorldCards:rows,failures};
+}
+// HOME_WORLD_CONTRACT_END
+
+const {worldSection,namedWorldCards,failures:homeFailures}=checkHomepageWorlds(home);
+for(const failure of homeFailures)requireThat(false,failure);
+const arcadeArt='studio/arcade/assets/wave-relay-classic.d2a1f73c836e.jpg';
+requireThat(createHash('sha256').update(readFileSync(arcadeArt)).digest('hex')==='d2a1f73c836ee346c8943e3a4035aea375998d8f92c169aac613a77caf991496','Arcade public Classic artwork bytes changed');
 requireThat(namedWorldCards[5]?.name === 'LA OLA FC' && namedWorldCards[5]?.href === 'fpl-wave.html' && /<a class="room fc-entrance"[^>]*>[\s\S]*?<h2[^>]*>[\s\S]*?assets\/brand\/approved-20261215\/fc-05-light-75305ab4798c\.webp/.test(worldSection), 'The sixth homepage source label must be LA OLA FC (canonical fpl route retained)');
-requireThat(styles.includes('home-six-waves') && styles.includes('aspect-ratio:16/9'), 'Homepage six-card image treatment is missing');
+requireThat(styles.includes('home-six-waves') && styles.includes('aspect-ratio:16/9'), 'Homepage wave-card image treatment is missing');
 
 requireThat(namedWorldCards[3]?.href === 'gdb-university/' && namedWorldCards[3]?.name === 'GDB University', 'GDB University must follow Wave26 in the main-wave entrance');
 
@@ -52,7 +76,7 @@ const appStyles=readFileSync('app/style.css','utf8');
 for(const [name,css] of [['root',styles],['app',appStyles]])requireThat(css.includes('launcher-brand-emblem--polaroid-cutout')&&css.includes('clip-path:none;mask:none')&&css.includes('launcher-brand-title--gdb')&&css.includes('12px')&&css.includes('16px')&&css.includes('object-position:center top'),name+' selected card clearspace/full-art rules missing');
 requireThat(home.includes('world-entrances.css?v='+createHash('sha256').update(styles).digest('hex').slice(0,12))&&app.includes('style.css?v='+createHash('sha256').update(appStyles).digest('hex').slice(0,12)),'Selected card styles need matching fresh source pins');
 
-requireThat(!worldSection.includes('simulation-wave/'), 'Simulation Wave belongs in Deeper Waves, not the main six');
+requireThat(!worldSection.includes('simulation-wave/'), 'Simulation Wave belongs in Deeper Waves, not the main seven');
 requireThat(readFileSync('more-waves.html','utf8').includes('href="simulation-wave/"'), 'Simulation Wave must remain reachable in Deeper Waves');
 
 const cards=[...tools.matchAll(/<button type="button" class="ai-lab-card" data-key="([^"]+)"/g)].map(m=>m[1]);
@@ -146,4 +170,4 @@ if (failures.length) {
   console.error('OLA HQ PUBLIC RELEASE CHECK FAILED:\n' + failures.map(x => ' - ' + x).join('\n'));
   process.exit(1);
 }
-console.log('OLA HQ public release guard PASS: six labeled wave cards; '+cards.length+' working Toolbox cards; app ↔ Tools entry intact.');
+console.log('OLA HQ public release guard PASS: seven labeled wave cards; '+cards.length+' working Toolbox cards; app ↔ Tools entry intact.');

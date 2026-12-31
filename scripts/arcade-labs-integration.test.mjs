@@ -309,3 +309,5 @@ test('actual reviewed worker verifies immutable bytes and preserves exact scope,
 
 // The normal Arcade verification job also checks its public peer entrances and return contract.
 import './arcade-world.test.mjs';
+
+import './arcade-release-contract.test.mjs';
