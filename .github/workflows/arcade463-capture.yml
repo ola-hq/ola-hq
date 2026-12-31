@@ -1,0 +1,80 @@
+name: Capture reviewed Arcade0756 projection (artifact only)
+on:
+  push:
+    branches: [capture/arcade463-0756b31362c1]
+    paths:
+      - .github/workflows/arcade463-capture.yml
+      - .github/scripts/capture-arcade463.py
+      - .github/scripts/arcade463-capture-inputs.json
+permissions:
+  contents: read
+concurrency:
+  group: arcade463-compiled-capture
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.repository == 'ola-hq/ola-hq' && github.ref == 'refs/heads/capture/arcade463-0756b31362c1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    timeout-minutes: 15
+    steps:
+      - name: Read reviewed capture tools only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: capture-tools
+          sparse-checkout: |
+            .github/scripts/capture-arcade463.py
+            .github/scripts/arcade463-capture-inputs.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Read fixed complete normal build context
+        uses: actions/checkout@v4
+        with:
+          ref: 0756b31362c1452aa946764c0d99df0b0276b216
+          path: build-source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact maintained-source preflight before normal build
+        run: |
+          python3 "$GITHUB_WORKSPACE/capture-tools/.github/scripts/capture-arcade463.py" \
+            --source "$GITHUB_WORKSPACE/build-source" \
+            --spec "$GITHUB_WORKSPACE/capture-tools/.github/scripts/arcade463-capture-inputs.json" --preflight-only
+      - name: Read exact managed Pages address metadata
+        id: frontend
+        working-directory: build-source
+        env:
+          PAGES_METADATA_TOKEN: ${{ github.token }}
+        run: node scripts/pages-frontend-target.mjs >> "$GITHUB_OUTPUT"
+      - name: Preserve current frontend target
+        env:
+          TARGET: ${{ steps.frontend.outputs.target }}
+          SITE: ${{ steps.frontend.outputs.site }}
+        run: |
+          test "$TARGET" = custom-root
+          test "$SITE" = https://ola-hq.com/
+      - name: Build the unchanged complete normal projection
+        working-directory: build-source
+        env:
+          OLA_FRONTEND_TARGET: ${{ steps.frontend.outputs.target }}
+          OLA_FRONTEND_SITE_URL: ${{ steps.frontend.outputs.site }}
+        run: node scripts/build-public-site.mjs
+      - name: Capture only the pinned public changed-host closure
+        run: |
+          python3 "$GITHUB_WORKSPACE/capture-tools/.github/scripts/capture-arcade463.py" \
+            --source "$GITHUB_WORKSPACE/build-source" \
+            --output "$GITHUB_WORKSPACE/arcade463-capture" \
+            --spec "$GITHUB_WORKSPACE/capture-tools/.github/scripts/arcade463-capture-inputs.json"
+      - name: Retain bounded nonpublishing artifact for one day
+        uses: actions/upload-artifact@v4
+        with:
+          name: arcade463-normal-0756b31362c1-${{ github.run_id }}
+          path: arcade463-capture/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
