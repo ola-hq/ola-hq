@@ -1513,6 +1513,13 @@
       "sourceSHA256": "cc708d747cc1d82c9ee50ccb4f3b0dbb96e6da5802f9c50e3b86439f4ec4cfee",
       "sourceBytes": 682566,
       "sourceMIME": "image/webp"
+    },
+    {
+      "path": "la-ola-cinema-club/assets/rating-comparison.css",
+      "sourceGitBlob": "0c191af73df56d20af516cc26583e207ef4687c1",
+      "sourceSHA256": "857d27041ac80f0c554eaa7cb4ad767ce6b54e78b4ed2ac505ae481b64b42175",
+      "sourceBytes": 10112,
+      "sourceMIME": "text/css"
     }
   ],
   "documentFiles": [
@@ -2438,6 +2445,2328 @@
         "literalSetSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "requiredPaths": [],
         "role": "Exact source/compiled script or inline block; conservative image/font literal inventory plus reviewed request targets."
+      }
+    }
+  },
+  "runtimeResourceReviews": {
+    "analytics.js": {
+      "source": {
+        "sha256": "fd36796b55ba43169c486c600f5d5df03f70368460bf5195533e591f6b7edc75",
+        "sinkInventory": {
+          "URL-construction": 5,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "assets/shared/gdb-engagement.js?v=20261217-1",
+            "disposition": "excluded-exact-branch",
+            "reason": "Exact GDB-only engagement branch; seven Cinema documents do not enter GDB and reviewed DNT/GPC startup suppresses analytics. No provider/API/body export."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "fd36796b55ba43169c486c600f5d5df03f70368460bf5195533e591f6b7edc75",
+        "sinkInventory": {
+          "URL-construction": 5,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "assets/shared/gdb-engagement.js?v=20261217-1",
+            "disposition": "excluded-exact-branch",
+            "reason": "Exact GDB-only engagement branch; seven Cinema documents do not enter GDB and reviewed DNT/GPC startup suppresses analytics. No provider/API/body export."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "assets/ola-worlds/card-sound.js": {
+      "source": {
+        "sha256": "4bca7d4c7790d13814da30c8c0e7a23fa2622974f07e2bee4fa9a37a43a79e8e",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "4bca7d4c7790d13814da30c8c0e7a23fa2622974f07e2bee4fa9a37a43a79e8e",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "assets/ola-worlds/card-viewer.js": {
+      "source": {
+        "sha256": "24f26686b29456b278a92230b72b5ef017733fa24198ba3922224790a6b9ffaa",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "./card-sound.js?v=20261125-worlds33",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./card-viewer.css?v=20261125-physical45",
+            "disposition": "required-exact-public-resource",
+            "base": "assets/ola-worlds/card-viewer.js",
+            "path": "assets/ola-worlds/card-viewer.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "24f26686b29456b278a92230b72b5ef017733fa24198ba3922224790a6b9ffaa",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "./card-sound.js?v=20261125-worlds33",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./card-viewer.css?v=20261125-physical45",
+            "disposition": "required-exact-public-resource",
+            "base": "assets/ola-worlds/card-viewer.js",
+            "path": "assets/ola-worlds/card-viewer.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "assets/shared/hq-return.js": {
+      "source": {
+        "sha256": "a3836e19b13926d119e7d897a32aa15adfd1f5850989b110745d90ad98ba73cf",
+        "sinkInventory": {
+          "URL-construction": 13,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "assets/shared/mobile-world-nav.js",
+            "disposition": "excluded-exact-branch",
+            "reason": "Selector/Polaroid-only mobile dock branch; exact source requires our-polaroid route and no query. None of seven Cinema documents qualifies."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "a3836e19b13926d119e7d897a32aa15adfd1f5850989b110745d90ad98ba73cf",
+        "sinkInventory": {
+          "URL-construction": 13,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "assets/shared/mobile-world-nav.js",
+            "disposition": "excluded-exact-branch",
+            "reason": "Selector/Polaroid-only mobile dock branch; exact source requires our-polaroid route and no query. None of seven Cinema documents qualifies."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "assets/shared/media-delivery-core.js": {
+      "source": {
+        "sha256": "6b7bbec61d4b57b4c7b7892cdadc4f36ff782ece1e59c1d29fee69bfe1ab7d36",
+        "sinkInventory": {
+          "URL-construction": 7,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "6b7bbec61d4b57b4c7b7892cdadc4f36ff782ece1e59c1d29fee69bfe1ab7d36",
+        "sinkInventory": {
+          "URL-construction": 7,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "assets/shared/media-delivery.js": {
+      "source": {
+        "sha256": "b6b4551458161e40fa9b338fa810dec01f806f881cd6adc79988900a1498b3b4",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./media-delivery-core.js?v=r2-inactive1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "45c929304ae3b245f7b548b2a610c0281bb2b2882c93960f9fe58982fa872435",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./media-delivery-core.js?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "assets/shared/world-cursor.js": {
+      "source": {
+        "sha256": "814b2eb903a050ae57cfd7affef6b4f9638cdcf7ae048d595b2426a21b00d3b3",
+        "sinkInventory": {
+          "URL-construction": 2,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "814b2eb903a050ae57cfd7affef6b4f9638cdcf7ae048d595b2426a21b00d3b3",
+        "sinkInventory": {
+          "URL-construction": 2,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/archive-board.js": {
+      "source": {
+        "sha256": "5911b329df6524fa804712b17453291871c43c434a34943993b5ebc883dbf73c",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./film-feedback.js?v=20261127-conversation67",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "5911b329df6524fa804712b17453291871c43c434a34943993b5ebc883dbf73c",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./film-feedback.js?v=20261127-conversation67",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/art-viewer.js": {
+      "source": {
+        "sha256": "fcd9639b20ffaafc156ea272859a46c62101cb44b439d022a4759dfd4fbbee85",
+        "sinkInventory": {
+          "URL-construction": 11,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 3
+        },
+        "literals": [
+          {
+            "literal": "./browse-context.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-card-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./screenings.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "edbe4d0b02452a9f61f121ba6eaf2d9ba8b2997e24d0c442987543b04378a400",
+        "sinkInventory": {
+          "URL-construction": 11,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 3
+        },
+        "literals": [
+          {
+            "literal": "./browse-context.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-card-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./screenings.js?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/browse-context.js": {
+      "source": {
+        "sha256": "92f978683751bdc413cc7b32bfe157cd135bf4282ce691e588e0fdceb2d2087d",
+        "sinkInventory": {
+          "URL-construction": 6,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "92f978683751bdc413cc7b32bfe157cd135bf4282ce691e588e0fdceb2d2087d",
+        "sinkInventory": {
+          "URL-construction": 6,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-card-viewer.js": {
+      "source": {
+        "sha256": "6640b26bd59bfc22f22093fa7961ccd66ed391d5b35c482c826ab07c879b5350",
+        "sinkInventory": {
+          "URL-construction": 5,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "../../assets/ola-worlds/card-viewer.js?v=20261126-cinema49",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-card-viewer.css?v=20261201-104",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/assets/cinema-card-viewer.js",
+            "path": "la-ola-cinema-club/assets/cinema-card-viewer.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "./cinema-gestures.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-motion-sound.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-room-scene.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-trackpad.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./favorites-store.js?v=20261201-101",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "6640b26bd59bfc22f22093fa7961ccd66ed391d5b35c482c826ab07c879b5350",
+        "sinkInventory": {
+          "URL-construction": 5,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "../../assets/ola-worlds/card-viewer.js?v=20261126-cinema49",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-card-viewer.css?v=20261201-104",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/assets/cinema-card-viewer.js",
+            "path": "la-ola-cinema-club/assets/cinema-card-viewer.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "./cinema-gestures.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-motion-sound.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-room-scene.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-trackpad.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./favorites-store.js?v=20261201-101",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-events.js": {
+      "source": {
+        "sha256": "06792350cb7f145e51db51d6ddb0217d5ec2553268f8e133a2eff66ce49ac6bf",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "06792350cb7f145e51db51d6ddb0217d5ec2553268f8e133a2eff66ce49ac6bf",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-gestures.js": {
+      "source": {
+        "sha256": "3b43c2928dd8c1a627cf2784ee395abc5d00a33f4961a5285be69bc18b1bc65a",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "3b43c2928dd8c1a627cf2784ee395abc5d00a33f4961a5285be69bc18b1bc65a",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-mascot.js": {
+      "source": {
+        "sha256": "171223dc4c86196a1fcf63f4fb7a45d903beaad42d5dcd8c45c0e23653afd88b",
+        "sinkInventory": {
+          "URL-construction": 5,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "data/films.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/films.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "e433d93ca7c4f691cdea2baff9b77bec79b3b585211571887d3d1cea8919d301",
+        "sinkInventory": {
+          "URL-construction": 5,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "data/films.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/films.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-motion-sound.js": {
+      "source": {
+        "sha256": "aff6d029d4c5c2016f29b7436012bbd1a12dd0c335e8d4887a64beb53db23ee1",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "../../assets/ola-worlds/card-sound.js?v=20261125-worlds33",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "aff6d029d4c5c2016f29b7436012bbd1a12dd0c335e8d4887a64beb53db23ee1",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "../../assets/ola-worlds/card-sound.js?v=20261125-worlds33",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-room-scene.js": {
+      "source": {
+        "sha256": "778e4a6755b8e41e99746c50d0fc90abcadbb40c5fc72a9c7e3fd6af0f0415c2",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "778e4a6755b8e41e99746c50d0fc90abcadbb40c5fc72a9c7e3fd6af0f0415c2",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-screening-viewer.js": {
+      "source": {
+        "sha256": "85b37dea73c45af9b1c331c4d8a1f7267b89b2a744d6ae32927605a841bac32d",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "../../assets/shared/media-delivery.js",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-card-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "fb6684e4fa862170a6ea693e3baa2e364728896c69d74323772dade9449eac73",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "../../assets/shared/media-delivery.js?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-card-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/cinema-trackpad.js": {
+      "source": {
+        "sha256": "65dbb56817c80073cd9205d8cfcabe1803bab868912605725659484cea510552",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "65dbb56817c80073cd9205d8cfcabe1803bab868912605725659484cea510552",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/club-navigation.js": {
+      "source": {
+        "sha256": "d6588eee41843397d877f81e4291e59b63c9f2b74395bf15b2cf56d8ef896043",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "d6588eee41843397d877f81e4291e59b63c9f2b74395bf15b2cf56d8ef896043",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/club.js": {
+      "source": {
+        "sha256": "c15d6881df9950c19a23dfd1e2d4e7a1c072188406eb7acf01bbfec04634f24c",
+        "sinkInventory": {
+          "URL-construction": 14,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 3,
+          "href-assignment": 10
+        },
+        "literals": [
+          {
+            "literal": "./art-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-events.js?v=20261201-101",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./club-navigation.js?v=20261129-77",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./collection-controls.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./contact-sheet.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./discovery-data.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./discovery-wheel.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./favorites-store.js?v=20261201-101",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./film-feedback.js?v=20261201-98",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./film-search.js?v=20261129-77",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./home-deck.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./journey-options.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./mobile-navigation.js?v=20261202-105",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./rating-comparison.js?v=20261229-compare1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./review-header.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./review-navigation.js?v=20261127-conversation67",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./screenings.js?v=20261206-136",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./stats-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "data/archives.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/archives.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/artwork.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/artwork.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/external-ratings.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/external-ratings.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/films.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/films.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/guide.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/guide.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "0132f58d34e74c797d00e8eefe4f90e57af29a6bbfc61f38f4218d2e0cd99893",
+        "sinkInventory": {
+          "URL-construction": 14,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 3,
+          "href-assignment": 10
+        },
+        "literals": [
+          {
+            "literal": "./art-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-events.js?v=20261201-101",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./club-navigation.js?v=20261129-77",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./collection-controls.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./contact-sheet.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./discovery-data.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./discovery-wheel.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./favorites-store.js?v=20261201-101",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./film-feedback.js?v=20261201-98",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./film-search.js?v=20261129-77",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./home-deck.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./journey-options.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./mobile-navigation.js?v=20261202-105",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./rating-comparison.js?v=20261229-compare1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./review-header.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./review-navigation.js?v=20261127-conversation67",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./screenings.js?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./stats-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "data/archives.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/archives.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/artwork.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/artwork.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/external-ratings.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/external-ratings.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/films.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/films.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/guide.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/guide.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/collection-controls.js": {
+      "source": {
+        "sha256": "ab08ee373be459bd6501f788405e640c88752bca7b8af7b3a1049823a4376196",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "ab08ee373be459bd6501f788405e640c88752bca7b8af7b3a1049823a4376196",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/collection-data.js": {
+      "source": {
+        "sha256": "d63e8e6d64b7393fb308a217e75ecc9f162a7a7159a8f6ce14a03dfc698d9a28",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "d63e8e6d64b7393fb308a217e75ecc9f162a7a7159a8f6ce14a03dfc698d9a28",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/community-config.js": {
+      "source": {
+        "sha256": "f58c8179c6595c5ded9acb462eae7abb84e7ca50da02c7562d78062dcd00e579",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "f58c8179c6595c5ded9acb462eae7abb84e7ca50da02c7562d78062dcd00e579",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/contact-sheet.js": {
+      "source": {
+        "sha256": "635d39691bca0362bc40c3ef9542758f3c1218ecabd83622d898af9cc7f79e70",
+        "sinkInventory": {
+          "URL-construction": 2,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./browse-context.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-card-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./film-search.js?v=20261129-77",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "635d39691bca0362bc40c3ef9542758f3c1218ecabd83622d898af9cc7f79e70",
+        "sinkInventory": {
+          "URL-construction": 2,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./browse-context.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-card-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./film-search.js?v=20261129-77",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/discovery-data.js": {
+      "source": {
+        "sha256": "0b817d8d882296c180eb0aae86f05d4340b8ee3299988f5da6235fb3336795a7",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./discovery-editorial.js?v=20261202-105",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "0b817d8d882296c180eb0aae86f05d4340b8ee3299988f5da6235fb3336795a7",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./discovery-editorial.js?v=20261202-105",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/discovery-editorial.js": {
+      "source": {
+        "sha256": "527be8a90a333fd88c450814a15e66fb738b3c2fd748503cff6d559c3f766c5d",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "527be8a90a333fd88c450814a15e66fb738b3c2fd748503cff6d559c3f766c5d",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/discovery-wheel.js": {
+      "source": {
+        "sha256": "cf45e6ee84792e70b461f7e6c05832dc976b9fe51d46e2ea0082eb0eca2b5197",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./discovery-data.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "cf45e6ee84792e70b461f7e6c05832dc976b9fe51d46e2ea0082eb0eca2b5197",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./discovery-data.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/favorites-store.js": {
+      "source": {
+        "sha256": "b1abebcd4eeac7dbfcf12fcaa46d78a24ba09e4b15a8c957db895babb707a8f0",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "b1abebcd4eeac7dbfcf12fcaa46d78a24ba09e4b15a8c957db895babb707a8f0",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/film-feedback.js": {
+      "source": {
+        "sha256": "06aef923ba5acf79b705b9e4d9d53f41774d3fb8391430dd5ffcd991585860b2",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./community-config.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "06aef923ba5acf79b705b9e4d9d53f41774d3fb8391430dd5ffcd991585860b2",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./community-config.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/film-search.js": {
+      "source": {
+        "sha256": "cce56299e1b7b6fcce8b15354cfa7006917bad78415b4026d1bf6a9867bae11e",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "cce56299e1b7b6fcce8b15354cfa7006917bad78415b4026d1bf6a9867bae11e",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/home-deck.js": {
+      "source": {
+        "sha256": "905bb72e4afbdd84b2e1503b44b7a12beb7545311cdcc726e245a5e0e7dc9f55",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "905bb72e4afbdd84b2e1503b44b7a12beb7545311cdcc726e245a5e0e7dc9f55",
+        "sinkInventory": {
+          "URL-construction": 1,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/journal-comparison-data.js": {
+      "source": {
+        "sha256": "90e7a813b2d23ed1bb95c2af8bb49e5a4acba52380407bb76225d569a648a359",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./rating-comparison.js?v=20261205-115",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "90e7a813b2d23ed1bb95c2af8bb49e5a4acba52380407bb76225d569a648a359",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./rating-comparison.js?v=20261205-115",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/journal-comparison.js": {
+      "source": {
+        "sha256": "ecc7d2039de84321b9a52cf0cb34712007946d02e6143015ce70a835e4aa7ae9",
+        "sinkInventory": {
+          "URL-construction": 6,
+          "fetch": 2,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "./journal-comparison-data.js?v=20261205-128",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./rating-comparison.js?v=20261205-115",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "data/external-ratings.json?v=20261130-97",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/external-ratings.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/films.json?v=20261205-129",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/films.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "78a69ff2e20ce8f8c78a5247d4c56fbe853d2752480bdc28e3e316117896d005",
+        "sinkInventory": {
+          "URL-construction": 6,
+          "fetch": 2,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "./journal-comparison-data.js?v=20261205-128",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./rating-comparison.js?v=20261205-115",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "data/external-ratings.json?v=20261130-97",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/external-ratings.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/films.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/films.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/journal-viewer.js": {
+      "source": {
+        "sha256": "b25a1f243eea372bce44f334563d2933e3412bb068cea450dd88fb85bfe353d6",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./cinema-card-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "b25a1f243eea372bce44f334563d2933e3412bb068cea450dd88fb85bfe353d6",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./cinema-card-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/journey-options.js": {
+      "source": {
+        "sha256": "55d255daa6dc2f694a43a9ddae01b0469bc83131d72284bb875d2b5b78d455e2",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./discovery-data.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "55d255daa6dc2f694a43a9ddae01b0469bc83131d72284bb875d2b5b78d455e2",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./discovery-data.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/living-world.js": {
+      "source": {
+        "sha256": "cd3b5d814af258e972ef179e5df73884f090549ec7ba25602695b5dab4d4f44e",
+        "sinkInventory": {
+          "URL-construction": 7,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 5,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./ocean-layout.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "051e0ce97e1ff735a43d49e474bb38bed2be7f787049b365bc2182882963541a",
+        "sinkInventory": {
+          "URL-construction": 7,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 5,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./ocean-layout.js?v=20261201-104",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/mobile-navigation.js": {
+      "source": {
+        "sha256": "cd010f4f979950f2941402aba414320e6cefc4156aae1d76fb9937a6313c6441",
+        "sinkInventory": {
+          "URL-construction": 2,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 1
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "cd010f4f979950f2941402aba414320e6cefc4156aae1d76fb9937a6313c6441",
+        "sinkInventory": {
+          "URL-construction": 2,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 1
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/ocean-layout.js": {
+      "source": {
+        "sha256": "709ecefe42dc5aed78ab8549329c68f0db4ac6f4c7ac73f8189ded4512b6ae19",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "709ecefe42dc5aed78ab8549329c68f0db4ac6f4c7ac73f8189ded4512b6ae19",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/rating-comparison.js": {
+      "source": {
+        "sha256": "70f3077c654d3cee87e008bfb30b40090cbf411345f6c6f1b24ed2f246759f18",
+        "sinkInventory": {
+          "URL-construction": 8,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 3,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "assets/rating-comparison.css?v=20261206-137",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/assets/rating-comparison.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/external-ratings.json?v=20261229-compare1",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/external-ratings.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "70f3077c654d3cee87e008bfb30b40090cbf411345f6c6f1b24ed2f246759f18",
+        "sinkInventory": {
+          "URL-construction": 8,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 3,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "assets/rating-comparison.css?v=20261206-137",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/assets/rating-comparison.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/external-ratings.json?v=20261229-compare1",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/external-ratings.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/recaps.js": {
+      "source": {
+        "sha256": "8660fc018a1aed16566a2aed529a56f933da5a62bad357a526b88d1f87c1b24b",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 1,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./journal-comparison.js?v=20261213-voices1",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./journal-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "30102be4b5254d87df63ef52ba8c5882013cf6b24a587bd4401916fd7815baab",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 1,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./journal-comparison.js?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./journal-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/review-header.js": {
+      "source": {
+        "sha256": "db74486a696a25d98207d763b9a213cafde05c8c47ecd364d69351af957e38c0",
+        "sinkInventory": {
+          "URL-construction": 4,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "assets/review-header.css?v=20261201-104",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/assets/review-header.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "db74486a696a25d98207d763b9a213cafde05c8c47ecd364d69351af957e38c0",
+        "sinkInventory": {
+          "URL-construction": 4,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "assets/review-header.css?v=20261201-104",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/assets/review-header.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/review-navigation.js": {
+      "source": {
+        "sha256": "64f382630f46cb43aaf18625a49489089203febd005fc4fd18d6e945a2b48c28",
+        "sinkInventory": {
+          "URL-construction": 2,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "./browse-context.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "64f382630f46cb43aaf18625a49489089203febd005fc4fd18d6e945a2b48c28",
+        "sinkInventory": {
+          "URL-construction": 2,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 1,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "./browse-context.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/screenings.js": {
+      "source": {
+        "sha256": "3a6122b062236264c1c426101e54880b725b9ce04b0e273427a3761da2af7606",
+        "sinkInventory": {
+          "URL-construction": 11,
+          "fetch": 2,
+          "dynamic-import": 1,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "./archive-board.js?v=20261130-92",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-screening-viewer.js?v=20261206-135",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "assets/screenings.css?v=20261201-98",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/assets/screenings.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/club-introduction.json?v=20261206-136",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/club-introduction.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/screenings.json?v=20261205-131",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/screenings.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "01119c07fd3345ae399342f833718fd29cdb8f378d9706b8363f841e88e0ee3b",
+        "sinkInventory": {
+          "URL-construction": 11,
+          "fetch": 2,
+          "dynamic-import": 1,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 2
+        },
+        "literals": [
+          {
+            "literal": "./archive-board.js?v=20261130-92",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./cinema-screening-viewer.js?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "assets/screenings.css?v=20261201-98",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/assets/screenings.css",
+            "kind": "stylesheet",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/club-introduction.json?v=20261206-136",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/club-introduction.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/screenings.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/screenings.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/stats-data.js": {
+      "source": {
+        "sha256": "2d908e8cbfac7b2ef40f6d4c7ca9f830958935a843124a61f2ec507882c14ef2",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "2d908e8cbfac7b2ef40f6d4c7ca9f830958935a843124a61f2ec507882c14ef2",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/assets/stats.js": {
+      "source": {
+        "sha256": "045f9fec2360a0df5ce8d11b6f9479cb0ab9fc70eaffe5be3b90378d80fc599f",
+        "sinkInventory": {
+          "URL-construction": 5,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./stats-data.js?v=20261125-worlds40",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "data/archives.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/archives.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/artwork.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/artwork.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/films.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/films.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/guide.json",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/guide.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "f79f6ea917cdd56a5f1d2ca053ac2da758d61b38c542b9efa87bba96146e2a04",
+        "sinkInventory": {
+          "URL-construction": 5,
+          "fetch": 1,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 2,
+          "href-assignment": 1
+        },
+        "literals": [
+          {
+            "literal": "./collection-data.js?v=20261125-worlds35",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "./stats-data.js?v=20261125-worlds40",
+            "disposition": "static-module-parser",
+            "reason": "Actual V8 syntax-only dependencySpecifiers/dynamic literal import parser; ordinary recursive resolver remains strict."
+          },
+          {
+            "literal": "data/archives.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/archives.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/artwork.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/artwork.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/films.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/films.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          },
+          {
+            "literal": "data/guide.json?v=7cb63d2df52818cc0637ccef68fcadd4fd5d308c",
+            "disposition": "required-exact-public-resource",
+            "base": "la-ola-cinema-club/index.html",
+            "path": "la-ola-cinema-club/data/guide.json",
+            "kind": "data",
+            "reason": "Exact literal/cache query and source URL base reviewed; required public body individually source-pinned, no API/media response enumeration."
+          }
+        ],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/films/avengers-doomsday-club-avengers-doomsday/index.html#inline:0": {
+      "source": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/films/pendulum-club-pendulum/index.html#inline:0": {
+      "source": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      }
+    },
+    "la-ola-cinema-club/films/the-debut-club-the-debut/index.html#inline:0": {
+      "source": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
+      },
+      "compiled": {
+        "sha256": "b2c556b6279eabc715b5a0f3811d7b2f60c9648e58b08d9f351f1642c463f184",
+        "sinkInventory": {
+          "URL-construction": 0,
+          "fetch": 0,
+          "dynamic-import": 0,
+          "worker": 0,
+          "source-assignment": 0,
+          "href-assignment": 0
+        },
+        "literals": [],
+        "qualification": "Conservative overlapping CSS/module/JSON lexical inventory and exact full source/compiled code identity. No arbitrary JS evaluation/symbolic completeness or runtime claim."
       }
     }
   }

@@ -148,16 +148,68 @@ def dynamic_asset_references(path,data,spec,phase='compiled'):
  # A changed script, inline block or literal inventory fails before capture/export.
  return ['/'+target for target in targets]
 
+def runtime_resource_literals(text):
+ # Overlapping conservative lexical candidates, not JS evaluation. Non-overlapping
+ # quote regexes can consume a preceding comment/quote and miss a later URL.
+ # Every candidate requires an exact disposition; none is admitted by suffix.
+ if len(text.encode())>MAX_BODY:raise ValueError('Runtime resource script size bound')
+ values=sorted(set(m.group(2)for m in re.finditer(r'''(?=(["'`])([^"'`\n]{1,2048})\1)''',text)if re.search(r'\.(?:css|m?js|json)(?:[?#].*)?$',m.group(2))))
+ if len(values)>12000:raise ValueError('Runtime resource literal bound')
+ return values
+
+def resource_sink_inventory(text):
+ # Full code SHA is mandatory too. Markers record reviewed construction classes,
+ # including computed URL callers; this is not arbitrary symbolic evaluation.
+ mask=js_code_mask(text)
+ patterns={'URL-construction':r'\bnew\s+URL\s*\(','fetch':r'\bfetch\s*\(','dynamic-import':r'\bimport\s*\(','worker':r'\b(?:Worker|SharedWorker|importScripts)\s*\(','source-assignment':r'\.src\s*=','href-assignment':r'\.href\s*='}
+ return {key:len(re.findall(pattern,mask))for key,pattern in patterns.items()}
+
+EXCLUDED_RESOURCE_LITERALS={
+ ('analytics.js','assets/shared/gdb-engagement.js?v=20261217-1'):'Exact GDB-only engagement branch; seven Cinema documents do not enter GDB and reviewed DNT/GPC startup suppresses analytics. No provider/API/body export.',
+ ('assets/shared/hq-return.js','assets/shared/mobile-world-nav.js'):'Selector/Polaroid-only mobile dock branch; exact source requires our-polaroid route and no query. None of seven Cinema documents qualifies.'
+}
+def reviewed_runtime_resources(path,data,spec,phase,modules):
+ row=spec.get('runtimeResourceReviews',{}).get(path,{}).get(phase)
+ if not row or row.get('sha256')!=digest(data):raise ValueError('Unreviewed runtime-resource script: '+path+' phase='+phase)
+ text=data.decode('utf8');values=runtime_resource_literals(text)
+ if row.get('sinkInventory')!=resource_sink_inventory(text):raise ValueError('Unreviewed runtime resource construction class: '+path)
+ decisions=row.get('literals',[])
+ if [r.get('literal')for r in decisions]!=values:raise ValueError('Unreviewed stylesheet/module/data literal: '+path)
+ seeds={r['path']:r for r in spec['inputs']};result=[]
+ for item in decisions:
+  literal=item['literal'];mode=item.get('disposition')
+  if mode=='static-module-parser':
+   if literal not in modules:raise ValueError('False static module disposition: '+path+' literal='+literal)
+   continue
+  if mode=='excluded-exact-branch':
+   if EXCLUDED_RESOURCE_LITERALS.get((path,literal))!=item.get('reason'):raise ValueError('Unknown runtime resource exclusion: '+path)
+   continue
+  if mode!='required-exact-public-resource':raise ValueError('Missing runtime resource disposition: '+path)
+  if '${'in literal or '\\'in literal:raise ValueError('Computed/escaped resource needs a separate exact contract')
+  base=item.get('base')
+  if base not in (path.split('#inline:')[0],'la-ola-cinema-club/index.html'):raise ValueError('Unreviewed runtime resource base')
+  u=urllib.parse.urlsplit(urllib.parse.urljoin(spec['origin']+'/'+base,literal))
+  if u.scheme!='https'or u.netloc!=urllib.parse.urlsplit(spec['origin']).netloc or u.username or u.password or u.fragment:raise ValueError('Runtime resource origin outside exact resident scope')
+  target=urllib.parse.unquote(u.path.lstrip('/'));safe_path(target)
+  if target!=item.get('path')or target not in seeds or not public_allowed(target,seeds,spec['documentFiles'],spec.get('exactPublicDependencies',[])):raise ValueError('Unpinned runtime stylesheet/module/data target: script='+path+' literal='+literal+' target='+target)
+  kind={'.css':'stylesheet','.js':'module','.mjs':'module','.json':'data'}.get(PurePosixPath(target).suffix.lower())
+  if not kind or item.get('kind')!=kind:raise ValueError('Runtime resource kind mismatch')
+  result.append('/'+target+('?' +u.query if u.query else ''))
+ return result
+
 def references(path,data,spec=None,phase='compiled'):
  text=data.decode('utf8')
  if path.endswith(('.html','.svg')):
   h=Resources();h.feed(text)
   for i,script in enumerate(h.inline):
-   h.refs.extend(module_references(script))
-   if spec is not None:h.refs.extend(dynamic_asset_references(path+'#inline:'+str(i),script.encode(),spec,phase))
+   modules=module_references(script);h.refs.extend(modules)
+   if spec is not None:
+    key=path+'#inline:'+str(i);h.refs.extend(dynamic_asset_references(key,script.encode(),spec,phase));h.refs.extend(reviewed_runtime_resources(key,script.encode(),spec,phase,modules))
   return h.refs,h.inline
  if path.endswith('.css'):return css_references(text),[]
- if path.endswith(('.js','.mjs')):return module_references(text)+(dynamic_asset_references(path,data,spec,phase)if spec is not None else[]),[]
+ if path.endswith(('.js','.mjs')):
+  modules=module_references(text)
+  return modules+(dynamic_asset_references(path,data,spec,phase)+reviewed_runtime_resources(path,data,spec,phase,modules)if spec is not None else[]),[]
  return [],[]
 def git(root,*args):
  return subprocess.run(['git',*args],cwd=root,check=True,text=True,capture_output=True).stdout.strip()
@@ -194,6 +246,7 @@ def capture(source,out,spec,context):
    if u.netloc=='ola-hq.github.io'and path.startswith('ola-hq/'):path=path[7:]
    if path.endswith('/'):path+='index.html'
    if public_allowed(path,seeds,documents,exact):
+    if path not in seeds:raise ValueError('Unpinned automatic public dependency: base='+base+' reference='+value+' path='+path)
     add_url(origin+'/'+path+('?' +u.query if u.query else ''),path)
     if u.netloc==urllib.parse.urlsplit(origin).netloc:return path
     add_url(absolute,path);return path
