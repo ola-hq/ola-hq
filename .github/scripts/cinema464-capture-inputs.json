@@ -1170,6 +1170,342 @@
       "sourceGitBlob": "70ad096c59634fdd1194d399955a19fb1ed699d6",
       "sourceSHA256": "908a9f4f53777d7a0e880a8a575127b6416f5e6af9d5d3c6cd55db8b8590f9d2",
       "sourceBytes": 51320
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/54.webp",
+      "sourceGitBlob": "1103113e56c94a01ca12df72fe2eaa70221309ac",
+      "sourceSHA256": "7cfc0f3aa3676cf4eb7e4f7afa2ae2abf26a012087513253c2c4599c1642d703",
+      "sourceBytes": 143116,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/135.webp",
+      "sourceGitBlob": "19503cf6833f699afe1d85ca665be3683f4aa977",
+      "sourceSHA256": "35bbba0909b3cf11030aa66dada2259d29b92edb6cca21fc2d6cb3e25f04140f",
+      "sourceBytes": 319918,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/205.webp",
+      "sourceGitBlob": "1e33bf72e568f919e8332c1f68949770b5ffa555",
+      "sourceSHA256": "8e80671c89d0992b0938f578587cda523909b7675ed5d8ee3f8ad9d32204d79e",
+      "sourceBytes": 193920,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/52.webp",
+      "sourceGitBlob": "1f6de7fa1fea088f63f0ef6875bd5f0e023905b3",
+      "sourceSHA256": "f9cb71b2818f2a8dfc8297dc21bdd2b3e576eebf7be2e8af7ec20be918a23e23",
+      "sourceBytes": 221094,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/237.webp",
+      "sourceGitBlob": "267b7554e71242c05167e22954d63700746b45de",
+      "sourceSHA256": "dc580ad223501945b93f5f0e1d278bc29bde3f0a00a7a243717aaeaab47abc3d",
+      "sourceBytes": 122814,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-183.jpg",
+      "sourceGitBlob": "27a3b84cb3a47193954efde4f374e546e25c3553",
+      "sourceSHA256": "8a84b52ad5971a8f7df3325f46c5e5f9aee78bbf2437823138aff077f35a1054",
+      "sourceBytes": 135422,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "analytics.js",
+      "sourceGitBlob": "29ba77d829087fcf5695f2e05b4b09c69afd7eab",
+      "sourceSHA256": "fd36796b55ba43169c486c600f5d5df03f70368460bf5195533e591f6b7edc75",
+      "sourceBytes": 11839,
+      "sourceMIME": "text/javascript"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/70.webp",
+      "sourceGitBlob": "2b2072470bbbb7c2dc8ab8ead437c2d04edda464",
+      "sourceSHA256": "c18defe361e5fec30022aa2b168d6771a227611c772fdcaa61dd5827b512b730",
+      "sourceBytes": 196870,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/57.webp",
+      "sourceGitBlob": "2db76f092c51625bfea75bb25adc44a238d31dda",
+      "sourceSHA256": "4420222d5b4e8322801b69234a7cd0a08b02baf86e11f18b4dee9a25f7363644",
+      "sourceBytes": 135134,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/284.webp",
+      "sourceGitBlob": "2e286d2e339151bc67e6d34c3a51e05eba4fef5c",
+      "sourceSHA256": "676b39665555396c16e5cd10c197a0b69fa5d34c331c6938f1c57e34d727b859",
+      "sourceBytes": 166750,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/263.webp",
+      "sourceGitBlob": "2f8400505b311d88752e55850a29182964915968",
+      "sourceSHA256": "29ad21f036859b38ef8e3f03c6bf3e842ad664a89bc7f0e42f32ab161bd0ab47",
+      "sourceBytes": 182462,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-481.jpg",
+      "sourceGitBlob": "31e9edf3fd7da422ee0edfc59f45512e999a10ee",
+      "sourceSHA256": "a7426514c5cf745d894c48cb3dd3598cadf7e7326d4a11133897e837f40f3ba1",
+      "sourceBytes": 117915,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-149.jpg",
+      "sourceGitBlob": "377550e47146f8c6679356e18331a4e2d0fd1743",
+      "sourceSHA256": "f35d8fe2ba6e56994f45d4ac04add4df3670744da21cb3b2675058d2ddce809d",
+      "sourceBytes": 112348,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/77.webp",
+      "sourceGitBlob": "3b4d4b762f7a5b2ec8cba3f9a7b363e122324262",
+      "sourceSHA256": "89a48313ff4556cc66064469305609780871dd967701551f214f16fa364dcbf0",
+      "sourceBytes": 181812,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/68.webp",
+      "sourceGitBlob": "4822acb26c8ab00d7c7b1c12e4be775af2f2c7f3",
+      "sourceSHA256": "12d585bf11e1a3773d3852a0ae6a03ca4353c25c5f68c033e9218ca575422d31",
+      "sourceBytes": 160300,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-195.jpg",
+      "sourceGitBlob": "4ce1ddd9ab846787e5362bc24fa35e81df0aa8d8",
+      "sourceSHA256": "a2afccc7670930941e29e77ce40e106050aa4561d28da17e0ad1ad66e7985971",
+      "sourceBytes": 115953,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-246.jpg",
+      "sourceGitBlob": "4e31c115d4dfd50e66f15dea4841322ba304209f",
+      "sourceSHA256": "c7f765fcfa984fd2d0ea31b9a1899203ac3ce2f01702dc5a985c74c096428c18",
+      "sourceBytes": 128408,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/204.webp",
+      "sourceGitBlob": "4fcd3fbef7da215c3fd10ce51a7427414044f60a",
+      "sourceSHA256": "c0a3cd6993641ca953d708b14611447ff0e0807b684091aae3d415e188ea8005",
+      "sourceBytes": 179078,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/291.webp",
+      "sourceGitBlob": "5424fec6653d5d0f30dc19ac84b95db305ec9e88",
+      "sourceSHA256": "d6ca35d9b71f9d376af848fa1be87a22ce32b73737fa949ac8ea1d17d33798f7",
+      "sourceBytes": 158950,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-137.jpg",
+      "sourceGitBlob": "5e55acca559d4b802b6d2f4aba0191a0e5dfb494",
+      "sourceSHA256": "32e765eed4469dd943ef2553e1def45c742c068520a9c7e2175057a36a6a6ff3",
+      "sourceBytes": 108246,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/127.webp",
+      "sourceGitBlob": "6542a85d735c8e609f9bb1be55d516da180111d9",
+      "sourceSHA256": "3da285bc6364bcc5168ab41fa819296a30178fe560486b482e0c9df2b2fb880d",
+      "sourceBytes": 299838,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-64.jpg",
+      "sourceGitBlob": "690a908d310628f3a378dcd5850a763fe1416403",
+      "sourceSHA256": "bc2513d9cb617cfad5ba014f65dc503244768ce7eb59ca05e87862de1caf3e93",
+      "sourceBytes": 103238,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/285.webp",
+      "sourceGitBlob": "6b2882452a09b88bd19fb0726c01908263c6065b",
+      "sourceSHA256": "2e8edc8c9461a808414337d76610baafd8c792d21825025eb8e179350e2a883e",
+      "sourceBytes": 128454,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/302.webp",
+      "sourceGitBlob": "6f16118f10844011c7245cfa525622e83ae7011d",
+      "sourceSHA256": "62535168eeaf09046f53876c2db53f93d4f05803f1f67501f2b16879599aacd0",
+      "sourceBytes": 152742,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/294.webp",
+      "sourceGitBlob": "72dfd1321cfba4a40e34f53f678aa072d513f75a",
+      "sourceSHA256": "02ead51d6e8f225380241bf42c2d930d93c1f9d1d5b8386f133ec9ac5474fab6",
+      "sourceBytes": 158694,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/169.webp",
+      "sourceGitBlob": "806a8b70abfed9a0ba623f4bd74450aa5f50f3c7",
+      "sourceSHA256": "ac6645033f1853306b325318c228504c02f7c9b58efdd3140dd28be34974c8b2",
+      "sourceBytes": 293254,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/126.webp",
+      "sourceGitBlob": "82ec3d3188f8496a90fb5999fa95b48985236a3c",
+      "sourceSHA256": "78f6c8c1770deb3a4ee962bf1e8a2894a4bf11ff44980c5ecb2ddc831c7c69f0",
+      "sourceBytes": 205910,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/179.webp",
+      "sourceGitBlob": "8657fff74349080cc69e813ef9c8072a5c1418b0",
+      "sourceSHA256": "a0550c47eb77d2f93560f9f9400092c0e0bf9eb999735b93de0fb69f471b150b",
+      "sourceBytes": 163164,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-61.jpg",
+      "sourceGitBlob": "888b111373aca86a37c3b598b2a4bcc96e7b7dbe",
+      "sourceSHA256": "ddf69ba575b885a5722dc7dd06fb0bfd831a012371f9acb6fde32a0b60af1b23",
+      "sourceBytes": 120359,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-216.jpg",
+      "sourceGitBlob": "8a3ad8ae905828567bf04d06b492f9aede4057c1",
+      "sourceSHA256": "bdbbfba43d60539ad38c4b39477f36069eeaad81deee23610e9d21d24c345aac",
+      "sourceBytes": 132510,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-223.jpg",
+      "sourceGitBlob": "92ad61e8cb951343c4a4eb5451472af5326c6bec",
+      "sourceSHA256": "a5c7f8b442ffb33dca8a09c9fa75d1e3489d5068d75211a025f389e6b1c620f0",
+      "sourceBytes": 100760,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/203.webp",
+      "sourceGitBlob": "97ed037a6b2020ad66466001ab8bbaf1be77b382",
+      "sourceSHA256": "ae0379a629312cdece84c6130fd49bf6270ddeba7619f47946f8aa011e6e2bea",
+      "sourceBytes": 259090,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/206.webp",
+      "sourceGitBlob": "99738dbf350ca84cb7e0df13f24732e077f36044",
+      "sourceSHA256": "b27ed6e6f0be63ea1367108519909250ec55638d0d7f350eb7a6fb985d86dda1",
+      "sourceBytes": 152416,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/69.webp",
+      "sourceGitBlob": "a0a2c969c84fd97445a4ff3a02c2f1543ebab28b",
+      "sourceSHA256": "a0d62fa1e5a290bec6edbe903cbad01d7ddd3ef019f39f6e0ebcecbc37100ec9",
+      "sourceBytes": 248376,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-475.jpg",
+      "sourceGitBlob": "a1492eb29ec4fdbaa2dd74c7584821d8ab3f8730",
+      "sourceSHA256": "715af5b68366fbf1751e19a3254b32bbe2003db38c49800275f2b179e9da3144",
+      "sourceBytes": 111984,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-79.jpg",
+      "sourceGitBlob": "a6a0a6f4fa5dcd8487b73a07aba5bddea2c3e60c",
+      "sourceSHA256": "136e5bc21559d5fae43e8af5cb753ebeacd832684139bb662f77aaaa1852bd04",
+      "sourceBytes": 121115,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/53.webp",
+      "sourceGitBlob": "a80943646546be0aeb6fe215e776c0b5370a15f5",
+      "sourceSHA256": "be18d1c3148770c9ddd9293cd999e0251656719d0eb625c84e057693e8ec2ec5",
+      "sourceBytes": 209014,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/303.webp",
+      "sourceGitBlob": "adc256799682b42ba0ad3cee534dbbf7b5119da7",
+      "sourceSHA256": "a194728997b69ec5e0e391855da87eb49899b20d898915862d28d6c56663cad9",
+      "sourceBytes": 160908,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "assets/portal-interiors-20261125/cinema-interior.webp",
+      "sourceGitBlob": "ae10e086af560592b88aa7de53e849cc17426b5a",
+      "sourceSHA256": "b2b0705314970b9f82904728aae9e3dd08a61baa79eb0368c94e8fe41e1dd62e",
+      "sourceBytes": 275660,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/234.webp",
+      "sourceGitBlob": "ae39b93698b11e01fff9a333bf695ca9aa2fb78e",
+      "sourceSHA256": "e8b0bdb4b45d86d762cf5d6b959eae33f04459e66ad7252643cf6da57c8934e2",
+      "sourceBytes": 175920,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-63.jpg",
+      "sourceGitBlob": "b634d561aa64c7873d718e0f7d8d2ab8aae74865",
+      "sourceSHA256": "99b845e2d9dab8adb63a9f959c78026dfd104d86e8139be6c1060160c2b711d6",
+      "sourceBytes": 89459,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-full-art/2025/287.webp",
+      "sourceGitBlob": "cc74b46fceebafb5dbd3b33a3cedd0be44d420a3",
+      "sourceSHA256": "5871f63200c635b3fefceadc93f308b389676e3b41df794cbb3d6366b4dd17ed",
+      "sourceBytes": 176300,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-94.jpg",
+      "sourceGitBlob": "d672e76312d27e62d56953f2084c02575405bf62",
+      "sourceSHA256": "eb6b937c9c3d5bb0fbe6945d4c722e6b8bf4c1eb3dc3de6276a178b58616f978",
+      "sourceBytes": 124483,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/147.webp",
+      "sourceGitBlob": "d6cff33b54ed6b3e5661f65b4bfd5686bb2687c5",
+      "sourceSHA256": "e0caa158ceb86d9024f9ae2acaf4da0699003b6a774ec00c791beea7ef85a82a",
+      "sourceBytes": 183108,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-120.jpg",
+      "sourceGitBlob": "d95688878a16731809cdf652ee71cf85e5904b9c",
+      "sourceSHA256": "6ba1eab6bca9df4d91cd8d817b29105cce8f38e0a61aa02cd6c79156d3b58664",
+      "sourceBytes": 103514,
+      "sourceMIME": "image/jpeg"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/56.webp",
+      "sourceGitBlob": "ec80a29877787fd8c88caf04ef4a60e378a4b7c4",
+      "sourceSHA256": "c12d5732e519a37166740f48498f760f59ca56526339e0033ed4abe364283d0a",
+      "sourceBytes": 227582,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/58.webp",
+      "sourceGitBlob": "ee5ccf4155a6f45d1d5ff4f5189f2b06a0025940",
+      "sourceSHA256": "115464fbc64ad7dfa2a77e821ecce364af3e9f2d24f2effa26e71f90df5ee0ea",
+      "sourceBytes": 303526,
+      "sourceMIME": "image/webp"
+    },
+    {
+      "path": "blockbuster-wave/blockbuster-wave-100-art/116.webp",
+      "sourceGitBlob": "fa9f70f37b928397e285e81b1292e9e50f0e394e",
+      "sourceSHA256": "a5dc789459795141695a0aeb8bef379b4e1259610d47bc109ee0015220569b1a",
+      "sourceBytes": 140936,
+      "sourceMIME": "image/webp"
     }
   ],
   "documentFiles": [
@@ -1193,5 +1529,54 @@
   "additionalPaths": [
     "analytics.js"
   ],
-  "scope": "Seven public changed surfaces and bounded initial-action resources; not all collection images or other worlds"
+  "scope": "Seven public changed surfaces and bounded initial-action resources; not all collection images or other worlds",
+  "exactPublicDependencies": [
+    "blockbuster-wave/blockbuster-wave-100-art/54.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/135.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/205.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/52.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/237.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-183.jpg",
+    "blockbuster-wave/blockbuster-wave-100-art/70.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/57.webp",
+    "blockbuster-wave/blockbuster-wave-full-art/2025/284.webp",
+    "blockbuster-wave/blockbuster-wave-full-art/2025/263.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-481.jpg",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-149.jpg",
+    "blockbuster-wave/blockbuster-wave-100-art/77.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/68.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-195.jpg",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-246.jpg",
+    "blockbuster-wave/blockbuster-wave-100-art/204.webp",
+    "blockbuster-wave/blockbuster-wave-full-art/2025/291.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-137.jpg",
+    "blockbuster-wave/blockbuster-wave-100-art/127.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-64.jpg",
+    "blockbuster-wave/blockbuster-wave-full-art/2025/285.webp",
+    "blockbuster-wave/blockbuster-wave-full-art/2025/302.webp",
+    "blockbuster-wave/blockbuster-wave-full-art/2025/294.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/169.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/126.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/179.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-61.jpg",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-216.jpg",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-223.jpg",
+    "blockbuster-wave/blockbuster-wave-100-art/203.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/206.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/69.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-475.jpg",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-79.jpg",
+    "blockbuster-wave/blockbuster-wave-100-art/53.webp",
+    "blockbuster-wave/blockbuster-wave-full-art/2025/303.webp",
+    "assets/portal-interiors-20261125/cinema-interior.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/234.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-63.jpg",
+    "blockbuster-wave/blockbuster-wave-full-art/2025/287.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-94.jpg",
+    "blockbuster-wave/blockbuster-wave-100-art/147.webp",
+    "blockbuster-wave/blockbuster-wave-thumbs/archive-2025-120.jpg",
+    "blockbuster-wave/blockbuster-wave-100-art/56.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/58.webp",
+    "blockbuster-wave/blockbuster-wave-100-art/116.webp"
+  ]
 }

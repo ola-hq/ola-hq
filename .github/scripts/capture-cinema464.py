@@ -38,46 +38,103 @@ def read_regular(root,relative,cap=MAX_BODY):
   if n!=st.st_size:raise ValueError('Changed/oversize member')
   return b''.join(parts)
  finally:os.close(fd)
-def public_allowed(path,seeds,documents):
+def public_allowed(path,seeds,documents,exact=()):
  safe_path(path);ext=PurePosixPath(path).suffix.lower()
  if ext not in KINDS:return False
  legacy={'blockbuster-wave/blockbuster-wave-full-art/2025/258.webp','blockbuster-wave/blockbuster-wave-thumbs/cinema2025-258.jpg','blockbuster-wave/blockbuster-wave-100-art/71.webp','blockbuster-wave/blockbuster-wave-thumbs/cinema2025-71.jpg'}
- if not (path.startswith(('la-ola-cinema-club/','assets/shared/','assets/ola-worlds/'))or path=='analytics.js'or path in legacy or path==EXACT_FONT):return False
+ if not (path.startswith(('la-ola-cinema-club/','assets/shared/','assets/ola-worlds/'))or path=='analytics.js'or path in legacy or path==EXACT_FONT or path in exact):return False
  if any(x in {'private','draft','embed'}for x in path.split('/')):return False
  if ext=='.html':return path in documents
  if path in seeds:return True
  return path=='analytics.js' or path.startswith(('assets/shared/','assets/ola-worlds/','la-ola-cinema-club/assets/'))
 def validate_exact_font(data,row):
  if not row or row.get('sourceBytes')!=len(data)or row.get('sourceSHA256')!=digest(data)or row.get('sourceGitBlob')!=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest():raise ValueError('Exact approved font identity mismatch')
+def validate_exact_dependency(data,row):
+ if not row or row.get('sourceBytes')!=len(data)or row.get('sourceSHA256')!=digest(data)or row.get('sourceGitBlob')!=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest():raise ValueError('Exact approved public dependency identity mismatch')
 def validate_body(data,binding,protected=None):
  h=digest(data)
  if len(data)>MAX_BODY:raise ValueError('Single body bound')
  if binding is not None and (binding['bytes']!=len(data)or binding['sha256']!=h):raise ValueError('Normal media/source identity mismatch')
  if protected is not None and protected!=h:raise ValueError('Protected compiled body mismatch')
  return h
+def css_references(text):
+ text=re.sub(r'/\*.*?\*/','',text,flags=re.S)
+ refs=[a or b for a,b in re.findall(r'url\(\s*(?:["\']([^"\']*)["\']|([^\s)]+))\s*\)',text)]
+ refs+=re.findall(r'@import\s+["\']([^"\']+)["\']',text,flags=re.I)
+ return refs
+def js_code_mask(text):
+ # Preserve offsets while excluding comments and quoted/template text from code-token searches.
+ out=list(text);i=0
+ while i<len(text):
+  start=i
+  if text.startswith('//',i):
+   end=text.find('\n',i);i=len(text)if end<0 else end
+  elif text.startswith('/*',i):
+   end=text.find('*/',i+2)
+   if end<0:raise ValueError('Unterminated module comment')
+   i=end+2
+  elif text[i]in "\"'`":
+   quote=text[i];i+=1
+   while i<len(text):
+    if text[i]=='\\':i+=2;continue
+    if text[i]==quote:i+=1;break
+    i+=1
+   if quote=='`'and '${'in text[start:i]and re.search(r'\bimport\s*\(',text[start:i]):raise ValueError('Template-expression module dependency requires explicit review')
+  else:i+=1;continue
+  out[start:i]=' '*(i-start)
+ return ''.join(out)
+def module_references(text):
+ # V8 parses static import/export syntax only: no link, evaluate, application globals or network.
+ parser="const fs=require('node:fs'),vm=require('node:vm');const s=fs.readFileSync(0,'utf8');const m=new vm.SourceTextModule(s);process.stdout.write(JSON.stringify(m.dependencySpecifiers));"
+ result=subprocess.run(['node','--experimental-vm-modules','--max-old-space-size=64','-e',parser],input=text,text=True,capture_output=True,timeout=5)
+ if result.returncode or len(result.stdout)>65536:raise ValueError('Bounded static module parse failed')
+ refs=json.loads(result.stdout)
+ if not isinstance(refs,list)or len(refs)>MAX_URLS or any(not isinstance(x,str)or len(x.encode())>2048 for x in refs):raise ValueError('Module reference bound')
+ mask=js_code_mask(text)
+ for match in re.finditer(r'\bimport\s*\(',mask):
+  i=match.end()
+  # The code mask blanks string tokens; find the literal in the original at the same offset.
+  i=match.end()
+  while i<len(text)and text[i].isspace():i+=1
+  if i>=len(text)or text[i]not in "\"'":raise ValueError('Nonliteral dynamic module dependency requires explicit review')
+  quote=text[i];end=text.find(quote,i+1)
+  if end<0 or '\\'in text[i+1:end]:raise ValueError('Escaped dynamic module dependency requires explicit review')
+  after=end+1
+  while after<len(text)and text[after].isspace():after+=1
+  if after>=len(text)or text[after]!=')':raise ValueError('Dynamic module options require explicit review')
+  refs.append(text[i+1:end])
+ return refs
 class Resources(HTMLParser):
- def __init__(self):super().__init__();self.refs=[];self.inline=[];self.script=None
+ def __init__(self):super().__init__();self.refs=[];self.inline=[];self.script=None;self.style=None
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  if tag in ('img','source')and a.get('src'):self.refs.append(a['src'])
+  if tag in ('img','source','video','audio','iframe','track','embed')and a.get('src'):self.refs.append(a['src'])
+  if tag=='video'and a.get('poster'):self.refs.append(a['poster'])
+  if tag=='object'and a.get('data'):self.refs.append(a['data'])
+  if tag in ('image','use')and(a.get('href')or a.get('xlink:href')):self.refs.append(a.get('href')or a['xlink:href'])
+  if tag in ('img','source')and a.get('srcset'):
+   if 'data:'in a['srcset']:raise ValueError('Complex data srcset requires explicit review')
+   self.refs.extend(part.strip().split()[0]for part in a['srcset'].split(',')if part.strip())
+  if a.get('style'):self.refs.extend(css_references(a['style']))
+  if tag=='style':self.style=[]
   if tag=='script':
    if a.get('src'):self.refs.append(a['src'])
    elif a.get('type','').lower()not in ('application/json','application/ld+json'):self.script=[]
-  if tag=='link'and a.get('rel','').lower()in ('stylesheet','icon','preload')and a.get('href'):self.refs.append(a['href'])
+  if tag=='link'and set(a.get('rel','').lower().split())&{'stylesheet','icon','preload','modulepreload'}and a.get('href'):self.refs.append(a['href'])
  def handle_data(self,data):
   if self.script is not None:self.script.append(data)
+  if self.style is not None:self.style.append(data)
  def handle_endtag(self,tag):
   if tag=='script'and self.script is not None:self.inline.append(''.join(self.script));self.script=None
+  if tag=='style'and self.style is not None:self.refs.extend(css_references(''.join(self.style)));self.style=None
 def references(path,data):
  text=data.decode('utf8')
- if path.endswith('.html'):
-  h=Resources();h.feed(text);return h.refs,h.inline
- if path.endswith('.css'):
-  refs=[a or b for a,b in re.findall(r'url\(\s*(?:["\']([^"\']*)["\']|([^\s)]+))\s*\)',text)]
-  return refs,[]
- if path.endswith(('.js','.mjs')):
-  refs=re.findall(r'(?:from\s*|import\s*\(\s*|import\s*)["\']([^"\']+)["\']',text)
-  return refs,[]
+ if path.endswith(('.html','.svg')):
+  h=Resources();h.feed(text)
+  for script in h.inline:h.refs.extend(module_references(script))
+  return h.refs,h.inline
+ if path.endswith('.css'):return css_references(text),[]
+ if path.endswith(('.js','.mjs')):return module_references(text),[]
  return [],[]
 def git(root,*args):
  return subprocess.run(['git',*args],cwd=root,check=True,text=True,capture_output=True).stdout.strip()
@@ -85,6 +142,8 @@ def capture(source,out,spec,context):
  source=Path(source).resolve();site=source/'.site';out=Path(out)
  if out.exists():raise ValueError('Output already exists; no overwrite/retry')
  seeds={x['path']:x for x in spec['inputs']};documents=spec['documentFiles'];origin=spec['origin']
+ exact=spec.get('exactPublicDependencies',[])
+ if len(exact)!=len(set(exact))or any(path not in seeds or not seeds[path].get('sourceMIME','').startswith(('image/','font/'))or not isinstance(seeds[path].get('sourceBytes'),int)or not 0<seeds[path]['sourceBytes']<=MAX_BODY or not re.fullmatch('[a-f0-9]{64}',seeds[path].get('sourceSHA256',''))or not re.fullmatch('[a-f0-9]{40}',seeds[path].get('sourceGitBlob',''))for path in exact):raise ValueError('Exact dependency source-pin contract')
  release_raw=read_regular(site,'release.json',16*1024*1024);release=json.loads(release_raw)
  if release.get('source_sha')!=spec['compiledCommit']or str(release.get('workflow_run_id'))!=context['run']:raise ValueError('Normal build/run identity mismatch')
  if 'media_delivery'not in release:raise ValueError('Expected normal enabled media/budget pipeline')
@@ -106,12 +165,12 @@ def capture(source,out,spec,context):
    path=reverse[normal]
    if path in seeds:
     add_url(absolute,path);media_origins.add(u.scheme+'://'+u.netloc);return path
-   return None # Dynamic media outside the bounded action allowlist is not acquired.
+   raise ValueError('Unpinned automatic normal media dependency: base='+base+' reference='+value+' path='+path)
   if u.netloc in (urllib.parse.urlsplit(origin).netloc,'ola-hq.com','ola-hq.github.io'):
    path=urllib.parse.unquote(u.path.lstrip('/'))
    if u.netloc=='ola-hq.github.io'and path.startswith('ola-hq/'):path=path[7:]
    if path.endswith('/'):path+='index.html'
-   if public_allowed(path,seeds,documents):
+   if public_allowed(path,seeds,documents,exact):
     add_url(origin+'/'+path+('?' +u.query if u.query else ''),path)
     if u.netloc==urllib.parse.urlsplit(origin).netloc:return path
     add_url(absolute,path);return path
@@ -121,7 +180,7 @@ def capture(source,out,spec,context):
   while pending:
    path=pending.pop(0)
    if path in bodies:continue
-   if not public_allowed(path,seeds,documents):raise ValueError('Path outside public scope')
+   if not public_allowed(path,seeds,documents,exact):raise ValueError('Path outside public scope')
    if path.casefold()in folded and folded[path.casefold()]!=path:raise ValueError('Casefold collision')
    folded[path.casefold()]=path
    binding=delivery.get(path);fallback=False
@@ -133,6 +192,7 @@ def capture(source,out,spec,context):
     blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
     if blob!=row['sourceGitBlob']:raise ValueError('Source fallback not exact reviewed Git blob')
    if path==EXACT_FONT:validate_exact_font(data,seeds.get(path))
+   if path in exact:validate_exact_dependency(data,seeds.get(path))
    h=validate_body(data,binding if fallback else None,protected.get(path))
    total+=len(data)
    if total>MAX_PAYLOAD or len(bodies)>=MAX_FILES:raise ValueError('Total closure bound')
