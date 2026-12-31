@@ -204,10 +204,12 @@ test('app experience hides the HQ ocean backdrop and restores it on return',()=>
 });
 
 
-test('WORLDS stays last in Deeper Waves; app discovery follows all doors and retains the dedicated banner',()=>{
+test('GDB University and Labs are peer doors; WORLDS stays last and app discovery retains its dedicated banner',()=>{
  const deeper=read('more-waves.html'), app=read('app/index.html');
- const titles=[...deeper.matchAll(/<h2(?: id="academy-card-title")?>([^<]+)<\/h2>/g)].map(m=>m[1]);
- assert.deepEqual(titles,['Simulation Wave','GDB Wave','Arsenal','Arsenal Academy Worlds','Offbrand Wave','Willpwr Wave','Wu Wei Wave','Purple Angels · HOME BASE','Capybara Wave','OLA WORLDS · Beta']);
+ const roomSection=deeper.match(/<section class="rooms world-entrances deeper-entrances"[^>]*>([\s\S]*?)<\/section>/)[1];
+ const titles=[...roomSection.matchAll(/<h2(?:\s[^>]*)?>([^<]+)<\/h2>/g)].map(m=>m[1]);
+ assert.deepEqual(titles,['Simulation Wave','GDB University','Arsenal','Arsenal Academy Worlds','Offbrand Wave','Willpwr Wave','Wu Wei Wave','Purple Angels · HOME BASE','Capybara Wave','OLA Labs','OLA WORLDS · Beta']);
+ const labs=roomSection.match(/<a class="room labs-entrance"[\s\S]*?<\/a>/g)||[];assert.equal(labs.length,1);assert.match(labs[0],/href="lab\/"/);assert.match(labs[0],/id="studio-beta-title"/);
  const worlds=[...app.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(worlds.slice(-2),['worlds','what-wave']);
  assert.equal((app.match(/data-world="worlds"/g)||[]).length,1);assert.match(app,/data-hq-portal="worlds"/);
  const banner=readFileSync(new URL('../assets/portals-20261124/worlds-doorway-20261202.webp',import.meta.url));
