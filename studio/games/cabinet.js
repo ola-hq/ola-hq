@@ -63,8 +63,8 @@ function lobby(){
  mode='lobby';id=-1;keys.clear();$('arena').hidden=true;document.querySelector('header').hidden=$('lobby').hidden=false;
  $('cards').replaceChildren();hero();
  games.forEach(([name,genre,desc],i)=>{
- const pick=button($('cards'),'',()=>openGame(i),'card');
- pick.innerHTML='<canvas width="420" height="300" aria-hidden="true"></canvas><div><small>0'+(i+2)+' / '+genre+'</small><h3>'+name+'</h3><p>'+desc+'</p></div><b>▶ Play'+(bestScores(i).length?' · '+bestScores(i)[0]+' pts':'')+'</b>';
+ const pick=button($('cards'),'',null,'card');shelf.bind(pick,i);
+ pick.innerHTML='<canvas width="420" height="300" aria-hidden="true"></canvas><div><small>0'+(i+2)+' / '+genre+'</small><h3>'+name+'</h3><p>'+desc+'</p></div><b>Preview'+(bestScores(i).length?' · '+bestScores(i)[0]+' pts':'')+'</b>';
  cover(i,pick.firstChild)
  });c=board.getContext('2d')
 }
@@ -76,7 +76,130 @@ $('scores').onclick=()=>{
 };
 $('done').onclick=()=>$('scoresheet').close();
 $('sound').onclick=()=>{try{audio=audio||new AudioContext();audio.resume();sound=!sound;tone();$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound)}catch{$('sound').textContent='Silent'}};
-$('back').onclick=lobby;
+// Shelf navigation only. The journal, game engines and score keys own their own state.
+function makeShelf(){
+ const scope=location.pathname.replace(/index\.html$/,'');
+ const key='ola.arcade.shelf-return.v1:'+scope;
+ const ids=['sun-break','orbit-run','twin-prints','la-ola-fc','night-beat'];
+ const external={
+  classic:['Wave Relay','Browser Classic','Switch lanes, dodge drones and collect lightning to power your shield.','../wave-relay/index.html'],
+  flight:['Flight','Experimental','A separate flight experiment. Work in progress.','../flight/']
+ };
+ const preview=$('preview'),more=$('preview-art'),launch=$('preview-launch'),go=$('preview-route');
+ let chosen=null,inArena=null,serial=0;
+ const nodeOf=k=>$(k==='classic'?'classic-link':k==='flight'?'flight-bonus':'pick-'+k);
+ function valid(s){
+  return !!s && s.v===1 && s.scope===scope && typeof s.item==='string' &&
+   (ids.includes(s.item)||Object.hasOwn(external,s.item)) &&
+   Number.isInteger(s.y) && s.y>=0 && s.y<=1000000 && Number.isSafeInteger(s.at) &&
+   s.at<=Date.now() && Date.now()-s.at<7200000;
+ }
+ function remember(item){
+  return {v:1,scope,item,y:Math.max(0,Math.min(1000000,Math.round(window.scrollY))),at:Date.now()};
+ }
+ function mark(item){
+  for(const k of [...ids,'classic','flight']){
+   const el=nodeOf(k);
+   if(el)el.classList.toggle('previewed',k===item);
+  }
+ }
+ function restore(s){
+  if(!valid(s))return;
+  const node=nodeOf(s.item);
+  if(!node)return;
+  mark(s.item);
+  const ticket=++serial;
+  requestAnimationFrame(()=>{
+   if(ticket!==serial||mode!=='lobby'||preview.open)return;
+   node.focus({preventScroll:true});window.scrollTo(0,s.y);
+  });
+ }
+ function discard(){try{sessionStorage.removeItem(key)}catch{}}
+ function resume(e){
+  let saved;
+  try{const text=sessionStorage.getItem(key);if(text&&text.length<=512)saved=JSON.parse(text)}catch{}
+  discard();
+  if(!valid(saved)||!Object.hasOwn(external,saved.item))return;
+  const href=new URL(external[saved.item][3],location.href);
+  let fromGame=false;
+  if(document.referrer){
+   const from=new URL(document.referrer);
+   const norm=p=>p.replace(/index\.html$/,'');
+   fromGame=from.origin===href.origin&&norm(from.pathname)===norm(href.pathname);
+  }
+  if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward'||fromGame)restore(saved);
+ }
+ function select(item,source){
+  if(mode!=='lobby'||preview.open)return;
+  ++serial;discard();mark(item);chosen=remember(item);
+  const i=ids.indexOf(item);
+  const [title,tag,help,href]=i<0?external[item]:[games[i][0],games[i][1],games[i][3]];
+  $('preview-title').textContent=title;
+  $('preview-kind').textContent=tag+' • Online only';
+  $('preview-copy').textContent=help;
+  more.replaceChildren();
+  const canvas=i<0?(item==='classic'?$('cover'):null):source.firstChild;
+  if(canvas){
+   const art=document.createElement('canvas');art.width=canvas.width;art.height=canvas.height;
+   art.setAttribute('aria-hidden','true');art.getContext('2d').drawImage(canvas,0,0);more.append(art);
+  }
+  launch.hidden=i<0;go.hidden=i>=0;
+  if(i<0){go.href=href;go.textContent=item==='classic'?'Open Classic':'Open Flight'}
+  else{go.removeAttribute('href');launch.textContent='Open '+title}
+  preview.showModal();$('preview-close').focus({preventScroll:true});
+ }
+ function close(){
+  const s=chosen;chosen=null;preview.close();restore(s);
+ }
+ preview.oncancel=e=>{e.preventDefault();close()};
+ $('preview-close').onclick=close;
+ launch.onclick=()=>{
+  if(!preview.open||!chosen||!ids.includes(chosen.item))return;
+  const s=chosen;chosen=null;preview.close();
+  inArena={s,back:false};
+  try{
+   history.pushState({olaShelf:s},'',location.href);inArena.back=true;
+  }catch{}
+  openGame(ids.indexOf(s.item));
+  window.scrollTo(0,0);$('back').focus({preventScroll:true});
+ };
+ go.onclick=e=>{
+  if(!preview.open||!chosen||!Object.hasOwn(external,chosen.item)){e.preventDefault();return}
+  if(e.button||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  try{sessionStorage.setItem(key,JSON.stringify(chosen))}catch{}
+  chosen=null;preview.close();
+ };
+ function returnHere(){
+  const s=inArena?.s;inArena=null;lobby();if(s)restore({...s,at:Date.now()});
+ }
+ $('back').onclick=()=>{
+  if(inArena?.back&&history.state?.olaShelf?.item===inArena.s.item){
+   try{if(!inArena.leaving){inArena.leaving=true;history.back()}return}catch{}
+  }
+  returnHere();
+ };
+ window.addEventListener('popstate',e=>{
+  if(inArena)returnHere();
+  else if(mode==='lobby'&&valid(e.state?.olaShelf))restore(e.state.olaShelf);
+ });
+ window.addEventListener('pageshow',resume);
+ function attach(el,item){
+  if(!Object.hasOwn(external,item))el.id='pick-'+item;
+  el.setAttribute('aria-haspopup','dialog');
+  el.onclick=e=>{
+   if(Object.hasOwn(external,item)&&(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
+   e.preventDefault();select(item,el);
+  };
+ }
+ for(const [target,item] of [['classic-link','classic'],['flight-bonus','flight']]){
+  const el=$(target);
+  el.textContent=item==='classic'?'Preview Classic':'Preview Flight';
+  attach(el,item);
+ }
+ return {bind:(el,i)=>attach(el,ids[i])};
+}
+const shelf=makeShelf();
+
 function openGame(i){
  id=i;mode='ready';$('arena').hidden=false;document.querySelector('header').hidden=$('lobby').hidden=true;
  $('name').textContent=games[i][0];$('help').textContent=games[i][3];board.setAttribute('aria-label',games[i][0]+' • '+games[i][3]);

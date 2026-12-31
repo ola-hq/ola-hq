@@ -17,7 +17,7 @@ The source directory remains `studio/` to preserve published assets and historic
 
 Only known hub, study and Arcade document URLs are canonicalized. External destinations, private tools, API/backup paths, downloads, asset source URLs, scripts and historical immutable files are retained. The unrelated plural `/labs/lore-preview/` namespace is unchanged. The HQ launcher registry uses `lab/`; existing `?path=studio/` hub launch links resolve to Lab. Legacy child routes stay usable.
 
-Exactly `lab/arcade/index.html` and `studio/arcade/index.html` are excluded from shared cursor, HQ return, analytics and frontend HTML transformations. Similar names and nested documents do not inherit this exemption. All 33 reviewed Arcade runtime files remain byte-identical on both routes after compilation, and both closures are protected in the release manifest. Never publish QA seeds, private records, test scripts or review documents with them.
+Exactly `lab/arcade/index.html` and `studio/arcade/index.html` are excluded from shared cursor, HQ return, analytics and frontend HTML transformations. Similar names and nested documents do not inherit this exemption. All 59 reviewed Arcade runtime files remain byte-identical on both routes after compilation, and both closures are protected in the release manifest. Never publish QA seeds, private records, test scripts or review documents with them.
 
 ## Data and offline compatibility
 
@@ -35,7 +35,7 @@ Normal current-head CI, publication and protected served-file/FPL verification g
 
 ## Wave Relay public game
 
-Wave Relay is an optional separate game linked from Arcade Play by the same-window native `../../lab/wave-relay/` URL. Its canonical child is `/lab/wave-relay/`, outside both Arcade worker scopes. It is never in either Arcade static cache/allowlist and has no access to the journal database. Browser Back or the visible `../arcade/` link returns to the canonical journal.
+Arcade Play links to the browser games shelf at the same-window native `../../lab/games/` URL. Selecting a shelf entry opens a preview; its explicit Open action enters the chosen inline game or follows the existing Classic/Flight destination. Wave Relay Classic is distinct from native Game Boy Color editions. Its canonical child is `/lab/wave-relay/`, outside both Arcade worker scopes. It is never in either Arcade static cache/allowlist and has no access to the journal database. Its visible `../games/` link returns to the games shelf. Browser Back and known-source returns restore the selected edition, focus and scroll through short-lived shelf navigation state. The shelf’s Round One tracker link returns to the journal, which uses a separate scoped session key to restore its view, opener and scroll. Direct arrivals use the visible navigation; no game save or journal record is stored in these navigation keys.
 
 The exact single public HTML is source-bound in `lab-routes.json`; its inline artwork, script and style stay unchanged through compilation. Only that canonical game document is separately excluded from shared cursor/HQ/analytics/frontend injection. This does not broaden the two Arcade app classifiers; lookalikes receive ordinary transforms. `verifyPublicGames` fails if any compiled game byte changes. The legacy game alias is a fixed redirect.
 

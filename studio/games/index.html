@@ -7,16 +7,31 @@
 @media(max-height:520px) and (orientation:landscape){#arena{display:grid;grid-template-columns:52% 48%;align-items:center}#board{grid-row:1/7;grid-column:1;width:min(95%,90dvh);max-height:90dvh;margin:0}#arena>*:not(canvas){grid-column:2}main{padding-top:8px}#arena nav{margin:0}}
 .hq-return{display:inline-flex;align-items:center;min-height:44px}
 main:has(#lobby[hidden])>.arcade-sections{display:none}.arcade-sections{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.arcade-sections a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border:1px solid #526083;border-radius:12px;background:#172642;font-weight:750}.arcade-sections a[aria-current]{color:#151127;background:#ffdc62;border-color:#ffdc62}.experimental-bonus{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding:18px;border:1px solid #8878ae;border-radius:16px;background:#211b36}.experimental-bonus p{font-size:14px}.experimental-bonus a{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border:1px solid #c5b5ef;border-radius:12px;background:#49396d;font-weight:750}
+#preview{width:min(420px,92vw);max-height:90dvh;padding:20px;overflow:auto;background:radial-gradient(ellipse at 15% 0%,#363162 0,transparent 60%),#0c1630;border:1px solid #856ece;border-radius:24px;color:#fff4d9}
+#preview::backdrop{background:#03091cd9}
+#preview h2{font-size:clamp(24px,6vw,34px);line-height:1.15;margin:10px 0}
+#preview small{color:#99f5df;display:block}
+#preview-art canvas{display:block;width:100%;max-height:28dvh;object-fit:contain;border-radius:12px;margin-bottom:18px}
+#preview .line{flex-wrap:wrap;margin-top:20px;gap:12px}
+#preview .gold{flex:1;min-width:min(160px,100%);text-align:center;padding:9px 14px}
+#preview [hidden]{display:none}
+.card:hover{transform:none}
+.previewed{outline:3px solid #ffdc62;outline-offset:3px}
+.previewed:focus-visible{outline-color:#72ffdf}
 </style></head>
 <body><main>
 <header><a class="hq-return" href="../../index.html" aria-label="OLA HQ home"><img src="hq.webp" alt="OLA HQ"></a><strong>Arcade</strong><small>6 games • free play</small><button id="scores">★ Scores</button></header>
 <nav class="arcade-sections" aria-label="Arcade sections"><a href="./" aria-current="page">Games</a><a href="../arcade/">Round One tracker</a></nav>
-<div id="lobby"><div id="hero"><canvas id="cover" width="1200" height="336" aria-hidden="true"></canvas><article><small>01 / Classic • Lane racer</small><h1>Wave Relay</h1><p>Switch lanes, dodge drones and collect lightning to power your shield.</p><a class="gold" href="../wave-relay/index.html">▶ &nbsp;Play Wave Relay</a></article></div>
+<div id="lobby"><div id="hero"><canvas id="cover" width="1200" height="336" aria-hidden="true"></canvas><article><small>01 / Classic • Lane racer</small><h1>Wave Relay</h1><p>Switch lanes, dodge drones and collect lightning to power your shield.</p><a class="gold" id="classic-link" href="../wave-relay/index.html">Open Classic</a></article></div>
 <section><h3>Pick a quick game</h3><small>02 — 06</small></section><div id="cards"></div>
-<section class="experimental-bonus" aria-labelledby="flight-title"><div><small>Experimental bonus</small><h3 id="flight-title">Flight</h3><p>A separate flight experiment. Work in progress.</p></div><a id="flight-bonus" href="../flight/">Try Flight · Experimental ↗</a></section>
-<aside><span>Scores stay in this browser. Use the same device to beat your best.</span></aside></div>
+<section class="experimental-bonus" aria-labelledby="flight-title"><div><small>Experimental bonus</small><h3 id="flight-title">Flight</h3><p>A separate flight experiment. Work in progress.</p></div><a id="flight-bonus" href="../flight/">Open Flight</a></section>
+<aside><span>Online only · Scores stay in this browser. Use the same device to beat your best.</span></aside></div>
 <div hidden id="arena"><nav><button id="back">← Arcade</button><button id="sound" aria-pressed="false">Sound off</button><button id="hold">Pause</button></nav>
 <h2 id="name"></h2><p id="help"></p><div id="info" class="mono"></div>
 <canvas id="board" width="640" height="640" tabindex="0" aria-label="Game"></canvas><div id="controls"></div></div>
+<dialog id="preview" aria-labelledby="preview-title" aria-describedby="preview-kind preview-copy">
+<div id="preview-art"></div><small id="preview-kind"></small><h2 id="preview-title"></h2><p id="preview-copy"></p>
+<div class="line"><button id="preview-close" autofocus>Back</button><button id="preview-launch" class="gold" hidden>Open</button><a id="preview-route" class="gold" hidden>Open</a></div>
+</dialog>
 <dialog id="scoresheet"><div class="line"><h3>Personal bests</h3><button id="done">Done</button></div><ol id="rows"></ol><p id="savehint"></p></dialog>
-</main><script src="cabinet.js?v=ea4b7d247653"></script></body></html>
+</main><script src="cabinet.js?v=5a5c288f2203"></script></body></html>

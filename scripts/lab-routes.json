@@ -17,6 +17,8 @@
     "arcade/arcade-core.97579da5062b.mjs",
     "arcade/arcade-core.e6b254a63eaf.mjs",
     "arcade/arcade-core.mjs",
+    "arcade/arcade-navigation.378d3b97d442.mjs",
+    "arcade/arcade-navigation.mjs",
     "arcade/arcade-views.0a1c1c628d26.mjs",
     "arcade/arcade-views.102ef0a311aa.mjs",
     "arcade/arcade-views.197f16d4b79b.mjs",
@@ -25,6 +27,7 @@
     "arcade/arcade-views.c426cc20b655.mjs",
     "arcade/arcade-views.d8bb8b6e4e9c.mjs",
     "arcade/arcade-views.d95be7e33691.mjs",
+    "arcade/arcade-views.ed92533ae15a.mjs",
     "arcade/arcade-views.f2fca1c7390e.mjs",
     "arcade/arcade-views.mjs",
     "arcade/arcade.01838a7e1968.mjs",
@@ -32,6 +35,7 @@
     "arcade/arcade.2c267e591368.css",
     "arcade/arcade.36300bce9858.mjs",
     "arcade/arcade.413c730d692e.mjs",
+    "arcade/arcade.42da6e2ace44.mjs",
     "arcade/arcade.513e1321f2de.mjs",
     "arcade/arcade.5b50e33455ba.css",
     "arcade/arcade.5d6baaf63416.css",
@@ -155,7 +159,7 @@
     "world-routes.mjs",
     "worlds.css"
   ],
-  "arcadeManifestSHA256": "dad694810808d2d201c0cf1fff426483d8818e3f2cc9de13684d0f502e30cb87",
+  "arcadeManifestSHA256": "2b0dfdbb7587eecb19e9b1dcb6d86a0a0f399ed69f0e52f1d3da7c74b81a5499",
   "policy": "Canonical Lab; legacy hub/study redirects, functional legacy Arcade; no private/test/docs export; exact app bytes on both routes.",
   "publicGames": {
     "lab/wave-relay/index.html": {
@@ -166,13 +170,13 @@
     },
     "lab/games/index.html": {
       "source": "games/index.html",
-      "bytes": 7554,
-      "sha256": "05de68109849f055ba34a1b96df97b1296ebdbf8782712573d8dbe208be4e592",
-      "privacy": "Exact six-game cabinet outside the journal worker/cache; five original Canvas games and the original Classic link. Device-only scores; no tracking/shared injection, ROMs or remote game code.",
+      "bytes": 8764,
+      "sha256": "6c1324437d57d174c846418f9c42f2e5c87358ca5e16faef00d03650a5db40e4",
+      "privacy": "Seven preview choices: five existing Canvas games, Browser Classic and separate Experimental Flight. Explicit Open, UI-only session return state, unchanged game/score engines. Online-only outside the journal worker/cache; no tracking/shared injection, ROMs or remote game code.",
       "assets": {
         "cabinet.js": {
-          "bytes": 17648,
-          "sha256": "ea4b7d24765344d1c4d4dd9a825a4924ec2c6f01d4919a98b83fb45f50ffc3c5"
+          "bytes": 22757,
+          "sha256": "5a5c288f2203a18ee1bdaa3fe7eb028125d81c3bb315e3ba7214b113dea5ca11"
         },
         "hq.webp": {
           "bytes": 682566,
