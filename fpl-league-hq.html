@@ -15,7 +15,7 @@
 <header class="league-sports-header"><a class="league-back" href="fpl-wave.html">← CLUB SITE</a>
   <a class="league-brand" href="fpl-wave.html" aria-label="Back to La Ola FC"><img class="club-approved-horizontal" src="assets/brand/approved-20261215/fc-05-c87e4a454338.webp" width="1600" height="430" alt="LA OLA FC"><small>FANTASY PREMIER LEAGUE · 26/27</small></a>
   <nav aria-label="League HQ">
-    <a href="#live-table">Table</a>
+    <a href="#halfway-report">Halfway</a><a href="#live-table">Table</a>
     <a href="#gameweek-center">Gameweek</a>
     <a href="#records-book">Records</a>
     <a href="#ola-roster">La Ola FC</a><a href="arsenal-wave.html">Arsenal</a><a href="https://ola-hq.github.io/arsenal-academy-worlds/?v=presenter-entry-1">Academy</a>
@@ -24,7 +24,7 @@
 </header>
 
 <main id="main" class="league-main-with-rail">
-<aside class="league-side-nav" aria-label="League HQ sections"><span>LEAGUE HQ</span><a href="#live-table">Standings</a><a href="#gameweek-center">Gameweek</a><a href="#records-book">Records</a><a href="#ola-roster">La Ola FC</a><a href="#season-archive">Archive</a><a href="https://ola-hq.github.io/arsenal-academy-worlds/?v=presenter-entry-1">Academy</a></aside>
+<aside class="league-side-nav" aria-label="League HQ sections"><span>LEAGUE HQ</span><a href="#halfway-report">Halfway report</a><a href="#live-table">Standings</a><a href="#gameweek-center">Gameweek</a><a href="#records-book">Records</a><a href="#ola-roster">La Ola FC</a><a href="#season-archive">Archive</a><a href="https://ola-hq.github.io/arsenal-academy-worlds/?v=presenter-entry-1">Academy</a></aside>
 <div class="league-main-content">
 <section class="league-center-hero">
   <div>
@@ -38,6 +38,25 @@
     <div><span>SEASON</span><strong>GW1—GW38</strong></div>
   </div>
 </section>
+<section id="halfway-report" aria-labelledby="halfway-title" style="margin:1.5rem 0;padding:clamp(1rem,3vw,2.5rem);background:#102b3b;color:#f7f5ed;border:1px solid #bda56d;border-radius:10px;overflow:hidden">
+  <p style="color:#e2c58a;letter-spacing:.13em;font-size:.78rem;font-weight:700">FANTASY REIMAGINED · MIDSEASON EDITION · 26/27</p>
+  <h2 id="halfway-title" style="font-size:clamp(2rem,6vw,4rem);line-height:1;margin:.5rem 0">HALFWAY.<br> <em style="color:#e2c58a">THE RECEIPTS.</em></h2>
+  <p>12 clubs. 180 draft picks. 3 preseason models. 19 gameweeks of evidence.</p>
+  <p id="halfway-status" role="status" aria-live="polite" style="font-weight:700;color:#e2c58a">Checking the saved league record…</p>
+  <p id="halfway-date">No GW19 result has been verified yet.</p>
+  <div style="margin:1.3rem 0;padding:1rem;border-left:3px solid #e2c58a;background:#1b394a">
+    <h3 id="halfway-headline" style="margin:0 0 .5rem;font-size:clamp(1.4rem,3vw,2rem)">The receipts are coming.</h3>
+    <p id="halfway-copy" style="margin:0">Three models called La Ola FC #1. The halfway table gets the final word — for now.</p>
+  </div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0"><a href="fpl-publication.html?issue=fantasy2026#page=25" style="color:#e2c58a;text-decoration:underline">Original magazine</a><a href="https://github.com/ola-hq/ola-hq/actions/workflows/fpl-data-sync.yml" style="color:#e2c58a;text-decoration:underline">Refresh league source (owner)</a><button type="button" id="halfway-reload" style="background:transparent;color:inherit;border:1px solid #e2c58a;border-radius:4px;padding:.35rem .8rem;cursor:pointer">Reload report</button></div>
+  <div class="table-wrap" style="overflow:auto;margin:1.5rem 0"><table style="width:100%;border-collapse:collapse;min-width:34rem;text-align:left;color:inherit"><caption id="halfway-table-caption" style="text-align:left;font-weight:700;padding:.5rem 0;color:#e2c58a">Awaiting verified results</caption><thead><tr><th>Rank</th><th>Club</th><th>W–D–L</th><th>LP</th><th>PF</th><th>PA</th></tr></thead><tbody id="halfway-table"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+  <p style="font-size:.85rem">Reconstructed from six finished fixtures in every consecutive gameweek, capped at GW19. Three league points per win, one per draw; fantasy points break league-point ties. Equal totals and fantasy points share a rank.</p>
+  <div class="table-wrap" style="overflow:auto;margin:1.5rem 0"><table style="width:100%;border-collapse:collapse;min-width:34rem;text-align:left;color:inherit"><caption id="halfway-prediction-caption" style="text-align:left;font-weight:700;padding:.5rem 0;color:#e2c58a">Preseason model comparison</caption><thead><tr><th>Preseason club</th><th>3-model avg.</th><th>Commissioner</th><th>4-opinion avg.</th><th>Verified rank</th><th>Identity</th></tr></thead><tbody id="halfway-predictions"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+  <p style="font-size:.85rem">Source: expanded Fantasy Reimagined 2026/27, pp. 30–31, “The Fourth Opinion.” Three model ranks averaged separately; Martín’s commissioner rank and the four-opinion average are shown for comparison. Names are normalized for case, accents and punctuation only; renamed clubs remain unresolved.</p>
+  <h3>Every week tells a story.</h3><p>Track the reconstructed league position of every club, from GW1 through the latest completed week. Unfinished weeks stay blank.</p><label for="halfway-club-select">Club trajectory </label><select id="halfway-club-select" style="max-width:100%;background:#1b394a;color:#f7f5ed;padding:.4rem;border:1px solid #e2c58a"></select><svg id="halfway-chart" viewBox="0 0 680 248" role="img" style="display:block;width:100%;max-width:900px;margin:1rem 0" aria-label="Weekly league position"></svg><div class="table-wrap" style="overflow:auto"><table style="border-collapse:collapse;min-width:55rem;width:100%;text-align:left;color:inherit"><caption style="text-align:left;color:#e2c58a;font-weight:700">Weekly rank grid · GW1–19</caption><thead id="halfway-history-head"></thead><tbody id="halfway-history"></tbody></table></div><p style="margin-top:1.5rem;font-weight:700;color:#e2c58a">No trophy awarded at Christmas. Plenty of receipts, though.</p>
+</section>
+<style>#halfway-report th,#halfway-report td{padding:.65rem .55rem;border-bottom:1px solid #446071}#halfway-report tr.is-laola{background:#274a54;font-weight:700}#halfway-report th{white-space:nowrap}</style>
+<script src="fpl-halfway.js?v=gw19-history-20261231" defer></script>
 <section class="league-hq league-hq-page" id="league-hq">
   <div class="section-head live-head"><div><p class="club-kicker">FPL DRAFT · LEAGUE HQ · SEASON RECORD</p><h2>League HQ.</h2></div><div><p>The magazine made the call before GW1. This is where the season answers back — saved table, weekly matchups, La Ola FC, records and the growing archive.</p><p class="data-status" id="fpl-data-status"><span></span>Connecting to league data…</p></div></div>
   <div class="football-refresh-tools"><a class="football-update-link" href="https://github.com/ola-hq/ola-hq/actions/workflows/fpl-data-sync.yml" target="_blank" rel="noopener noreferrer">Update league data</a><button class="football-refresh-button" id="fpl-reload-snapshot" type="button">Reload results</button></div><p class="football-refresh-note">Owner update: in GitHub, choose Run workflow on main. Once it finishes publishing, return here and select Reload results. No scheduled football updates.</p><div class="live-scoreboard">
