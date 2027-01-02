@@ -190,8 +190,8 @@
     },
     "lab/binhola/index.html": {
       "source": "binhola/index.html",
-      "bytes": 101085,
-      "sha256": "228d4dcae81471a96aa2aaf4c16813b9abc3cc2c09e434f9faf706f47c8f1da3",
+      "bytes": 111017,
+      "sha256": "9b9f23056eb995d552ab0980a73266eea9999e962995255939de89e7e9e7e092",
       "privacy": "Public honor-system club and separate append-only solo practice API; no private records, club code, journal or analytics; local copies and backup export."
     }
   }
