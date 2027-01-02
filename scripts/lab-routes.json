@@ -190,9 +190,9 @@
     },
     "lab/binhola/index.html": {
       "source": "binhola/index.html",
-      "bytes": 28015,
-      "sha256": "bca9f19fe593c55c033495e2ae395fc6cfdedda9937805b3d7db90aa3557b3da",
-      "privacy": "Standalone physical board companion. Device-local match history, no journal access, no analytics or shared runtime; export/import backups only."
+      "bytes": 56865,
+      "sha256": "1cfdd0e90e85be99699be4dd23094b2df7b6298adcc8f81d35822630005cdcb2",
+      "privacy": "BIÑHOLA v2 device-local physical board club, embedded OLA icon assets, no journal access or analytics, optional user-initiated image share and backup export/import. Separate local v2 storage; no shared backend."
     }
   }
 }
