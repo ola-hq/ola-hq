@@ -25,7 +25,7 @@ test('mood journey excludes horror in both genre roles when gentle is selected',
  const picks=journeyPicks(films,{dark:'gentle',energy:'tense',world:'imaginative',perspective:'heart'});assert.equal(picks.length,0,'contradictory gentle and tense choices must not be silently relaxed');
 });
 test('reconciles 44 existing placeholders and 44 additions without losing historic IDs',()=>{
- assert.equal(films.length,243);assert.equal(new Set(films.map(f=>f.id)).size,243);assert.equal(current.length,97);
+ assert.equal(films.length,246);assert.equal(new Set(films.map(f=>f.id)).size,246);assert.equal(current.length,100);
  const legacy=JSON.parse(readFileSync(new URL('../blockbuster-wave/blockbuster-wave-complete-gallery.html',import.meta.url),'utf8').match(/id="data">(.*?)<\/script>/s)[1]);
  assert.equal(legacy.length,234);assert.equal(legacy.find(f=>f.id==='cinema2026-14').clubScore,9);
  assert.equal(JSON.parse(readFileSync(new URL('../la-ola-cinema-club/data/archives.json',import.meta.url))).length,125);

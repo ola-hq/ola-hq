@@ -19176,5 +19176,293 @@
       "mapping": "Existing Club palette and owner-approved primary/secondary ordering."
     },
     "screeningEdition": "20th Anniversary screening of the original2006film"
+  },
+  {
+    "id": "club-avengers-doomsday",
+    "title": "Avengers: Doomsday",
+    "order": 243,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHfKHEfrFw",
+        "page": 1,
+        "pageID": "PBngYhtHvgMKZ8T2"
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 2,
+    "heart": 3.25,
+    "score": 2.625,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 5.25,
+    "clubScoreScale": 10,
+    "genre": "Action",
+    "secondaryGenre": "Sci-Fi",
+    "genreConfirmed": true,
+    "primaryColor": "#FF5E0E",
+    "secondaryColor": "#7C3AED",
+    "stamp": "Mixed Bag",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Anthony & Joe Russo",
+    "quote": "Fun action and big surprises, but it could have been better.",
+    "brainReaction": "Long, tangled, and hard to follow.",
+    "heartReaction": "Fun action, exciting surprises, but it could have been better.",
+    "cardBrainReaction": "Long, tangled, and hard to follow.",
+    "cardHeartReaction": "Fun action, exciting surprises, but it could have been better.",
+    "sourcePage": 1,
+    "sourceDesign": "DAHfKHEfrFw",
+    "review": "Doomsday had plenty of action and what-the-fuck moments. Some character appearances were exciting; others left us asking who we were looking at and which version this was supposed to be. Moving between the comics and the film’s own interpretation made a long movie harder to follow, and there were still characters missing that we wanted to see.\n\nThe midnight showing at Puente Hills was quieter than expected. It was a small theater, but the lack of audience engagement was disappointing for release night. There was fun in the action and excitement in the surprises. It just could have come together better.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-avengers-doomsday-approved-v20261231.png",
+    "thumbnail": "assets/cards/club-avengers-doomsday-approved-v20261231.png",
+    "slug": "avengers-doomsday-club-avengers-doomsday",
+    "sourceNotes": "Shared owner-note editorial condensations; not recovered separately dictated Brain testimony.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "Owner-approved saved native film identity/artwork; release year is separate from viewing date."
+      },
+      "watched": {
+        "value": "2026-12-18",
+        "precision": "day",
+        "verified": true,
+        "source": "Direct owner-confirmed viewing date/time/venue in approved review intake",
+        "capturedAt": "2026-12-29",
+        "kind": "owner-reported",
+        "independentlyVerified": false,
+        "confirmedAttendance": true
+      }
+    },
+    "screening": {
+      "localTime": "00:15",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Puente Hills",
+      "provenance": "OWNER_CONFIRMED"
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-31",
+      "source": "Direct owner approval of the corrected three review previews/captions and request to update the website. Exact saved source and full-resolution exports verified.",
+      "captionSha256": "36a5b891b1c15f1572bb28897785fbe0f667a78e039d4da4bc0c44d37904aaa8",
+      "bodySha256": "fdffd4b623004e547cb3a867502735bb86b8b33bd2f69574ffad1cbadcda2a5f",
+      "originalEditorialStatus": "Shared owner-note editorial condensations; not recovered separately dictated Brain testimony."
+    },
+    "genreEvidence": {
+      "source": "https://movies.disney.com/avengers-doomsday/",
+      "sourceGenres": [
+        "Action-Adventure",
+        "Science Fiction"
+      ],
+      "clubGenres": [
+        "Action",
+        "Sci-Fi"
+      ],
+      "mapping": "Official Action-Adventure maps to existing Action; Science Fiction maps to existing Sci-Fi. Owner-approved primary/secondary order retained.",
+      "verifiedOn": "2026-12-31"
+    }
+  },
+  {
+    "id": "club-pendulum",
+    "title": "Pendulum",
+    "order": 244,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHfKHEfrFw",
+        "page": 2,
+        "pageID": "PBq4vD3kqv5WsLYq"
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 2.5,
+    "heart": 3,
+    "score": 2.75,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 5.5,
+    "clubScoreScale": 10,
+    "genre": "Horror",
+    "secondaryGenre": "Thriller",
+    "genreConfirmed": true,
+    "primaryColor": "#000000",
+    "secondaryColor": "#0E707A",
+    "stamp": "Mixed Bag",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Mark Heyman",
+    "quote": "Freaky and memorable, but trying too hard.",
+    "brainReaction": "Had potential. Thought it was good.",
+    "heartReaction": "I felt like it was trying too hard.",
+    "cardBrainReaction": "Had potential. Thought it was good.",
+    "cardHeartReaction": "I felt like it was trying too hard.",
+    "sourcePage": 2,
+    "sourceDesign": "DAHfKHEfrFw",
+    "review": "Pendulum was a fucking freaky movie. Its mix of loss, the different ways people deal with it, and all the voodoo and cult stuff made for a weird watch. There was enough going on that it would take another viewing to try to understand it.\n\nIt had potential, and the actors made it memorable. Without those familiar faces, it might have lost us altogether. But it also felt like it was trying too hard and couldn’t stay in a single lane. There was something good here; it just didn’t quite come together.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-pendulum-approved-v20261231.png",
+    "thumbnail": "assets/cards/club-pendulum-approved-v20261231.png",
+    "slug": "pendulum-club-pendulum",
+    "sourceNotes": "Signature condenses new authentic notes; lower quotes exact Brain/Heart statements.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "Owner-approved saved native film identity/artwork; release year is separate from viewing date."
+      },
+      "watched": {
+        "value": "2026-12-21",
+        "precision": "day",
+        "verified": true,
+        "source": "Direct owner-confirmed viewing date/time/venue in approved review intake",
+        "capturedAt": "2026-12-29",
+        "kind": "owner-reported",
+        "independentlyVerified": false,
+        "confirmedAttendance": true
+      }
+    },
+    "screening": {
+      "localTime": "19:00",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Ontario Mills",
+      "provenance": "OWNER_CONFIRMED"
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-31",
+      "source": "Direct owner approval of the corrected three review previews/captions and request to update the website. Exact saved source and full-resolution exports verified.",
+      "captionSha256": "e4f37fdde4affc715f9fe6697d30aeacef9a139c90ba92eeea085fe498a79d68",
+      "bodySha256": "f39a986613dce80a1ed7a6271e02321ec1d5eaa20ea307e42046c1a6978fc294",
+      "originalEditorialStatus": "Signature condenses new authentic notes; lower quotes exact Brain/Heart statements."
+    },
+    "genreEvidence": {
+      "source": "https://tv.apple.com/us/movie/pendulum/umc.cmc.2g5shvvzgh0jhj28wyyng34x5",
+      "sourceGenres": [
+        "Horror",
+        "Thriller"
+      ],
+      "clubGenres": [
+        "Horror",
+        "Thriller"
+      ],
+      "mapping": "Public listing names Thriller and Horror and Mark Heyman; owner-approved Horror/Thriller order retained. Catalog year remains separate from US wide release.",
+      "verifiedOn": "2026-12-31"
+    }
+  },
+  {
+    "id": "club-the-debut",
+    "title": "The Debut",
+    "order": 245,
+    "collections": [
+      "2026"
+    ],
+    "sourceRefs": [
+      {
+        "design": "DAHfKHEfrFw",
+        "page": 3,
+        "pageID": "PBj3MryQfd6sJvtm"
+      }
+    ],
+    "variants": [],
+    "watchMonth": "2026-12",
+    "brain": 5,
+    "heart": 3.5,
+    "score": 4.25,
+    "legacyScore": null,
+    "scoreScale": 5,
+    "clubScore": 8.5,
+    "clubScoreScale": 10,
+    "genre": "Comedy",
+    "secondaryGenre": "Drama",
+    "genreConfirmed": true,
+    "primaryColor": "#FFD23F",
+    "secondaryColor": "#1E3A8A",
+    "stamp": "Pure Vibes",
+    "state": "rated",
+    "status": "reviewed",
+    "reviewStatus": "Full review available",
+    "currentClubCard": true,
+    "cardEdition": "La Ola Cinema Club",
+    "year": 2026,
+    "director": "Jesse Eisenberg",
+    "quote": "It made me happy. It made me laugh and smile.",
+    "brainReaction": "It was the best movie ever. I really enjoyed it.",
+    "heartReaction": "It was good, just not what you expect.",
+    "cardBrainReaction": "It was the best movie ever. I really enjoyed it.",
+    "cardHeartReaction": "It was good, just not what you expect.",
+    "sourcePage": 3,
+    "sourceDesign": "DAHfKHEfrFw",
+    "review": "The Debut brought delight in the acting, the story, and the simple pleasure of laughing and smiling through a movie. One reaction was completely unreserved: perfect, five out of five, “the best movie ever.”\n\nThe other response was more measured but still positive: good acting, entertaining, and kind of oddly relatable. It was good, just not what was expected. The enthusiasm differed, but both reactions found something to enjoy.",
+    "reviewKind": "full-club-review",
+    "image": "assets/cards/club-the-debut-approved-v20261231.png",
+    "thumbnail": "assets/cards/club-the-debut-approved-v20261231.png",
+    "slug": "the-debut-club-the-debut",
+    "sourceNotes": "Exact authentic source statements, speaker order preserved.",
+    "sourceConflict": null,
+    "dates": {
+      "release": {
+        "value": "2026",
+        "precision": "year",
+        "verified": true,
+        "source": "Owner-approved saved native film identity/artwork; release year is separate from viewing date."
+      },
+      "watched": {
+        "value": "2026-12-29",
+        "precision": "day",
+        "verified": true,
+        "source": "Direct owner-confirmed viewing date/time/venue in approved review intake",
+        "capturedAt": "2026-12-29",
+        "kind": "owner-reported",
+        "independentlyVerified": false,
+        "confirmedAttendance": true
+      }
+    },
+    "screening": {
+      "localTime": "21:45",
+      "timeZone": "America/Los_Angeles",
+      "venue": "Montclair",
+      "provenance": "OWNER_CONFIRMED"
+    },
+    "reviewPublication": {
+      "status": "owner-authorized-website",
+      "authorizedOn": "2026-12-31",
+      "source": "Direct owner approval of the corrected three review previews/captions and request to update the website. Exact saved source and full-resolution exports verified.",
+      "captionSha256": "a2eee13a2694c85a98db5a111eb27ac5166544eff67ed289f0df43b7e70486a4",
+      "bodySha256": "66a87e2416a31de007726a7a1a362b5ba092f7b5a8775ac98151d690614e3ec8",
+      "originalEditorialStatus": "Exact authentic source statements, speaker order preserved."
+    },
+    "genreEvidence": {
+      "source": "https://www.rottentomatoes.com/m/the_debut_2026",
+      "sourceGenres": [
+        "Comedy",
+        "Drama"
+      ],
+      "clubGenres": [
+        "Comedy",
+        "Drama"
+      ],
+      "mapping": "Existing Club palette; no new genre or color inference."
+    },
+    "artCredit": "Photo © A24, via Frenetic Films."
   }
 ]

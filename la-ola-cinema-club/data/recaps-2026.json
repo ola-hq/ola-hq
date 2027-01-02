@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "asOf": "2026-12-11",
-  "sourceFilmSHA256": "c70374f2ee4588b338b2f88fa53eac71adfd8b7ba6f95e2d8d624412970aa832",
+  "asOf": "2026-12-29",
+  "sourceFilmSHA256": "5519ade33a9e28083b1ae2ceca51d72bf54ece455530f8ec936735766a491e01",
   "quarters": [
     {
       "id": "2026-q1",
@@ -306,8 +306,8 @@
       "quarter": 4,
       "label": "Q4 2026 · SO FAR",
       "title": "The closing chapter",
-      "period": "October—December 11, 2026",
-      "count": 25,
+      "period": "October—December 29, 2026",
+      "count": 28,
       "filmIDs": [
         "cinema2026-30",
         "club-verity",
@@ -333,24 +333,27 @@
         "club-above-the-below",
         "club-the-gallerist",
         "club-josephine",
-        "club-the-holiday"
+        "club-the-holiday",
+        "club-avengers-doomsday",
+        "club-pendulum",
+        "club-the-debut"
       ],
       "stats": {
-        "brain": 3.49,
-        "heart": 3.88,
-        "clubScore": 7.37
+        "brain": 3.455357142857143,
+        "heart": 3.8125,
+        "clubScore": 7.267857142857143
       },
       "agreement": {
         "same": 9,
-        "brainHigher": 2,
-        "heartHigher": 14
+        "brainHigher": 3,
+        "heartHigher": 16
       },
       "bands": {
         "duds": 1,
-        "mids": 20,
+        "mids": 23,
         "gems": 4
       },
-      "grade": "A−",
+      "grade": "B+",
       "gradePolicy": "Original numeric curve, /5 equivalent rounded to one decimal; historical printed grades preserved.",
       "highlights": [
         "club-you-can-see-everything",
@@ -370,21 +373,21 @@
         "brain": [
           0,
           1,
-          2,
+          4,
           13,
           6,
-          3
+          4
         ],
         "heart": [
           0,
           0,
           0,
-          11,
+          14,
           11,
           3
         ]
       },
-      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. I Play Rocky joins the chapter at 9.0/10 after our December 1 screening: an engaging biopic for the Brain and an inspiring celebration of filmmaking for the Heart.\n\nThis chapter is still open. The live journal now includes viewing dates through December 11; the original visual recap remains the edition published through November 27. The final quarter will get its closing take after December.",
+      "body": "You Can See Everything and Club Kid give this edition two shared 5/5 watches. One kept us thinking about performance, truth and the camera; the other connected through a coming-of-age story that felt personal and moving. Different routes to the same top score.\n\nSunrise on the Reaping follows at 9.5/10, with a return that made us want to revisit the earlier films. I Play Rocky joins the chapter at 9.0/10 after our December 1 screening: an engaging biopic for the Brain and an inspiring celebration of filmmaking for the Heart.\n\nThis chapter is still open. The live journal now includes viewing dates through December 29; the original visual recap remains the edition published through November 27. The final quarter will get its closing take after December.",
       "gallery": [
         "assets/recaps/journal76/2026-q4/01.jpg",
         "assets/recaps/journal76/2026-q4/02.jpg",
