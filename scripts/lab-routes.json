@@ -190,9 +190,9 @@
     },
     "lab/binhola/index.html": {
       "source": "binhola/index.html",
-      "bytes": 56865,
-      "sha256": "1cfdd0e90e85be99699be4dd23094b2df7b6298adcc8f81d35822630005cdcb2",
-      "privacy": "BIÑHOLA v2 device-local physical board club, embedded OLA icon assets, no journal access or analytics, optional user-initiated image share and backup export/import. Separate local v2 storage; no shared backend."
+      "bytes": 65523,
+      "sha256": "646e166f1d5cd72e4e7f5a6aa878b134fd7969ba7ed23ce4c29f0a41fe38d2e5",
+      "privacy": "Private optional club sync via dedicated authenticated capability-code API; local-first fallback, no journal or analytics, user-controlled exports. No club secrets in source."
     }
   }
 }
