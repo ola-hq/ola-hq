@@ -9,7 +9,8 @@
     "wave-relay/index.html",
     "games/index.html",
     "flight/index.html",
-    "pnut/index.html"
+    "pnut/index.html",
+    "binhola/index.html"
   ],
   "publicFiles": [
     "001/index.html",
@@ -79,6 +80,7 @@
     "assets/practice-pavilion-wide.webp",
     "assets/threshold-glass-detail.webp",
     "assets/threshold-passage-wide.webp",
+    "binhola/index.html",
     "flight/index.html",
     "games/cabinet.js",
     "games/hq.webp",
@@ -166,8 +168,8 @@
     },
     "lab/games/index.html": {
       "source": "games/index.html",
-      "bytes": 7554,
-      "sha256": "05de68109849f055ba34a1b96df97b1296ebdbf8782712573d8dbe208be4e592",
+      "bytes": 7664,
+      "sha256": "8160ae652220052751a426b5cb36b532daaaaac4bed8bed60bece470026cb862",
       "privacy": "Exact six-game cabinet outside the journal worker/cache; five original Canvas games and the original Classic link. Device-only scores; no tracking/shared injection, ROMs or remote game code.",
       "assets": {
         "cabinet.js": {
@@ -185,6 +187,12 @@
       "bytes": 1192382,
       "sha256": "65f93e7559b0dd5760ed6b97bbc6478d012299a6c94cb88a91267a0fe415937b",
       "privacy": "Separate experimental Flight, never an original-game replacement. Exact declared standalone body; no shared runtime, tracking or journal caching; separate device-only circuit progress key."
+    },
+    "lab/binhola/index.html": {
+      "source": "binhola/index.html",
+      "bytes": 63346,
+      "sha256": "59e259c2aae1b27fac266f3b6514c4dd64a25bf1f03345983995c10602755835",
+      "privacy": "Public honor-system club; anonymous scoped API only, no private club code or private records, local offline copy, no journal or analytics. Public nicknames and results. Backup export only."
     }
   }
 }
