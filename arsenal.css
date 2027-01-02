@@ -1,0 +1,1471 @@
+:root{--red:#941018;--red2:#5c090e;--cream:#f2eadc;--paper:#fff8ea;--gold:#c7953d;--gold2:#e1b86b;--ink:#0a0c0f;--navy:#071923;--line:#5b4323;--muted:#9e978d}
+*{box-sizing:border-box}.arsenal-world{margin:0;background:var(--ink);color:var(--cream);font-family:"Avenir Next",Arial,sans-serif}.arsenal-world a{color:inherit}.arsenal-world main{max-width:none;padding:0}
+.arsenal-header{max-width:none;margin:0;padding:18px clamp(22px,4vw,64px);background:#07090bea;color:var(--cream);border-bottom:1px solid #c497453d;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;position:sticky;top:0;z-index:30;backdrop-filter:blur(18px)}.arsenal-lockup{display:flex;align-items:center;gap:12px;text-decoration:none}.arsenal-shield{width:48px;height:54px;display:grid;place-items:center;background:linear-gradient(155deg,#a3121a,#5b070d);border:1px solid var(--gold);clip-path:polygon(50% 0,100% 15%,94% 75%,50% 100%,6% 75%,0 15%);font:900 28px/1 Georgia,serif;color:#fff2df}.arsenal-name{font:900 18px/1 "Arial Black",Arial,sans-serif;letter-spacing:.04em}.arsenal-name small{display:block;color:#cbb689;font-size:7px;letter-spacing:.2em;margin-top:6px}.arsenal-nav{display:flex;justify-content:center;gap:22px}.arsenal-nav a,.arsenal-return{font:800 10px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#d8d0c3}.arsenal-nav a:hover,.arsenal-return:hover{color:var(--gold2)}.arsenal-return{justify-self:end}
+.arsenal-hero{min-height:760px;padding:90px clamp(24px,7vw,110px) 72px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.78fr);gap:clamp(50px,8vw,120px);align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#050608f6 0%,#19070ad0 43%,#5f0b126e 72%,#8f111727 100%),radial-gradient(circle at 80% 35%,#b3222b55,transparent 32%)}.arsenal-hero:after{content:"";position:absolute;width:780px;height:780px;border:1px solid #c99a4720;border-radius:50%;right:-270px;top:-220px;box-shadow:0 0 0 80px #c99a4708,0 0 0 160px #c99a4705}.hero-copy{position:relative;z-index:2}.arsenal-kicker{font:900 10px/1.3 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:0 0 14px}.arsenal-hero h1{font:900 clamp(68px,9vw,140px)/.78 "Arial Black",Arial,sans-serif;letter-spacing:-.075em;text-transform:uppercase;margin:18px 0 34px}.arsenal-hero h1 em{font:italic 400 .88em/.9 Georgia,serif;text-transform:none;color:var(--gold2);letter-spacing:-.055em}.arsenal-lead{font-size:clamp(18px,2vw,25px);line-height:1.45;max-width:700px;color:#d6cdc0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:36px 0 44px}.arsenal-button{display:inline-block;text-decoration:none;padding:14px 20px;border:1px solid var(--gold);font:900 10px/1 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}.arsenal-button.gold{background:var(--gold);color:#130c08}.arsenal-button.ghost{color:var(--cream)}.season-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;border-top:1px solid #ffffff25;padding-top:20px;gap:16px}.season-strip strong{display:block;font:700 22px/1 Georgia,serif;color:var(--cream)}.season-strip span{display:block;font-size:9px;color:#b8aea1;margin-top:7px;text-transform:uppercase;letter-spacing:.08em}
+.hero-art{display:block;position:relative;z-index:2;justify-self:center;width:min(100%,540px);filter:drop-shadow(0 28px 50px #000b);transform:rotate(1.5deg)}.hero-art img{display:block;width:100%;height:auto;border:1px solid #d0a05066}.hero-art span{display:flex;justify-content:space-between;padding:13px 3px 0;font:900 8px/1 Arial,sans-serif;letter-spacing:.12em;color:#a99e91}.hero-art b{color:var(--gold2)}
+.arsenal-subnav{background:var(--cream);color:#1d1411;display:grid;grid-template-columns:repeat(6,1fr);padding:0 clamp(24px,5vw,80px);border-bottom:1px solid #cbbda7}.arsenal-subnav a{padding:22px 12px;text-decoration:none;text-align:center;border-right:1px solid #d8cab8;font:900 9px/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.arsenal-subnav a:first-child{border-left:1px solid #d8cab8}.arsenal-subnav span{color:#a9151e;margin-right:7px}.arsenal-subnav a:hover{background:#fffaf0}
+.arsenal-season,.arsenal-collection,.arsenal-archive{padding:90px clamp(24px,7vw,110px);background:var(--cream);color:#17110f}.arsenal-world-section,.arsenal-crossover{padding:90px clamp(24px,7vw,110px);background:#090c0f;color:var(--cream)}.arsenal-collection{background:#fff8ea}.arsenal-crossover{background:#071923}.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,520px);gap:40px;align-items:end;margin-bottom:44px}.section-head h2{font:900 clamp(42px,6vw,78px)/.95 "Arial Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.065em;margin:0}.section-head>p{margin:0;color:#6a6560;line-height:1.6}.arsenal-world-section .section-head>p,.arsenal-crossover .section-head>p{color:#a8a098}
+.feature-grid{display:grid;grid-template-columns:1.55fr .75fr;gap:22px}.feature-main{background:#101217;color:var(--cream);display:grid;grid-template-columns:1.1fr .9fr;min-height:440px}.feature-image{overflow:hidden}.feature-image img{width:100%;height:100%;object-fit:cover;display:block}.feature-copy{padding:42px;align-self:center}.feature-copy h3,.feature-side h3{font:700 clamp(32px,4vw,56px)/.98 Georgia,serif;margin:8px 0 20px}.feature-copy p:not(.arsenal-kicker){color:#c8bfb2;line-height:1.55}.feature-copy a{color:var(--gold2);font-weight:900;text-decoration:none}.feature-side{padding:40px;background:linear-gradient(145deg,#9d121b,#5e090f);color:#fff7e8;display:flex;flex-direction:column;justify-content:center;border-top:4px solid var(--gold)}.feature-side .arsenal-kicker{color:#f0cd89}.feature-side>p:not(.arsenal-kicker):not(.ars-data-status){color:#ecdada}.matchday-mini{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff33;border-bottom:1px solid #ffffff33;margin:22px 0}.matchday-mini div{padding:16px 10px;border-right:1px solid #ffffff2b}.matchday-mini div:last-child{border-right:0}.matchday-mini span,.matchday-mini strong,.matchday-mini small{display:block}.matchday-mini span{font:900 7px/1 Arial,sans-serif;letter-spacing:.12em;color:#e6c47f}.matchday-mini strong{font:800 23px/1 Georgia,serif;margin:7px 0}.matchday-mini small{font-size:9px;color:#d7c5c0}.ars-data-status{font:800 8px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#d7c09a!important}
+.world-grid{display:grid;grid-template-columns:1fr 1fr .75fr;gap:22px}.world-card{border:1px solid #624727;background:#101318;overflow:hidden}.visual-card>div:last-child,.stat-card{padding:28px}.visual-fill{height:360px;display:grid;place-items:end start;padding:25px;position:relative;overflow:hidden}.visual-fill:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 9px)}.visual-fill span{position:relative;z-index:1;font:900 clamp(42px,5vw,72px)/.9 "Arial Black",Arial,sans-serif;letter-spacing:-.06em}.stadium-visual{background:linear-gradient(0deg,#07090ddd,#08090d55),radial-gradient(circle at 50% 80%,#c9913877,transparent 25%),linear-gradient(135deg,#4f090e,#090c11)}.shirt-visual{background:linear-gradient(135deg,#a3131d 0 48%,#f1e8d9 48% 58%,#071a28 58%)}.world-card h3{font:700 32px/1 Georgia,serif;margin:6px 0 12px}.world-card p:not(.arsenal-kicker){color:#b7aea2}.stat-card{background:linear-gradient(160deg,#151117,#0b1116)}.stat-card blockquote{font:italic 34px/1.15 Georgia,serif;color:var(--gold2);margin:20px 0 44px}.stat-card dl{margin:0}.stat-card dl div{border-top:1px solid #ffffff1f;padding:15px 0}.stat-card dt{font:900 8px/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}.stat-card dd{margin:7px 0 0;color:#d8d0c3}
+.collection-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:stretch}.collection-hero{margin:0;background:#100d0d;border:1px solid #b58538;overflow:hidden}.collection-hero img{display:block;width:100%;height:100%;object-fit:cover}.collection-hero figcaption{display:flex;justify-content:space-between;gap:16px;padding:16px 18px;background:#0a0d10;color:#efe5d6}.collection-hero figcaption span{font:900 8px/1 Arial,sans-serif;letter-spacing:.12em;color:#d4aa5c}.collection-hero figcaption strong{font:800 13px/1 Arial,sans-serif}.collection-copy{padding:38px;background:#8e1017;color:#fff6e9;border-top:4px solid var(--gold);display:flex;flex-direction:column;justify-content:center}.collection-copy h3{font:700 42px/1 Georgia,serif;margin:8px 0 20px}.collection-copy p:not(.arsenal-kicker){color:#efd9d6;line-height:1.6}.collection-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}.collection-tags span{padding:8px 10px;border:1px solid #efd6b055;font:900 8px/1 Arial,sans-serif;letter-spacing:.1em}
+.crossover-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px}.gunner-card,.laola-bridge{border:1px solid #3b5360;background:#0b2230;padding:34px}.gunner-card{border-top:4px solid #a3131b}.gunner-card h3{font:700 36px/1 Georgia,serif;margin:8px 0 24px}.gunner-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gunner-list>div{padding:16px;background:#081821;border:1px solid #2d4551}.gunner-list strong,.gunner-list span,.gunner-list small{display:block}.gunner-list span{margin-top:10px;color:#e3bb6d}.gunner-list small{margin-top:6px;color:#8ea0a5}.gunner-card>a{display:inline-block;margin-top:24px;color:#e0b769;text-decoration:none;font-weight:900}.laola-bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#0c2d40,#071923)}.laola-bridge span{font:900 8px/1 Arial,sans-serif;letter-spacing:.14em;color:#9eb0b6}.laola-bridge strong{font:900 34px/1 "Arial Black",Arial,sans-serif;margin:8px 0 14px}.laola-bridge i{font-style:normal;color:#d3ab58;font-size:24px}.laola-bridge a{margin-top:24px;color:#d3ab58;text-decoration:none;font:900 9px/1 Arial,sans-serif;letter-spacing:.1em}
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.archive-grid article{min-height:230px;padding:26px;background:#fffaf0;border:1px solid #cdbda5;position:relative}.archive-grid span{font:900 8px/1 Arial,sans-serif;color:#9c151d}.archive-grid h3{font:700 30px/1 Georgia,serif;margin:42px 0 12px}.archive-grid p{color:#6b665f;line-height:1.5}
+.arsenal-closing{padding:82px 24px;background:linear-gradient(100deg,#8f1017,#c2272f);color:#fff1e1;text-align:center}.arsenal-closing h2{font:900 clamp(52px,7vw,90px)/.9 "Arial Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.065em;margin:10px 0 18px}.arsenal-closing p:not(.arsenal-kicker){max-width:680px;margin:0 auto;color:#f1dddd}
+.arsenal-footer{padding:28px clamp(24px,6vw,90px);display:flex;gap:24px;align-items:center;background:#050607;color:#928a80;font:900 9px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.arsenal-footer div{margin-right:auto}.arsenal-footer strong,.arsenal-footer span{display:block}.arsenal-footer strong{color:#f1e5d4;font-size:12px}.arsenal-footer span{color:#c59a51;margin-top:5px}.arsenal-footer a{text-decoration:none}.arsenal-footer a:hover{color:#fff}
+@media(max-width:1000px){.arsenal-header{grid-template-columns:auto auto}.arsenal-nav{display:none}.arsenal-hero{grid-template-columns:1fr .68fr;min-height:auto;padding-top:70px}.world-grid{grid-template-columns:1fr 1fr}.stat-card{grid-column:1/-1}.collection-grid,.crossover-grid{grid-template-columns:1fr}.gunner-list{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.arsenal-header{padding:12px 18px}.arsenal-return{font-size:9px}.arsenal-name{font-size:14px}.arsenal-shield{width:40px;height:46px}.arsenal-hero{grid-template-columns:1fr;padding:60px 22px 48px;gap:45px}.arsenal-hero h1{font-size:clamp(62px,20vw,100px)}.hero-art{width:min(92vw,480px)}.season-strip{grid-template-columns:repeat(2,1fr)}.arsenal-subnav{grid-template-columns:repeat(2,1fr);padding:0}.arsenal-season,.arsenal-world-section,.arsenal-collection,.arsenal-crossover,.arsenal-archive{padding:62px 22px}.section-head,.feature-grid,.feature-main,.world-grid{grid-template-columns:1fr}.feature-main{display:block}.feature-image{height:330px}.world-card,.stat-card{grid-column:auto}.archive-grid{grid-template-columns:1fr 1fr}.gunner-list{grid-template-columns:1fr}.matchday-mini{grid-template-columns:1fr}.matchday-mini div{border-right:0;border-bottom:1px solid #ffffff2b}.arsenal-footer{align-items:flex-start;flex-direction:column}.arsenal-footer div{margin-right:0}}
+@media(max-width:420px){.archive-grid{grid-template-columns:1fr}.arsenal-hero h1{font-size:58px}}
+
+
+/* ARSENAL FLAGSHIP REPAIR — sister page to La Ola FC */
+.arsenal-world{
+  --ars-red:#b31220;--ars-deep:#4a070d;--ars-ink:#050608;--ars-cream:#f4ecdf;--ars-gold:#d0a252;
+  background:#050608;
+}
+.arsenal-header{
+  background:#050608e8;
+  border-bottom:1px solid #d0a25235;
+  box-shadow:0 10px 30px #0004;
+}
+.arsenal-shield{
+  width:50px;height:58px;
+  background:linear-gradient(165deg,#b91824 0%,#6b0910 72%);
+  box-shadow:inset 0 0 0 3px #7b0b13,inset 0 0 0 4px #d8ad6070,0 8px 20px #0007;
+  font:900 13px/1 "Arial Black",Arial,sans-serif;
+  letter-spacing:-.08em;
+}
+.arsenal-name{letter-spacing:.055em}
+.arsenal-name small{color:#c6b99e}
+.arsenal-nav a,.arsenal-return{font-size:11px}
+.arsenal-hero{
+  min-height:790px;
+  grid-template-columns:minmax(0,1.12fr) minmax(320px,.68fr);
+  background:
+    radial-gradient(circle at 78% 36%,#9f15223d 0 13%,transparent 38%),
+    linear-gradient(90deg,#040506f8 0%,#080708ee 36%,#25080bd5 58%,#4b0a10a5 78%,#750e1638 100%),
+    linear-gradient(145deg,#07080b 0 52%,#39090e 100%);
+  isolation:isolate;
+}
+.arsenal-hero:before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 75% 36%,#d0a2522b 0 1px,transparent 2px),
+    repeating-linear-gradient(120deg,#ffffff08 0 1px,transparent 1px 14px);
+  opacity:.28;pointer-events:none;z-index:0;
+}
+.arsenal-hero:after{
+  width:800px;height:800px;right:-300px;top:-250px;
+  border-color:#d0a25224;
+  box-shadow:0 0 0 85px #d0a25208,0 0 0 170px #d0a25205;
+  z-index:0;
+}
+.arsenal-hero .hero-copy{max-width:860px}
+.arsenal-hero h1{
+  text-shadow:0 7px 35px #0009;
+  max-width:900px;
+}
+.arsenal-lead{max-width:690px;color:#ded3c6}
+.arsenal-button{border-radius:2px;transition:.2s ease}
+.arsenal-button:hover{transform:translateY(-2px)}
+.arsenal-button.gold{background:linear-gradient(135deg,#d9ac5a,#b98231)}
+.hero-art{
+  width:min(100%,455px);
+  transform:rotate(2.25deg);
+  background:#0a0a0c;
+  padding:9px 9px 0;
+  border:1px solid #d0a25255;
+  box-shadow:0 32px 80px #000a;
+  transition:.3s ease;
+}
+.hero-art:hover{transform:rotate(.4deg) translateY(-7px)}
+.hero-art img{border:0}
+.hero-art span{padding:13px 3px 14px}
+.season-strip{max-width:700px}
+.season-strip strong{font-size:24px}
+.arsenal-subnav{box-shadow:0 10px 28px #0002;position:relative;z-index:2}
+.arsenal-season,.arsenal-collection,.arsenal-archive{position:relative}
+.arsenal-season:before,.arsenal-collection:before,.arsenal-archive:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,#6a44120a,transparent 28%,transparent 72%,#85151b0a);
+}
+.arsenal-season>*,
+.arsenal-collection>*,
+.arsenal-archive>*{position:relative}
+.feature-main{
+  box-shadow:0 22px 48px #1c090c24;
+  border:1px solid #3e3030;
+}
+.feature-image{position:relative}
+.feature-image:after{
+  content:"";position:absolute;inset:0;
+  box-shadow:inset -70px 0 75px #10121788;
+  pointer-events:none;
+}
+.feature-side{
+  box-shadow:0 22px 48px #4b080d25;
+  background:
+    radial-gradient(circle at 90% 10%,#f0cf8c2b,transparent 28%),
+    linear-gradient(145deg,#ad1520,#5d090f);
+}
+.arsenal-world-section{
+  background:
+    radial-gradient(circle at 10% 0%,#7d10182c,transparent 28%),
+    radial-gradient(circle at 90% 100%,#d0a25216,transparent 25%),
+    #080a0d;
+}
+.world-card{
+  box-shadow:0 18px 45px #0005;
+  transition:.25s ease;
+}
+.world-card:hover{transform:translateY(-4px);border-color:#a47a3c}
+.visual-fill{height:390px}
+.stadium-visual{
+  background:
+    linear-gradient(0deg,#06070beb 0%,#08090d55 55%),
+    radial-gradient(ellipse at 50% 92%,#d4a2538a 0 4%,transparent 30%),
+    repeating-linear-gradient(90deg,transparent 0 10%,#ffffff08 10% 10.5%),
+    linear-gradient(145deg,#7e0f17,#07090d 68%);
+}
+.shirt-visual{
+  background:
+    linear-gradient(0deg,#08090caa,#08090c22),
+    linear-gradient(135deg,#b41622 0 43%,#f5ecde 43% 52%,#0a1b28 52% 100%);
+}
+.visual-fill span{text-shadow:0 5px 20px #0009}
+.collection-grid{gap:26px}
+.collection-hero{
+  box-shadow:0 24px 55px #65101722;
+  position:relative;
+}
+.collection-hero:after{
+  content:"COLLECTIBLE  /  ARCHIVE  /  CULTURE";
+  position:absolute;top:16px;left:16px;
+  padding:8px 10px;background:#07080bcf;border:1px solid #d0a25266;
+  color:#e5bd70;font:900 7px/1 Arial,sans-serif;letter-spacing:.14em;
+}
+.collection-copy{
+  background:
+    radial-gradient(circle at 100% 0%,#f0cc7a2b,transparent 35%),
+    linear-gradient(155deg,#9e121b,#63090f);
+  box-shadow:0 24px 55px #65101722;
+}
+.arsenal-crossover{
+  background:
+    radial-gradient(circle at 14% 15%,#9b14204a,transparent 26%),
+    radial-gradient(circle at 90% 82%,#d3ab5822,transparent 25%),
+    linear-gradient(135deg,#061721,#081f2b);
+}
+.gunner-card,.laola-bridge{box-shadow:0 20px 50px #0005}
+.archive-grid article{
+  overflow:hidden;transition:.22s ease;
+  box-shadow:0 8px 24px #28130a0d;
+}
+.archive-grid article:after{
+  content:"";position:absolute;width:120px;height:120px;border-radius:50%;
+  border:24px solid #a9161e09;right:-48px;bottom:-58px;
+}
+.archive-grid article:hover{
+  transform:translateY(-4px);
+  border-color:#b79358;
+  box-shadow:0 18px 35px #28130a16;
+}
+.arsenal-closing{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 20%,#efbd6238,transparent 24%),
+    linear-gradient(100deg,#680b11,#b31620 50%,#7c0c13);
+}
+.arsenal-closing:before{
+  content:"ARSENAL";
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);
+  font:900 clamp(120px,20vw,310px)/.8 "Arial Black",Arial,sans-serif;
+  letter-spacing:-.08em;color:#ffffff08;white-space:nowrap;
+}
+.arsenal-closing>*{position:relative}
+@media(max-width:760px){
+  .arsenal-hero{
+    background-position:68% center;
+    min-height:auto;
+  }
+  .hero-art{width:min(88vw,420px)}
+  .visual-fill{height:330px}
+}
+
+
+/* ARSENAL CONTENT + PARENT NAV REFINEMENT */
+.arsenal-header-lockup{display:flex;align-items:center;gap:14px}
+.arsenal-parent{display:inline-flex;align-items:center;white-space:nowrap;padding:8px 10px;border:1px solid #d0a25255;color:#d9b96f!important;text-decoration:none;font:900 8px/1 Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;background:#07192388}
+.arsenal-parent:hover{background:#0b2636;color:#fff!important}
+.text-world-card{padding:28px;display:flex;flex-direction:column;justify-content:flex-end;min-height:390px;background:linear-gradient(155deg,#171116,#090c0f 72%);position:relative;overflow:hidden}
+.text-world-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,#c9973f18,transparent 26%),repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 10px)}
+.text-world-card>*{position:relative}
+.text-world-card h3{font:700 34px/1.05 Georgia,serif;margin:8px 0 18px}
+.text-world-card p{color:#b7aea2;line-height:1.58}
+.text-world-card>span{margin-top:28px;color:#8f8378;font:900 7px/1 Arial,sans-serif;letter-spacing:.13em}
+.arsenal-editorial{padding:84px clamp(24px,7vw,110px);background:#f3eadc;color:#1a1310;display:grid;grid-template-columns:.42fr 1.2fr 1fr;gap:42px;align-items:start;border-top:1px solid #d5c4aa;border-bottom:1px solid #d5c4aa}
+.editorial-rule{font:900 9px/1 Arial,sans-serif;letter-spacing:.2em;color:#9b171f;border-top:4px solid #9b171f;padding-top:14px}
+.arsenal-editorial blockquote{font:italic 700 clamp(28px,3.3vw,48px)/1.08 Georgia,serif;margin:0;color:#2a1b16}
+.arsenal-editorial p{margin:0;color:#675e56;line-height:1.75;font-size:15px}
+@media(max-width:1000px){.arsenal-header-lockup{gap:9px}.arsenal-parent{font-size:7px;padding:7px}.arsenal-editorial{grid-template-columns:1fr 1fr}.editorial-rule{grid-column:1/-1}.world-grid{grid-template-columns:1fr 1fr}.stat-card{grid-column:1/-1}}
+@media(max-width:760px){.arsenal-header-lockup{gap:8px}.arsenal-parent{padding:6px 7px;font-size:6px}.arsenal-editorial{grid-template-columns:1fr;padding:58px 22px}.text-world-card{min-height:300px}}
+
+
+/* VERIFIED CONTENT POPULATION — original Arsenal-only page artwork */
+.arsenal-original-hero{
+  aspect-ratio:4/5;
+  min-height:520px;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 65% 28%,#ffd98b24 0 1px,transparent 2px),
+    linear-gradient(155deg,#3b070b 0 42%,#850f18 42% 64%,#17080b 64% 100%);
+}
+.arsenal-original-hero:before{
+  content:"";position:absolute;inset:18px;border:1px solid #d6aa5c99;pointer-events:none;
+  box-shadow:inset 0 0 0 5px #09090c66;
+}
+.arsenal-original-hero:after{
+  content:"";position:absolute;left:8%;right:8%;bottom:23%;height:31%;
+  border-top:2px solid #d7ad6480;border-radius:50% 50% 0 0/100% 100% 0 0;
+  background:repeating-linear-gradient(90deg,transparent 0 12%,#f1d28c22 12% 12.8%);
+  transform:perspective(500px) rotateX(57deg);transform-origin:bottom;
+}
+.hero-art-topline,.hero-art-caption{position:relative;z-index:3;display:flex;justify-content:space-between;gap:18px;align-items:end}
+.hero-art-topline span{font:900 clamp(32px,4vw,58px)/.9 "Arial Black",Arial,sans-serif;letter-spacing:-.05em}
+.hero-art-topline b,.hero-art-caption small{font:900 8px/1 Arial,sans-serif;letter-spacing:.17em;color:#e0b669}
+.hero-art-caption{align-items:center;border-top:1px solid #d7ad6455;padding-top:14px}
+.hero-art-caption strong{font:900 8px/1.2 Arial,sans-serif;letter-spacing:.1em;text-align:right;color:#f4e9d8}
+.hero-cannon{position:absolute;z-index:2;left:17%;top:34%;width:66%;height:92px}
+.hero-cannon>i{position:absolute;left:8%;top:34px;width:76%;height:18px;background:#d7ad64;transform:skewX(-14deg);box-shadow:0 0 28px #e0b66925}
+.hero-cannon>i:before{content:"";position:absolute;right:-14%;top:-7px;width:20%;height:32px;background:#d7ad64;clip-path:polygon(0 18%,100% 0,100% 100%,0 82%)}
+.hero-cannon>span{position:absolute;left:18%;top:42px;width:74px;height:74px;border-radius:50%;border:8px solid #d7ad64;box-shadow:inset 0 0 0 5px #651018}
+.hero-cannon>span:before,.hero-cannon>span:after{content:"";position:absolute;left:50%;top:50%;width:54px;height:5px;background:#d7ad64;transform:translate(-50%,-50%)}
+.hero-cannon>span:after{transform:translate(-50%,-50%) rotate(90deg)}
+.hero-wave-field{
+  position:absolute;z-index:1;right:-7%;bottom:14%;width:72%;height:42%;opacity:.34;
+  background:
+    radial-gradient(circle at 10% 100%,transparent 0 25px,#f3eadc 26px 28px,transparent 29px 54px,#f3eadc 55px 57px,transparent 58px),
+    radial-gradient(circle at 45% 100%,transparent 0 34px,#d6aa5c 35px 37px,transparent 38px 70px,#d6aa5c 71px 73px,transparent 74px);
+}
+.hero-stadium-lines{position:absolute;left:8%;right:8%;bottom:28%;height:125px;z-index:1}
+.hero-stadium-lines i{position:absolute;bottom:0;width:1px;height:100%;background:linear-gradient(transparent,#e6bb6e70)}
+.hero-stadium-lines i:nth-child(1){left:10%}.hero-stadium-lines i:nth-child(2){left:30%}.hero-stadium-lines i:nth-child(3){left:50%}.hero-stadium-lines i:nth-child(4){left:70%}.hero-stadium-lines i:nth-child(5){left:90%}
+
+.arsenal-feature-art{
+  min-height:440px;
+  display:block!important;
+  position:relative;
+  background:
+    radial-gradient(circle at 72% 20%,#e3b55c2e,transparent 25%),
+    linear-gradient(135deg,#110608 0 36%,#7f0e16 36% 68%,#ede2cf 68% 100%);
+}
+.arsenal-feature-art:before{
+  content:"";position:absolute;inset:20px;border:1px solid #d4a95e7d;
+  background:repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 13px);
+}
+.feature-card-mark{
+  position:absolute;top:40px;right:42px;width:92px;height:108px;display:grid;place-items:center;
+  border:2px solid #d4a95e;background:#600b11;color:#f3eadc;
+  clip-path:polygon(50% 0,100% 13%,94% 75%,50% 100%,6% 75%,0 13%);
+  font:900 24px/1 "Arial Black",Arial,sans-serif;z-index:2;
+}
+.feature-card-copy{position:absolute;left:54px;bottom:48px;z-index:2;color:#f5ead8}
+.feature-card-copy span,.feature-card-copy small{display:block;font:900 8px/1 Arial,sans-serif;letter-spacing:.18em;color:#ddb468}
+.feature-card-copy strong{display:block;margin:12px 0;font:900 clamp(48px,5vw,78px)/.78 "Arial Black",Arial,sans-serif;letter-spacing:-.065em}
+.feature-card-wave{position:absolute;right:-7%;bottom:-4%;width:58%;height:55%;opacity:.42;background:repeating-radial-gradient(circle at 100% 100%,transparent 0 25px,#d4a95e 26px 28px,transparent 29px 52px)}
+
+.arsenal-collection-art{min-height:520px;background:#120709}
+.collectible-wall{
+  min-height:470px;padding:38px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:center;
+  background:
+    radial-gradient(circle at 50% 30%,#b7182440,transparent 35%),
+    repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 12px),
+    #120709;
+}
+.collectible-card{
+  min-height:330px;padding:20px;border:1px solid #d0a252;display:flex;flex-direction:column;justify-content:flex-end;position:relative;
+  box-shadow:0 22px 45px #0008,inset 0 0 0 5px #120709,inset 0 0 0 6px #d0a25255;
+}
+.collectible-card:before{content:"";position:absolute;inset:24px 18px 100px;border-top:1px solid #d0a25255;border-radius:50% 50% 0 0}
+.collectible-card span{position:absolute;top:18px;right:18px;font:900 8px/1 Arial,sans-serif;color:#dcb66c}
+.collectible-card strong{font:900 clamp(22px,2.4vw,38px)/.9 "Arial Black",Arial,sans-serif;letter-spacing:-.045em}
+.collectible-card small{margin-top:10px;font:900 7px/1 Arial,sans-serif;letter-spacing:.14em;color:#dcb66c}
+.card-a{background:linear-gradient(155deg,#8a1018,#3f090d)}
+.card-b{background:linear-gradient(155deg,#f2e8d8 0 46%,#750d14 46%);color:#33070a;transform:translateY(-14px)}
+.card-b small,.card-b span{color:#6f0d13}
+.card-c{background:linear-gradient(155deg,#090b0e,#4b090e)}
+.archive-empty{opacity:.78}
+.archive-empty .arsenal-kicker,.archive-empty>span{color:#9f9486!important}
+.archive-ready{border-top:3px solid #9c151d!important}
+.archive-ready>span{color:#9c151d!important}
+
+@media(max-width:760px){
+  .arsenal-original-hero{min-height:460px}
+  .arsenal-feature-art{min-height:350px}
+  .feature-card-copy{left:34px;bottom:34px}
+  .feature-card-mark{top:28px;right:28px;width:74px;height:88px;font-size:19px}
+  .collectible-wall{grid-template-columns:1fr;min-height:0;padding:24px}
+  .collectible-card{min-height:220px}
+  .card-b{transform:none}
+}
+
+
+/* ARSENAL EDITORIAL CALM PASS — preserve structure, reduce visual noise */
+.arsenal-world{
+  --page:#f4eee3;
+  --paper:#fbf7ef;
+  --ink2:#17110f;
+  --quiet:#756d64;
+}
+
+/* calmer navigation + hero */
+.arsenal-header{box-shadow:none;border-bottom-color:#ffffff18}
+.arsenal-parent{background:transparent;border-color:#ffffff20;color:#b9aa91!important}
+.arsenal-parent:hover{background:#ffffff08}
+.arsenal-nav{gap:26px}
+.arsenal-hero{
+  min-height:720px;
+  padding-top:84px;
+  padding-bottom:68px;
+  gap:clamp(44px,7vw,100px);
+  background:
+    radial-gradient(circle at 78% 35%,#9d172126,transparent 28%),
+    linear-gradient(90deg,#040506 0%,#090708 44%,#24090d 72%,#3b0a0f 100%);
+}
+.arsenal-hero:before{
+  background:none;
+  opacity:0;
+}
+.arsenal-hero:after{
+  width:620px;height:620px;right:-250px;top:-180px;
+  box-shadow:0 0 0 90px #d0a25205;
+  border-color:#d0a25218;
+}
+.arsenal-hero h1{margin-bottom:28px}
+.arsenal-lead{max-width:640px;font-size:clamp(17px,1.7vw,22px);line-height:1.55}
+.hero-actions{margin:32px 0 38px}
+.season-strip{gap:22px;padding-top:18px}
+.hero-art{
+  width:min(100%,400px);
+  transform:none;
+  box-shadow:0 26px 60px #0007;
+  padding:0;
+  border-color:#d0a25238;
+}
+.hero-art:hover{transform:translateY(-3px)}
+.arsenal-original-hero{
+  min-height:480px;
+  padding:30px;
+  background:
+    linear-gradient(180deg,#3c080d 0%,#761018 56%,#16080a 100%);
+}
+.arsenal-original-hero:before{inset:22px;border-color:#d6aa5c55;box-shadow:none}
+.hero-stadium-lines,.hero-wave-field{opacity:.18}
+.hero-cannon{transform:scale(.92);transform-origin:center}
+.hero-art-topline b,.hero-art-caption small{opacity:.82}
+
+/* simplify section rhythm */
+.arsenal-season,.arsenal-collection,.arsenal-archive{
+  background:var(--page);
+}
+.arsenal-season:before,.arsenal-collection:before,.arsenal-archive:before{display:none}
+.arsenal-season,.arsenal-world-section,.arsenal-collection,.arsenal-crossover,.arsenal-archive{
+  padding-top:108px;
+  padding-bottom:108px;
+}
+.section-head{
+  grid-template-columns:minmax(0,1.1fr) minmax(260px,440px);
+  gap:70px;
+  margin-bottom:54px;
+}
+.section-head h2{font-size:clamp(40px,5.2vw,70px);letter-spacing:-.055em}
+.section-head>p{font-size:14px;line-height:1.75;max-width:430px}
+
+/* current section: one editorial feature + one clean live card */
+.feature-grid{gap:30px;grid-template-columns:minmax(0,1.45fr) minmax(320px,.72fr)}
+.feature-main{
+  border:0;
+  box-shadow:none;
+  min-height:420px;
+  background:#0d0e11;
+}
+.feature-image:after{box-shadow:none}
+.arsenal-feature-art{
+  min-height:420px;
+  background:
+    linear-gradient(145deg,#150709 0 38%,#831019 38% 66%,#e9dfcf 66% 100%);
+}
+.arsenal-feature-art:before{
+  inset:26px;border-color:#d4a95e42;background:none;
+}
+.feature-card-wave{opacity:.18}
+.feature-card-mark{border-width:1px;box-shadow:none}
+.feature-copy{padding:46px}
+.feature-copy h3{font-size:clamp(34px,3.4vw,50px)}
+.feature-side{
+  box-shadow:none;
+  border-top:0;
+  background:#8d1119;
+  padding:38px;
+}
+.matchday-mini{margin:26px 0 18px}
+.matchday-mini div{padding:14px 8px}
+
+/* club world: fewer competing cards, more editorial layering */
+.arsenal-world-section{
+  background:#090a0d;
+}
+.world-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:28px;
+}
+.world-card{
+  box-shadow:none;
+  border-color:#ffffff18;
+  background:#0f1115;
+}
+.world-card:hover{transform:none;border-color:#ffffff2a}
+.world-grid .visual-card:first-child{grid-row:span 2}
+.world-grid .visual-card:first-child .visual-fill{height:460px}
+.world-grid .visual-card:nth-child(2) .visual-fill{height:220px}
+.text-world-card{
+  min-height:220px;
+  padding:26px 28px;
+  background:#0d0f12;
+}
+.text-world-card:before{background:none}
+.text-world-card h3{font-size:28px}
+.text-world-card>span{margin-top:20px}
+.world-grid .stat-card{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:.7fr 1.3fr;
+  gap:40px;
+  align-items:center;
+  background:#0b0d10;
+}
+.stat-card blockquote{margin:0;font-size:30px}
+.stat-card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.stat-card dl div{border-top:1px solid #ffffff18}
+
+/* editorial statement gets breathing room */
+.arsenal-editorial{
+  padding-top:100px;
+  padding-bottom:100px;
+  grid-template-columns:180px minmax(0,1.1fr) minmax(280px,.8fr);
+  gap:64px;
+  background:#f7f1e7;
+}
+.editorial-rule{border-top-width:2px}
+.arsenal-editorial blockquote{font-size:clamp(28px,3vw,44px)}
+.arsenal-editorial p{font-size:14px;line-height:1.8}
+
+/* collection becomes one restrained gallery moment */
+.collection-grid{
+  grid-template-columns:minmax(0,1.25fr) minmax(300px,.65fr);
+  gap:34px;
+}
+.collection-hero{
+  box-shadow:none;
+  border-color:#c2aa7a;
+}
+.collection-hero:after{display:none}
+.arsenal-collection-art{min-height:460px}
+.collectible-wall{
+  min-height:430px;
+  padding:44px;
+  gap:16px;
+  background:#120709;
+}
+.collectible-card{
+  min-height:270px;
+  box-shadow:none;
+  border-color:#d0a25288;
+}
+.collectible-card:before{opacity:.45}
+.card-b{transform:translateY(-8px)}
+.collection-copy{
+  box-shadow:none;
+  background:#7c0f16;
+  padding:42px;
+}
+.collection-copy h3{font-size:38px}
+.collection-tags{margin-top:24px}
+.collection-tags span{border-color:#efd6b033}
+
+/* crossover: cleaner and calmer */
+.arsenal-crossover{
+  background:#071923;
+}
+.crossover-grid{gap:30px}
+.gunner-card,.laola-bridge{
+  box-shadow:none;
+  border-color:#ffffff18;
+  background:#0a202b;
+}
+.gunner-card{border-top:2px solid #a3131b}
+.laola-bridge{background:#091d27}
+.gunner-list{gap:0}
+.gunner-list>div{
+  border:0;
+  border-top:1px solid #ffffff14;
+  background:transparent;
+  padding:14px 0;
+}
+
+/* archive: turn six cards into a quiet index */
+.archive-grid{
+  grid-template-columns:1fr 1fr;
+  gap:0 44px;
+  border-top:1px solid #cdbda5;
+}
+.archive-grid article{
+  min-height:0;
+  padding:30px 0 34px;
+  border:0;
+  border-bottom:1px solid #cdbda5;
+  background:transparent;
+  box-shadow:none;
+}
+.archive-grid article:after{display:none}
+.archive-grid article:hover{transform:none;box-shadow:none;border-color:#b7a687}
+.archive-grid h3{margin:20px 0 10px;font-size:26px}
+.archive-grid p{max-width:520px;font-size:13px;line-height:1.65}
+.archive-empty{opacity:.64}
+
+/* closing: strong but simple */
+.arsenal-closing{
+  padding:110px 24px;
+  background:#8f1119;
+}
+.arsenal-closing:before{
+  font-size:clamp(100px,17vw,250px);
+  color:#ffffff055;
+}
+.arsenal-closing h2{font-size:clamp(48px,6vw,78px)}
+
+/* subtle wave signature used only as section separator */
+.arsenal-world-section,.arsenal-collection,.arsenal-archive{
+  position:relative;
+}
+.arsenal-world-section:before,.arsenal-collection:before,.arsenal-archive:before{
+  content:"";position:absolute;left:clamp(24px,7vw,110px);top:34px;width:110px;height:22px;
+  opacity:.28;
+  background:repeating-radial-gradient(circle at 0 100%,transparent 0 9px,#c79b4a 10px 11px,transparent 12px 20px);
+  pointer-events:none;
+}
+
+@media(max-width:1000px){
+  .world-grid{grid-template-columns:1fr 1fr}
+  .world-grid .visual-card:first-child{grid-row:auto}
+  .world-grid .stat-card{grid-template-columns:1fr}
+  .stat-card dl{grid-template-columns:1fr 1fr 1fr}
+  .arsenal-editorial{grid-template-columns:1fr 1fr}
+  .editorial-rule{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .arsenal-season,.arsenal-world-section,.arsenal-collection,.arsenal-crossover,.arsenal-archive{padding-top:76px;padding-bottom:76px}
+  .section-head{gap:20px;margin-bottom:34px}
+  .feature-grid,.world-grid,.collection-grid{grid-template-columns:1fr}
+  .world-grid .visual-card:first-child .visual-fill,
+  .world-grid .visual-card:nth-child(2) .visual-fill{height:280px}
+  .world-grid .stat-card{display:block}
+  .stat-card blockquote{margin-bottom:28px}
+  .stat-card dl{grid-template-columns:1fr}
+  .arsenal-editorial{padding-top:72px;padding-bottom:72px}
+  .collectible-wall{padding:24px}
+  .archive-grid{grid-template-columns:1fr}
+  .archive-grid article{padding:24px 0 28px}
+  .arsenal-subnav a{padding:17px 8px}
+}
+
+
+/* ARSENAL EDITORIAL REBUILD — remove paint-swatch feeling */
+.arsenal-world{background:#0a0a0b;color:#eee6d8}
+.arsenal-header{background:#0a0a0bf2}
+.arsenal-shield{
+  clip-path:none!important;
+  width:58px;height:44px;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  display:grid;place-items:center;
+}
+.arsenal-shield img{width:56px;height:auto;color:#d0a252;filter:drop-shadow(0 2px 8px #0008)}
+.arsenal-name small{color:#8f887e}
+
+.arsenal-hero{
+  min-height:700px;
+  background:
+    linear-gradient(90deg,#080809 0%,#0c0a0b 54%,#160a0c 100%);
+}
+.arsenal-hero:after{display:none}
+.arsenal-hero .hero-copy:after{
+  content:"";display:block;width:150px;height:34px;margin-top:34px;
+  background:url("assets/deeper/arsenal-wave-lines.svg") left center/150px 42px no-repeat;
+  opacity:.55;
+}
+.arsenal-original-hero{
+  aspect-ratio:4/5;
+  min-height:470px;
+  background:
+    linear-gradient(180deg,#171315 0%,#0e0d0e 100%);
+  border:1px solid #ffffff17!important;
+}
+.arsenal-original-hero:before{border-color:#d0a25235}
+.hero-cannon{display:none}
+.hero-stadium-lines{opacity:.11}
+.hero-wave-field{
+  opacity:.42;
+  right:-12%;bottom:12%;width:88%;
+  background:url("assets/deeper/arsenal-wave-lines.svg") right bottom/115% auto no-repeat;
+}
+.hero-art-topline span{font-family:Georgia,serif;font-weight:700;letter-spacing:.08em;font-size:clamp(30px,3.5vw,48px)}
+.hero-art-topline b{color:#a89980}
+.hero-art-caption{border-color:#ffffff14}
+.hero-art-caption small{color:#ba9a60}
+.hero-art-caption strong{color:#aaa39a;font-weight:700}
+
+/* paper sections */
+.arsenal-season,.arsenal-collection,.arsenal-archive,.arsenal-editorial{
+  background:#f3eee5!important;color:#171311;
+}
+.arsenal-season,.arsenal-collection,.arsenal-archive{border-top:1px solid #d6cfc3}
+.section-head h2{font-family:Georgia,serif!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.045em}
+.section-head .arsenal-kicker{color:#8d1a21}
+.section-head>p{color:#6b655e}
+.arsenal-subnav{background:#f3eee5;color:#1d1714}
+.arsenal-subnav a{border-color:#d8d1c6}
+.arsenal-subnav a:hover{background:#ebe4d9}
+
+/* current feature as editorial spread, not a red paint chip */
+.feature-main{
+  background:#171718;
+  color:#eee6d8;
+  border:0;
+}
+.arsenal-feature-art{
+  min-height:420px;
+  background:
+    linear-gradient(180deg,#1a1718 0%,#0e0e0f 100%);
+  overflow:hidden;
+}
+.arsenal-feature-art:before{
+  inset:28px;
+  border:1px solid #ffffff14;
+  background:
+    url("assets/deeper/arsenal-wave-lines.svg") center 80%/130% auto no-repeat;
+  opacity:.9;
+}
+.arsenal-feature-art:after{
+  content:"";position:absolute;left:8%;right:8%;top:18%;height:48%;
+  background:
+    radial-gradient(ellipse at 50% 100%,#7c11184a 0%,transparent 60%),
+    repeating-linear-gradient(90deg,transparent 0 9%,#ffffff0a 9% 9.4%);
+  border-bottom:1px solid #d0a25255;
+}
+.feature-card-mark{
+  width:100px;height:auto;top:38px;right:38px;
+  border:0;background:transparent;clip-path:none;
+}
+.feature-card-mark img{width:100%;height:auto;color:#d0a252}
+.feature-card-copy{left:48px;bottom:44px}
+.feature-card-copy strong{font-family:Georgia,serif;font-weight:700;letter-spacing:-.04em}
+.feature-card-copy span,.feature-card-copy small{color:#b49b70}
+.feature-card-wave{display:none}
+.feature-copy{background:#151516}
+.feature-copy .arsenal-kicker{color:#c7a15d}
+.feature-copy p:not(.arsenal-kicker){color:#aaa39a}
+
+/* live matchday becomes a paper data card */
+.feature-side{
+  background:#fbf8f1!important;
+  color:#181311!important;
+  border:1px solid #d8cec0!important;
+  border-top:3px solid #991822!important;
+  box-shadow:none!important;
+}
+.feature-side .arsenal-kicker{color:#991822!important}
+.feature-side h3{color:#181311}
+.feature-side>p:not(.arsenal-kicker):not(.ars-data-status){color:#6d655e!important}
+.matchday-mini{border-color:#d8cec0}
+.matchday-mini div{border-color:#d8cec0}
+.matchday-mini span{color:#991822}
+.matchday-mini strong{color:#171311}
+.matchday-mini small{color:#7b736a}
+.ars-data-status{color:#8b8175!important}
+
+/* culture: editorial cards with imagery implied by linework, not solid colors */
+.arsenal-world-section{
+  background:#0b0b0c;
+  border-top:1px solid #ffffff0f;
+}
+.arsenal-world-section .section-head h2{color:#eee7dc}
+.world-card{
+  background:#111113;
+  border-color:#ffffff12;
+}
+.visual-fill{position:relative;overflow:hidden}
+.visual-fill:before{
+  background:url("assets/deeper/arsenal-wave-lines.svg") center bottom/140% auto no-repeat!important;
+  opacity:.22;
+}
+.stadium-visual{
+  background:
+    radial-gradient(ellipse at 50% 90%,#8f151d38 0%,transparent 52%),
+    linear-gradient(180deg,#161617,#0b0b0c)!important;
+}
+.shirt-visual{
+  background:
+    linear-gradient(135deg,#151516 0 48%,#7c1118 48% 51%,#161617 51% 100%)!important;
+}
+.visual-fill span{
+  font-family:Georgia,serif!important;
+  font-weight:700!important;
+  letter-spacing:-.03em!important;
+  color:#e8dfd1;
+}
+.text-world-card{background:#101011}
+.stat-card{background:#0f0f10!important}
+.stat-card blockquote{color:#d0a252}
+
+/* editorial statement */
+.arsenal-editorial{
+  border-top:1px solid #d9d1c5;
+  border-bottom:1px solid #d9d1c5;
+}
+.editorial-rule{color:#8d1a21;border-color:#8d1a21}
+.arsenal-editorial blockquote{color:#211915}
+.arsenal-editorial p{color:#6b625a}
+
+/* collection: three quiet plates, one logo, no paint samples */
+.arsenal-collection-art{
+  min-height:430px;
+  background:#151516!important;
+}
+.collectible-wall{
+  min-height:400px;
+  padding:40px;
+  gap:18px;
+  background:
+    url("assets/deeper/arsenal-wave-lines.svg") center 90%/120% auto no-repeat,
+    #151516!important;
+}
+.collectible-card{
+  min-height:250px;
+  background:#181819!important;
+  color:#eee5d6!important;
+  border:1px solid #ffffff17!important;
+  box-shadow:none!important;
+  justify-content:flex-end;
+  padding:24px;
+}
+.collectible-card:before{border-color:#d0a25230}
+.collectible-card img{
+  position:absolute;left:22px;top:22px;width:78px;height:auto;color:#d0a252;
+  opacity:.9;
+}
+.collectible-card span{color:#8d8377!important}
+.collectible-card strong{font-family:Georgia,serif;font-weight:700;letter-spacing:-.03em}
+.collectible-card small{color:#aa9470!important}
+.card-b{transform:translateY(-6px)!important}
+.collection-copy{
+  background:#fbf8f1!important;
+  color:#1a1512!important;
+  border:1px solid #d8cec0!important;
+  border-top:3px solid #991822!important;
+}
+.collection-copy .arsenal-kicker{color:#991822}
+.collection-copy h3{color:#1a1512;font-family:Georgia,serif}
+.collection-copy p:not(.arsenal-kicker){color:#6c645c!important}
+.collection-tags span{border-color:#c9bca9;color:#675e55}
+
+/* crossover: dark ink, restrained Arsenal red */
+.arsenal-crossover{
+  background:#0b1217!important;
+  border-top:1px solid #ffffff12;
+}
+.arsenal-crossover .section-head h2{color:#eee7dc}
+.gunner-card,.laola-bridge{
+  background:#10181d!important;
+  border-color:#ffffff13!important;
+}
+.gunner-card{border-top:2px solid #991822!important}
+.laola-bridge strong{font-family:Georgia,serif;font-weight:700}
+.laola-bridge i,.laola-bridge a,.gunner-card>a{color:#c7a15d}
+
+/* archive as magazine index */
+.archive-grid{border-color:#cbc2b5}
+.archive-grid article{border-color:#cbc2b5}
+.archive-grid h3{font-family:Georgia,serif;color:#1d1714}
+.archive-grid p{color:#6c655e}
+.archive-grid span{color:#8d1a21}
+
+/* closing: black editorial end page, not another red wall */
+.arsenal-closing{
+  background:#0a0a0b!important;
+  border-top:1px solid #ffffff12;
+}
+.arsenal-closing:before{
+  content:"";
+  width:420px;height:120px;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  background:url("assets/deeper/arsenal-wave-lines.svg") center/contain no-repeat;
+  opacity:.16;
+}
+.arsenal-closing h2{font-family:Georgia,serif!important;text-transform:none!important;letter-spacing:-.04em}
+.arsenal-closing p:not(.arsenal-kicker){color:#a59d92}
+
+/* footer */
+.arsenal-footer{background:#060607;border-top:1px solid #ffffff0f}
+
+@media(max-width:760px){
+  .arsenal-shield{width:48px;height:36px}
+  .arsenal-shield img{width:46px}
+  .arsenal-original-hero{min-height:420px}
+  .feature-card-mark{width:76px;right:26px;top:28px}
+  .feature-card-copy{left:30px;bottom:30px}
+  .collectible-wall{padding:20px}
+  .collectible-card img{width:62px}
+}
+
+
+/* FINAL ARSENAL FINISH — real imagery, restrained editorial framing */
+.arsenal-shield{
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  background:transparent!important;
+}
+.arsenal-shield img{
+  width:42px;height:42px;object-fit:contain;
+  filter:none!important;
+}
+
+/* hero now led by photography */
+.arsenal-photo-hero{
+  margin:0;
+  width:min(100%,460px);
+  background:#0d0d0e;
+  border:1px solid #ffffff16;
+  box-shadow:0 28px 70px #0008;
+  transform:none!important;
+  padding:0!important;
+}
+.arsenal-photo-hero img{
+  width:100%;height:520px;object-fit:cover;display:block;
+  filter:saturate(.85) contrast(1.02) brightness(.82);
+}
+.arsenal-photo-hero figcaption{
+  display:flex;justify-content:space-between;gap:18px;align-items:center;
+  padding:14px 16px;border-top:1px solid #ffffff12;
+  color:#cfc5b7;background:#0c0c0d;
+}
+.arsenal-photo-hero figcaption span{
+  font:800 9px/1 Arial,sans-serif;letter-spacing:.12em;color:#d8b66d;
+}
+.arsenal-photo-hero figcaption small{
+  font-size:8px;color:#8f8981;text-align:right;
+}
+
+/* current feature photo */
+.real-matchday-photo{position:relative;min-height:420px;overflow:hidden;background:#0d0d0e}
+.real-matchday-photo img{
+  width:100%;height:100%;min-height:420px;object-fit:cover;display:block;
+  filter:saturate(.88) contrast(1.03) brightness(.8);
+}
+.real-matchday-photo:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#08080999 0%,transparent 44%);
+  pointer-events:none;
+}
+.real-matchday-photo small{
+  position:absolute;left:18px;bottom:16px;z-index:2;
+  font:700 8px/1.2 Arial,sans-serif;letter-spacing:.08em;color:#e7dfd4;
+  background:#080809aa;padding:7px 9px;
+}
+
+/* culture photo */
+.real-stadium-card{padding:0!important;display:block!important;position:relative}
+.real-stadium-card img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:saturate(.82) contrast(1.03) brightness(.72);
+}
+.real-stadium-card:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#0a0a0bd6 0%,transparent 58%);
+}
+.real-stadium-card span{
+  position:absolute;left:24px;bottom:22px;z-index:2;
+  font:700 clamp(34px,4vw,58px)/.9 Georgia,serif!important;
+  letter-spacing:-.04em!important;
+}
+
+/* replace synthetic collection cards with one heritage plate */
+.heritage-crest-panel{
+  min-height:460px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:#ebe4d8!important;
+  border:1px solid #cfc4b3!important;
+  box-shadow:none!important;
+  padding:44px!important;
+}
+.heritage-crest-panel img{
+  width:min(58%,330px);height:auto;display:block;
+  filter:grayscale(.05) sepia(.08);
+}
+.heritage-crest-panel figcaption{
+  width:100%;margin-top:38px;padding-top:16px;border-top:1px solid #c9beae;
+  display:flex;justify-content:space-between;gap:18px;
+  color:#30241d!important;background:transparent!important;
+}
+.heritage-crest-panel figcaption span{color:#8d1a21!important}
+.heritage-crest-panel figcaption strong{font-family:Georgia,serif;font-size:15px}
+
+/* kill remaining swatch-like visual blocks */
+.shirt-visual{
+  background:
+    linear-gradient(180deg,#141415,#0d0d0e)!important;
+}
+.shirt-visual:after{
+  content:"";position:absolute;inset:24px;
+  border:1px solid #ffffff12;
+  background:
+    linear-gradient(120deg,transparent 0 43%,#8e151d55 43% 46%,transparent 46%),
+    url("assets/deeper/arsenal-wave-lines.svg") center bottom/120% auto no-repeat;
+  opacity:.85;
+}
+.shirt-visual span{z-index:2}
+.collection-copy{
+  background:#f7f1e8!important;
+  border:0!important;
+  border-left:1px solid #cfc4b3!important;
+  border-top:0!important;
+  color:#171311!important;
+}
+.collection-copy .arsenal-kicker{color:#8d1a21}
+.collection-copy h3{font-family:Georgia,serif;color:#1f1814}
+.collection-copy p:not(.arsenal-kicker){color:#6b625a!important}
+.collection-tags span{background:transparent;border:0;border-bottom:1px solid #c8bdad;padding:8px 0}
+
+/* quieter archive and crossover */
+.gunner-card,.laola-bridge{border-color:#ffffff0f!important}
+.archive-grid article{background:transparent!important}
+.archive-grid article:hover{background:transparent!important}
+
+/* credits stay tiny */
+.arsenal-world a[href*="wikimedia"]{text-decoration:none}
+
+@media(max-width:760px){
+  .arsenal-photo-hero{width:100%}
+  .arsenal-photo-hero img{height:360px}
+  .real-matchday-photo,.real-matchday-photo img{min-height:300px}
+  .heritage-crest-panel{min-height:360px;padding:30px!important}
+  .heritage-crest-panel figcaption{flex-direction:column}
+}
+
+
+/* CLUB SWITCH + FINAL CREST + RICHER VISUAL LAYERS */
+.arsenal-nav .club-switch{
+  color:#f0d08b;
+  padding:10px 13px;
+  border:1px solid #d3ab5855;
+  border-radius:999px;
+  background:#ffffff05;
+}
+.arsenal-nav .club-switch:hover{background:#d3ab5812;color:#fff}
+.arsenal-shield{width:50px;height:58px}
+.arsenal-shield img{width:48px;height:56px;object-fit:contain}
+.arsenal-photo-hero{position:relative;overflow:hidden}
+.hero-crest-medallion{
+  position:absolute!important;
+  right:24px;top:24px;
+  width:112px!important;height:auto!important;
+  object-fit:contain!important;
+  filter:drop-shadow(0 12px 20px #0008)!important;
+  z-index:3;
+}
+.arsenal-photo-hero:after{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,#00000012 0%,#00000000 42%,#0000004f 100%),
+    url("assets/deeper/arsenal-wave-lines.svg") right bottom/70% auto no-repeat;
+  opacity:.62;
+  pointer-events:none;
+}
+.arsenal-photo-hero figcaption{position:relative;z-index:4}
+.arsenal-hero{
+  background:
+    radial-gradient(circle at 74% 30%,#7d121b48,transparent 30%),
+    linear-gradient(90deg,#09090a 0%,#100b0d 52%,#471017 100%);
+}
+.arsenal-season{
+  background:
+    linear-gradient(180deg,#f6efe4 0%,#f3ede4 100%)!important;
+}
+.arsenal-world-section{
+  background:
+    radial-gradient(circle at 85% 10%,#7d121b24,transparent 28%),
+    linear-gradient(180deg,#0b0b0c,#0e0c0d 70%,#111012)!important;
+}
+.arsenal-collection{
+  background:
+    linear-gradient(180deg,#f5efe5,#eee6db)!important;
+}
+.arsenal-crossover{
+  background:
+    radial-gradient(circle at 12% 10%,#8e111b2e,transparent 28%),
+    linear-gradient(145deg,#0a141b,#0d2029)!important;
+}
+.real-stadium-card:before{
+  content:"";
+  position:absolute;inset:0;
+  background:url("assets/deeper/arsenal-wave-lines.svg") left bottom/70% auto no-repeat;
+  opacity:.18;
+  z-index:1;
+}
+.feature-main{overflow:hidden}
+.feature-copy{
+  position:relative;
+  background:
+    radial-gradient(circle at 100% 100%,#8d151d1f,transparent 30%),
+    #151516!important;
+}
+.feature-copy:after{
+  content:"";position:absolute;right:-40px;bottom:-20px;width:180px;height:80px;
+  background:url("assets/deeper/arsenal-wave-lines.svg") center/contain no-repeat;
+  opacity:.12;
+}
+.heritage-crest-panel{
+  background:
+    radial-gradient(circle at 50% 20%,#ffffff70,transparent 38%),
+    linear-gradient(180deg,#eee5d7,#e2d7c7)!important;
+}
+.heritage-crest-panel img{width:min(46%,250px)!important}
+.arsenal-editorial{
+  background:
+    linear-gradient(90deg,#f7f1e7 0%,#f2eadf 100%)!important;
+}
+.arsenal-editorial blockquote:before{
+  content:"";display:block;width:110px;height:26px;margin-bottom:24px;
+  background:url("assets/deeper/arsenal-wave-lines.svg") left center/110px auto no-repeat;
+  opacity:.45;
+}
+@media(max-width:760px){
+  .arsenal-nav .club-switch{padding:8px 10px}
+  .hero-crest-medallion{width:84px!important;right:16px;top:16px}
+}
+
+
+/* ARSENAL MOCKUP HARNESS PASS — preserve structure, unify whole page */
+.arsenal-world{
+  background:#080809;
+}
+
+/* subtle global paper/ink texture */
+.arsenal-world main{
+  position:relative;
+  isolation:isolate;
+}
+.arsenal-world main:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.045;
+  z-index:100;
+  background-image:
+    radial-gradient(circle at 20% 20%,#fff 0 1px,transparent 1.2px),
+    radial-gradient(circle at 80% 70%,#fff 0 1px,transparent 1.2px);
+  background-size:17px 17px,23px 23px;
+  mix-blend-mode:soft-light;
+}
+
+/* hero = magazine cover, not generic website hero */
+.arsenal-hero{
+  min-height:760px;
+  padding-top:96px;
+  padding-bottom:82px;
+  background:
+    linear-gradient(90deg,#070708f7 0%,#0b090af0 42%,#1d0a0ddb 63%,#4f0f17b5 100%),
+    url("https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/London_Emirates_Stadium_arsenal.jpg/1280px-London_Emirates_Stadium_arsenal.jpg") center/cover no-repeat;
+}
+.arsenal-hero:before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,#00000038 0%,transparent 30%,#00000066 100%),
+    url("assets/deeper/arsenal-wave-lines.svg") left bottom/48% auto no-repeat;
+  opacity:.52;
+  z-index:0;
+}
+.arsenal-hero .hero-copy,
+.arsenal-hero .hero-art{position:relative;z-index:2}
+.arsenal-hero h1{
+  font-family:Georgia,serif!important;
+  font-weight:700!important;
+  letter-spacing:-.055em!important;
+  text-transform:none!important;
+  font-size:clamp(72px,8vw,132px);
+  line-height:.82;
+}
+.arsenal-hero h1 em{color:#e2bc72;font-style:italic;font-weight:400}
+.arsenal-kicker{letter-spacing:.2em}
+.hero-actions .arsenal-button.gold{
+  background:#8d151d;
+  color:#fff4e6;
+  border:1px solid #bc4a51;
+  box-shadow:0 12px 32px #0004;
+}
+.hero-actions .arsenal-button.ghost{
+  background:#09090a88;
+  backdrop-filter:blur(5px);
+}
+.season-strip{
+  border-top:1px solid #ffffff24;
+  margin-top:34px;
+}
+.season-strip div{
+  border-right:1px solid #ffffff17;
+  padding-right:18px;
+}
+
+/* hero card now behaves like a floating cover insert */
+.arsenal-photo-hero{
+  width:min(100%,430px);
+  transform:rotate(1.2deg)!important;
+  border:1px solid #d1ab625c;
+  box-shadow:0 36px 90px #000b;
+}
+.arsenal-photo-hero:hover{transform:rotate(0deg) translateY(-4px)!important}
+.arsenal-photo-hero img:first-child{
+  height:500px;
+  filter:saturate(.78) contrast(1.06) brightness(.68);
+}
+.hero-crest-medallion{
+  width:126px!important;
+  right:26px!important;
+  top:24px!important;
+}
+.arsenal-photo-hero figcaption{
+  background:#0b0b0c;
+  border-top:1px solid #d1ab6238;
+}
+
+/* subnav = issue contents strip */
+.arsenal-subnav{
+  background:#eee5d8;
+  border-top:1px solid #cfc3b2;
+  border-bottom:1px solid #cfc3b2;
+}
+.arsenal-subnav a{
+  font-family:Georgia,serif;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.arsenal-subnav span{
+  font-family:Arial,sans-serif;
+  letter-spacing:.12em;
+  color:#8e171f;
+}
+
+/* light editorial spreads */
+.arsenal-season,
+.arsenal-collection,
+.arsenal-archive{
+  background:
+    linear-gradient(180deg,#f5eee3 0%,#efe5d8 100%)!important;
+}
+.arsenal-season:after,
+.arsenal-collection:after,
+.arsenal-archive:after{
+  content:"";
+  position:absolute;
+  right:clamp(24px,7vw,110px);
+  top:32px;
+  width:150px;
+  height:36px;
+  background:url("assets/deeper/arsenal-wave-lines.svg") right center/150px auto no-repeat;
+  opacity:.18;
+  pointer-events:none;
+}
+.section-head{
+  position:relative;
+}
+.section-head:after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-22px;
+  width:56px;height:2px;
+  background:#8d151d;
+}
+.section-head h2{
+  font-family:Georgia,serif!important;
+  font-size:clamp(44px,5.4vw,76px)!important;
+  font-weight:700!important;
+}
+
+/* current feature = cinematic spread with strong photograph */
+.feature-main{
+  grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr)!important;
+  min-height:470px;
+  border:1px solid #161313;
+  background:#101011;
+}
+.real-matchday-photo{
+  min-height:470px;
+}
+.real-matchday-photo img{min-height:470px;filter:saturate(.86) contrast(1.08) brightness(.74)}
+.real-matchday-photo:before{
+  content:"";
+  position:absolute;inset:0;
+  z-index:1;
+  background:
+    linear-gradient(90deg,transparent 58%,#0b0b0ca8 100%),
+    url("assets/deeper/arsenal-wave-lines.svg") left bottom/65% auto no-repeat;
+  opacity:.42;
+}
+.feature-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:54px 42px!important;
+}
+.feature-copy h3{
+  font-family:Georgia,serif;
+  font-size:clamp(38px,4vw,58px);
+  line-height:.95;
+  margin:10px 0 20px;
+}
+.feature-copy>a{
+  margin-top:20px;
+  color:#e1b96d;
+}
+
+/* matchday live = refined scorecard */
+.feature-side{
+  background:
+    linear-gradient(180deg,#fcf8f0 0%,#f2e8dc 100%)!important;
+  border:1px solid #cfc1ae!important;
+  border-top:4px solid #8d151d!important;
+}
+.feature-side h3{
+  font-family:Georgia,serif;
+  font-size:40px;
+}
+.matchday-mini strong{
+  font-family:Georgia,serif;
+}
+
+/* dark club-world spread */
+.arsenal-world-section{
+  background:
+    linear-gradient(180deg,#09090a 0%,#0c0a0b 70%,#120d0f 100%)!important;
+}
+.arsenal-world-section:after{
+  content:"";
+  position:absolute;
+  right:5%;top:7%;
+  width:34%;height:24%;
+  background:url("assets/deeper/arsenal-wave-lines.svg") right top/contain no-repeat;
+  opacity:.08;
+  pointer-events:none;
+}
+.world-grid{
+  gap:18px;
+}
+.world-card{
+  overflow:hidden;
+  border:1px solid #ffffff13;
+}
+.world-card>div:last-child,
+.text-world-card,
+.stat-card{
+  position:relative;
+}
+.world-card>div:last-child:before,
+.text-world-card:after{
+  content:"";
+  position:absolute;
+  width:70px;height:16px;
+  right:18px;top:18px;
+  background:url("assets/deeper/arsenal-wave-lines.svg") right center/70px auto no-repeat;
+  opacity:.14;
+}
+.world-card h3,
+.text-world-card h3{
+  font-family:Georgia,serif;
+}
+.stadium-visual{
+  min-height:470px;
+}
+.real-stadium-card img{filter:saturate(.82) contrast(1.08) brightness(.66)}
+.shirt-visual{
+  background:
+    linear-gradient(180deg,#121213,#0b0b0c)!important;
+}
+.shirt-visual:before{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:190px;height:230px;
+  transform:translate(-50%,-47%);
+  border-radius:34% 34% 18% 18%;
+  border:1px solid #ffffff18;
+  background:
+    linear-gradient(90deg,transparent 0 18%,#8d151d 18% 82%,transparent 82%),
+    linear-gradient(180deg,#f0e5d5 0 14%,transparent 14%);
+  opacity:.48;
+}
+
+/* quote spread feels like magazine pull-quote */
+.arsenal-editorial{
+  background:
+    linear-gradient(90deg,#f7f1e8 0%,#eee4d6 100%)!important;
+}
+.arsenal-editorial blockquote{
+  position:relative;
+}
+.arsenal-editorial blockquote:after{
+  content:"ARSENAL";
+  position:absolute;
+  left:-18px;bottom:-42px;
+  font:900 clamp(70px,9vw,150px)/.8 Arial,sans-serif;
+  letter-spacing:-.07em;
+  color:#8d151d0c;
+  pointer-events:none;
+}
+
+/* collection = heritage spread */
+.collection-grid{
+  align-items:stretch;
+}
+.heritage-crest-panel{
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,#eee3d4,#ded0be)!important;
+}
+.heritage-crest-panel:before{
+  content:"";
+  position:absolute;inset:0;
+  background:url("assets/deeper/arsenal-wave-lines.svg") left bottom/100% auto no-repeat;
+  opacity:.16;
+}
+.heritage-crest-panel img{
+  width:min(54%,290px)!important;
+  position:relative;z-index:2;
+  filter:drop-shadow(0 16px 22px #4c2e1820);
+}
+.collection-copy{
+  padding:50px!important;
+  background:
+    radial-gradient(circle at 85% 15%,#8d151d12,transparent 32%),
+    #f7f1e8!important;
+}
+
+/* crossover = sister-club feature, not utility box */
+.arsenal-crossover{
+  background:
+    linear-gradient(130deg,#08131a 0%,#0a202a 50%,#220d12 100%)!important;
+}
+.crossover-grid{
+  gap:18px;
+}
+.gunner-card,
+.laola-bridge{
+  min-height:360px;
+  background:
+    linear-gradient(180deg,#0c171d,#0a1115)!important;
+}
+.laola-bridge{
+  position:relative;
+  overflow:hidden;
+}
+.laola-bridge:before{
+  content:"";
+  position:absolute;
+  inset:auto -12% -18% 16%;
+  height:55%;
+  background:url("assets/deeper/arsenal-wave-lines.svg") center/100% auto no-repeat;
+  opacity:.14;
+}
+.laola-bridge>*{position:relative}
+
+/* archive = quiet closing index */
+.archive-grid article{
+  position:relative;
+}
+.archive-grid article:before{
+  content:"";
+  position:absolute;
+  left:0;top:0;
+  width:26px;height:1px;
+  background:#8d151d;
+}
+.archive-grid h3{
+  font-family:Georgia,serif;
+  font-size:30px;
+}
+
+/* ending = full-bleed cinematic footer */
+.arsenal-closing{
+  min-height:440px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:
+    linear-gradient(180deg,#060607aa,#060607e8),
+    url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Emirate_Stadim.jpg/1280px-Emirate_Stadim.jpg") center/cover no-repeat!important;
+}
+.arsenal-closing:before{
+  width:540px;height:150px;
+  background:url("assets/deeper/arsenal-wave-lines.svg") center/contain no-repeat;
+  opacity:.22;
+}
+.arsenal-closing h2{
+  font-family:Georgia,serif!important;
+  font-size:clamp(64px,8vw,112px)!important;
+}
+.arsenal-closing p:not(.arsenal-kicker){
+  font-size:16px;
+  line-height:1.7;
+}
+
+/* polish responsive behavior */
+@media(max-width:1000px){
+  .arsenal-hero{background-position:62% center}
+  .feature-main{grid-template-columns:1fr!important}
+  .real-matchday-photo,
+  .real-matchday-photo img{min-height:360px}
+}
+@media(max-width:760px){
+  .arsenal-hero{
+    padding-top:72px;
+    background-position:68% center;
+  }
+  .arsenal-hero h1{font-size:clamp(58px,18vw,92px)}
+  .arsenal-photo-hero{transform:none!important}
+  .feature-copy{padding:34px 28px!important}
+  .section-head:after{bottom:-14px}
+  .arsenal-closing{min-height:360px}
+}
+
+/* AQ-20261010-01: final phone cascade keeps editorial text in readable rows. */
+/* AQ-20261010-01 ARS-HERO-R1: separate uncommitted tablet review revision. */
+@media(min-width:761px) and (max-width:1200px){
+  .season-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .section-head{grid-template-columns:minmax(0,1fr)}
+  .section-head>*,.arsenal-editorial>*{min-width:0}
+  .arsenal-editorial{grid-template-columns:minmax(0,1fr)}
+  .season-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .season-strip div{min-width:0;padding-right:8px}
+  .season-strip span{overflow-wrap:anywhere}
+}

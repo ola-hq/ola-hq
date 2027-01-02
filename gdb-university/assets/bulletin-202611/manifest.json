@@ -1,0 +1,30 @@
+{
+  "edition": "November 2026",
+  "type": "Approved illustrated visual recap",
+  "pages": [
+    {
+      "file": "recap-tobehonest.png",
+      "title": "TOBEHONEST",
+      "sha256": "25eb2aad1fec504ae89f75d9aaa55ea5cca5b2bfb23e7991ea5a502ab15fdcce",
+      "bytes": 2150117,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "file": "recap-nights-that-traveled.png",
+      "title": "The Nights That Traveled",
+      "sha256": "07b89baea5bcf9c3f52076273e7c9d380ea6395b3e7d96c75edda31164db4e3f",
+      "bytes": 2386286,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "file": "recap-still-in-the-groove.png",
+      "title": "Still in the Groove",
+      "sha256": "9267aaf7a55ed39635c1aebc899952d3292f1e3473a973c5d21a66a27b9789c2",
+      "bytes": 2413025,
+      "width": 1086,
+      "height": 1448
+    }
+  ]
+}

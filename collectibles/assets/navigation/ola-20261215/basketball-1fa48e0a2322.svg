@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+<title id="title">OLA Collectibles · Basketball</title><desc id="desc">An orange basketball above a breaking teal wave. Original OLA category artwork.</desc>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#9f5922"/><stop offset=".23" stop-color="#ffe5a1"/><stop offset=".45" stop-color="#cc8132"/><stop offset=".74" stop-color="#ffe8ac"/><stop offset="1" stop-color="#b56a27"/></linearGradient>
+<radialGradient id="sky" cx=".35" cy=".2" r=".76"><stop stop-color="#1e5366"/><stop offset="1" stop-color="#061b32"/></radialGradient>
+<radialGradient id="leather" cx=".25" cy=".2" r=".85"><stop stop-color="#ffc362"/><stop offset=".7" stop-color="#eb7826"/><stop offset="1" stop-color="#b5441b"/></radialGradient>
+<clipPath id="sea"><circle cx="150" cy="150" r="124"/></clipPath>
+</defs>
+<circle cx="150" cy="150" r="141" fill="#071f32"/>
+<circle cx="150" cy="150" r="135" stroke="url(#gold)" stroke-width="7" fill="url(#sky)"/>
+<circle cx="150" cy="150" r="124" stroke="#eabb68" stroke-width="2" fill="none"/>
+<g fill="#ffe7a2"><path d="M150 31l3 10 9 3-9 3-3 10-3-10-9-3 9-3Z M78 61l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z M224 62l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></g>
+<g transform="rotate(-22 150 134)" stroke="#082036">
+<circle cx="150" cy="134" r="72" fill="url(#leather)" stroke="#ffe8a9" stroke-width="5"/>
+<path d="M150 64V204 M80 134H220 M108 78C142 111 142 157 108 190 M192 78C158 111 158 157 192 190" stroke-width="8" fill="none"/>
+</g><g clip-path="url(#sea)">
+<path d="M17 166Q54 119 96 161Q128 194 151 191C193 187 220 143 257 173L294 192V285H14Z" fill="#078397" stroke="#082237" stroke-width="7"/>
+<path d="M22 162C44 134 104 132 105 177Q88 154 69 167Q118 211 168 190C205 174 219 150 249 165Q207 167 194 195C217 177 250 170 279 188V278H22Z" fill="#fff5d9"/>
+<path d="M17 174C54 129 87 157 91 163Q61 155 62 181C117 221 172 207 206 184Q170 225 115 215Q161 234 218 198L285 178V290H11Z" fill="#0b566c"/>
+<path d="M15 185C39 161 69 234 152 222C221 224 242 177 285 190V284H11Z" fill="#061c32"/>
+<path d="M26 188C100 233 154 248 275 184" fill="none" stroke="#eebb65" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#ffe4a4" stroke-width="6" stroke-linejoin="round">
+<ellipse cx="119" cy="245" rx="11" ry="13"/><path d="M141 231V258H159 M166 260L178 232L190 260 M171 250H185"/>
+</g></svg>

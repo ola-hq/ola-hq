@@ -1,0 +1,533 @@
+:root{--bg:#f4ead8;--paper:#fff9ed;--ink:#171313;--muted:#71625a;--accent:#731220;--accent2:#b58b49;--line:rgba(74,45,37,.22);--night:#110d0f;--max:1240px;--serif:Georgia,'Times New Roman',serif;--sans:'Avenir Next','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}a{color:inherit}img{display:block;max-width:100%}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;padding:10px;z-index:100}.parentbar{background:#0d1c31;color:#fff;padding:9px max(20px,calc((100vw - var(--max))/2));display:flex;justify-content:space-between;gap:20px;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase}.parentbar a{text-decoration:none}.sitehead{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.headinner{max-width:var(--max);margin:auto;padding:15px 20px;display:flex;align-items:center;gap:28px}.brand{text-decoration:none;display:flex;gap:13px;align-items:center}.seal{width:48px;height:48px;border:2px solid var(--accent);border-radius:50%;display:grid;place-items:center;color:var(--accent);font:700 .72rem var(--serif);letter-spacing:.05em}.brand strong{display:block;color:var(--accent);font:700 1.35rem var(--serif)}.brand small{display:block;color:var(--muted);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase}.nav{margin-left:auto;display:flex;align-items:center;gap:5px}.nav a{text-decoration:none;padding:9px 10px;border-bottom:2px solid transparent;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase}.nav a:hover,.nav a.active{border-color:var(--accent);color:var(--accent)}.apply{background:var(--accent);color:var(--paper)!important;padding:10px 14px!important;border:0!important}.menu{display:none;margin-left:auto;border:1px solid var(--line);background:transparent;padding:8px 10px;color:var(--ink)}.hero{position:relative;overflow:hidden;background:var(--accent);color:var(--paper)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 96%,transparent) 0 42%,color-mix(in srgb,var(--accent) 56%,transparent) 57%,rgba(0,0,0,.18) 100%);z-index:1}.hero.hasimg{background-size:cover;background-position:center}.heroinner{max-width:var(--max);margin:auto;min-height:560px;padding:72px 20px;display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;position:relative;z-index:2}.herocopy{max-width:630px}.eyebrow{font-size:.69rem;letter-spacing:.19em;text-transform:uppercase;font-weight:800}.hero h1{font:700 clamp(3.9rem,8.3vw,7.8rem)/.88 var(--serif);letter-spacing:-.055em;margin:.16em 0}.lead{font-size:1.08rem;max-width:650px}.hero .lead{color:color-mix(in srgb,var(--paper) 92%,transparent)}.buttonrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;text-decoration:none;border:1px solid currentColor;padding:11px 15px;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;font-weight:800}.btn.light{background:var(--paper);color:var(--accent);border-color:var(--paper)}.btn.ghost{color:var(--paper)}.hero-card{align-self:end;justify-self:end;width:min(420px,100%);background:color-mix(in srgb,var(--paper) 95%,transparent);color:var(--ink);padding:22px;border:1px solid color-mix(in srgb,var(--paper) 55%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.25)}.hero-card h2{font:700 2rem/1 var(--serif);color:var(--accent);margin:7px 0 10px}.ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);background:var(--paper);padding:12px}.ticker span{font:800 .64rem var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-right:36px;color:var(--accent)}.section{max-width:var(--max);margin:auto;padding:68px 20px}.section.dark{max-width:none;background:var(--night);color:#fff}.section.dark>.inner{max-width:var(--max);margin:auto}.sectionhead{display:flex;justify-content:space-between;gap:30px;align-items:end;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:28px}.sectionhead h2{font:700 clamp(2rem,4vw,3.5rem)/.96 var(--serif);margin:0;color:var(--accent)}.section.dark .sectionhead h2{color:var(--paper)}.sectionhead p{max-width:580px;margin:0;color:var(--muted)}.section.dark .sectionhead p{color:#cdbfc0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:var(--paper);border:1px solid var(--line);min-height:260px;display:flex;flex-direction:column;overflow:hidden}.card img{width:100%;aspect-ratio:16/10;object-fit:cover}.card .copy{padding:19px;display:flex;flex-direction:column;flex:1}.num{font:800 .64rem var(--sans);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}.card h3{font:700 1.75rem/1 var(--serif);margin:auto 0 8px;color:var(--accent)}.card p{margin:0;color:var(--muted)}.cardlink{display:inline-block;margin-top:14px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:800;text-decoration:none}.three{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:repeat(2,1fr)}.campusband{background:var(--accent);color:var(--paper)}.campusband .sectionhead{border-color:rgba(255,255,255,.25)}.campusband .sectionhead h2,.campusband .sectionhead p{color:var(--paper)}.worldtile{min-height:370px;padding:28px;position:relative;overflow:hidden;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;background:#222}.worldtile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.1));z-index:1}.worldtile>*{position:relative;z-index:2}.worldtile h3{font:700 2.25rem/.95 var(--serif);margin:5px 0}.worldtile p{max-width:350px;margin:0;color:#e5e2df}.lesdoor{background:linear-gradient(135deg,#111 0 58%,#d8ff3e 58%)}.dfpdoor{background:linear-gradient(135deg,#1539a4 0 56%,#ff6658 56%)}.csdoor{background:linear-gradient(135deg,#071426 0 58%,#23daf2 58%)}.facultygrid{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:14px}.faculty{background:var(--paper);border:1px solid var(--line);min-height:320px;padding:22px;display:flex;flex-direction:column;position:relative;overflow:hidden}.faculty.dean{background:var(--accent);color:var(--paper)}.faculty .rank{font:800 .62rem var(--sans);letter-spacing:.13em;text-transform:uppercase}.faculty h3{font:700 2rem/1 var(--serif);margin:12px 0 4px;color:var(--accent)}.faculty.dean h3{color:var(--paper);font-size:3rem}.faculty .dept{font-weight:800;color:var(--accent)}.faculty.dean .dept{color:#f0cfa4}.faculty p{font-size:.9rem}.faculty .links{margin-top:auto;padding-top:14px;display:flex;gap:8px;flex-wrap:wrap}.faculty .links a{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;border:1px solid currentColor;padding:8px;text-decoration:none}.artifactgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.artifact{margin:0;background:var(--paper);border:1px solid var(--line)}.artifact img{width:100%;height:260px;object-fit:cover}.artifact figcaption{padding:10px;font-size:.72rem}.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.video-card{background:#0d0d0e;color:#fff;padding:12px}.video-card video{width:100%;aspect-ratio:16/9;background:#000}.video-card h3{font:700 1.55rem var(--serif);margin:10px 3px 0}.course-table{width:100%;border-collapse:collapse;background:var(--paper)}.course-table th,.course-table td{padding:14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.course-table th{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}.course-table td:first-child{color:var(--accent);font-weight:800;white-space:nowrap}.notice{border-left:4px solid var(--accent);padding:14px 16px;background:color-mix(in srgb,var(--accent) 7%,var(--paper));font-size:.86rem}.footer{background:#0d0b0c;color:#e8ddd4;padding:36px 20px}.footerinner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:30px;align-items:end}.footer strong{font:700 1.5rem var(--serif)}.fine{max-width:640px;color:#a89b92;font-size:.72rem}.footer a{color:#fff}.world-les{--bg:#e8eadb;--paper:#f4f7df;--ink:#0e0f0a;--muted:#525547;--accent:#11130d;--accent2:#d8ff3e;--line:rgba(16,19,13,.25);--night:#0a0b08}.world-les .hero{background:#0a0b08}.world-les .hero:before{background:linear-gradient(90deg,rgba(5,6,4,.98) 0 52%,rgba(5,6,4,.46) 72%,rgba(0,0,0,.2))}.world-les .hero h1,.world-les .brand strong,.world-les .sectionhead h2,.world-les .card h3,.world-les .num,.world-les .cardlink{color:#11130d}.world-les .hero h1{color:#d8ff3e}.world-les .seal{border-radius:0;border-color:#11130d}.world-les .accent{color:#9ab800}.world-les .btn.light{background:#d8ff3e;border-color:#d8ff3e;color:#0a0b08}.world-dfp{--bg:#eef2ff;--paper:#fbfbff;--ink:#101942;--muted:#596282;--accent:#1539a4;--accent2:#ff6658;--line:rgba(21,57,164,.2);--night:#081436}.world-dfp .hero{background:#1539a4}.world-dfp .hero:before{background:linear-gradient(90deg,rgba(21,57,164,.97) 0 45%,rgba(21,57,164,.54) 65%,rgba(255,102,88,.18))}.world-dfp .hero h1{color:#fff}.world-dfp .btn.light{background:#ff6658;border-color:#ff6658;color:#fff}.world-cs{--bg:#e9f8fa;--paper:#f7ffff;--ink:#081423;--muted:#526570;--accent:#071426;--accent2:#23daf2;--line:rgba(7,20,38,.2);--night:#030b16}.world-cs .hero{background:#071426}.world-cs .hero:before{background:linear-gradient(90deg,rgba(7,20,38,.98) 0 50%,rgba(7,20,38,.55) 70%,rgba(35,218,242,.13))}.world-cs .hero h1{color:#23daf2}.world-cs .btn.light{background:#23daf2;border-color:#23daf2;color:#071426}.labgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.labpanel{padding:24px;background:var(--paper);border:1px solid var(--line)}.metric{font:700 clamp(3rem,8vw,7rem)/.8 var(--serif);color:var(--accent2)}.stamp{display:inline-block;padding:7px 10px;border:2px solid var(--accent);transform:rotate(-2deg);text-transform:uppercase;font-size:.65rem;font-weight:900;letter-spacing:.1em}.mockup-note{background:var(--paper);border:1px dashed var(--line);padding:18px}.mockup-note strong{color:var(--accent)}@media(max-width:980px){.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:12px 20px;flex-direction:column;align-items:stretch}.nav.open{display:flex}.menu{display:block}.heroinner{grid-template-columns:1fr}.hero-card{justify-self:start}.grid,.artifactgrid{grid-template-columns:repeat(2,1fr)}.facultygrid{grid-template-columns:repeat(2,1fr)}.faculty.dean{grid-column:1/-1}.three{grid-template-columns:1fr 1fr}.labgrid{grid-template-columns:1fr}}@media(max-width:600px){.parentbar{font-size:.58rem}.brand small{display:none}.seal{width:40px;height:40px}.heroinner{padding-top:50px;min-height:auto}.hero h1{font-size:clamp(3.4rem,18vw,5.5rem)}.section{padding:48px 17px}.sectionhead{align-items:flex-start;flex-direction:column}.grid,.artifactgrid,.facultygrid,.three,.two,.video-grid{grid-template-columns:1fr}.artifact img{height:380px}.course-table{display:block;overflow:auto}.footerinner{align-items:flex-start;flex-direction:column}}
+/* Loose polish pass — preserve the established concept, tighten behavior only. */
+html{background:var(--bg)}body{overflow-x:hidden}.headinner,.heroinner,.section,.footerinner{width:100%}
+a,button{transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease,opacity .18s ease}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+.btn:hover,.apply:hover,.cardlink:hover,.faculty .links a:hover{transform:translateY(-1px)}
+.card,.artifact,.faculty,.labpanel,.list-item,.hero-card{box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card img,.artifact img{background:color-mix(in srgb,var(--accent) 6%,var(--paper))}
+.worldtile{border:1px solid rgba(255,255,255,.13)}
+.worldtile:hover{transform:translateY(-2px)}
+.hero-card p:last-child,.card p:last-child,.faculty p:last-of-type{margin-bottom:0}
+.sectionhead>.eyebrow,.sectionhead>div>.eyebrow{margin-bottom:8px}
+.video-card{border:1px solid rgba(255,255,255,.08)}
+.video-card video{display:block}
+.course-table tr:hover td{background:color-mix(in srgb,var(--accent) 4%,var(--paper))}
+.footerinner>p{margin:0}
+@media(max-width:980px){.nav a{width:100%}.nav .apply{text-align:center;margin-top:4px}.hero-card{margin-top:8px}}
+@media(max-width:600px){.parentbar{align-items:center}.parentbar span{text-align:right}.headinner{gap:12px}.brand{min-width:0}.brand strong{font-size:1.15rem}.hero-card{padding:18px}.artifact img{height:auto;aspect-ratio:4/3}.sectionhead p{max-width:none}.faculty.dean h3{font-size:2.55rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Job 2: exact source crest; campus copy and mobile behavior. */
+.source-crest{width:62px;height:62px;object-fit:contain;flex:none}.brand{flex-shrink:0}.founding-link{text-decoration:none;display:block}.founding-link:hover{background:var(--paper);outline:2px solid var(--accent2)}.founding-link .cardlink{font-size:.75rem}.headinner{flex-wrap:wrap}.nav{gap:1px}.nav a{padding-inline:7px}.sitehead .brand small{letter-spacing:.11em}@media(max-width:600px){.source-crest{width:54px;height:54px}.brand small{display:block;font-size:.56rem}.headinner{gap:10px}.brand strong{font-size:1.08rem}.course-table{max-width:100%}}
+
+.hero .gdb-home-title{font-size:clamp(3rem,6.2vw,5.6rem);line-height:.96}
+
+/* GDB-only micro pass: department patches, Orientation packet and public faculty photography. */
+.hero .gdb-home-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.1rem,6.5vw,5.9rem);max-width:9ch;line-height:.94;letter-spacing:-.055em}
+.programgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.program-door{--program-ink:#F3E3C2;--program-accent:#d8ff3e;min-width:0;display:flex;flex-direction:column;text-decoration:none;padding:20px;background:#11130d;color:var(--program-ink);border:1px solid rgba(255,255,255,.2);transition:transform .18s}
+.program-door:hover{transform:translateY(-3px)}.dfp-program{background:#1539a4;--program-accent:#ffb0a7}.cs-program{background:#071426;--program-accent:#23daf2}.re-program{background:#731220;--program-accent:#e6bd7e}
+.program-code,.program-motto{font:700 .65rem/1.5 monospace;letter-spacing:.09em}.program-code{color:var(--program-accent)}
+.program-mark{width:min(100%,230px);height:auto;aspect-ratio:1;object-fit:contain;margin:16px auto 20px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
+.program-door h3{font:700 1.9rem/1.02 var(--serif);margin:0 0 12px;color:var(--program-ink)}.program-door p{font-size:.88rem;margin:0 0 25px}.program-motto{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);color:var(--program-accent);display:flex;justify-content:space-between;gap:5px}
+.department-mark{width:140px;height:140px;margin:0 0 18px}.hero-card h2{font-size:1.8rem}
+.ethics-heading{display:flex;gap:30px;align-items:center;margin-bottom:28px}.ethics-heading .program-mark{width:160px;margin:0;flex:none}.ethics-heading h2{font:700 3rem/1 var(--serif);color:var(--accent);margin:5px 0 12px}.ethics-heading p{margin:0}.ethics-section{scroll-margin-top:135px}.ethics-section .labpanel h3{font:700 1.6rem/1.1 var(--serif);color:var(--accent)}.future-capsule{border-top:1px dashed var(--line);padding-top:25px}.future-capsule h3{font:700 1.8rem var(--serif);margin:18px 0 5px}.future-capsule p{max-width:660px;margin:0}
+.patchgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.patch-card{border:1px solid var(--line);background:var(--paper);padding:20px;text-align:center}.patch-card h3{font:700 1.65rem/1 var(--serif);color:var(--accent);margin:0 0 12px}.patch-card p{font-size:.72rem}.packet-shelf{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:30px;margin-top:28px}.packet-shelf>img{width:100%;height:auto;border:1px solid var(--line)}.packet-shelf h3{font:700 2.2rem/1 var(--serif);color:var(--accent)}.packet-note{font-size:.75rem;color:var(--muted)}
+.facultygrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.faculty{padding:0;min-width:0}.faculty.dean{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.faculty-photo{position:relative;min-height:0;background:#e8ddc8}.faculty-photo img{width:100%;height:300px;object-fit:cover;object-position:center}.faculty.dean .faculty-photo img{height:100%;min-height:360px;max-height:470px;object-position:50% 30%}.faculty-photo>span{position:absolute;bottom:10px;left:10px;right:10px;font:700 .64rem/1.5 monospace;background:#F3E3C2;color:#731220;padding:7px 10px;letter-spacing:.05em}.faculty-copy{padding:26px;display:flex;flex-direction:column}.faculty .pass-photo{background:repeating-linear-gradient(0deg,transparent,transparent 23px,rgba(115,18,32,.08) 24px),#e8ddc8;display:grid;place-items:center;height:260px}.faculty .pass-photo img{width:160px;height:160px;object-fit:contain;box-shadow:8px 8px 0 #731220;margin-top:-20px}.faculty .links .listen-primary{background:var(--accent);color:var(--paper);font-weight:800}.faculty.dean .links .listen-primary{background:var(--paper);color:var(--accent)}.photo-credit{font-size:.67rem;margin-top:16px;color:var(--muted)}.dean .photo-credit{color:#F3E3C2}.faculty .dept{margin-bottom:0}.faculty .links{margin-top:auto}
+@media(max-width:1100px){.programgrid,.patchgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.programgrid,.patchgrid,.packet-shelf,.facultygrid,.faculty.dean{grid-template-columns:1fr}.program-door{padding:23px}.program-mark{width:230px}.program-door h3{font-size:2rem}.department-mark{width:120px;height:120px}.hero .gdb-home-title{font-size:clamp(3.1rem,14vw,5rem)}.ethics-heading{align-items:flex-start;flex-direction:column;gap:20px}.ethics-heading .program-mark{width:130px}.ethics-heading h2{font-size:2.5rem}.faculty.dean .faculty-photo img{height:auto;min-height:0;max-height:none;aspect-ratio:1;object-fit:cover}.faculty-photo img{height:auto;aspect-ratio:4/3}.faculty-copy{padding:23px}.packet-shelf{gap:20px}.packet-shelf h3{font-size:1.9rem}}
+
+.hero .gdb-store-title{font-size:clamp(3.4rem,7vw,6.2rem)}
+
+/* Final source locks / selected B framing. Original source art remains intact. */
+.gdb-home-hero{background-position:68% 12%!important}.gdb-campus-hero{background-position:70% 20%!important}
+.gdb-identity-artifacts .artifact img{object-fit:contain;background:#F3E3C2;padding:8px}
+.campus-id-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}.campus-id-layout h2{font:700 2.8rem/1 var(--serif);color:var(--accent);margin:10px 0}.campus-id{background:#F3E3C2;border:3px solid #731220;border-radius:12px;padding:22px;color:#731220;box-shadow:6px 8px 0 rgba(115,18,32,.15);position:relative;overflow:hidden}.id-top{display:flex;gap:16px;align-items:center;padding-bottom:17px;border-bottom:1px solid #731220}.id-top img{width:82px;height:82px;flex:none;object-fit:contain}.id-top p{font:700 1rem var(--serif);letter-spacing:.06em;margin:0 0 6px}.id-top h3{font:700 1.9rem/1 var(--serif);margin:0 0 8px}.id-top span,.id-label{display:block;font:700 .62rem/1.5 monospace;letter-spacing:.1em}.id-body{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:25px 0}.id-body strong{display:block;font:700 1.3rem/1.1 var(--serif);margin-top:7px}.id-bottom{border-top:1px solid #731220;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}.id-bottom strong{font:700 1.7rem/1.2 monospace}.id-barcode{width:110px;height:44px;flex:none;background:repeating-linear-gradient(90deg,#731220 0 2px,transparent 2px 5px,#731220 5px 6px,transparent 6px 9px)}.id-motto{font:700 .64rem/1.5 monospace;letter-spacing:.06em;border-top:1px dashed #731220;padding-top:14px;margin:18px 0 0}.campus-id-section,#packet{scroll-margin-top:130px}
+@media(max-width:800px){.campus-id-layout{grid-template-columns:1fr}.campus-id-layout h2{font-size:2.3rem}}
+@media(max-width:600px){.gdb-home-hero{background-position:68% 30%!important}.gdb-campus-hero{background-position:65% 25%!important}.campus-id{padding:17px}.id-top{gap:12px}.id-top img{width:60px;height:60px}.id-top h3{font-size:1.35rem}.id-top p{font-size:.8rem}.id-top span{font-size:.52rem}.id-body{gap:14px}.id-body strong{font-size:1.05rem}.id-bottom strong{font-size:1.3rem}.id-barcode{width:80px;height:35px}}
+
+#programs{scroll-margin-top:130px}
+
+/* Parent return utility: secondary to Orientation, available in every menu. */
+.nav{flex-wrap:wrap;justify-content:flex-end}.nav a{white-space:nowrap}.headinner .brand{flex-shrink:0}
+.nav .parent-return{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 10px;font-weight:600}
+.nav .parent-return:hover,.nav .parent-return:focus-visible{border-color:var(--accent);color:var(--accent);background:var(--paper)}
+
+/* 2026-10-08 GDB depth pass — source-led home cards, academics banner, Dean hero, Campus Life writing. */
+.card-art{width:100%;aspect-ratio:16/10;overflow:hidden;display:flex;position:relative}
+.gdb-orientation-banner{background:
+  radial-gradient(circle at 82% 18%,rgba(181,139,73,.22),transparent 24%),
+  linear-gradient(135deg,#f7edd9 0 66%,#731220 66%);
+  color:#731220;align-items:center;gap:15px;padding:18px}
+.gdb-orientation-banner img{width:88px!important;height:88px!important;object-fit:contain!important;aspect-ratio:1!important;background:transparent!important;flex:none}
+.gdb-orientation-banner div{display:flex;flex-direction:column;min-width:0}
+.gdb-orientation-banner span{font:800 .62rem var(--sans);letter-spacing:.14em}
+.gdb-orientation-banner strong{font:700 clamp(1.45rem,2.2vw,2.25rem)/.9 var(--serif);letter-spacing:-.04em;margin:4px 0}
+.gdb-orientation-banner small{font:800 .54rem var(--sans);letter-spacing:.11em;max-width:20ch}
+.gdb-program-banner{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:12px;background:#731220}
+.gdb-program-banner img{width:100%!important;height:100%!important;object-fit:contain!important;aspect-ratio:auto!important;background:transparent!important;padding:4px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.18))}
+.ayybo-card-photo{object-position:center 22%!important}
+
+.academics-hero{background:
+  radial-gradient(circle at 80% 25%,rgba(243,227,194,.14),transparent 25%),
+  linear-gradient(135deg,#731220,#4c0d17 72%)}
+.academics-hero:before{background:linear-gradient(90deg,rgba(115,18,32,.94),rgba(115,18,32,.72) 52%,rgba(76,13,23,.5))}
+.academics-banner{justify-self:end;width:min(530px,100%);background:#f3e3c2;color:#171313;padding:20px;border:1px solid rgba(255,255,255,.4);box-shadow:0 28px 70px rgba(0,0,0,.24);transform:rotate(1deg)}
+.academics-banner-head{border-bottom:1px solid rgba(115,18,32,.28);padding-bottom:12px;margin-bottom:14px;display:grid}
+.academics-banner-head span,.academics-banner-head small{font:800 .61rem var(--sans);letter-spacing:.15em;color:#731220}
+.academics-banner-head strong{font:700 2.2rem/.95 var(--serif);color:#731220;margin:3px 0}
+.academics-marks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.academics-marks a{text-decoration:none;text-align:center;display:grid;gap:5px;align-content:start}
+.academics-marks img{width:100%;aspect-ratio:1;object-fit:contain}
+.academics-marks span{font:900 .56rem var(--sans);letter-spacing:.08em;color:#731220}
+.academics-banner>p{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin:14px 0 0;color:#6f4f47;font-weight:800}
+
+.faculty-hero{background:
+  radial-gradient(circle at 76% 18%,rgba(243,227,194,.12),transparent 25%),
+  linear-gradient(135deg,#731220,#4c0d17 72%)}
+.faculty-hero:before{background:linear-gradient(90deg,rgba(115,18,32,.96),rgba(115,18,32,.7) 52%,rgba(0,0,0,.2))}
+.faculty-hero-portrait{justify-self:end;width:min(440px,100%);position:relative;background:#f3e3c2;padding:12px;box-shadow:0 28px 72px rgba(0,0,0,.3);transform:rotate(1.5deg)}
+.faculty-hero-portrait img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%;filter:saturate(.96) contrast(1.02)}
+.faculty-hero-caption{padding:14px 8px 5px;color:#171313}
+.faculty-hero-caption span{font:900 .58rem var(--sans);letter-spacing:.14em;color:#731220}
+.faculty-hero-caption h2{font:700 2.4rem/.9 var(--serif);color:#731220;margin:5px 0}
+.faculty-hero-caption p{margin:0;color:#65524a;font-size:.85rem}
+.faculty-hero-sticker{position:absolute;right:-18px;top:24px;background:#111;color:#f3e3c2;padding:10px 12px;font:900 .58rem/1.2 var(--sans);letter-spacing:.08em;transform:rotate(6deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+.campus-story .sectionhead{margin-bottom:22px}
+.campus-place-grid{gap:16px}
+.campus-place{background:var(--paper);border:1px solid var(--line);padding:25px;min-height:245px;display:flex;flex-direction:column}
+.campus-place h3{font:700 2rem/.95 var(--serif);color:var(--accent);margin:auto 0 10px}
+.campus-place p{margin:0;color:var(--muted)}
+.campus-code-band{background:#731220;color:#f3e3c2}
+.campus-code-band .sectionhead{border-color:rgba(243,227,194,.25)}
+.campus-code-band .sectionhead h2,.campus-code-band .sectionhead p{color:#f3e3c2}
+.campus-code-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(243,227,194,.22);border:1px solid rgba(243,227,194,.22)}
+.campus-code-grid article{background:#5f101b;padding:24px;min-height:235px}
+.campus-code-grid strong{font:900 .65rem var(--sans);letter-spacing:.16em;color:#e3bd7c}
+.campus-code-grid h3{font:700 1.8rem/.98 var(--serif);margin:48px 0 9px;color:#fff3df}
+.campus-code-grid p{margin:0;color:#e4cec2;font-size:.9rem}
+.fieldwork-section{padding-top:42px}
+.fieldwork-section .labpanel h3{font:700 1.7rem/1 var(--serif);color:var(--accent);margin:10px 0}
+.fieldwork-section .labpanel p:last-child{color:var(--muted)}
+
+@media(max-width:980px){
+  .academics-banner,.faculty-hero-portrait{justify-self:start}
+  .campus-code-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .gdb-orientation-banner{padding:14px;gap:10px}
+  .gdb-orientation-banner img{width:68px!important;height:68px!important}
+  .gdb-program-banner{padding:8px}
+  .academics-banner{padding:14px;transform:none}
+  .academics-banner-head strong{font-size:1.7rem}
+  .academics-marks{gap:4px}
+  .faculty-hero-portrait{transform:none}
+  .faculty-hero-sticker{right:8px;top:8px;font-size:.52rem}
+  .campus-code-grid{grid-template-columns:1fr}
+  .campus-code-grid article{min-height:0}
+  .campus-code-grid h3{margin-top:26px}
+  .campus-place{min-height:210px}
+}
+
+
+/* OCT 08 GDBU visual refresh: scoped banners, new art & openable record cards.
+   No changes to department identities, historic archive imagery or layout structure. */
+.hero.hasimg,.academics-hero{background-repeat:no-repeat;background-size:cover;background-position:center}
+.hero.hasimg:before{background:linear-gradient(90deg,rgba(25,8,13,.95) 0%,rgba(48,10,20,.84) 42%,rgba(34,9,15,.34) 75%,rgba(15,9,10,.16) 100%)}
+.gdb-home-hero{background-position:60% 54%!important}
+.gdb-campus-hero{background-position:56% 48%!important}
+.academics-hero{background-position:62% 50%}
+.academics-hero:before{background:linear-gradient(90deg,rgba(67,12,25,.97) 0%,rgba(67,12,25,.79) 45%,rgba(52,10,19,.32) 76%)}
+.hero.hasimg .heroinner,.academics-hero .heroinner{min-height:clamp(460px,42vw,610px)}
+.gdb-program-banner{background:linear-gradient(90deg,rgba(74,13,28,.85),rgba(74,13,28,.64)),url('assets/gdb-refresh/academics.jpg') center/cover no-repeat}
+.gdb-program-banner img{filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
+.gdb-programs-photo,.gdb-community-photo{margin:0 0 26px;background:#171313;overflow:hidden;border:1px solid var(--line)}
+.gdb-programs-photo img{display:block;width:100%;height:clamp(185px,24vw,286px);object-fit:cover;object-position:center 52%}
+.gdb-community-photo img{display:block;width:100%;height:clamp(208px,28vw,366px);object-fit:cover;object-position:center 48%}
+.gdb-community-photo figcaption{padding:10px 15px;background:var(--paper);font:800 .67rem var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.faculty-hero-portrait{width:min(500px,100%)}
+.faculty-hero-portrait img{aspect-ratio:5/4;object-fit:cover;object-position:center 36%}
+.gdb-record-grid{align-items:start}.gdb-record-grid>.card{min-height:0}
+.gdb-record-details{width:100%;min-width:0}
+.gdb-record-details summary{list-style:none;min-height:260px;cursor:pointer;outline-offset:-3px}
+.gdb-record-details summary::-webkit-details-marker{display:none}
+.gdb-record-details summary.copy{display:flex;flex-direction:column;align-items:flex-start}
+.gdb-record-details summary h3{margin-top:auto}
+.gdb-record-details summary p{margin-bottom:0}
+.gdb-record-prompt{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line);font:800 .63rem/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.gdb-record-details summary:hover .gdb-record-prompt{text-decoration:underline;text-underline-offset:3px}
+.gdb-record-details summary:focus-visible{outline:3px solid var(--accent2)}
+.gdb-record-details[open] .gdb-record-prompt span{transform:rotate(90deg)}
+.gdb-record-expanded{padding:0 19px 25px;border-top:1px solid var(--line)}
+.gdb-record-expanded .eyebrow{color:var(--accent);margin-top:18px}
+.gdb-record-expanded h4{font:700 1.65rem/1.1 var(--serif);color:var(--accent);margin:4px 0 12px}
+.gdb-record-expanded p,.gdb-record-expanded li,.gdb-record-expanded dd{font-size:.88rem;line-height:1.55;color:var(--muted)}
+.gdb-record-expanded ol{padding-left:20px}
+.gdb-record-expanded li{margin-bottom:11px}
+.gdb-record-expanded li strong{color:var(--ink)}
+.gdb-record-expanded .cardlink{display:block;margin-top:13px}
+.gdb-meter-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.82rem;font-weight:800;color:var(--accent);margin-top:22px}
+.gdb-meter{display:block;width:100%;accent-color:var(--accent);margin:14px 0;cursor:pointer}
+.gdb-meter-caption{background:#f0e0c9;padding:12px;color:var(--accent)!important;font-weight:800}
+.gdb-honors{margin:12px 0}
+.gdb-honors dt{font:700 1.15rem var(--serif);color:var(--accent);margin-top:17px}
+.gdb-honors dd{margin:4px 0 0}
+.gdb-disclaimer{font-style:italic;font-size:.76rem!important}
+@media(max-width:980px){
+.hero.hasimg .heroinner,.academics-hero .heroinner{min-height:0}
+.gdb-home-hero,.gdb-campus-hero{background-position:56% center!important}
+}
+@media(max-width:600px){
+.hero.hasimg,.academics-hero{background-position:58% center!important}
+.hero.hasimg:before,.academics-hero:before{background:linear-gradient(90deg,rgba(28,7,14,.93),rgba(48,11,24,.73))}
+.hero.hasimg .heroinner,.academics-hero .heroinner{padding-block:48px;min-height:440px}
+.gdb-home-hero{background-position:55% center!important}
+.gdb-campus-hero{background-position:58% center!important}
+.gdb-record-details summary{min-height:227px}
+.gdb-programs-photo img{height:200px}
+.gdb-community-photo img{height:225px}
+}
+
+
+/* GDBU 10/08: original artifact framing on only three home cards. */
+.gdb-orientation-banner.gdb-home-centered{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:12px;background:radial-gradient(circle at 50% -20%,#fff9e7,#f2e4cb 70%);border-bottom:3px solid #731220}
+.gdb-orientation-banner.gdb-home-centered>img{width:72px!important;height:72px!important;aspect-ratio:1!important;object-fit:contain!important;flex:none}
+.gdb-orientation-banner.gdb-home-centered>div{align-items:center;justify-content:center;text-align:center;max-width:100%;gap:2px}
+.gdb-orientation-banner.gdb-home-centered strong{font-size:clamp(1.35rem,1.9vw,1.9rem);margin:1px 0;line-height:1;overflow-wrap:anywhere}
+.gdb-orientation-banner.gdb-home-centered small{max-width:100%;font-size:.5rem}
+.card img.gdb-home-original-art{display:block;width:100%;aspect-ratio:16/10;object-fit:contain!important;object-position:center!important;padding:12px!important;background:#f3e8d5!important}
+.card img.gdb-home-archive{padding:14px!important}
+.gdb-passport-home-status{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:.74rem;line-height:1.4;text-decoration:none;border:1px solid var(--line);padding:9px 10px;background:#f3e8d7;margin-top:15px}
+.gdb-passport-home-status[hidden]{display:none}
+.gdb-passport-home-status:hover{text-decoration:underline}
+.gdb-passport-home-seal{display:grid;place-items:center;min-width:23px;height:23px;border:2px solid currentColor;border-radius:50%;font-size:.75rem;font-weight:900}
+/* A small visitor-controlled paper artifact; no sign-in, server submissions or tracking. */
+.gdb-passport-section{scroll-margin-top:125px}
+.gdb-passport-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.gdb-passport-controls{background:var(--paper);border:1px solid var(--line);padding:25px;min-width:0}
+.gdb-passport-field{margin-bottom:18px}
+.gdb-passport-field>label,.gdb-passport-fieldset legend{display:block;color:var(--accent);font:800 .73rem var(--sans);letter-spacing:.085em;text-transform:uppercase;margin-bottom:8px}
+.gdb-passport-field>label span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.gdb-passport-field input,.gdb-passport-field select{width:100%;display:block;border:1px solid #b5a08d;background:#fffdf7;border-radius:0;color:var(--ink);font:600 1rem var(--sans);padding:12px;min-height:47px}
+.gdb-passport-field input:focus-visible,.gdb-passport-field select:focus-visible,.gdb-passport-stamp-buttons button:focus-visible,.gdb-passport-clear:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+.gdb-passport-fieldset{border:0;margin:0;padding:0;min-width:0}
+.gdb-passport-instruction{font-size:.84rem;margin:0 0 13px;color:var(--muted)}
+.gdb-passport-stamp-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gdb-passport-stamp-buttons button{background:#f4e9d9;color:var(--ink);border:1px solid #d0bba7;padding:15px 12px;text-align:left;min-height:117px;display:flex;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;position:relative}
+.gdb-passport-stamp-buttons button .stamp-number{font:800 .58rem var(--sans);letter-spacing:.14em;color:var(--accent)}
+.gdb-passport-stamp-buttons button strong{font:700 1.22rem/1.08 var(--serif);color:var(--accent)}
+.gdb-passport-stamp-buttons button small{font:.77rem/1.35 var(--sans);color:var(--muted)}
+.gdb-passport-stamp-buttons button[aria-pressed="true"]{background:#731220;color:#fff3dd;border-color:#731220;box-shadow:inset 0 0 0 2px #c7a26c}
+.gdb-passport-stamp-buttons button[aria-pressed="true"] .stamp-number,.gdb-passport-stamp-buttons button[aria-pressed="true"] strong{color:#fff3dd}
+.gdb-passport-stamp-buttons button[aria-pressed="true"] small{color:#f1d6bf}
+.gdb-passport-stamp-buttons button[aria-pressed="true"]:after{content:"✓";font-weight:900;position:absolute;top:9px;right:11px}
+.gdb-passport-save{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:13px;flex-wrap:wrap}
+.gdb-passport-save p{color:var(--muted);margin:0;max-width:315px;font-size:.73rem}
+.gdb-passport-clear{background:none;border:1px solid var(--line);color:var(--accent);font:800 .66rem var(--sans);padding:10px 12px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.gdb-passport-paper{background:linear-gradient(140deg,#fff9ed,#f0e2ce);border:5px double #731220;padding:24px;box-shadow:8px 10px 0 rgba(115,18,32,.13);color:#731220;min-width:0}
+.gdb-passport-paper-head{display:flex;gap:14px;align-items:center;border-bottom:2px solid #731220;padding-bottom:13px}
+.gdb-passport-paper-head img{width:74px;height:74px;object-fit:contain;flex:none}
+.gdb-passport-paper-head h3{font:800 clamp(1.26rem,2.4vw,2.05rem)/.99 var(--serif);letter-spacing:-.03em;margin:6px 0}
+.gdb-passport-paper-head span,.gdb-passport-holder>span,.gdb-passport-preview-count,.gdb-passport-paper-foot span{font:800 .63rem/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.gdb-passport-holder{display:grid;grid-template-columns:1fr 1fr;gap:7px 15px;padding:22px 0 14px}
+.gdb-passport-holder>strong{font:800 clamp(1.1rem,2vw,1.55rem)/1.08 var(--serif);overflow-wrap:anywhere}
+.gdb-passport-holder>strong:nth-of-type(2){font-size:clamp(.95rem,1.65vw,1.3rem)}
+.gdb-passport-preview-count{display:flex;justify-content:space-between;border-top:1px solid #c8b099;border-bottom:1px solid #c8b099;padding:12px 0}
+.gdb-passport-preview-count span{font-size:.95rem}
+.gdb-passport-mark-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:25px 8px}
+.gdb-passport-mark-grid>div{aspect-ratio:1.58;border:2px dashed #b9a19a;border-radius:46%;opacity:.25;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);padding:8px}
+.gdb-passport-mark-grid>div:nth-child(even){transform:rotate(8deg)}
+.gdb-passport-mark-grid>div.is-stamped{opacity:1;border:3px double #731220;box-shadow:inset 0 0 0 4px #f0e2ce,inset 0 0 0 6px rgba(115,18,32,.4)}
+.gdb-passport-mark-grid>div span{font:800 .67rem var(--sans)}
+.gdb-passport-mark-grid>div strong{font:800 clamp(.9rem,1.55vw,1.25rem) var(--serif)}
+.gdb-passport-mark-grid>div small{font:800 .59rem var(--sans);letter-spacing:.13em}
+.gdb-passport-paper-foot{border-top:2px solid #731220;padding-top:12px;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.gdb-passport-paper-foot strong{font:800 .78rem var(--serif)}
+.gdb-id-personalized{margin:13px 0 0;text-align:right;color:#731220;font:800 .62rem var(--sans);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){.gdb-passport-layout{grid-template-columns:1fr}.gdb-passport-paper{max-width:640px;width:100%;margin-inline:auto}}
+@media(max-width:600px){.gdb-orientation-banner.gdb-home-centered>img{width:74px!important;height:74px!important}
+.gdb-orientation-banner.gdb-home-centered strong{font-size:clamp(1.55rem,7vw,2.2rem)}
+.gdb-passport-controls{padding:17px}.gdb-passport-stamp-buttons{gap:8px}
+.gdb-passport-stamp-buttons button{padding:12px;min-height:124px}
+.gdb-passport-stamp-buttons button strong{font-size:1.14rem}
+.gdb-passport-paper{padding:15px;border-width:3px;box-shadow:4px 5px 0 rgba(115,18,32,.12)}
+.gdb-passport-paper-head img{width:54px;height:54px}
+.gdb-passport-paper-head span{font-size:.53rem}
+.gdb-passport-mark-grid{gap:10px;padding:19px 2px}
+.gdb-passport-paper-foot{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.gdb-passport-mark-grid>div{transition:none}}
+
+/* GDBU / visual identity + 12 fieldwork marks — October 2026.
+   Scoped to university cards, passport and the Club Night fieldwork check-in. */
+.gdb-home-store,.gdb-home-archive{background:#f4e9d9!important;object-fit:contain!important;object-position:center!important;padding:9px!important}
+.gdb-home-store{padding:4px!important}
+.gdb-home-archive{padding:12px!important}
+.gdb-orientation-banner.gdb-home-centered>img{object-fit:contain!important}
+.gdb-passport-masthead{margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.gdb-passport-masthead img{display:block;width:min(100%,265px);height:auto;object-fit:contain}
+.gdb-passport-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.gdb-passport-stamp-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gdb-passport-stamp-buttons button{display:grid;grid-template-columns:55px minmax(0,1fr);align-items:center;justify-content:start;min-height:92px;gap:10px;padding:11px 10px}
+.gdb-stamp-button-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.gdb-stamp-button-copy strong{font-size:1.05rem;line-height:1.04;overflow-wrap:anywhere}
+.gdb-stamp-button-copy small{font-size:.72rem;line-height:1.25}
+.gdb-stamp-button-copy .stamp-number{font-size:.55rem}
+.gdb-stamp-art{display:block;flex:none;aspect-ratio:1;background-image:url('assets/gdb-polish/passport-stamps.webp');background-repeat:no-repeat;background-size:400% 300%;background-position:var(--sx,0%) var(--sy,0%)}
+.gdb-stamp-art-button{width:55px;max-width:100%}
+.gdb-passport-mark-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:18px 0}
+.gdb-passport-mark-grid>div,.gdb-passport-mark-grid>div:nth-child(even){aspect-ratio:auto;min-width:0;opacity:.38;transform:none;border:1px dashed #ad9a90;border-radius:8px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.25);box-shadow:none}
+.gdb-passport-mark-grid>div.is-stamped,.gdb-passport-mark-grid>div.is-stamped:nth-child(even){opacity:1;transform:rotate(-1deg);background:#f9edda;border:1px solid #731220;box-shadow:inset 0 0 0 2px rgba(115,18,32,.13)}
+.gdb-passport-mark-grid>div.is-stamped:nth-child(even){transform:rotate(1deg)}
+.gdb-stamp-frame{display:block;width:100%;max-width:88px;aspect-ratio:1}
+.gdb-stamp-art-preview{width:100%;height:100%;filter:grayscale(1);opacity:.7}
+.gdb-passport-mark-grid>div.is-stamped .gdb-stamp-art-preview{filter:none;opacity:1}
+.gdb-stamp-tile-title{font:800 .58rem/1.17 var(--sans);text-transform:uppercase;letter-spacing:.02em;text-align:center;overflow-wrap:anywhere}
+.gdb-club-checkin{background:#731220;color:#fff2da;max-width:none;margin:38px 0 0;padding:48px max(20px,calc((100vw - var(--max))/2))}
+.gdb-club-checkin-inner{max-width:var(--max);margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:30px}
+.gdb-club-checkin .eyebrow{color:#eac78f}
+.gdb-club-checkin h2{font:700 clamp(2rem,4vw,3.15rem)/.95 var(--serif);margin:10px 0;color:#fff1db}
+.gdb-club-checkin p{color:#e5cdbd;max-width:650px;margin:10px 0}
+.gdb-club-count{font:800 .66rem var(--sans);text-transform:uppercase;letter-spacing:.13em;color:#f5d59e!important}
+.gdb-club-checkin-actions{padding:22px;background:#59101b;border:1px solid #a75c51}
+.gdb-club-checkin-actions button{display:block;width:100%;padding:15px 16px;font:800 .83rem var(--sans);text-transform:uppercase;letter-spacing:.07em;border:2px solid #f8e1b1;background:#f4e1b6;color:#631021;cursor:pointer}
+.gdb-club-checkin-actions button[aria-pressed=true]{background:transparent;color:#f4e1b6}
+.gdb-club-checkin-actions button:focus-visible{outline:3px solid white;outline-offset:3px}
+.gdb-club-checkin-actions button span{display:inline-block;margin-right:10px}
+.gdb-club-checkin-actions .cardlink{display:inline-block;color:#f4e1b6;margin-top:8px}
+.gdb-club-checkin-actions p{font-size:.8rem;color:#eed9c3}
+@media(max-width:980px){
+.gdb-passport-layout{grid-template-columns:1fr}
+.gdb-club-checkin{padding:40px 18px}
+}
+@media(max-width:650px){
+.gdb-passport-stamp-buttons button{grid-template-columns:40px minmax(0,1fr);gap:5px;min-height:94px;padding:8px 6px}
+.gdb-stamp-art-button{width:40px}
+.gdb-stamp-button-copy .stamp-number{font-size:.49rem;letter-spacing:0}
+.gdb-stamp-button-copy strong{font-size:.93rem}
+.gdb-stamp-button-copy small{font-size:.66rem}
+.gdb-passport-mark-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gdb-passport-mark-grid>div{padding:5px 3px}
+.gdb-stamp-tile-title{font-size:.53rem}
+.gdb-club-checkin-inner{grid-template-columns:1fr;gap:14px}
+.gdb-club-checkin-actions{padding:15px}
+}
+
+/* Long department names and course titles must fit small phones. */
+@media(max-width:600px){.headinner .brand{flex:1 1 200px;min-width:0;max-width:100%}.brand>span{min-width:0}.brand small{white-space:normal;overflow-wrap:anywhere}.labgrid{grid-template-columns:minmax(0,1fr)}.labpanel{min-width:0}.labpanel h2,.labpanel h3{overflow-wrap:anywhere}}
+
+/* Selected middle comparison: campus colors only, existing layout and art intact.
+   The three deliberately themed departments retain their own complete palettes. */
+:root[data-gdb-palette="campus-night"]{
+  --bg:#171114;--paper:#291a20;--ink:#f4ead8;--muted:#c7b8b0;
+  --accent:#731220;--accent2:#dfbb7e;--line:#684651;
+}
+:root[data-gdb-palette="campus-night"] body .parentbar{background:#0e0b0e;color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body :is(.brand strong,.brand small,.nav a,.hero-card h2,.hero-card,.hero-card p,.hero-card .stamp){color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .hero-card{background:#291a20;border-color:#684651}
+:root[data-gdb-palette="campus-night"] body :is(.nav a:hover,.nav a.active){color:#dfbb7e;border-color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body .apply{background:#4b202a!important;color:#f4ead8!important}
+:root[data-gdb-palette="campus-night"] body .ticker{background:#291a20}
+:root[data-gdb-palette="campus-night"] body .ticker span{color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body :is(.hero,.hero h1,.hero .lead,.hero .lead strong,.hero .eyebrow){color:#f4ead8!important}
+:root[data-gdb-palette="campus-night"] body .btn.light{background:#f4ead8;color:#731220;border-color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .btn.ghost{color:#f4ead8;border-color:#f4ead8}
+
+/* Maroon remains the brand/hero tint. Gold keeps existing labels and links
+   readable on the newly dark campus surfaces, without moving any content. */
+:root[data-gdb-palette="campus-night"] body :is(.sectionhead h2,.num,.card h3,.cardlink,.faculty h3,.faculty .dept,.course-table th,.course-table td:first-child,.mockup-note strong,.ethics-heading h2,.ethics-section .labpanel h3,.patch-card h3,.packet-shelf h3,.campus-id-layout h2,.campus-place h3,.fieldwork-section .labpanel h3,.gdb-community-photo figcaption,.gdb-record-prompt,.gdb-record-expanded .eyebrow,.gdb-record-expanded h4,.gdb-meter-label,.gdb-honors dt,.gdb-passport-field>label,.gdb-passport-fieldset legend,.gdb-passport-clear){color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body :is(.campusband,.campusband .sectionhead h2,.campusband .sectionhead p){color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .faculty.dean{background:#4b202a;color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .faculty.dean h3{color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body .faculty .links .listen-primary{background:#4b202a;color:#f4ead8}
+:root[data-gdb-palette="campus-night"] body :is(.hero .stamp,.hero-card .stamp,.notice,.menu,.gdb-passport-clear){border-color:#dfbb7e}
+:root[data-gdb-palette="campus-night"] body .nav .parent-return:hover{background:#291a20;color:#dfbb7e}
+
+/* Existing paper artifacts and form fields stay light and legible. */
+:root[data-gdb-palette="campus-night"] body :is(.gdb-passport-field input,.gdb-passport-field select){color:#171313}
+:root[data-gdb-palette="campus-night"] body .gdb-passport-stamp-buttons button:not([aria-pressed="true"]){color:#171313}
+:root[data-gdb-palette="campus-night"] body .gdb-passport-stamp-buttons button:not([aria-pressed="true"]) small{color:#71625a}
+
+/* Selected GDB section artwork: complete compositions, never behind copy. */
+.gdb-selected-hero::before{display:none}
+.gdb-selected-hero .heroinner{min-height:0}
+.gdb-selected-image{margin:0;min-width:0;background:#171015}
+.gdb-selected-feature{grid-column:1/-1}
+.gdb-selected-image img{display:block;width:100%;height:auto;aspect-ratio:auto 1585/992;object-fit:contain;background:#171015}
+.card .gdb-selected-image img{height:auto;aspect-ratio:auto 1585/992;object-fit:contain}
+.gdb-selected-image img[width="1080"][height="607"]{aspect-ratio:auto 1080/607}
+.gdb-selected-image img[width="1920"][height="1200"]{aspect-ratio:auto 1920/1200}
+.gdb-selected-image figcaption{padding:12px 16px;color:#f4ead8;font-size:.875rem;line-height:1.5}
+.gdb-selected-image figcaption a{color:#dfbb7e;text-underline-offset:3px}
+
+/* Existing GDB University combined crest/wordmark; departmental headings stay distinct. */
+.sitehead .brand.gdb-university-brand{gap:0;min-height:44px}
+.sitehead .gdb-university-brand .gdb-wordmark-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:100%}
+.sitehead .gdb-university-brand .gdb-university-wordmark{display:block;width:180px;height:60px;max-width:100%;object-fit:contain;object-position:left center;flex:none}
+@media(max-width:600px){.sitehead .gdb-university-brand .gdb-university-wordmark{width:162px;height:54px}}
+
+/* The same existing identity in the exact university-brand footer placement only. */
+.footer .footerinner .gdb-footer-brand{display:block;width:180px;max-width:100%}
+.footer .footerinner .gdb-footer-wordmark{display:block;width:180px;height:60px;max-width:100%;object-fit:contain;object-position:left center}
+
+/* Where’s AYYBO? campus bulletin — scoped campaign, December 2026. */
+.gdb-campus-signal{position:relative;isolation:isolate;color:#f5f2e9;background:#080809;border-block:10px solid #171114;overflow:hidden}
+.gdb-campus-signal::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(177deg,#731220 0,transparent 16%),linear-gradient(1deg,#731220 0,transparent 15%),repeating-linear-gradient(0deg,transparent 0 4px,#ffffff03 4px 5px);pointer-events:none}
+.gdb-signal-shell{max-width:1280px;margin-inline:auto;padding:clamp(24px,5vw,72px) clamp(20px,5vw,64px)}
+.gdb-signal-mast{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid #f5f2e9;border-bottom:1px solid #ffffff4d;padding:12px 0;font:700 .875rem/1.5 Arial,sans-serif;letter-spacing:.09em}
+.gdb-signal-stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(30px,5vw,64px)}
+.gdb-signal-copy,.gdb-signal-poster{min-width:0}
+.gdb-signal-kicker{font:700 .875rem/1.5 Arial,sans-serif;letter-spacing:.13em;margin:0 0 16px;color:#e9c9cd}
+.gdb-campus-signal h2{font:900 clamp(4.1rem,8.6vw,7.7rem)/.87 Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:-.035em;margin:0 0 24px;text-transform:uppercase;overflow-wrap:normal;color:#f5f2e9}
+.gdb-campus-signal h2 span{color:#f5f2e9;text-shadow:4px 4px 0 #731220}
+.gdb-signal-deck{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.2;font-weight:800;max-width:22ch;margin:0 0 18px;color:#fff}
+.gdb-signal-body{font-size:1rem;line-height:1.65;max-width:48ch;margin:0 0 28px;color:#d9d5d1}
+.gdb-signal-actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.gdb-signal-enter{display:inline-block;padding:18px 22px;background:#f5f2e9;color:#080809!important;text-decoration:none;font:900 1rem/1.3 Arial,sans-serif;letter-spacing:.025em;border:2px solid #f5f2e9;box-shadow:6px 6px 0 #731220;max-width:100%;box-sizing:border-box}
+.gdb-signal-enter:hover{background:#e9c9cd;border-color:#e9c9cd}
+.gdb-signal-source{color:#f5f2e9!important;font-size:1rem;text-underline-offset:5px}
+.gdb-signal-access{font-size:.875rem;line-height:1.5;margin:18px 0 0;color:#beb7b5}
+.gdb-signal-poster{margin:0;border:1px solid #ffffff59;background:#101012;box-shadow:10px 10px 0 #73122033;transform:rotate(1.2deg)}
+.gdb-signal-poster-top{display:flex;justify-content:space-between;gap:16px;padding:14px;border-bottom:1px solid #ffffff40;font:700 .875rem/1.4 Arial,sans-serif;letter-spacing:.03em}
+.gdb-signal-poster img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.15)}
+.gdb-signal-poster-title{font:900 clamp(2.7rem,5vw,4.5rem)/.91 Impact,"Arial Narrow",Arial,sans-serif;padding:24px 20px 16px;letter-spacing:-.02em}
+.gdb-signal-poster figcaption{font-size:.875rem;line-height:1.5;padding:0 20px 20px;color:#bfbab8}
+.gdb-signal-poster figcaption a{color:inherit;text-underline-offset:3px}
+.gdb-signal-tape{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:16px 0;border-block:1px solid #ffffff59;font:900 clamp(1rem,2vw,1.35rem)/1.3 Arial,sans-serif;letter-spacing:.06em}
+.gdb-signal-uniform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:32px;align-items:center;margin-top:32px;padding:clamp(22px,4vw,40px);background:#211015;border:1px solid #a3546266;color:#f5f2e9!important;text-decoration:none}
+.gdb-signal-uniform h3{font:900 clamp(1.8rem,3.5vw,3.3rem)/.98 Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:-.015em;margin:0 0 16px;color:#f5f2e9}
+.gdb-signal-uniform p{font-size:1rem;line-height:1.55;color:#d9c9cd;max-width:40ch}
+.gdb-signal-uniform img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;min-width:0}
+.gdb-signal-merch-link{display:inline-block;margin-top:12px;font:700 1rem/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:5px}
+.gdb-signal-uniform:hover{border-color:#e9c9cd;background:#2c131a}
+.gdb-signal-note{font-size:.875rem;line-height:1.6;color:#bcb2b4;margin:24px 0 0;max-width:100ch}
+.gdb-campus-signal a:focus-visible{outline:3px solid #fff;outline-offset:6px}
+@media(max-width:760px){.gdb-signal-stage{grid-template-columns:minmax(0,1fr)}.gdb-campus-signal h2{font-size:clamp(3.7rem,15vw,6.5rem)}.gdb-signal-poster{transform:none;max-width:520px}.gdb-signal-uniform{grid-template-columns:minmax(0,1fr)}.gdb-signal-uniform img{max-height:230px}.gdb-signal-tape{justify-content:flex-start;gap:12px 22px}.gdb-signal-mast{font-size:.875rem}}
+
+/* Home only · welcome and Dean’s Office */
+.gdb-home-hero .gdb-front{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto auto;gap:20px clamp(32px,5vw,72px);align-content:center}
+.gdb-front .herocopy{align-self:end;min-width:0}
+.gdb-front .lead{margin-bottom:12px}
+.gdb-front .gdb-front-disclaimer{margin:0;max-width:49ch;padding-left:14px;border-left:3px solid #dfbb7e;color:#fff5e5;font:500 1rem/1.46 var(--sans);text-wrap:pretty}
+.gdb-front .buttonrow{margin:0;align-self:start}
+.gdb-front .gdb-excuse{grid-area:1/2/3/3;align-self:center;min-width:0}
+@media(max-width:980px){
+  .gdb-home-hero .gdb-front{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:22px;padding-block:32px}
+  .gdb-front .gdb-excuse{grid-area:auto;justify-self:start;grid-row:3}
+  .gdb-front .buttonrow .btn{padding:12px 11px}
+}
+@media(max-width:480px){
+  .gdb-home-hero.hero.hasimg .gdb-front{padding-block:24px 32px;gap:18px}
+  .gdb-front .gdb-front-disclaimer{padding-left:11px}
+  .gdb-front .lead{line-height:1.37}
+}
+
+/* GDB Wave · Pop Quiz, click to play */
+.gdb-campus-signal .gdb-pop-quiz{width:min(100%,390px,42rem);margin:0 auto;min-width:0;border:1px solid #faf7ec70;background:#121114;color:#f6f2e9;box-shadow:7px 7px 0 #731220}
+.gdb-pop-quiz figcaption,.gdb-pop-quiz summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 16px;font:700 .82rem/1.45 Menlo,monospace;letter-spacing:.035em}
+.gdb-pop-quiz figcaption span{color:#d4bdff}
+.gdb-campus-signal .gdb-pop-quiz video{width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;display:block;margin:0;background:#0f0e10;border:0;border-radius:0}
+.gdb-pop-quiz summary{cursor:pointer;display:list-item;min-height:44px}
+.gdb-pop-quiz details p{font:400 .94rem/1.5 Arial,sans-serif;margin:0 16px 16px;color:#efeae1}
+.gdb-pop-quiz details a{color:#d4bdff;text-decoration:underline}
+.gdb-pop-quiz :is(summary,video):focus-visible{outline:3px solid #d4bdff;outline-offset:4px}
+#pop-quiz{scroll-margin-top:110px}
+@media(min-width:761px){.gdb-campus-signal .gdb-pop-quiz{width:min(100%,max(300px,37svh),390px)}}
+
+/* A folded, fictional campus note. Native details handles taps, keys and screen readers. */
+.gdb-front .gdb-excuse{
+  justify-self:end;width:min(100%,436px);color:#241417;background:#f8eed8;
+  border:1px solid #fff4dc;box-shadow:4px 5px 0 #ac8b5d,8px 10px 0 #432725,0 20px 45px #13040770;
+}
+.gdb-excuse summary{list-style:none;cursor:pointer;padding:clamp(18px,2.2vw,30px);display:block}
+.gdb-excuse summary::-webkit-details-marker{display:none}
+.gdb-excuse summary:focus-visible{outline:3px solid #fff6d8;outline-offset:6px}
+.gdb-excuse-mast,.gdb-excuse-action,.gdb-excuse-signature{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gdb-excuse-mast{font:700 .82rem/1.4 Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:#731220;padding-bottom:10px;border-bottom:3px double currentColor}
+.gdb-excuse summary strong{display:block;margin:22px 0 24px;font:700 clamp(2rem,3.2vw,2.9rem)/1.05 Georgia,serif;letter-spacing:-.052em;color:#281519;text-wrap:balance}
+.gdb-excuse-action{background:#731220;color:#fffaeb;padding:10px 16px;min-height:46px;font:700 1rem/1.35 var(--sans)}
+.gdb-excuse-action::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.gdb-excuse summary:is(:hover,:focus-visible) .gdb-excuse-action{background:#941c32}
+.gdb-excuse details:not([open]) .gdb-excuse-action span:last-child,.gdb-excuse details[open] .gdb-excuse-action span:first-child{display:none}
+.gdb-excuse details[open] .gdb-excuse-action::after{transform:translateY(2px) rotate(225deg)}
+.gdb-excuse-note{padding:20px clamp(18px,2.2vw,30px) 26px;border-top:1px dashed #94745e;font:1.04rem/1.46 Georgia,serif}
+.gdb-excuse-note p{margin:0 0 12px;color:#281519}
+.gdb-excuse-signature{flex-wrap:wrap;margin-top:20px;color:#731220}
+.gdb-excuse-signature b{font:900 .95rem/1.2 Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;border:3px double currentColor;transform:rotate(-7deg);padding:4px 8px}
+@media(max-width:980px){.gdb-front .gdb-excuse{justify-self:start;width:min(calc(100% - 8px),436px);margin-bottom:10px}}
+/* The credit below the tap target still opens the original concert set. */
+.gdb-signal-poster .gdb-poster-map{display:block;color:inherit;text-decoration:none}
+.gdb-signal-poster-title{
+  background:radial-gradient(ellipse at 30% 56%,#a4324866 0%,#85162c35 42%,transparent 76%);
+  text-shadow:0 0 12px #ffead62e,0 0 30px #ff627c4d;
+}
+.gdb-poster-map:is(:hover,:focus-visible) .gdb-signal-poster-title{
+  text-shadow:0 0 12px #ffead652,0 0 32px #ff627c88;
+}
+.gdb-poster-map:focus-visible{outline-offset:3px}
+.gdb-campus-signal .gdb-pop-quiz{margin-bottom:clamp(30px,5vw,64px)}
+.gdb-pop-quiz-deck{display:none}
+@media(min-width:981px){
+  .gdb-campus-signal .gdb-pop-quiz{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,270px);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);
+    width:min(100%,840px);padding:28px;gap:0 32px;align-items:start;overflow:hidden;
+    background:radial-gradient(ellipse at 0 0,#43285266,transparent 70%),#121114;
+  }
+  .gdb-pop-quiz figcaption{grid-area:2/1;align-self:center;display:flex;flex-direction:column;align-items:flex-start;padding:0 0 20px;gap:16px}
+  .gdb-pop-quiz figcaption strong{font:900 clamp(3.5rem,6vw,5.5rem)/.9 'GDBAtlasDisplay',Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:-.02em}
+  .gdb-pop-quiz figcaption>span{order:-1;font:700 .8rem/1.5 Menlo,monospace;letter-spacing:.08em}
+  .gdb-pop-quiz .gdb-pop-quiz-deck{display:block;max-width:28ch;margin:0;color:#eee7e4;font:400 1.1rem/1.5 var(--sans)}
+  .gdb-pop-quiz details{grid-area:3/1;align-self:start;padding:0;min-width:0;border-top:1px solid #dfbb7e55}
+  .gdb-pop-quiz summary{padding:16px 0}
+  .gdb-pop-quiz details p{margin-inline:0;max-width:40ch}
+  .gdb-campus-signal .gdb-pop-quiz video{grid-area:1/2/5/3;align-self:center;width:100%;max-height:none}
+}
+
+/* Homepage directory: one image per doorway; artwork notes live in the footer. */
+.gdb-campus-directory > .card{min-width:0;min-height:0}
+.gdb-campus-directory .card .copy{flex:initial}
+.gdb-campus-directory .card h3{margin:12px 0 8px}
+.gdb-campus-directory .card > .gdb-selected-image{position:relative}
+.gdb-campus-directory .gdb-image-note{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #dfbb7e;border-radius:50%;background:#171114e8;color:#f4ead8;font:700 1.1rem/1 Georgia,serif;text-decoration:none}
+.gdb-campus-directory .gdb-image-note:hover{background:#731220}
+.gdb-campus-directory [data-ayybo-portal] .copy{container-type:inline-size}
+.gdb-campus-directory .card h3.gdb-atlas-wordmark{margin:14px 0 12px;line-height:1;text-transform:uppercase;transform:rotate(-2deg);transform-origin:left center}
+.gdb-atlas-wordmark .gdb-atlas-where{display:block;margin-bottom:4px;color:#dfbb7e;font:800 .75rem/1.2 var(--sans);letter-spacing:.24em}
+.gdb-atlas-wordmark .gdb-atlas-name{display:inline-block;padding-bottom:3px;border-bottom:3px solid #dfbb7e;color:#f4ead8;font:900 2.35rem/.95 Impact,'Arial Narrow',var(--sans);font-size:clamp(2.35rem,21cqi,3.7rem);letter-spacing:-.025em;text-shadow:2px 2px 0 #731220}
+.footer .gdb-image-notes{margin-top:16px;scroll-margin-top:150px;line-height:1.65}
+
+/* Nine homepage doorways: three desktop rows, two columns on tablet, one on phone. */
+@media(min-width:981px){.gdb-campus-directory{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Existing Where’s AYYBO? Site display face, target O and original label orbit. */
+@font-face{font-family:GDBAtlasDisplay;src:url('assets/atlas-brand/barlow-condensed-900.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
+.gdb-atlas-card-art{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;text-decoration:none;background:#100e17;color:#f2f1eb}
+.gdb-atlas-card-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.34}
+.gdb-atlas-card-art::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#100e1755,#100e1733)}
+.gdb-atlas-site-brand{position:relative;z-index:1;display:block;font:900 3rem/.82 GDBAtlasDisplay,Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(2.8rem,18cqi,5rem);letter-spacing:-.02em;text-shadow:0 2px 12px #100e17}
+.gdb-atlas-brand-top,.gdb-atlas-brand-bottom{display:block;white-space:nowrap}
+.gdb-atlas-brand-top{margin-bottom:.08em}
+.gdb-atlas-target-o{display:inline-block;position:relative;vertical-align:baseline;line-height:0;width:.56em;height:.7em;overflow:hidden}
+.gdb-atlas-target-o svg{display:block;width:100%;height:100%}
+.gdb-atlas-orbit{display:inline-block;width:.52em;aspect-ratio:71/52;margin-left:.06em;vertical-align:.31em;background:currentColor;mask-image:url('assets/atlas-brand/gdb-label.jpg');mask-mode:luminance;mask-size:704.22535% auto;mask-position:86.94639% 37.05357%;mask-repeat:no-repeat;clip-path:polygon(0 61%,12% 39%,18% 31%,18% 0,100% 0,100% 100%,0 100%)}
+.gdb-atlas-card-art:focus-visible{outline:3px solid #dfbb7e;outline-offset:-4px}
+
+/* Campus home owns the announcement and the footer's single HQ return. */
+html[data-gdb-home]{scroll-behavior:auto}
+html[data-gdb-home] .parentbar{
+  align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);
+  min-height:34px;padding:8px 12px;font-size:clamp(.625rem,.56rem + .16vw,.72rem);
+  font-weight:700;letter-spacing:.14em;line-height:1.4;
+}
+html[data-gdb-home] .parentbar span{text-align:center}
+html[data-gdb-home] .parentbar::before,
+html[data-gdb-home] .parentbar::after{
+  content:"";width:clamp(12px,7vw,84px);height:1px;
+  background:linear-gradient(to right,transparent,currentColor);opacity:.65;
+}
+html[data-gdb-home] .parentbar::after{transform:scaleX(-1)}
+/* Keep the navigation sticky without blurring the moving page behind it. */
+html[data-gdb-home] .sitehead{background:var(--bg);backdrop-filter:none}

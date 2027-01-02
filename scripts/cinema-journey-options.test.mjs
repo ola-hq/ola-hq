@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {availableJourneyOptions} from '../la-ola-cinema-club/assets/journey-options.js';
+const films=JSON.parse(fs.readFileSync(new URL('../la-ola-cinema-club/data/films.json',import.meta.url)));
+test('journey choices never display zero supported films',()=>{const opts=availableJourneyOptions(films,{mood:'light'},'energy',[['easy','Easygoing'],['tense','On edge'],['big','Big'],['any','Any']]);assert.ok(opts.length);assert.ok(opts.every(x=>x.count>0));assert.ok(opts.some(x=>x.value==='easy'));});
+test('empty candidate collection produces no fictional answer counts',()=>assert.deepEqual(availableJourneyOptions([],{},'mood',[['surprise','Surprise']]),[]));
+test('taste choices report their actual qualified pool separately',()=>{const opts=availableJourneyOptions(films,{mood:'light',energy:'easy',world:'any',dark:'gentle'},'perspective',[['club','Club'],['brain','Brain'],['heart','Heart']]);assert.equal(opts.find(x=>x.value==='club').count,3);assert.ok(opts.find(x=>x.value==='heart').count>=3);});
+
+test('possible-film count is a unique union across taste choices, not a duplicated sum or maximum',()=>{const f=(id,brain,heart,clubScore)=>({id,brain,heart,clubScore,review:'A recorded film.',genre:'Drama'});const choices=availableJourneyOptions([f('a',4.5,2.5,7),f('b',2.5,4.5,7),f('c',4,4,8.5)],{},'world',[['any','Any']]);assert.equal(choices[0].count,3);});

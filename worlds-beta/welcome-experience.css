@@ -1,0 +1,74 @@
+/* Welcome belongs to the same Village. Original paintings stay untouched. */
+body:has(#welcomeShell:not([hidden])) #app{background:radial-gradient(ellipse at 76% 12%,#493d36 0%,#172b30 36%,#0a171d 75%)}
+body:has(#welcomeShell:not([hidden])) .wrap{width:calc(100% - 64px);max-width:1640px}
+body:has(#welcomeShell:not([hidden])) #stage{opacity:.16}
+body:has(#welcomeShell:not([hidden])) .scrim{background:linear-gradient(180deg,#08151b15,#08151b90)}
+body:has(#welcomeShell:not([hidden])) .top{padding:24px 0 20px;border-bottom:1px solid #d6d0ab26}
+body:has(#welcomeShell:not([hidden])) .mark-icon{color:#f4d297;border-color:#e5c99066;background:#e5c9900d}
+#welcomeShell{display:grid;grid-template-columns:.9fr 1.3fr;gap:clamp(20px,4vw,72px);min-height:660px;padding:60px 0 90px;align-items:center;overflow:visible}
+#welcomeShell[hidden]{display:none}
+.welcome-copy{max-width:600px}
+.welcome-copy .eyebrow{font-size:10px;letter-spacing:.22em;color:#f2d19c}
+.welcome-copy .wavetag{font-size:10px;letter-spacing:.18em;color:#b6c9c8;margin-top:36px}
+.welcome-copy h1{font:400 clamp(56px,5.8vw,96px)/1.01 Georgia,'Times New Roman',serif;letter-spacing:-.052em;margin:18px 0 25px;color:#fff4df}
+.welcome-copy h1 i{color:#ebc58d;font-weight:400;letter-spacing:-.052em}
+.welcome-copy p{font-size:16px;line-height:1.75;color:#d2dcda;max-width:365px;margin:0 0 28px}
+.welcome-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.welcome-actions .enter-btn{border-radius:999px;background:#f2cf98;color:#192324;box-shadow:0 8px 36px #e0ad6a20;min-height:54px;padding:15px 23px;gap:28px}
+.welcome-actions .enter-btn:hover{background:#ffe7bc}
+.welcome-browse{font-size:12px;text-underline-offset:6px;text-decoration-color:#c7d4ce55;padding:15px 0;color:#e1e5d9}
+.welcome-copy .sub-caption{font-size:11px;letter-spacing:.025em;color:#b7c9c6;margin:18px 0 0}
+.welcome-landscape{margin:0;min-width:0;position:relative;transform:rotate(-1.5deg);border:1px solid #d4b78460;border-radius:120px 20px 20px 20px;background:#12262c;box-shadow:0 25px 70px #0007;overflow:hidden}
+.welcome-picture{position:relative;aspect-ratio:3/2;overflow:hidden;background:radial-gradient(ellipse,#5b4941,#132b32)}
+.welcome-picture img{display:block;width:100%;height:100%;object-fit:cover}
+.welcome-picture img[hidden]{display:none}
+.welcome-study-label[hidden]{display:none}
+.welcome-picture-sky{position:absolute;left:0;right:0;top:0;height:8.5%;display:grid;place-items:center;background:#0a1d2b;color:#dacbaa;font-size:clamp(8px,.72vw,12px);letter-spacing:.22em}
+.welcome-study-label{position:absolute;left:10%;top:58.4%;width:17%;height:6.5%;display:grid;place-items:center;background:#29241a;border:1px solid #d9bc81;border-radius:8px;color:#ffefcf;font:clamp(8px,1vw,16px)/1 Georgia,serif;white-space:nowrap}
+.welcome-landscape figcaption{display:flex;align-items:center;gap:9px;padding:15px 18px;color:#d3d8c9;font-size:11px;letter-spacing:.03em;background:#0c2027}
+.welcome-landscape figcaption>span:last-child{margin-left:auto;color:#e9c996}
+.welcome-scene-dot{width:6px;height:6px;border-radius:50%;background:#edc382;box-shadow:0 0 12px #edc382}
+.welcome-bottom{left:0;right:0;bottom:24px;font-size:9px;letter-spacing:.18em;color:#a9bebc;gap:15px}
+#welcomeExplainer{padding:45px 0 30px;border-color:#d6d0ab26}
+.welcome-section-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:26px}
+.welcome-section-heading .eyebrow{color:#c5af86;font-size:9px;letter-spacing:.2em}
+#welcomeExplainer h2{font:400 clamp(34px,3vw,52px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:12px 0 0;max-width:none;color:#fff0d8}
+#welcomeExplainer h2 i{color:#e9c992}
+.welcome-section-heading p{font-size:12px;line-height:1.8;color:#bdcbc7;margin:0}
+.welcome-worlds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.welcome-world{position:relative;min-width:0;min-height:330px;overflow:hidden;text-align:left;border:1px solid #d5c09740;border-radius:16px;padding:0;color:#fff7e5;background:#172b2d;isolation:isolate;transition:transform .2s,border-color .2s}
+.welcome-world-art{position:absolute;inset:0;z-index:-2;background-size:auto 160%;background-repeat:no-repeat;transition:transform .4s;opacity:.8}
+.welcome-world:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#08181a05 10%,#08181ad9 60%,#08181a 100%)}
+.welcome-world-hq .welcome-world-art{background-image:url('assets/ola-hq-campus.webp');background-position:48% 45%}
+.welcome-world-club .welcome-world-art{background-image:url('assets/club-hq.webp');background-position:50% 56%}
+.welcome-world-study .welcome-world-art{background-image:url('assets/homeroom-hq.webp');background-position:48% 65%}
+.welcome-world-garden .welcome-world-art{background-image:url('assets/chill-gardens.webp');background-position:58% 47%}
+.welcome-world-copy{display:flex;flex-direction:column;align-items:flex-start;min-height:330px;justify-content:flex-end;padding:24px;gap:13px}
+.welcome-world-copy small{font-size:8px;letter-spacing:.13em;font-weight:750;color:#e9c994}
+.welcome-world-copy strong{font:400 clamp(25px,2.3vw,36px)/1.05 Georgia,serif}
+.welcome-world-copy>span{font-size:12px;line-height:1.7;color:#dde5dd;max-width:250px;min-height:42px}
+.welcome-world-copy b{font-size:11px;font-weight:600;display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:15px;margin-top:6px;border-top:1px solid #f0dfbb35;color:#f2ce94}
+.welcome-world:hover{transform:translateY(-5px);border-color:#f1d09b}
+.welcome-world:hover .welcome-world-art{transform:scale(1.035)}
+.welcome-world:focus-visible{outline:3px solid #ffdf9e;outline-offset:4px}
+#welcomeExplainer .explain-bottom{font-size:11px;color:#b6c7c2;padding-top:25px}
+body:has(#welcomeShell:not([hidden])) .footer{border-top:1px solid #d6d0ab26;color:#b6c7c2;margin-top:15px}
+@media(min-width:1800px){#welcomeShell{min-height:760px}.welcome-copy h1{font-size:104px}}
+@media(max-width:1100px){body:has(#welcomeShell:not([hidden])) .wrap{width:calc(100% - 40px)}#welcomeShell{gap:25px;min-height:590px}.welcome-copy h1{font-size:clamp(54px,6.5vw,76px)}.welcome-copy p{font-size:14px}.welcome-worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-world,.welcome-world-copy{min-height:290px}}
+@media(max-width:700px){body:has(#welcomeShell:not([hidden])) .wrap{width:calc(100% - 32px)}body:has(#welcomeShell:not([hidden])) .top{padding:16px 0;gap:12px}body:has(#welcomeShell:not([hidden])) .mark{font-size:10px;letter-spacing:1.5px}body:has(#welcomeShell:not([hidden])) .appbadge{display:none}body:has(#welcomeShell:not([hidden])) .tinybtn{padding:9px;font-size:10px;min-height:36px}#welcomeShell{grid-template-columns:1fr;min-height:0;padding:35px 0 62px;gap:32px}.welcome-copy h1{font-size:clamp(54px,12vw,78px);margin:15px 0 19px}.welcome-copy .wavetag{margin-top:22px}.welcome-copy p{max-width:370px}.welcome-copy .eyebrow{font-size:9px}.welcome-landscape{transform:none;border-radius:65px 14px 14px 14px}.welcome-picture-sky{font-size:8px}.welcome-study-label{font-size:clamp(7px,1.8vw,12px)}.welcome-landscape figcaption{padding:13px 12px;font-size:9px}.welcome-bottom{bottom:19px;font-size:8px}.welcome-bottom span:last-child{display:none}.welcome-section-heading{display:block}.welcome-section-heading p{margin-top:17px}#welcomeExplainer{padding-top:30px}.welcome-worlds{gap:12px}.welcome-world,.welcome-world-copy{min-height:280px}.welcome-world-copy{padding:16px;gap:11px}.welcome-world-copy strong{font-size:25px}.welcome-world-copy small{font-size:7px;line-height:1.6;letter-spacing:.07em}.welcome-world-copy>span{font-size:11px;min-height:56px}.welcome-world-copy b{font-size:10px}.welcome-world-art{background-size:auto 140%}}
+@media(max-width:350px){.welcome-worlds{grid-template-columns:1fr}.welcome-world,.welcome-world-copy{min-height:240px}.welcome-world-copy>span{min-height:0}.welcome-actions{gap:15px}}
+@media(prefers-reduced-motion:reduce){.welcome-world,.welcome-world-art{transition:none}.welcome-world:hover{transform:none}}
+
+/* Stage 1: the approved painting is an entrance; Club shortcuts are sibling controls. */
+button.welcome-picture{display:block;width:100%;padding:0;border:0;color:inherit;font:inherit;cursor:pointer;text-align:inherit}
+button.welcome-picture:focus-visible{outline:4px solid #ffdf9e;outline-offset:-6px}
+.welcome-world-club:focus-within{border-color:#f1d09b}
+.welcome-club-enter{display:block;width:100%;background:transparent;border:0;color:inherit;text-align:left;padding:0;font:inherit;cursor:pointer}
+.welcome-world-club .welcome-world-copy{min-height:275px}
+.welcome-stations-toggle{display:block;margin:0 16px 14px;padding:10px 12px;min-height:44px;max-width:calc(100% - 32px);background:#11292ee8;border:1px solid #d5c09770;border-radius:9px;color:#ffe4b7;font:inherit;font-size:12px;cursor:pointer}
+.welcome-stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 16px 16px}
+.welcome-stations[hidden]{display:none!important}
+.welcome-stations button{min-width:0;min-height:44px;padding:9px;background:#11292ef5;border:1px solid #d5c09770;border-radius:9px;color:#fff0d8;white-space:normal;overflow-wrap:anywhere;font:inherit;font-size:12px;cursor:pointer}
+.welcome-club-enter:focus-visible,.welcome-stations-toggle:focus-visible,.welcome-stations button:focus-visible{outline:3px solid #ffdf9e;outline-offset:-4px}
+@media(max-width:700px){.welcome-world-club .welcome-world-copy{min-height:225px}.welcome-stations{grid-template-columns:1fr}.welcome-stations-toggle{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.welcome-world:hover .welcome-world-art{transform:none}}

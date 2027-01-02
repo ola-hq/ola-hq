@@ -1,0 +1,30 @@
+/* Main06 remains unchanged. Every visible logo uses the byte-exact approved V2
+   Wordmark04 artwork; its original raster lettering's font remains unidentified.
+   The existing licensed face is only a forced-colors fallback, not the logo. */
+@font-face{font-family:"Wave26 Current Brand";src:url("../../lettering/BodoniModa-Italic.ttf") format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+.wave26-brand-name{position:relative;display:inline-block;box-sizing:border-box;width:4.95em;max-width:100%;aspect-ratio:1280/340;background-image:url("./wordmark04-navy-cb4437ea53ac.png");background-repeat:no-repeat;background-position:center;background-size:contain;white-space:nowrap;font-family:"Wave26 Current Brand",Georgia,serif;font-weight:900;font-style:italic;font-synthesis:none;font-size:1em;line-height:1.05;letter-spacing:0;text-transform:none;vertical-align:middle;flex:0 1 auto}
+.wave26-brand-name>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font:inherit;letter-spacing:inherit}
+nav.ola-world-top .ola-world-top-brand>.wave26-brand-name,.world-card-copy>.launcher-brand-title>.wave26-brand-name,#world-label.has-world-brand>.wave26-brand-name,.w26-gift-brand>.wave26-brand-name{background-image:url("./wordmark04-white-3eb7d5714c18.png")}
+.wave26-brand-name sup{position:relative;top:-.62em;margin-left:.025em;font:inherit;font-size:.46em;line-height:0;vertical-align:baseline;letter-spacing:-.04em}
+nav.ola-world-top .ola-world-top-brand>.wave26-brand-name{font-size:clamp(20px,4.9vw,27px);overflow-wrap:normal}
+body[data-ola-mobile-world="wave26"] .hero-image>img.wave26-current-main{display:block;width:min(100%,620px);max-width:100%;height:auto;max-height:none;aspect-ratio:1;object-fit:contain;object-position:center;margin-inline:auto;filter:none;transform:none;clip-path:none;mask-image:none;border-radius:0}
+body[data-ola-mobile-world="wave26"] .hero-caption>.wave26-brand-name{font-size:clamp(24px,3.5vw,34px);color:var(--navy);width:clamp(124px,28vw,260px)}
+body[data-ola-mobile-world="wave26"] .hero-caption .wave26-artist-badge>img{width:48px;height:48px;aspect-ratio:1;object-fit:contain;filter:none;clip-path:none;mask-image:none;border-radius:0}
+body[data-ola-mobile-world="wave26"] .hero-caption{gap:12px;flex-wrap:wrap}
+body[data-ola-mobile-world="wave26"] .story-dialog h2>.wave26-brand-name,body[data-ola-mobile-world="wave26"] .library-brand h2>.wave26-brand-name{font-size:1em}
+@media(max-width:620px){body[data-ola-mobile-world="wave26"] .hero-image>img.wave26-current-main{width:100%;height:auto;max-height:none}body[data-ola-mobile-world="wave26"] .hero-caption>.wave26-brand-name{font-size:26px}}
+/* Small site/app identity slots use the same approved semantic name, never a stretched square mark. */
+.launcher-brand-title>.wave26-brand-name{font-size:clamp(28px,4vw,38px);color:inherit;line-height:1.05}
+#world-label.has-world-brand>.wave26-brand-name{font-size:clamp(18px,4vw,24px);line-height:1.05;white-space:nowrap;letter-spacing:-.045em}
+.w26-gift-brand{display:flex;align-items:center;min-height:44px}
+.w26-gift-brand>.wave26-brand-name{font-size:clamp(30px,4vw,44px);line-height:1.05}
+/* Decorative launcher spelling leaves the single existing semantic heading text unchanged. */
+.launcher-brand-title>.wave26-brand-name [data-wave26-word]::before{content:attr(data-wave26-word)}
+.launcher-brand-title>.wave26-brand-name [data-wave26-number]::before{content:attr(data-wave26-number)}
+
+/* The library cream pill has a dark logo even though its surrounding panel is navy. */
+body[data-ola-mobile-world="wave26"] .great-wave-banner h2{box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:center}
+body[data-ola-mobile-world="wave26"] .great-wave-banner h2>.wave26-brand-name{width:100%;max-width:370px;flex:0 1 370px}
+body[data-ola-mobile-world="wave26"] .story-dialog h2>.wave26-brand-name{width:clamp(190px,65%,440px)}
+body[data-ola-mobile-world="wave26"] .story-dialog p>.wave26-brand-name{width:4.95em}
+@media(forced-colors:active){.wave26-brand-name{background-image:none!important;width:auto;aspect-ratio:auto;display:inline-flex;align-items:baseline;color:CanvasText;letter-spacing:-.045em}.wave26-brand-name>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}

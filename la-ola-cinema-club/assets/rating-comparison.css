@@ -1,0 +1,57 @@
+.rating-comparison{margin:12px 0 24px;border-block:1px solid #d1af6b33;scroll-margin-top:90px}.rating-comparison>summary{font-size:14px;color:var(--gold);cursor:pointer;min-height:44px;display:list-item;align-content:center;padding:10px 0;list-style-position:inside}.rating-comparison[open]>summary{padding-bottom:14px}.club-score-compare{font:inherit;line-height:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer;text-align:left;min-height:44px}.club-score-compare:hover{text-decoration:underline;text-decoration-color:#e9bf6d66;text-underline-offset:8px}.club-score-compare small{font:inherit!important;font-family:system-ui,sans-serif!important;font-size:.85rem!important;color:var(--muted)}
+.rating-comparison-content{padding:26px 28px;border:1px solid #d1af6b44;border-radius:12px;background:linear-gradient(125deg,#13263be0,#071524ba);margin-bottom:20px;max-width:820px}.rating-comparison-content h3{font:2rem/1.15 Club,Georgia,serif;margin:0 0 12px;max-width:450px}.comparison-intro{font-size:14px;line-height:1.7;color:var(--muted);max-width:500px;margin-bottom:22px}.comparison-own{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0 24px;border-bottom:1px solid #d1af6b44;color:var(--gold)}.comparison-club-identity{min-width:0}.comparison-club-logo{display:block;width:220px;max-width:100%;height:auto;background:none;border:0;padding:0;border-radius:0}.comparison-club-identity>span{display:block;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.14em;margin-top:9px}.comparison-own strong{font:2.5rem/1.1 Club,Georgia,serif;white-space:nowrap}.comparison-own small{font:14px system-ui;color:var(--muted)}
+.comparison-source-group{margin-top:24px}.comparison-source-group h4{font:600 12px/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}.comparison-source-row{border-top:1px solid #ffffff17;padding:0}.comparison-source-row>summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;padding:20px 0;min-height:82px}.comparison-source-row>summary::-webkit-details-marker{display:none}.comparison-provider{min-width:0;display:block}.comparison-provider-logo{display:block;width:148px;height:34px;object-fit:contain;object-position:left center}.comparison-provider-logo--rtAudience,.comparison-provider-logo--rtCritics{width:144px;height:40px}.comparison-provider-logo--metacritic{width:145px;height:37px;background:none;border-radius:0;padding:0;filter:brightness(0) invert(1)}.comparison-source-type{display:block;font-size:13px;color:var(--muted);margin-top:7px}.comparison-source-row>summary>strong{font:2rem/1.2 Club,Georgia,serif;white-space:nowrap;text-decoration:underline;text-decoration-color:#d1af6b55;text-underline-offset:7px}.comparison-source-row>summary>strong small{font:14px system-ui;color:var(--muted)}.comparison-source-row[open]>summary>strong{color:var(--gold)}.comparison-source-detail{padding:0 0 20px}.comparison-native-score{font-size:16px;color:var(--cream);margin-bottom:7px}.comparison-explanation,.comparison-source-meta{font-size:14px;line-height:1.7;color:var(--muted);margin:7px 0}.comparison-source-detail>a{display:inline-block;min-height:44px;padding:12px 0 4px;color:var(--gold);font-size:14px}.rating-comparison-content>.comparison-imdb{display:flex;align-items:center;gap:14px;min-height:54px;border-block:1px solid #ffffff17;padding:14px 0;color:var(--gold);font-size:14px}.comparison-imdb img{width:56px;height:30px;object-fit:contain}.comparison-snapshot-note,.comparison-empty{font-size:13px;line-height:1.7;color:var(--muted);margin:15px 0}.comparison-how{border-top:1px solid #d1af6b33;padding-top:8px;margin-top:12px}.comparison-how summary{font-size:14px;min-height:44px;align-content:center;color:var(--gold);cursor:pointer}.comparison-how p{font-size:14px;line-height:1.8;color:var(--muted);margin:8px 0}.comparison-retry{font:inherit;color:var(--cream);background:#11263b;border:1px solid #d1af6b66;border-radius:22px;min-height:44px;padding:9px 18px}.rating-comparison :focus-visible,.club-score-compare:focus-visible{outline:3px solid #e9bf6d;outline-offset:4px}
+@media(max-width:700px){.rating-comparison-content{padding:22px 18px}.rating-comparison-content h3{font-size:1.8rem}.comparison-source-row>summary{gap:12px}.comparison-source-row>summary>strong{font-size:1.8rem}.comparison-own{gap:16px}.comparison-own strong{font-size:2.2rem}.comparison-club-logo{width:170px;padding:0}.comparison-provider-logo{width:133px}.comparison-provider-logo--metacritic{width:133px}.comparison-source-type{font-size:12px;max-width:150px}}
+
+/* A quiet branded invitation, opened only by deliberate click/tap/keyboard. */
+.rating-comparison{border:0;margin:20px 0 30px}
+.rating-comparison>summary.comparison-invitation{display:flex;align-items:center;gap:16px;list-style:none;min-height:108px;padding:19px 20px;border:1px solid #c7aa6a4a;border-radius:14px;background:linear-gradient(115deg,#22384c85,#10213055);box-shadow:inset 0 1px #f4dfad0a}
+.rating-comparison>summary.comparison-invitation::-webkit-details-marker{display:none}
+.comparison-invitation-mark{flex:none;width:56px;height:56px;object-fit:contain;opacity:.9}
+.comparison-invitation-copy{display:grid;gap:5px;min-width:0}
+.comparison-invitation-label{font:600 11px/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.comparison-invitation-copy>strong{font:400 clamp(1.4rem,2.3vw,1.8rem)/1.1 Club,Georgia,serif;color:var(--cream)}
+.comparison-invitation-note{font:13px/1.5 system-ui;color:var(--muted)}
+.comparison-invitation-toggle{margin-left:auto;flex:none;display:grid;place-items:center;border:1px solid #c7aa6a55;border-radius:50%;width:30px;height:30px;font:24px/1 system-ui;color:var(--gold);transition:transform .18s}
+.rating-comparison[open] .comparison-invitation-toggle{transform:rotate(45deg)}
+.rating-comparison[open]>summary.comparison-invitation{padding-bottom:19px;margin-bottom:12px}
+@media(hover:hover){.rating-comparison>summary.comparison-invitation:hover{border-color:#d9b96b99;background:linear-gradient(115deg,#29455c8c,#172d405c)}}
+@media(max-width:420px){.rating-comparison>summary.comparison-invitation{gap:11px;padding:16px 12px}.comparison-invitation-mark{width:42px;height:42px}.comparison-invitation-copy>strong{font-size:1.35rem}.comparison-invitation-note{font-size:12px}.comparison-invitation-toggle{width:24px;height:24px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.comparison-invitation-toggle{transition:none}}
+
+/* Cinema115 — a compact score salon, with an honest common-scale chart. */
+.rating-comparison-dialog .rating-comparison-content{max-width:none}
+.comparison-own{padding:18px 22px;margin:22px 0 12px;border:1px solid #e9bf6d66;border-radius:16px;background:linear-gradient(115deg,#e9bf6d16,#13394c33)}
+.comparison-source-group{margin-top:18px;padding:16px 20px;border:1px solid #ffffff1c;border-radius:16px;background:#07152455}
+.comparison-source-row>summary{min-height:72px;padding:14px 0}
+.comparison-provider-logo{max-width:100%;height:28px}
+.comparison-chart{margin-top:24px;padding:22px;border:1px solid #d1af6b44;border-radius:16px;background:linear-gradient(140deg,#203a4b66,#071524aa)}
+.comparison-chart h4{font:1.7rem/1.2 Club,Georgia,serif;margin:4px 0 18px;color:var(--cream)}
+.comparison-chart .eyebrow{font-size:11px;margin:0;color:var(--gold)}
+.comparison-chart-sort{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.comparison-chart-sort select{max-width:180px;min-width:0;min-height:44px;padding:7px 10px;border:1px solid #e9bf6d66;border-radius:8px;background:#0b1a2d;color:var(--cream);font:inherit}
+.comparison-bars{list-style:none;margin:22px 0;padding:0;display:grid;gap:20px}
+.comparison-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.comparison-bar-label{display:grid;line-height:1.4;gap:3px;font-size:14px}
+.comparison-bar-label small{font-size:11px;color:var(--muted)}
+.comparison-bar-value{font:1.4rem Club,Georgia,serif;white-space:nowrap}
+.comparison-bar-track{grid-column:1/-1;height:10px;border-radius:3px;background:#ffffff15;overflow:hidden}
+.comparison-bar-track span{display:block;height:100%;background:#80aabb;border-radius:3px}
+.comparison-bar[data-source=club] .comparison-bar-track span{background:linear-gradient(90deg,#b68a3d,#f4d994)}
+.comparison-bar[data-source=club] .comparison-bar-value{color:var(--gold)}
+.comparison-chart-caution{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+@media(max-width:420px){.comparison-own{padding:16px 12px;gap:10px}.comparison-own .comparison-club-logo{width:140px}.comparison-own strong{font-size:1.9rem}.comparison-source-group{padding:14px 12px}.comparison-chart{padding:18px 12px}.comparison-chart-sort{align-items:flex-start;flex-direction:column}}
+
+/* Cinema137 — explicit source groups and honest normalized indices. */
+.comparison-group-controls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.comparison-group-controls button{min-height:44px;padding:8px 14px;border:1px solid #d1af6b66;border-radius:8px;background:#0b1a2d;color:var(--cream);font:inherit;cursor:pointer}
+.comparison-group-controls button[aria-pressed=true]{background:var(--gold);color:#0b1a2d}
+.comparison-group-controls button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.comparison-group-indices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comparison-group-index{min-width:0;padding:16px;border:1px solid #d1af6b44;border-radius:12px;background:#07152455}
+.comparison-group-index h4{margin:0 0 10px;font:600 13px system-ui;color:var(--gold)}
+.comparison-group-index strong{font:1.8rem/1.2 Club,Georgia,serif}
+.comparison-group-index p,.comparison-index-note{font:13px/1.6 system-ui;color:var(--muted)}
+.comparison-group-index p{margin:8px 0 0}
+.comparison-source-group[hidden]{display:none}
+@media(max-width:420px){.comparison-group-indices{grid-template-columns:1fr}.comparison-group-index{padding:14px}}

@@ -1,0 +1,65 @@
+/* Presentation01 is opt-in and scoped to Treehouse. Original scenes/tools remain mounted. */
+#treehousePresentationBar[hidden],#treehousePresentationOptions[hidden]{display:none!important}
+#gardenRoomOverlay[data-treehouse-presentation]{display:block;background:#101811;--tp-safe-x:max(16px,5vw);--tp-safe-y:max(12px,5vh);--tp-label:20px}
+#gardenRoomOverlay[data-treehouse-presentation][data-presentation-text="large"]{--tp-label:24px}
+#gardenRoomOverlay[data-treehouse-presentation]>.ola-room-panel{position:absolute;inset:0;height:100%;padding:0;overflow:hidden}
+#gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-room{height:100%;min-height:100%;background:#101811}
+#gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-view{height:100%;overflow:hidden}
+#gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-canvas{position:absolute;min-width:0;width:var(--tp-scene-width);height:var(--tp-scene-height);left:var(--tp-scene-left);top:var(--tp-scene-top);aspect-ratio:auto}
+#treehousePresentationBar{position:fixed;z-index:20;right:var(--tp-safe-x);top:var(--tp-safe-y);max-width:90vw;color:#fff5db}
+#treehousePresentationBar .tp-safety,#treehousePresentationOptions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+#treehousePresentationOptions{margin-top:12px}
+#treehousePresentationBar button,#treehousePresentationBar label{box-sizing:border-box;min-height:48px;padding:10px 15px;border:1px solid #e4d8b0;border-radius:12px;background:#142219;color:#fff5db;font:600 var(--tp-label)/1.25 system-ui,sans-serif;cursor:pointer}
+#treehousePresentationBar label{display:flex;gap:9px;align-items:center}#treehousePresentationBar input{width:22px;height:22px}
+#treehousePresentationStatus{max-width:700px;margin:10px 0 0 auto;background:#142219;color:#fff5db;padding:8px 12px;font:16px/1.4 system-ui,sans-serif}
+#treehousePresentationBar :is(button,input):focus-visible{outline:4px solid #ffe9a0;outline-offset:4px}
+#gardenRoomOverlay[data-treehouse-presentation]>.ola-room-top{position:fixed;z-index:10;top:calc(var(--tp-safe-y) + 150px);left:var(--tp-safe-x);right:auto;max-width:90vw;background:#142219;padding:8px;border:1px solid #b6ba9a;border-radius:12px}
+#gardenRoomOverlay[data-treehouse-presentation]>.ola-room-top>div:first-child{display:none}
+#gardenRoomOverlay[data-treehouse-presentation] .ola-room-top button{font-size:var(--tp-label);min-height:48px}
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-activity-disclosure{top:var(--tp-safe-y);left:var(--tp-safe-x);max-width:33vw;z-index:11}
+#gardenRoomOverlay[data-treehouse-presentation] #treehouseActivitiesToggle{font-size:var(--tp-label);min-height:48px;background:#142219}
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-activities button{font-size:18px;min-height:48px}
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-lounge-entry,#gardenRoomOverlay[data-treehouse-presentation] .treehouse-view-entry,#gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-desk-label{font-size:var(--tp-label);background:#142219}
+#gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-pan-hint{display:none}
+#gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-atmosphere{position:fixed;bottom:var(--tp-safe-y);right:var(--tp-safe-x);z-index:8;max-width:50vw;background:#142219;border-radius:12px;padding:8px 14px}
+#gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-atmosphere summary{font-size:var(--tp-label)}
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-audio-dock{left:var(--tp-safe-x);bottom:var(--tp-safe-y);max-width:85vw}
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-audio-dock :is(button,.volume){font-size:18px;min-height:48px}
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-activity,#gardenRoomOverlay[data-treehouse-presentation] #treehouseJournal{z-index:13;right:var(--tp-safe-x);max-width:90vw;max-height:55vh}
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-activity p,#gardenRoomOverlay[data-treehouse-presentation] .treehouse-activity li{font-size:18px}
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-activity :is(button,a){font-size:18px;min-height:48px}
+#gardenRoomOverlay[data-treehouse-presentation][data-presentation-controls="hidden"] :is(.ola-room-top,.treehouse-activity-disclosure,.treehouse-lounge-entry,.treehouse-view-entry,.ola-treehouse-desk-open,.ola-treehouse-atmosphere,.treehouse-audio-dock){display:none!important}
+#gardenRoomOverlay[data-treehouse-presentation][data-presentation-controls="hidden"] #treehousePresentationStatus{display:none}
+#gardenRoomOverlay[data-presentation-cursor="hidden"] .ola-treehouse-view{cursor:none}
+@media(max-width:900px){
+ #gardenRoomOverlay[data-treehouse-presentation]{--tp-label:16px;--tp-safe-x:12px;--tp-safe-y:12px}
+ #treehousePresentationBar{max-width:calc(100vw - 24px);top:12px;right:12px}
+ #treehousePresentationBar .tp-safety{gap:5px}#treehousePresentationBar button,#treehousePresentationBar label{font-size:14px;min-height:44px;padding:8px}
+ #treehousePresentationOptions{max-width:calc(100vw - 24px);gap:6px}#treehousePresentationStatus{font-size:12px;max-width:280px}
+ #gardenRoomOverlay[data-treehouse-presentation] .treehouse-activity-disclosure{top:200px;max-width:85vw}
+ #gardenRoomOverlay[data-treehouse-presentation]>.ola-room-top{top:auto;bottom:140px;left:12px;max-width:calc(100vw - 24px)}
+ #gardenRoomOverlay[data-treehouse-presentation] .treehouse-lounge-entry,#gardenRoomOverlay[data-treehouse-presentation] .treehouse-view-entry,#gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-desk-label{font-size:13px}
+ #gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-atmosphere{bottom:80px;max-width:85vw}
+ #gardenRoomOverlay[data-treehouse-presentation] .treehouse-audio-dock{max-width:calc(100vw - 24px);width:calc(100vw - 24px)}
+ #gardenRoomOverlay[data-treehouse-presentation] .treehouse-audio-dock :is(button,.volume){font-size:12px;min-height:44px}
+ #gardenRoomOverlay[data-treehouse-presentation] .treehouse-activity,#gardenRoomOverlay[data-treehouse-presentation] #treehouseJournal{right:0;max-width:100%;max-height:50vh}
+}
+@media(max-height:500px){#gardenRoomOverlay[data-treehouse-presentation] .treehouse-activity-disclosure{top:110px}#gardenRoomOverlay[data-treehouse-presentation]>.ola-room-top{bottom:12px}#treehousePresentationStatus{display:none}}
+@media(prefers-reduced-motion:reduce){#gardenRoomOverlay[data-treehouse-presentation] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Narrow displays retain landscape composition without a column of large utility buttons. */
+@media(max-width:900px){
+ #gardenRoomOverlay[data-treehouse-presentation] .ola-room-top button{font-size:14px;min-height:44px;padding:8px 10px}
+ #gardenRoomOverlay[data-treehouse-presentation] .ola-room-actions{gap:5px}
+ #gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-atmosphere{bottom:calc(var(--treehouse-player-clearance,28px) + 12px);padding:4px 10px}
+ #gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-atmosphere summary{font-size:14px}
+}
+@media(max-width:900px){
+ #gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-desk-open{min-width:44px}
+ #gardenRoomOverlay[data-treehouse-presentation] .ola-treehouse-desk-label{position:absolute;right:0;white-space:nowrap}
+}
+/* Just Be retains its own exit without duplicating or covering presentation safety controls. */
+#gardenRoomOverlay[data-treehouse-presentation] .treehouse-quiet-bar{top:calc(var(--tp-safe-y) + 110px);left:var(--tp-safe-x);right:auto;bottom:auto;max-width:85vw}
+#gardenRoomOverlay[data-treehouse-presentation] #treehouseQuietStop{display:none}
+/* The safety region must not intercept scene/menu clicks through its empty wrapping area. */
+#treehousePresentationBar{pointer-events:none}
+#treehousePresentationBar button,#treehousePresentationBar label,#treehousePresentationBar input{pointer-events:auto}

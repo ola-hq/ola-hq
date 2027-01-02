@@ -1,0 +1,1145 @@
+{
+  "source": "Owner-provided Our Polaroid Project Letterboxd export, matched to existing reviewed films",
+  "exportSHA256": "ff97945daa432fc7cbbf473449161ea1c0e1e11bbfbd8629d6a32c0e318c2877",
+  "recordedOn": "2026-11-29",
+  "changes": [
+    {
+      "id": "cinema2025-57",
+      "title": "Anora",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2024-12-19",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/8dg59v",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Anora",
+        "Year": "2024",
+        "Watched Date": "2024-12-19",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/8dg59v"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-59",
+      "title": "Nosferatu",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2024-12-26",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/8dfQNP",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Nosferatu",
+        "Year": "2024",
+        "Watched Date": "2024-12-26",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/8dfQNP"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-116",
+      "title": "Opus",
+      "hadDates": true,
+      "beforeDates": {
+        "watched": {
+          "value": "2025-03",
+          "precision": "month",
+          "verified": true,
+          "kind": "review-corroborated-amc",
+          "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
+          "verificationMethod": "existing_review_and_matched_amc_month",
+          "capturedAt": "2026-11-26"
+        }
+      },
+      "afterDates": {
+        "watched": {
+          "value": "2025-03-23",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/9dyru5",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Opus",
+        "Year": "2025",
+        "Watched Date": "2025-03-23",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/9dyru5"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-145",
+      "title": "Fight or Flight",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-05-18",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/9JGclr",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Fight or Flight",
+        "Year": "2024",
+        "Watched Date": "2025-05-18",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/9JGclr"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-165",
+      "title": "Wolf Man",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-06-01",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/9SERBx",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Wolf Man",
+        "Year": "2025",
+        "Watched Date": "2025-06-01",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/9SERBx"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-168",
+      "title": "I Don’t Understand You",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-06-06",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/9Vqlkt",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "I Don't Understand You",
+        "Year": "2024",
+        "Watched Date": "2025-06-06",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/9Vqlkt"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-177",
+      "title": "28 Years Later",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-06-20",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/a3Oaez",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "28 Years Later",
+        "Year": "2025",
+        "Watched Date": "2025-06-20",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/a3Oaez"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-179",
+      "title": "F1",
+      "hadDates": true,
+      "beforeDates": {
+        "watched": {
+          "value": "2025",
+          "precision": "year",
+          "verified": true,
+          "kind": "review-corroborated-amc",
+          "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
+          "verificationMethod": "existing_review_and_matched_amc_year",
+          "capturedAt": "2026-11-26"
+        }
+      },
+      "afterDates": {
+        "watched": {
+          "value": "2025-06-26",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/a8pja7",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "F1",
+        "Year": "2025",
+        "Watched Date": "2025-06-26",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/a8pja7"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-190",
+      "title": "The Phoenician Scheme",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-07-03",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/acPl0L",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "The Phoenician Scheme",
+        "Year": "2025",
+        "Watched Date": "2025-07-03",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/acPl0L"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-211",
+      "title": "Honey Don’t!",
+      "hadDates": true,
+      "beforeDates": {
+        "watched": {
+          "value": "2025-08",
+          "precision": "month",
+          "verified": true,
+          "kind": "review-corroborated-amc",
+          "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
+          "verificationMethod": "existing_review_and_matched_amc_month",
+          "capturedAt": "2026-11-26"
+        }
+      },
+      "afterDates": {
+        "watched": {
+          "value": "2025-08-23",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/aQlhax",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Honey Don't!",
+        "Year": "2025",
+        "Watched Date": "2025-08-23",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/aQlhax"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-262",
+      "title": "Good Fortune",
+      "hadDates": true,
+      "beforeDates": {
+        "watched": {
+          "value": "2025-10",
+          "precision": "month",
+          "verified": true,
+          "kind": "review-corroborated-amc",
+          "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
+          "verificationMethod": "existing_review_and_matched_amc_month",
+          "capturedAt": "2026-11-26"
+        }
+      },
+      "afterDates": {
+        "watched": {
+          "value": "2025-10-18",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/bpTvFn",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Good Fortune",
+        "Year": "2025",
+        "Watched Date": "2025-10-18",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/bpTvFn"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-264",
+      "title": "Shelby Oaks",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-10-23",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/bt8Mq7",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Shelby Oaks",
+        "Year": "2024",
+        "Watched Date": "2025-10-23",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/bt8Mq7"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-282",
+      "title": "Fackham Hall",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-12-01",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/bUrL41",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Fackham Hall",
+        "Year": "2025",
+        "Watched Date": "2025-12-01",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/bUrL41"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-291",
+      "title": "The SpongeBob Movie: Search for SquarePants",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-12-18",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/c7csaV",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "The SpongeBob Movie: Search for SquarePants",
+        "Year": "2025",
+        "Watched Date": "2025-12-18",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/c7csaV"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-293",
+      "title": "Not Without Hope",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025-12-19",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/c8cejt",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Not Without Hope",
+        "Year": "2025",
+        "Watched Date": "2025-12-19",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/c8cejt"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2025-303",
+      "title": "Greenland 2: Migration",
+      "hadDates": true,
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2026-01-09",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/cyuxAD",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Greenland 2: Migration",
+        "Year": "2026",
+        "Watched Date": "2026-01-09",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/cyuxAD"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-19",
+      "title": "The Fire Raven",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-01-18",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/cIDSvx",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "The Fire Raven",
+        "Year": "2025",
+        "Watched Date": "2026-01-18",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/cIDSvx"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-21",
+      "title": "Clika",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-01-22",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/cMh3QL",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Clika",
+        "Year": "2026",
+        "Watched Date": "2026-01-22",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/cMh3QL"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-22",
+      "title": "H Is for Hawk",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-01-22",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/cMhlj1",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "H Is for Hawk",
+        "Year": "2025",
+        "Watched Date": "2026-01-22",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/cMhlj1"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-23",
+      "title": "Good Luck, Have Fun, Don’t Die",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-01-26",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/cR5SeT",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Good Luck, Have Fun, Don't Die",
+        "Year": "2025",
+        "Watched Date": "2026-01-26",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/cR5SeT"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-29",
+      "title": "Melania",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-01-30",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/cVutut",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Melania",
+        "Year": "2026",
+        "Watched Date": "2026-01-30",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/cVutut"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-33",
+      "title": "Solo Mio",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-02-10",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/d56q9f",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Solo Mio",
+        "Year": "2026",
+        "Watched Date": "2026-02-10",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/d56q9f"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-35",
+      "title": "Crime 101",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-02-12",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/d6YJ2J",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Crime 101",
+        "Year": "2026",
+        "Watched Date": "2026-02-12",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/d6YJ2J"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-37",
+      "title": "Mimics",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-02-14",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/d8pHfT",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Mimics",
+        "Year": "2025",
+        "Watched Date": "2026-02-14",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/d8pHfT"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-42",
+      "title": "This Is Not a Test",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-02-24",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/disFbV",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "This Is Not a Test",
+        "Year": "2025",
+        "Watched Date": "2026-02-24",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/disFbV"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-50",
+      "title": "Project Hail Mary",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-04-05",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/dR2yqd",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Project Hail Mary",
+        "Year": "2026",
+        "Watched Date": "2026-04-05",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/dR2yqd"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-51",
+      "title": "Reminders of Him",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-04-05",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/dR2DRD",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Reminders of Him",
+        "Year": "2026",
+        "Watched Date": "2026-04-05",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/dR2DRD"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-54",
+      "title": "Forbidden Fruits",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-04-08",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/dTRNIV",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Forbidden Fruits",
+        "Year": "2026",
+        "Watched Date": "2026-04-08",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/dTRNIV"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-57",
+      "title": "Hunting Matthew Nichols",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2024",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2024",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-04-13",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/dYf1gj",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Hunting Matthew Nichols",
+        "Year": "2024",
+        "Watched Date": "2026-04-13",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/dYf1gj"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "club-billie-eilish-hit-me-hard-and-soft-the-tour-live-in-3d",
+      "title": "Billie Eilish: Hit Me Hard and Soft — The Tour (Live in 3D)",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026",
+          "precision": "year",
+          "verified": true,
+          "kind": "review-corroborated-amc",
+          "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
+          "verificationMethod": "existing_review_and_matched_amc_year",
+          "capturedAt": "2026-11-26"
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-04-29",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/eaF6z1",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Billie Eilish — Hit Me Hard and Soft: The Tour (Live in 3D)",
+        "Year": "2026",
+        "Watched Date": "2026-04-29",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/eaF6z1"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "club-the-devil-wears-prada-2",
+      "title": "The Devil Wears Prada 2",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026",
+          "precision": "year",
+          "verified": true,
+          "kind": "review-corroborated-amc",
+          "source": "Owner-authorized reconciliation of supplied AMC records with this existing reviewed film; reservation attendance remains a separate record.",
+          "verificationMethod": "existing_review_and_matched_amc_year",
+          "capturedAt": "2026-11-26"
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2026",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-05-04",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/ef2lJd",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "The Devil Wears Prada 2",
+        "Year": "2026",
+        "Watched Date": "2026-05-04",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/ef2lJd"
+      },
+      "identityMatch": "Exact normalized title; unique non-rewatch watched day; refines existing verified year/month when present."
+    },
+    {
+      "id": "cinema2026-47",
+      "title": "The Good Boy / Heel",
+      "hadDates": true,
+      "beforeDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        }
+      },
+      "afterDates": {
+        "release": {
+          "value": "2025",
+          "precision": "year",
+          "source": "Existing card metadata; release year only",
+          "verified": false
+        },
+        "watched": {
+          "value": "2026-03-23",
+          "precision": "day",
+          "verified": true,
+          "kind": "review-corroborated-letterboxd",
+          "source": "https://boxd.it/dEINXt",
+          "verificationMethod": "existing_review_and_first_non_rewatch_diary_entry",
+          "sourceAccount": "ourpolaroidproj",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "diaryRow": {
+        "Name": "Heel",
+        "Year": "2025",
+        "Watched Date": "2026-03-23",
+        "Rewatch": "",
+        "Letterboxd URI": "https://boxd.it/dEINXt"
+      },
+      "identityMatch": "Existing canonical title explicitly retains Heel alias; distinct from Good Boy(2025)."
+    }
+  ],
+  "policy": "Only dates changed. Raw AMC attendance, all Brain/Heart/Club ratings, review prose and original artwork preserved. Rewatches do not create duplicate film records.",
+  "ownerResolutions": [
+    {
+      "id": "cinema2025-258",
+      "title": "Unity",
+      "beforeDates": {},
+      "afterDates": {
+        "watched": {
+          "value": "2025",
+          "precision": "year",
+          "verified": true,
+          "kind": "owner-confirmed-year-from-review-sequence",
+          "source": "Owner instruction, November29,2026: use the viewing year of the reviews immediately before and after Unity. Original2025pages257Roofman(watched2025-10-09),258Unity,259Tron:Ares(watched2025-10-15). Year only; no exact day/month inferred.",
+          "verificationMethod": "owner_authorized_adjacent_review_year",
+          "capturedAt": "2026-11-29"
+        }
+      },
+      "instruction": "Use the same viewing year as the movie before and after Unity.",
+      "adjacentReviews": [
+        {
+          "id": "cinema2025-257",
+          "title": "Roofman",
+          "watched": "2025-10-09",
+          "sourcePage": 257
+        },
+        {
+          "id": "cinema2025-259",
+          "title": "Tron: Ares",
+          "watched": "2025-10-15",
+          "sourcePage": 259
+        }
+      ],
+      "hadDates": true
+    }
+  ],
+  "collectionScope": {
+    "rule": "Only films with existing review cards belong in the website review-year and recap counts. Match their Letterboxd Watched Date to determine viewing year; do not use film release year or add diary-only entries.",
+    "confirmedByOwner": "2026-11-29",
+    "approvedException": "Unity2025year-only from neighboring cards, explicitly authorized by owner."
+  }
+}

@@ -1,0 +1,275 @@
+name: Publish verified OLA HQ
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # GITHUB_TOKEN data pushes do not trigger push/branch Pages builds.
+  # Completion events explicitly hand all durable snapshots to this publisher.
+  workflow_run:
+    workflows:
+      - Refresh FPL Draft Hub data
+      - Sync Our Polaroid PROJ Letterboxd Diary
+      - Refresh Arsenal Wave matchday
+      - Sync Arsenal Wave Premier League Scores
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One full-site publication at a time. A queued run always checks out fresh main.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('hq-review-{0}', github.event.pull_request.number) || 'hq-pages-publication' }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.ref == 'refs/heads/main' &&
+       (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.event != 'pull_request' &&
+         github.event.workflow_run.head_repository.full_name == github.repository)))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    timeout-minutes: 15
+    outputs:
+      source_sha: ${{ steps.source.outputs.sha }}
+      frontend_target: ${{ steps.frontend.outputs.target }}
+      frontend_origin: ${{ steps.frontend.outputs.origin }}
+      frontend_site: ${{ steps.frontend.outputs.site }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned workflow parser
+        run: python3 -m pip install --quiet PyYAML==6.0.3
+      - name: Lint GitHub workflow syntax and expressions
+        run: |
+          curl --fail --location --max-time 60 -sS https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o /tmp/actionlint.tar.gz
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  /tmp/actionlint.tar.gz' | sha256sum --check
+          tar --no-same-owner -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
+          /tmp/actionlint -shellcheck=
+      - name: Verify release, FPL and concurrency behavior
+        run: |
+          node scripts/verify-hq-release.mjs
+          node --test scripts/cinema.test.mjs scripts/cinema-living.test.mjs scripts/cinema-community.test.mjs scripts/cinema-media-adapter.test.mjs scripts/next-runtime-adapter.test.mjs scripts/hq-portals.test.mjs scripts/hq-press-peek.test.cjs scripts/hq-world-portals.test.mjs scripts/hq-globe.test.cjs scripts/hq-cosmos.test.cjs scripts/hq-passage.test.cjs scripts/hq-sky-events.test.cjs scripts/hq-journey.test.cjs scripts/hq-orbit-board.test.mjs scripts/collectibles-archive.test.mjs scripts/hq-sound.test.cjs scripts/wave26-player.test.cjs scripts/wave26-engagement.test.mjs scripts/wave26-atmosphere.test.mjs scripts/wave26-current-identity.test.mjs
+          node scripts/validate-fpl.mjs
+          node --test scripts/football-manual.test.mjs scripts/public-projection.test.mjs
+          node --test scripts/analytics.test.mjs
+          node --test scripts/fpl-sync.test.mjs scripts/publishing.test.mjs scripts/arsenal-sync.test.mjs scripts/arsenal-scores-sync.test.mjs scripts/festival-updates.test.mjs
+          python3 scripts/sync-letterboxd.py --self-test
+          python3 scripts/verify-workflows.py
+          python3 scripts/test-live-protected-retry.py
+          python3 scripts/test-live-protected-concurrency.py
+          node --test scripts/gdb-classroom.test.mjs scripts/gdb-classroom-input.test.mjs scripts/gdb-classroom-library.test.mjs scripts/gdb-artist-feed.test.mjs
+          node --test scripts/pages-frontend-target.test.mjs scripts/frontend-remote-origin.test.mjs
+          node --test scripts/hq-return.test.mjs scripts/approved-logo-roles.test.mjs scripts/cinema-compact-header.test.mjs scripts/cinema-rating-comparison.test.mjs scripts/cinema-discovery.test.mjs
+          node --test scripts/arcade-labs-integration.test.mjs scripts/lab-document-projection.test.mjs scripts/pnut-projection.test.mjs scripts/pnut-runtime.test.cjs scripts/wave-relay-public.test.mjs scripts/wave-relay-seamless.test.mjs scripts/arcade-six-games.test.mjs
+          node --test scripts/polaroid-usability.test.mjs
+      - name: Record exact source
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Read exact managed Pages address metadata
+        id: frontend
+        env:
+          PAGES_METADATA_TOKEN: ${{ github.token }}
+        run: node scripts/pages-frontend-target.mjs >> "$GITHUB_OUTPUT"
+      - name: Build tracked public projection and revision receipt
+        env:
+          OLA_FRONTEND_TARGET: ${{ steps.frontend.outputs.target }}
+          OLA_FRONTEND_SITE_URL: ${{ steps.frontend.outputs.site }}
+        run: node scripts/build-public-site.mjs
+      - name: Upload verified site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reject stale source or branch-mode Pages configuration
+        uses: actions/github-script@v7
+        env:
+          SOURCE_SHA: ${{ needs.verify.outputs.source_sha }}
+          FRONTEND_TARGET: ${{ needs.verify.outputs.frontend_target }}
+          FRONTEND_SITE: ${{ needs.verify.outputs.frontend_site }}
+        with:
+          script: |
+            const repo = {owner: context.repo.owner, repo: context.repo.repo};
+            const {data: pages} = await github.rest.repos.getPages(repo);
+            if (pages.build_type !== 'workflow') {
+              throw new Error('Set Settings → Pages → Source to GitHub Actions before release. Branch publishing must be retired.');
+            }
+            // Re-check the build target with the existing authenticated Pages read.
+            const target = pages.cname === null || pages.cname === '' ? 'github-project' : pages.cname === 'ola-hq.com' ? 'custom-root' : null;
+            const site = target === 'github-project' ? 'https://ola-hq.github.io/ola-hq/' : target === 'custom-root' ? 'https://ola-hq.com/' : null;
+            if (!site || ![site,site.slice(0,-1)].includes(pages.html_url) || target !== process.env.FRONTEND_TARGET || site !== process.env.FRONTEND_SITE) {
+              throw new Error('Pages address advanced or is unsupported; refusing a target-mismatched artifact.');
+            }
+            const {data: main} = await github.rest.repos.getBranch({...repo, branch:'main'});
+            if (main.commit.sha !== process.env.SOURCE_SHA) {
+              throw new Error('Main advanced during verification; refusing stale artifact. A queued push/data completion will rebuild fresh main.');
+            }
+      - name: Deploy the sole verified full-site artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify live revision, protected files and FPL snapshot
+        env:
+          SITE_URL: ${{ needs.verify.outputs.frontend_site }}
+          DEPLOYED_SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          FRONTEND_ORIGIN: ${{ needs.verify.outputs.frontend_origin }}
+          SOURCE_SHA: ${{ needs.verify.outputs.source_sha }}
+        run: |
+          test "${DEPLOYED_SITE_URL%/}" = "${SITE_URL%/}"
+          curl --fail --retry 3 --max-time 30 -sS "${SITE_URL}release.json?run=${GITHUB_RUN_ID}" -o /tmp/ola-release.json
+          python3 - <<'PY'
+          import hashlib,json,os,re,time,urllib.request,urllib.error,urllib.parse
+          import concurrent.futures,threading
+          from datetime import datetime
+          from email.utils import parsedate_to_datetime
+          frontend_origin=os.environ.get('FRONTEND_ORIGIN','https://ola-hq.github.io')
+          assert frontend_origin in ('https://ola-hq.github.io','https://ola-hq.com'), 'Unsupported frontend Origin'
+          retry_wait_seconds=0
+          retry_wait_lock=threading.Lock()
+          verification_stopped=threading.Event()
+          class NoRemoteRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          def read_live_bytes(path):
+              # Only temporary503 responses may retry the exact original URL.
+              # Three attempts per read; at most15seconds total retry sleep for this verification.
+              global retry_wait_seconds
+              binding=release.get('media_delivery',{}).get(path)
+              if binding:
+                  assert re.fullmatch(r'(?:[-A-Za-z0-9_.]+/)*[-A-Za-z0-9_.]+\.(?:jpe?g|png|webp|mp3|m4a|mp4|m3u8|ts|zip)',path), 'Invalid remote media path'
+                  assert all(part not in ('.','..') for part in path.split('/')), 'Invalid remote media traversal'
+                  assert path in card_delivery_paths or not path.startswith(('collectibles/','assets/shared/cursor-charms-','assets/models/','assets/living-sky-','labs/lore-preview/','worlds-beta/')), 'Retained local media cannot move'
+                  assert binding['url']=='https://media.ola-hq.com/site-media/v1/'+path, 'Unapproved remote delivery URL'
+                  assert binding['sha256']==release['protected_sha256'][path] and binding['bytes']>0, 'Unbound remote media hash'
+              url=binding['url'] if binding else os.environ['SITE_URL']+path+'?run='+os.environ['GITHUB_RUN_ID']
+              for attempt in range(1,4):
+                  if verification_stopped.is_set(): raise RuntimeError('Protected verification stopped after an earlier failure')
+                  try:
+                      request=urllib.request.build_opener(NoRemoteRedirect()).open if binding else urllib.request.urlopen
+                      target=urllib.request.Request(url,headers={'Origin':frontend_origin,'User-Agent':'OLA-HQ-ReleaseVerifier/1.0'}) if binding else url
+                      with request(target,timeout=30) as response:
+                          if not binding: return response.read()
+                          assert response.geturl()==url, 'Remote media redirect'
+                          assert response.headers.get('Content-Type','').split(';')[0].strip()==binding['mime'], 'Remote media MIME'
+                          assert response.headers.get('Access-Control-Allow-Origin') in ('*',frontend_origin), 'Remote media CORS'
+                          if 'downloadFilename' in binding:
+                              disposition=response.headers.get('Content-Disposition','')
+                              assert re.match(r'attachment(?:;|$)',disposition,re.I), 'Remote download disposition'
+                              encoded=re.search(r"filename\*=UTF-8''([^;\s]+)",disposition,re.I)
+                              plain=re.search(r'filename="([^"]+)"|filename=([^;\s]+)',disposition,re.I)
+                              filename=urllib.parse.unquote(encoded.group(1)) if encoded else next((x for x in plain.groups() if x),None) if plain else path.rsplit('/',1)[-1]
+                              assert filename==binding['downloadFilename'], 'Remote download filename'
+                          body=response.read(binding['bytes']+1)
+                          assert len(body)==binding['bytes'], 'Remote media length'
+                          return body
+                  except urllib.error.HTTPError as error:
+                      print(f'Live read HTTP{error.code}: {path}, attempt{attempt}/3',flush=True)
+                      if error.code!=503 or attempt==3: raise
+                      delay=(2,5)[attempt-1]
+                      value=error.headers.get('Retry-After') if error.headers else None
+                      if value is not None:
+                          value=value.strip()
+                          try:
+                              if value.isascii() and value.isdigit(): requested=int(value)
+                              else:
+                                  date=parsedate_to_datetime(value)
+                                  if date.tzinfo is None: raise ValueError('Missing Retry-After timezone')
+                                  requested=max(0,date.timestamp()-time.time())
+                          except (ValueError,TypeError,OverflowError) as invalid:
+                              raise RuntimeError('Invalid Retry-After: '+path) from invalid
+                          delay=max(delay,requested)
+                      with retry_wait_lock:
+                          if verification_stopped.is_set(): raise RuntimeError('Protected verification stopped after an earlier failure')
+                          if retry_wait_seconds+delay>15:
+                              raise RuntimeError('Live503 retry wait budget exceeded: '+path) from error
+                          retry_wait_seconds+=delay
+                          retry_total=retry_wait_seconds
+                      print(f'Retrying same live URL in{delay}s; total retry wait{retry_total}/15s',flush=True)
+                      time.sleep(delay)
+          release=json.load(open('/tmp/ola-release.json'))
+          assert release['source_sha']==os.environ['SOURCE_SHA'], 'Live revision mismatch'
+          card_delivery_paths=sorted(path for path in release.get('media_delivery',{}) if path.startswith('collectibles/'))
+          if card_delivery_paths:
+              assert len(card_delivery_paths)==711 and hashlib.sha256('\n'.join(card_delivery_paths).encode()).hexdigest()=='392a69b6913c51e340de4dccf575d278ad7ce59b53ecc6e7b70fd5ae76a1e209', 'Unreviewed exact card delivery set'
+          def verify_protected_assets(items):
+              workers=4
+              # Four outstanding reads at most. Never enqueue the whole manifest.
+              items=list(items)
+              entries=iter(items)
+              first_error=[]
+              outcome_lock=threading.Lock()
+              completed=0
+              def verify_one(item):
+                  nonlocal completed
+                  if verification_stopped.is_set(): return False
+                  path,expected=item
+                  print('Checking live protected:',path,flush=True)
+                  try:
+                      actual=hashlib.sha256(read_live_bytes(path)).hexdigest()
+                      assert actual==expected, 'Live byte mismatch: '+path
+                  except BaseException as error:
+                      with outcome_lock:
+                          if not first_error: first_error.append(error)
+                          verification_stopped.set()
+                      raise
+                  with outcome_lock:
+                      completed+=1
+                      print(f'Verified live protected {completed}/{len(items)}: {path}',flush=True)
+                  return True
+              with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                  pending=set()
+                  def fill():
+                      while len(pending)<workers and not verification_stopped.is_set():
+                          try: item=next(entries)
+                          except StopIteration: break
+                          pending.add(pool.submit(verify_one,item))
+                  try:
+                      fill()
+                      while pending:
+                          done,pending=concurrent.futures.wait(pending,return_when=concurrent.futures.FIRST_COMPLETED)
+                          for future in done: future.result()
+                          if first_error: raise first_error[0]
+                          fill()
+                  except BaseException:
+                      verification_stopped.set()
+                      for future in pending: future.cancel()
+                      # Keep the first actual failure, not a sibling's abort signal.
+                      if first_error: raise first_error[0]
+                      raise
+              assert completed==len(items), 'Incomplete live protected-file coverage'
+          verify_protected_assets(release['protected_sha256'].items())
+          fpl=json.loads(read_live_bytes('data/fpl/league-18767.json'))
+          assert fpl['meta']['fetched_at']==release['fpl_fetched_at'], 'Live FPL snapshot mismatch'
+          age=time.time()-datetime.fromisoformat(fpl['meta']['fetched_at'].replace('Z','+00:00')).timestamp()
+          assert age >= -300, 'FPL snapshot timestamp is in the future'
+          assert release.get('football_refresh_mode') == 'manual', 'Expected explicit manual football refresh policy'
+          print('Manual football snapshot retained with its original timestamp; age in hours:', round(age/3600,1))
+          print('Live source and protected assets verified:',release['source_sha'],'FPL:',release['fpl_fetched_at'])
+          PY
+

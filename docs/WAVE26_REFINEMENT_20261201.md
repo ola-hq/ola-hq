@@ -1,0 +1,18 @@
+# Wave26 refinement — December 1, 2026
+
+Owner direction: retain the Great Wave and illustrated indigo/cream world, improve legibility, correct album names, fill preset 8, add collection covers and a Visual Vault. The owner subsequently left motion to design judgment; this release keeps both backdrop and banner still. The earlier background motion module is preserved but no longer loaded by Wave26.
+
+## Published behavior
+
+- A 65% cream veil softens the existing decorative backdrop. Headings and the library banner's text panel have solid backgrounds. The original Great Wave remains whole and undistorted; its artist/title remain in alternative text and its source remains documented in the earlier Great Wave provenance note. The visible credit strip is removed.
+- Presets 1–7 keep their original album IDs and playable queues. Preset 8, “Surprise me,” chooses a playable preset other than the currently selected album when alternatives exist. It opens that album's song list and starts its first recording only after the visitor presses the button. Equal grid cells align every number at the top. The narrowest phones use two columns.
+- “Oui Sí Yes” corrects the former display label “We See Yes.” “Purple Wings” replaces the collection display name “Ground Control.” Existing route IDs and the song “Mommy? Daddy? Ground Control.” are preserved.
+- Five new cover illustrations use the existing Wave26 ink-world artwork as a style reference. Assets are distinct square WebP covers for Purple Wings, Too Much Lore, Lore Runs Deep, La Ola Archive and Singles & Side Roads. They were generated with the built-in image generation tool and visually inspected. The four previously approved covers are unchanged. Selecting a collection shows its cover on the deck, including recordings shared between collections.
+- The Visual Vault is a separate `#visuals` view, reachable from the landing page and Music Library. It contains the existing 37 finished videos: 26 song visualizers, five show chapters and six moments. Search ignores accents; visitors can filter by type. Only posters load in the grid. Clicking a film reuses the existing single video dialog, pauses the audio deck and releases the video source on close. Version Vault remains available separately. This is a curated gallery of existing files, not an upload/storage service.
+- Like/Dislike remain a single changeable shared choice per recording per browser, synchronized across existing player surfaces. Numerical reaction/play badges are removed from public page markup. Real play qualification, privacy controls, totals, IDs and server data are unchanged. No counts are fabricated. Hiding badges does not change API authorization or make existing aggregate API totals confidential; no new owner dashboard is introduced. Hosts retain the existing database/reporting access.
+
+## Validation and limits
+
+Local browser checks cover 1440×900, 768×1024, 844×390 landscape, 390×844 and 320×568 layouts; all nine album entrances; random album selection and actual audio; accent-insensitive visual search; actual visualizer playback and audio/video exclusivity; dialog source release; no numerical public badges; and a static backdrop. These are browser viewport checks, not physical iPhone/Android or screen-reader certification. Reaction changes are verified against a controlled request fixture so QA does not add fake audience reactions. The existing 30-second play-meter and backend contracts remain covered by tests.
+
+Full prompts, original generated files, source-preservation checks, browser receipts, publication details and screenshots are retained in the existing private project workspace, outside the public site projection.

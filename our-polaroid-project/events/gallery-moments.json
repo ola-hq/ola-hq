@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "events": {
+    "day-trip-2022": [
+      {
+        "title": "In the daylight",
+        "photoIds": [
+          "day-trip-2022-4b56313edb645d5e322c",
+          "day-trip-2022-ad275790bdf6dc6e3b19",
+          "day-trip-2022-aeb58cf523a748bcd716",
+          "day-trip-2022-6cbc75f712b5ad13775d",
+          "day-trip-2022-3bb5b88895ff502a20e5",
+          "day-trip-2022-b13724108a39e402ed80",
+          "day-trip-2022-9eb99aaf4f96b2ae4c3a",
+          "day-trip-2022-5861baf7aba6137fa85c",
+          "day-trip-2022-479f053352756e8ebac4",
+          "day-trip-2022-cff92b0a946483f95761",
+          "day-trip-2022-dab814ea7c36d3fb96b4",
+          "day-trip-2022-5e1a1da902a7bc56aee8",
+          "day-trip-2022-a7a5d2e37cb350cc75fd",
+          "day-trip-2022-95d1954c9a49e1b21746",
+          "day-trip-2022-77a270ac5b1779785dbd",
+          "day-trip-2022-a628d7abec0aa0efffbd",
+          "day-trip-2022-2a184f37937f9c9b06d8",
+          "day-trip-2022-f9c453fe585c0880dc7c",
+          "day-trip-2022-94ed2c9b93e209eb9833",
+          "day-trip-2022-75342f2daaa4aee7c733"
+        ]
+      },
+      {
+        "title": "The crowd and the stage",
+        "photoIds": [
+          "day-trip-2022-52e6d15fa0518be6996f"
+        ]
+      },
+      {
+        "title": "After dark",
+        "photoIds": [
+          "day-trip-2022-eec2087a1f7406bd4e2c",
+          "day-trip-2022-41cfbddbcea05853a385",
+          "day-trip-2022-063a2787c691768c38e3"
+        ]
+      }
+    ],
+    "night-bass-city-2024": [
+      {
+        "title": "In the daylight",
+        "photoIds": [
+          "night-bass-city-2024-a265f3a851b31a251827",
+          "night-bass-city-2024-80334354160858edf571",
+          "night-bass-city-2024-dd6323fe6e69c6867247",
+          "night-bass-city-2024-ddb74a50f038eb598813",
+          "night-bass-city-2024-48c7e0663bee455d8c7d"
+        ]
+      },
+      {
+        "title": "The people and the night",
+        "photoIds": [
+          "night-bass-city-2024-f87e4f7bcf20f61051fe",
+          "night-bass-city-2024-06f9246c010d7a9c06b7",
+          "night-bass-city-2024-06c5f2c113efb4c1d7fd",
+          "night-bass-city-2024-c8b5529d96f159c7f299",
+          "night-bass-city-2024-6d5211ca4a30e21eeb75",
+          "night-bass-city-2024-967f1513541920c84def",
+          "night-bass-city-2024-7b1774fb3f9c2e04e933",
+          "night-bass-city-2024-fe5020215f7f5fc40780",
+          "night-bass-city-2024-39ceb2625e925ebaca26",
+          "night-bass-city-2024-6818ddffcd8836ebd1f0",
+          "night-bass-city-2024-da8acc45c8031d62505e",
+          "night-bass-city-2024-7ed600465831125309ef",
+          "night-bass-city-2024-f1fe8e01efab1f4178ff",
+          "night-bass-city-2024-96c1697dd434f46c0486",
+          "night-bass-city-2024-13779b47376614296ca2",
+          "night-bass-city-2024-177c1a8b8317af14cfe5",
+          "night-bass-city-2024-415964777dddaf980276",
+          "night-bass-city-2024-31a46e8a62fe0eabd9ee",
+          "night-bass-city-2024-ffeebdb84fbe3e8f1dcf"
+        ]
+      }
+    ],
+    "fred-again-2024": [
+      {
+        "title": "Faces in the crowd",
+        "photoIds": [
+          "fred-again-2024-0f76fc9ad882aa0ce5fe",
+          "fred-again-2024-b9802a163f85c80949a7",
+          "fred-again-2024-9efea77eedef421f502e",
+          "fred-again-2024-e13fa6a769dbef3d2766",
+          "fred-again-2024-c1019af001bbb2f20909",
+          "fred-again-2024-c84b8af87fd1173b2a98",
+          "fred-again-2024-bf441967cc3b6d3aaf59"
+        ]
+      },
+      {
+        "title": "Inside the music",
+        "photoIds": [
+          "fred-again-2024-21a5d7fc45ac8dfc3078",
+          "fred-again-2024-d41e011a2960250db902",
+          "fred-again-2024-29f7db9f8d059d874d0f",
+          "fred-again-2024-bb29c1ae7c33b3e30b51",
+          "fred-again-2024-5ec26f3f94b75a53f942"
+        ]
+      }
+    ],
+    "new-york-philly-dc-2024": [
+      {
+        "title": "People along the way",
+        "photoIds": [
+          "new-york-philly-dc-2024-203d64e7040dfa9978b2",
+          "new-york-philly-dc-2024-f86da9c9935e4a98b30f",
+          "new-york-philly-dc-2024-0c5b516942921dfc446e",
+          "new-york-philly-dc-2024-ce2923df437148f3e152",
+          "new-york-philly-dc-2024-560869296be453698bf9",
+          "new-york-philly-dc-2024-587096b088aab94a4481",
+          "new-york-philly-dc-2024-cf4c10db3568aff6ee88",
+          "new-york-philly-dc-2024-85c6453c21da6589cfde",
+          "new-york-philly-dc-2024-ea14e334d38d5146e236",
+          "new-york-philly-dc-2024-f368562587d92d8212c8"
+        ]
+      },
+      {
+        "title": "Places and small details",
+        "photoIds": [
+          "new-york-philly-dc-2024-1ab63bba458deb67229b",
+          "new-york-philly-dc-2024-30209ca62caeb92abd2f",
+          "new-york-philly-dc-2024-d5f5c94cca5009e2b461",
+          "new-york-philly-dc-2024-5bdbf0fde16ed8a6918a",
+          "new-york-philly-dc-2024-fbb7a083d80f0c907998",
+          "new-york-philly-dc-2024-2df5fd873cdc07338ffa",
+          "new-york-philly-dc-2024-74541c60cc8da8b9905b",
+          "new-york-philly-dc-2024-09358a0964af81b4e8be"
+        ]
+      }
+    ],
+    "mexico-december-2023": [
+      {
+        "title": "Green spaces and old stones",
+        "photoIds": [
+          "mexico-december-2023-c5214f6669ad1957a411",
+          "mexico-december-2023-29d1abdfa6411b37bf32",
+          "mexico-december-2023-5bf1ee4b532c2638cf97",
+          "mexico-december-2023-0bc066afdafe79e1446e",
+          "mexico-december-2023-c34775fad376adcc6e66",
+          "mexico-december-2023-f74eada2d4accf32c6d7",
+          "mexico-december-2023-a58dff78d85313a6f453"
+        ]
+      },
+      {
+        "title": "People along the way",
+        "photoIds": [
+          "mexico-december-2023-951d048653290c8eef58",
+          "mexico-december-2023-ede9ef794da6a8c69f2a",
+          "mexico-december-2023-788e9b2a201cf8e956b2",
+          "mexico-december-2023-f8f82fa6adc6ae98a0aa",
+          "mexico-december-2023-20a833eae58f042b1fea",
+          "mexico-december-2023-65cfff3eba75dbb9657c"
+        ]
+      },
+      {
+        "title": "City details",
+        "photoIds": [
+          "mexico-december-2023-6bab0c5d9c8097bb9cbe",
+          "mexico-december-2023-84a3994e8166f7010237",
+          "mexico-december-2023-e5928dd24d44abe671d1",
+          "mexico-december-2023-25af89a92e3be2d600e3",
+          "mexico-december-2023-ea235e23afbed741f1c1",
+          "mexico-december-2023-e1c98c319124efa334d9",
+          "mexico-december-2023-2043e889a2d9c704d6d3"
+        ]
+      }
+    ],
+    "aliyah-martin-wedding": [
+      {
+        "title": "Wedding portraits",
+        "photoIds": [
+          "aliyah-martin-wedding-87bf3dd8b39ac140d8a8",
+          "aliyah-martin-wedding-956100ed1f047b2e04e5",
+          "aliyah-martin-wedding-4d053107f924ed953723",
+          "aliyah-martin-wedding-2ce3b0f72b9eff671191",
+          "aliyah-martin-wedding-e5d88fa330f9003f2a7b",
+          "aliyah-martin-wedding-4fc8e3436b0e2c5b4878"
+        ]
+      },
+      {
+        "title": "The first dance",
+        "photoIds": [
+          "aliyah-martin-wedding-119ec562c34ccaa5f1c1",
+          "aliyah-martin-wedding-90340ff08d60c7613d4f",
+          "aliyah-martin-wedding-33d80d18543969a3fc02"
+        ]
+      },
+      {
+        "title": "The people who made it",
+        "photoIds": [
+          "aliyah-martin-wedding-dff000f18f1ddcdb6913",
+          "aliyah-martin-wedding-3f2b782672c1425819db",
+          "aliyah-martin-wedding-3192ee7e1be65963ca5d",
+          "aliyah-martin-wedding-4098b31d4ce774458844",
+          "aliyah-martin-wedding-01023dda95dd611c896b",
+          "aliyah-martin-wedding-6afa49032442050ad391",
+          "aliyah-martin-wedding-637abfd69fbbeeb09370",
+          "aliyah-martin-wedding-ec41702fbf65c68985f8",
+          "aliyah-martin-wedding-28315bd5c72067aee48f",
+          "aliyah-martin-wedding-cd30063156fbfa1edabe",
+          "aliyah-martin-wedding-907689cc2c0aabd9fff4",
+          "aliyah-martin-wedding-c4b05a55778e486ffc8e",
+          "aliyah-martin-wedding-ffd939806340fc722bd4",
+          "aliyah-martin-wedding-967f4eb273c821cec0e8",
+          "aliyah-martin-wedding-9968cd1b112ff5af1dea",
+          "aliyah-martin-wedding-f82cb07f62877d22ae35",
+          "aliyah-martin-wedding-b69fe3098a4ee4bddeac",
+          "aliyah-martin-wedding-94575f079ccb23c688b6",
+          "aliyah-martin-wedding-725992655516b1e1b5b5",
+          "aliyah-martin-wedding-0abd6f3d0bf214c67e30",
+          "aliyah-martin-wedding-86b1518a298a982d26d4"
+        ]
+      }
+    ]
+  }
+}

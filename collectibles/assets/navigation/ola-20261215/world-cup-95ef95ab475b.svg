@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+<title id="title">OLA Collectibles · World Cup</title><desc id="desc">A gold cup carrying a globe above an ocean wave, for all tournament years. Original OLA category artwork.</desc>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#9f5922"/><stop offset=".23" stop-color="#ffe5a1"/><stop offset=".45" stop-color="#cc8132"/><stop offset=".74" stop-color="#ffe8ac"/><stop offset="1" stop-color="#b56a27"/></linearGradient>
+<radialGradient id="sky" cx=".35" cy=".2" r=".76"><stop stop-color="#1e5366"/><stop offset="1" stop-color="#061b32"/></radialGradient>
+<clipPath id="sea"><circle cx="150" cy="150" r="124"/></clipPath>
+</defs>
+<circle cx="150" cy="150" r="141" fill="#071f32"/>
+<circle cx="150" cy="150" r="135" stroke="url(#gold)" stroke-width="7" fill="url(#sky)"/>
+<circle cx="150" cy="150" r="124" stroke="#eabb68" stroke-width="2" fill="none"/>
+<g fill="#ffe7a2"><path d="M150 31l3 10 9 3-9 3-3 10-3-10-9-3 9-3Z M78 61l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z M224 62l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></g>
+<path d="M98 111H68Q66 177 133 177 M202 111H232Q234 177 167 177" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M96 121L108 153Q113 172 138 181L133 204H167L162 181Q187 172 192 153L204 121Z" fill="url(#gold)" stroke="#ffe59d" stroke-width="3"/>
+<circle cx="150" cy="109" r="48" fill="#086c82" stroke="#f8ce75" stroke-width="7"/>
+<g stroke="#a1e6db" stroke-width="4" fill="none"><ellipse cx="150" cy="109" rx="22" ry="45"/><path d="M105 109H195M111 86Q150 97 189 86M111 132Q150 121 189 132"/></g>
+<path d="M92 133Q151 163 208 133Q183 171 150 173Q117 171 92 133" fill="url(#gold)" stroke="#071e32" stroke-width="4"/>
+<path d="M109 146Q150 167 191 146" fill="none" stroke="#fff3be" stroke-width="4"/><g clip-path="url(#sea)">
+<path d="M17 166Q54 119 96 161Q128 194 151 191C193 187 220 143 257 173L294 192V285H14Z" fill="#078397" stroke="#082237" stroke-width="7"/>
+<path d="M22 162C44 134 104 132 105 177Q88 154 69 167Q118 211 168 190C205 174 219 150 249 165Q207 167 194 195C217 177 250 170 279 188V278H22Z" fill="#fff5d9"/>
+<path d="M17 174C54 129 87 157 91 163Q61 155 62 181C117 221 172 207 206 184Q170 225 115 215Q161 234 218 198L285 178V290H11Z" fill="#0b566c"/>
+<path d="M15 185C39 161 69 234 152 222C221 224 242 177 285 190V284H11Z" fill="#061c32"/>
+<path d="M26 188C100 233 154 248 275 184" fill="none" stroke="#eebb65" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#ffe4a4" stroke-width="6" stroke-linejoin="round">
+<ellipse cx="119" cy="245" rx="11" ry="13"/><path d="M141 231V258H159 M166 260L178 232L190 260 M171 250H185"/>
+</g></svg>

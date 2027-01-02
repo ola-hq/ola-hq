@@ -1,0 +1,141 @@
+/* Latest owner direction: the actual Great Wave, in Wave26's cream-and-indigo illustrated world. */
+body.wave26-sea-page{--paper:#f7edda;--white:#fff9eb;--ink:#13395c;--navy:#0b365d;--blue:#245e89;--teal:#235e80;--muted:#526776;background:#f4ead2;color:var(--ink);isolation:isolate}
+.wave26-night-sea{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;user-select:none;contain:strict;background:#f4ead2}
+.wave26-night-sea::before{content:"";position:absolute;inset:-24px;background:url('./ink-world-20261130.webp') 50% 50%/cover no-repeat;transform:none;will-change:auto}
+.wave26-night-sea::after{content:"";position:absolute;inset:0;background:#f7edda;opacity:.65}
+.wave26-sea-page>header{background:#fff6e6f5;border-bottom:2px solid #13395c;box-shadow:0 5px 0 #13395c18}
+.wave26-sea-page main{position:relative}
+.wave26-sea-page .hero-frame,.wave26-sea-page .album-detail-grid>div,.wave26-sea-page .library-intro,.wave26-sea-page .lib-section{background:linear-gradient(#fff9eb,#fff9eb) padding-box,url('./ink-world-20261130.webp') center/560px auto border-box;border:8px solid transparent;outline:2px solid #13395c;border-radius:12px;box-shadow:6px 7px 0 #13395c24}
+.wave26-sea-page .hero-frame{padding:clamp(6px,1vw,12px)}
+.wave26-sea-page .hero-caption{background:#fff6e6;padding:10px 14px;color:#13395c;font-size:12px;border:2px solid #13395c;border-top:0;border-radius:0 0 12px 12px}
+.wave26-sea-page .hero-caption span:last-child{color:#245e89}
+.wave26-sea-page .page-head{color:#13395c;border-bottom:2px solid #13395c;background:#fff8e8;padding:18px 12px;gap:12px;border-radius:12px}
+.wave26-sea-page .page-head h1{font:italic 700 clamp(42px,6vw,82px)/.95 Georgia,serif;letter-spacing:-.05em;text-transform:none;text-shadow:none;background:#fff8e8;border:2px solid #13395c;border-radius:14px;padding:10px 18px;min-width:0;box-shadow:3px 3px 0 #13395c26}
+.wave26-sea-page .back{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+.wave26-sea-page .page-head .back{background:#fff8e8;color:#13395c;border:2px solid #13395c;border-radius:20px;padding:8px 14px}
+.wave26-sea-page .topnav a{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+.wave26-sea-page :is(button,a,input,select,summary):focus-visible{outline:3px solid #be9347;outline-offset:5px}
+.wave26-sea-page .hero-image::after{content:"THE STORY BEHIND WAVE26";opacity:1;transform:none;font-size:12px;letter-spacing:.06em;border:2px solid #13395c;border-radius:12px;color:#13395c;background:#fff8e8f5}
+.wave26-sea-page .hero-story-btn{position:relative}.wave26-sea-page .hero-story-btn:focus-visible{outline-offset:7px}
+.wave26-sea-page .door,.wave26-sea-page .album-card{border:2px solid #13395c;border-radius:12px;box-shadow:6px 7px 0 #13395c26;overflow:hidden}
+.wave26-sea-page .door-label{font-size:14px;border-radius:12px}
+.wave26-sea-page .album-detail-grid>div{padding:clamp(16px,2vw,28px)}
+.wave26-sea-page .album-detail-grid>img{border:2px solid #13395c;border-radius:8px;box-shadow:6px 7px 0 #13395c26}
+.wave26-sea-page .album-kicker{font-size:12px}.wave26-sea-page .open-line{font-size:12px}
+/* The museum scan is shown whole, at its natural ratio: no overlaid copy, filter or crop. */
+.wave26-sea-page .great-wave-banner{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);height:auto;background:#fff5df;border:2px solid #13395c;border-radius:12px;overflow:hidden;box-shadow:6px 7px 0 #13395c26}
+.wave26-sea-page .great-wave-banner::after{display:none}
+.wave26-sea-page .great-wave-print{margin:0;min-width:0;background:#f7edda;align-self:center}
+.wave26-sea-page .great-wave-print picture{display:block;width:100%;height:auto}
+.wave26-sea-page .great-wave-print img{display:block;width:100%;height:auto;object-fit:contain;object-position:center}
+.wave26-sea-page .great-wave-print figcaption{padding:0 14px;border-top:1px solid #13395c55;font:14px/1.5 Arial,sans-serif;background:#fff8e8;color:#13395c}
+.wave26-sea-page .great-wave-print figcaption a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.wave26-sea-page .great-wave-banner .library-brand-copy{position:static;left:auto;top:auto;transform:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-width:0;padding:clamp(18px,3vw,40px);color:#13395c;background:#13395c;border-left:2px solid #13395c}
+.wave26-sea-page .library-brand-kicker{font-size:12px;background:#fff8e8;border:2px solid #13395c;padding:7px 9px;border-radius:12px;letter-spacing:.12em}
+.wave26-sea-page .great-wave-banner h2{font:italic 700 clamp(40px,5.3vw,76px)/.95 Georgia,serif;letter-spacing:-.06em;margin:0;max-width:100%;padding:14px;background:#fff8e8;border:2px solid #13395c;border-radius:14px}
+.wave26-sea-page .library-intro,.wave26-sea-page .lib-section{padding:clamp(16px,2.2vw,30px)}
+.wave26-sea-page .library-intro{margin:26px 0 30px}.wave26-sea-page .lib-section{margin:30px 0}
+.wave26-sea-page .section-head{flex-wrap:wrap;gap:12px}.wave26-sea-page .section-head>span{font-size:12px}
+.wave26-sea-page .searchbox label{font-size:13px}
+.wave26-sea-page .engagement-explainer{background:#fff8e8;color:#13395c;border:2px solid #13395c;border-radius:12px;padding:14px 18px}
+.wave26-sea-page .story-close{width:44px;height:44px;display:grid;place-items:center}
+.wave26-sea-page>footer{color:#13395c;border:2px solid #13395c;border-radius:12px 12px 0 0;background:#fff8e8;font-size:12px}
+.wave26-sea-page .view{scroll-margin-top:96px}
+@media(max-width:980px){.wave26-sea-page .great-wave-banner{grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr)}}
+@media(max-width:620px){.wave26-night-sea::before{background-image:url('./ink-world-mobile-20261130.webp');background-position:50% 50%}.wave26-sea-page .topnav{gap:12px}.wave26-sea-page .topnav a{font-size:12px}.wave26-sea-page .hero-caption{font-size:11px;gap:12px}.wave26-sea-page .hero-image::after{right:8px;bottom:8px;padding:8px;font-size:12px}.wave26-sea-page .album-detail-grid{gap:24px}.wave26-sea-page .page-head{flex-wrap:wrap;align-items:flex-start;padding:12px}.wave26-sea-page .page-head h1{font-size:clamp(36px,10vw,48px);max-width:100%;padding:10px 12px}.wave26-sea-page .section-head h2{font-size:clamp(30px,9vw,42px)}.wave26-sea-page .great-wave-banner{grid-template-columns:1fr}.wave26-sea-page .great-wave-banner .library-brand-copy{border-left:0;border-top:2px solid #13395c;padding:18px;gap:10px;background-size:cover}.wave26-sea-page .great-wave-banner h2{font-size:clamp(36px,10vw,48px);padding:10px 14px}.wave26-sea-page .great-wave-banner h2 br{display:none}.wave26-sea-page .deck-heading{flex-wrap:wrap;gap:12px;padding:18px}.wave26-sea-page .deck-heading>div:first-child{flex:1 0 100%}.wave26-sea-page .hero-frame,.wave26-sea-page .album-detail-grid>div,.wave26-sea-page .library-intro,.wave26-sea-page .lib-section{border-width:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.wave26-night-sea::before{transform:none;will-change:auto}.wave26-sea-page .door{transition:none;transform:none!important}}
+@media(prefers-contrast:more){.wave26-night-sea::before{opacity:.3}.wave26-sea-page .page-head,.wave26-sea-page .great-wave-banner .library-brand-copy{background:#fff8e8}.wave26-sea-page .album-detail-grid>div,.wave26-sea-page .library-intro,.wave26-sea-page .lib-section{background:#fffaf0;border-color:#13395c}}
+@media(forced-colors:active){.wave26-night-sea{display:none}.wave26-sea-page .page-head,.wave26-sea-page .page-head .back,.wave26-sea-page>footer{color:CanvasText;text-shadow:none}}
+
+/* Approved Wave26 artwork: a complete header and six existing album covers. */
+.wave26-sea-page .hero-image img{aspect-ratio:3/1;height:auto;max-height:none;object-fit:contain}
+.wave26-sea-page .hero-image::after{position:static;display:block;width:fit-content;margin:10px auto;transform:none;letter-spacing:.04em}
+.wave26-sea-page .hero-caption{align-items:center}
+.wave26-artist-badge{display:inline-flex;align-items:center;gap:10px;min-width:0;min-height:48px;color:inherit;text-decoration:none}
+.wave26-artist-badge img{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid #13395c}
+.wave26-sea-page .album-collage{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wave26-sea-page .album-collage img{height:auto;aspect-ratio:1;object-fit:contain}
+@media(max-width:620px){.wave26-sea-page .hero-caption{flex-wrap:wrap}.wave26-sea-page .album-collage{gap:8px}.wave26-artist-badge{font-size:10px;gap:8px}}
+
+/* An open album is its own room. Nothing here applies to the album grid,
+   Music Library, Films or the landing page once data-album-theme is cleared. */
+body.wave26-sea-page[data-album-theme]{
+ --paper:var(--album-surface);--white:var(--album-surface);--ink:var(--album-ink);
+ --navy:var(--album-ink);--blue:var(--album-secondary);--teal:var(--album-accent);
+ --muted:var(--album-muted);--line:var(--album-line);--gold:var(--album-accent);
+ color:var(--ink);background:var(--album-bg)
+}
+body.wave26-sea-page[data-album-theme] .wave26-night-sea{
+ background:radial-gradient(ellipse at 2% 0,var(--album-glow),transparent 42%),
+  radial-gradient(ellipse at 100% 30%,var(--album-wash),transparent 46%),
+  linear-gradient(155deg,var(--album-bg),var(--album-deep))
+}
+body.wave26-sea-page[data-album-theme] .wave26-night-sea::before{opacity:.08;filter:grayscale(1);mix-blend-mode:soft-light}
+body.wave26-sea-page[data-album-theme] .wave26-night-sea::after{background:linear-gradient(180deg,transparent 12%,var(--album-deep));opacity:.2}
+body.wave26-sea-page[data-album-theme] > header,
+body.wave26-sea-page[data-album-theme] nav.ola-world-top{
+ background:var(--album-header);color:#fff9eb;border-color:var(--album-line);box-shadow:none
+}
+body.wave26-sea-page[data-album-theme] > header .topnav a{color:#fff9eb}
+body.wave26-sea-page[data-album-theme] #albums .page-head{
+ background:transparent;border-color:var(--album-line);color:var(--ink);border-radius:0
+}
+body.wave26-sea-page[data-album-theme] #albums .page-head h1{
+ background:none;color:var(--ink);border:0;box-shadow:none;padding-inline:0
+}
+body.wave26-sea-page[data-album-theme] #albums .page-head .back{
+ background:var(--album-surface);color:var(--ink);border-color:var(--album-line)
+}
+body.wave26-sea-page[data-album-theme] .album-detail-grid>img{
+ border:1px solid var(--album-line);border-radius:10px;
+ box-shadow:0 16px 35px var(--album-shadow)
+}
+body.wave26-sea-page[data-album-theme] .album-detail-grid>div{
+ color:var(--ink);background:var(--album-surface);
+ border:1px solid var(--album-line);outline:0;box-shadow:0 16px 36px var(--album-shadow)
+}
+body.wave26-sea-page[data-album-theme] .album-detail .back{
+ background:var(--album-raised);color:var(--album-accent);border:1px solid var(--album-line);
+ border-radius:20px;padding:8px 14px
+}
+body.wave26-sea-page[data-album-theme] .album-detail .album-kicker,
+body.wave26-sea-page[data-album-theme] .tracklist .num{color:var(--album-accent)}
+body.wave26-sea-page[data-album-theme] .album-detail .album-desc{color:var(--muted)}
+body.wave26-sea-page[data-album-theme] .tracklist{border-color:var(--album-line)}
+body.wave26-sea-page[data-album-theme] .tracklist li{border-color:var(--album-line)}
+body.wave26-sea-page[data-album-theme] .album-detail .song-notes summary,
+body.wave26-sea-page[data-album-theme] .album-detail .song-notes summary::after{color:var(--ink)}
+body.wave26-sea-page[data-album-theme] .album-detail .song-note-body,
+body.wave26-sea-page[data-album-theme] .album-detail .song-note-body .recording-origin,
+body.wave26-sea-page[data-album-theme] .album-detail .track-engagement,
+body.wave26-sea-page[data-album-theme] .album-detail .track-play-total{color:var(--muted)}
+body.wave26-sea-page[data-album-theme] .album-detail .song-note-body a{color:var(--album-accent)}
+body.wave26-sea-page[data-album-theme] .album-mini,
+body.wave26-sea-page[data-album-theme] .wave26-dock{
+ background:var(--album-raised);color:var(--ink);border-color:var(--album-line)
+}
+body.wave26-sea-page[data-album-theme] .album-mini :is(p,span),
+body.wave26-sea-page[data-album-theme] .wave26-dock span{color:var(--muted)}
+body.wave26-sea-page[data-album-theme] .album-mini>input{accent-color:var(--album-accent)}
+body.wave26-sea-page[data-album-theme] .album-detail :is(.mini-controls button,.listen-link,.playable-tracklist button,.track-engagement button,.watch-film),
+body.wave26-sea-page[data-album-theme] .wave26-dock button{
+ background:var(--album-raised);color:var(--ink);border-color:var(--album-line)
+}
+body.wave26-sea-page[data-album-theme] .album-detail :is(.mini-controls button[data-album-toggle],.playable-tracklist button.is-playing,.track-engagement button[aria-pressed=true]){
+ color:var(--album-on-accent);background:var(--album-accent);border-color:var(--album-accent)
+}
+body.wave26-sea-page[data-album-theme] :is(button,a,input,summary):focus-visible{outline-color:var(--album-secondary)}
+body.wave26-sea-page[data-album-theme] > footer{
+ color:var(--muted);background:var(--album-surface);border-color:var(--album-line)
+}
+@media(max-width:760px){
+ body.wave26-sea-page[data-album-theme] .ola-world-mobile-nav{
+  color:var(--ink);background:var(--album-surface);border-color:var(--album-line)
+ }
+ body.wave26-sea-page[data-album-theme] .ola-world-mobile-nav a{color:var(--ink)}
+ body.wave26-sea-page[data-album-theme] .ola-world-mobile-nav [aria-current=page]{background:var(--album-raised);color:var(--album-accent)}
+}
+@media(forced-colors:active){
+ body.wave26-sea-page[data-album-theme] .wave26-night-sea{display:none}
+ body.wave26-sea-page[data-album-theme] .album-detail-grid>div{outline:1px solid CanvasText;box-shadow:none}
+}

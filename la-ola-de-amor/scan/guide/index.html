@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071d38">
+<meta name="description" content="Festival Guide · Bri + Jon · La Ola de Amor · Guadalajara">
+<meta name="apple-mobile-web-app-title" content="La Ola de Amor">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../../../assets/brand/approved-20261215/amor-icon-32-a8347a80292d.png"><link rel="apple-touch-icon" href="../../../assets/brand/approved-20261215/amor-icon-180-68e2d1577bf1.png">
+<link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="la-platica.css"><script src="festival-updates.js" defer></script><script src="guide.js" defer></script><script src="push-config.js" defer></script><script src="push.js" defer></script><script src="la-platica.js" defer></script><script src="la-platica-host.js" defer></script>
+
+<style id="festival-guide-install-style">
+/* Scoped install control; preserve the existing guide layout and its detail dialog. */
+.masthead .guide-utilities{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.masthead .guide-utilities .updates-shortcut{flex:1 1 180px}
+.guide-install-button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;background:#e2bd6e;color:#071d38;border:1px solid #f1d395;border-radius:5px;font:800 12px/1.25 Arial,Helvetica,sans-serif;letter-spacing:.02em;cursor:pointer}
+.guide-install-button:hover{background:#f2d48f}
+#guide-install-dialog{width:min(510px,calc(100vw - 30px));max-height:calc(100dvh - 30px);overflow:auto;border:2px solid #b5842f;border-radius:10px;background:#fff7e3;color:#071d38;padding:0;box-shadow:0 24px 60px #0008}
+#guide-install-dialog::backdrop{background:rgba(3,15,33,.75)}
+#guide-install-dialog .install-panel{padding:22px clamp(18px,5vw,32px) 28px}
+#guide-install-dialog .install-close{float:right;min-width:44px;min-height:44px;background:transparent;color:#071d38;border:1px solid #b5842f;border-radius:5px;font-size:26px;cursor:pointer}
+#guide-install-dialog h2{clear:both;padding-top:6px;font:normal clamp(26px,6vw,36px)/1.1 Georgia,serif}
+#guide-install-dialog p{font-size:15px;line-height:1.65}
+#guide-install-dialog .native-install{min-height:48px;padding:11px 17px;margin-top:8px;border:0;border-radius:4px;background:#071d38;color:#fff7e3;font-weight:800}
+#guide-install-dialog [hidden],.guide-install-button[hidden]{display:none!important}
+@media(max-width:650px){.masthead .guide-utilities{gap:8px}.masthead .guide-utilities .updates-shortcut{flex:1 1 130px}.guide-install-button{font-size:11px;padding:10px 12px}}
+</style>
+<title>Festival Guide · La Ola de Amor</title>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="masthead">
+  <a class="masthead-brand-back" href="../../#/chapter/guadalajara"><span class="masthead-brand-arrow" aria-hidden="true">←</span><img class="masthead-brand-wordmark" src="../../../assets/brand/approved-20261215/amor-04-8a418b1acdbe.webp" width="2000" height="417" alt="" aria-hidden="true"><span class="masthead-brand-sr" data-i18n="backLaOla">← La Ola de Amor</span></a>
+  <div class="masthead-center">
+    <span data-i18n="guideLabel">FESTIVAL GUIDE</span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" id="lang-es" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+  <nav class="guide-utilities" aria-label="Guide updates and installation"><a class="guide-install-button" style="text-decoration:none" href="../../photos/">Photos · Fotografías ↗</a><a class="guide-install-button" style="text-decoration:none" href="magic-mirror/" data-i18n="mirrorPhotos">Magic Mirror photos ↗</a><a class="updates-shortcut" href="#updates"><span data-i18n="updatesTitle">Festival Updates</span><span class="unread-badge" id="updates-new" hidden></span><span aria-hidden="true">↗</span></a><button type="button" id="guide-get-app" class="guide-install-button" aria-haspopup="dialog">Get the app ↗</button></nav>
+</header>
+<div class="connection" id="connection" role="status" aria-live="polite">Preparing the guide for offline use…</div>
+<div class="update" id="update" hidden><span data-i18n="updateAvailable">Nueva edición disponible.</span> <button id="apply-update" data-i18n="updateButton">Actualizar guía</button></div>
+<main id="main" tabindex="-1">
+<section class="entrance" id="entrance" aria-labelledby="entrance-title">
+<img src="art/page-01.webp" data-i18n-alt="coverAlt" alt="Official La Ola de Amor cover: Brianna and Jon, flowers, waves, and La Tijera, October 16, 2026" width="1400" height="2182">
+<div class="welcome"><p class="eyebrow">10 · 16 · 26 / LA TIJERA, GUADALAJARA</p><h1 id="entrance-title"><span class="hero-primary" data-i18n="guideTitle">Festival Guide</span></h1><p class="couple">Bri <span>+</span> Jon</p><p data-i18n-html="festivalIntro">This isn’t just a wedding.<br>It’s our festival.</p><a class="ribbon" href="#today" data-i18n="enterGuide">Enter the guide ↓</a><button class="text-button" data-open="welcome" data-i18n="welcomeOpen">Welcome to the party! ↗</button><button class="text-button" data-open="ride" data-i18n="rideOpen">How to ride La Ola ↗</button><p class="date-status" id="date-status"></p></div>
+</section>
+<aside class="mirror-gallery-entry" style="text-align:center;padding:24px 20px;background:#071d38;color:#fff3d9;border-block:1px solid #e4be7277"><p style="color:#e4be72;letter-spacing:.12em;font-size:11px" data-i18n="mirrorEyebrow">A LITTLE PIECE OF LA OLA</p><h2 style="font:normal 30px Georgia,serif;margin:8px" data-i18n="mirrorHeading">Our Magic Mirror photos are here</h2><p data-i18n="mirrorBody">Find your people. Save your favorites. Keep the magic.</p><a class="guide-install-button" style="text-decoration:none;margin:8px" href="magic-mirror/" data-i18n="mirrorGallery">View all 40 photos →</a><br><a class="text-button" style="color:inherit" href="one-more-wave/" data-i18n="waveSurveyLink">Share your little wave →</a></aside>
+<div id="panels">
+<div class="weekend-nav" id="weekend-nav">
+  <nav class="day-selector" aria-label="Festival days">
+    <a href="#today"><small data-i18n="dayOneDate">FRI · OCT 16</small><strong data-i18n="dayOne">Day 1 · Festival</strong></a>
+    <a href="#tornaboda"><small data-i18n="dayTwoDate">SAT · OCT 17</small><strong data-i18n="dayTwo">Day 2 · Tornaboda</strong></a>
+  </nav>
+</div>
+<section id="tornaboda" class="panel" hidden aria-labelledby="tornaboda-title">
+  <div class="afterglow-poster">
+    <span class="source-flowers source-flowers-left" aria-hidden="true"></span><span class="source-flowers source-flowers-right" aria-hidden="true"></span>
+    <p class="eyebrow" data-i18n="afterglowEyebrow">DAY 2 · THE AFTERGLOW</p><div class="wave-ornament" aria-hidden="true">≈</div>
+    <h2 id="tornaboda-title">Tornaboda</h2><p class="afterglow-tagline" data-i18n="afterglowTagline">One more afternoon together.</p>
+    <div class="afterglow-stamp"><strong data-i18n="saturdayDate">Saturday, October 17</strong><span>12:00 PM–5:00 PM</span><span>La Tijera</span></div>
+    <p data-i18n="afterglowWelcome">A relaxed afternoon together at the same property as the wedding. Come as you are, slow down, and spend a little more time with the people you love. Food plans and swimming access are still being confirmed.</p>
+  </div>
+  <section class="tornaboda-map-section" aria-labelledby="tornaboda-map-title">
+    <p class="eyebrow" data-i18n="saturdayMapEyebrow">SATURDAY · THE SAME PLACE, ANOTHER WAVE</p>
+    <h3 id="tornaboda-map-title" data-i18n="saturdayMapTitle">Tornaboda Map</h3>
+    <p class="small-note" data-i18n="saturdayMapNote">Tentative Saturday illustration · a guide to the atmosphere, not a verified access or safety plan. Activity setup and access are still being confirmed.</p>
+    <button class="tornaboda-map-open" data-open="tornaboda/map"><img src="art/tornaboda-map-corrected-draft.png" width="1086" height="1448" data-i18n-alt="saturdayMapAlt" alt="Tentative Tornaboda map: Inflagol at upper left, Taquería at left, central fountain, Casa Sol, garden seating and an arrow toward racquetball courts"><span data-i18n="enlargeSaturdayMap">Open the Saturday map ↗</span></button>
+    <p class="small-note" data-i18n="mapArtworkLanguage">Original artwork is preserved in Spanish. The app’s controls and details follow your selected language.</p>
+  </section>
+  <div class="day-two-details">
+    <article class="weekend-note"><p class="eyebrow" data-i18n="confirmedPlan">CONFIRMED PLAN</p><h3 data-i18n="samePlace">Same place. A softer pace.</h3><p data-i18n="samePlaceBody">La Tijera · the same property as Friday’s wedding. The main gathering runs from noon to 5 PM.</p><p class="small-note" data-i18n="directionsPending">Directions and a day-of contact are coming soon.</p></article>
+    <article class="weekend-note"><p class="eyebrow" data-i18n="foodPlanning">FOOD · DETAILS TO FOLLOW</p><h3 data-i18n="tacoParty">La Taquiza</h3><p data-i18n="tacoBody">Tacos are planned for Saturday afternoon. The vendor and serving time are still being confirmed; there is no confirmed food-service window yet.</p><button class="text-button" data-open="updates" data-i18n="latestFood">Check Festival Updates ↗</button></article>
+  </div>
+  <aside class="all-day saturday-activities"><p class="eyebrow" data-i18n="plannedActivities">PLANNED · ARRANGEMENTS TO FOLLOW</p><h3 data-i18n="easyAfternoon">An easy afternoon</h3><ul class="activity-chips"><li><strong data-i18n="poolDay">Pool plans</strong><span data-i18n="poolPending">Swimming access and readiness to be confirmed</span></li><li><strong data-i18n="inflatableSoccer">Inflatable soccer</strong><span data-i18n="soccerPending">Planned at the front · setup pending</span></li><li><strong data-i18n="racquetball">Racquetball</strong><span data-i18n="racquetPending">Possible · access to be confirmed</span></li></ul><p data-i18n="swimTip">Swimming access and pool readiness are still being confirmed. Check Festival Updates before planning to swim.</p></aside>
+  <aside class="after-five"><p class="eyebrow" data-i18n="afterFive">AFTER 5 PM</p><h3 data-i18n="nightTakesUs">We’ll see where the night takes us.</h3><p data-i18n="afterFiveBody">Nothing scheduled yet. We’ll figure it out together on the day.</p></aside>
+  <div class="section-intro"><a class="ribbon" href="#updates" data-i18n="checkUpdates">Check Festival Updates →</a><br><a class="text-button" href="#today" data-i18n="returnFriday">Return to Friday’s festival →</a></div>
+</section>
+<section id="updates" class="panel" hidden aria-labelledby="updates-title">
+  <div class="section-intro updates-intro"><p class="eyebrow" data-i18n="updatesEyebrow">THE LATEST FROM LA OLA</p><h2 id="updates-title" data-i18n="updatesTitle">Festival Updates</h2><p data-i18n="updatesIntro">A place to check the latest plans before you join the wave.</p><p class="edition-note" data-i18n="updatesEdition">October 8 edition · Offline, you see your saved edition. Reconnect and update the guide for newer announcements.</p></div>
+  <ol class="updates-feed" id="updates-feed"></ol>
+  <p class="section-intro" id="updates-empty" data-i18n="updatesEmpty" hidden>No current announcements.</p>
+<aside class="all-day" style="max-width:680px;margin:24px auto;padding:24px;text-align:center"><h3 data-i18n="waveSurvey">One more wave 🌊</h3><p data-i18n="waveSurveyBody">Your memories, honest feedback, and a little dreaming about gathering again. Every question is optional.</p><a class="ribbon" href="one-more-wave/" data-i18n="waveSurveyLink">Share your little wave →</a></aside>
+  <section class="platica" aria-labelledby="platica-title">
+    <div class="platica-flags" aria-hidden="true"><span>✺</span><span>♥</span><span>✽</span><span>≈</span><span>✺</span><span>♥</span><span>✽</span></div>
+    <div class="platica-head">
+      <p class="platica-overline">LA OLA DE AMOR · THE GUESTBOOK</p>
+      <h3 id="platica-title"><span>La Plática</span></h3>
+      <div class="platica-stack" aria-label="Bri and Jon. Our People. Our Festival."><strong>BRI + JON</strong><strong>OUR PEOPLE</strong><strong>OUR FESTIVAL</strong></div>
+      <p class="platica-subtitle" data-platica-copy="intro">Una mesita para nuestras palabras, nuestros abrazos, nuestra gente.</p>
+    </div>
+    <div class="platica-guestbook">
+      <div class="platica-feed-head"><h4 data-platica-copy="wallTitle">Notes from our people</h4><p data-platica-copy="wallNote">Your words live here, together.</p></div>
+      <p class="platica-feedback" id="platica-load-status" role="status" aria-live="polite"></p>
+      <ol id="platica-messages" class="platica-messages" aria-label="Guest messages"></ol>
+      <form id="platica-form" class="platica-form">
+        <h4 data-platica-copy="writeTitle">Leave a little love</h4>
+        <label for="platica-name" data-platica-copy="nameLabel">Your name</label>
+        <input id="platica-name" name="name" required minlength="2" maxlength="48" autocomplete="name" placeholder="Tu nombre">
+        <label for="platica-message" data-platica-copy="messageLabel">Your message</label>
+        <textarea id="platica-message" name="message" required maxlength="500" rows="4" placeholder="Un saludo, un recuerdo, un poco de amor..."></textarea>
+        <input class="platica-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="platica-form-foot"><span id="platica-count" aria-live="off">0 / 500</span><button id="platica-submit" type="submit" data-platica-copy="send">Send a little love ♥</button></div>
+        <p id="platica-form-status" class="platica-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="platica-guideline" data-platica-copy="guideline">Kind words only. Messages appear for everyone after you post; the hosts may remove anything inappropriate.</p>
+      <details id="platica-hosts" class="platica-hosts">
+        <summary data-host-copy="hostLabel">Hosts only · Moderation</summary>
+        <form id="platica-host-login">
+          <label for="platica-host-name" data-host-copy="hostNameLabel">Host</label>
+          <select id="platica-host-name" autocomplete="username"><option value="Jon">Jon</option><option value="Bri">Bri</option></select>
+          <label for="platica-host-key" data-host-copy="keyLabel">Private host password</label>
+          <input id="platica-host-key" type="password" autocomplete="current-password" required minlength="12" maxlength="128" aria-describedby="platica-host-notice">
+          <button type="submit" data-host-copy="unlock">Unlock host tools</button>
+        </form>
+        <p id="platica-host-notice" role="status" aria-live="polite"></p>
+        <div id="platica-host-panel" hidden><p><a href="../../../analytics/">Website &amp; app visitor report ↗</a></p>
+          <p data-host-copy="hostDescription">Host tools are available on the published comments below.</p>
+          <section class="platica-host-push" aria-labelledby="platica-host-push-title">
+            <h4 id="platica-host-push-title" data-host-copy="pushTitle">🔔 Festival push controls</h4>
+            <p data-host-copy="pushExplain">Review the current bilingual festival alerts, test your phone, and schedule Thursday through Saturday. Only hosts can schedule.</p>
+            <button id="platica-host-push-test" type="button" data-host-copy="sendTest">Send a test to this device 🔔</button>
+            <button id="platica-host-push-stress" type="button" data-host-copy="sendStressBeta">Beta Test — The Stress Report 🌊🔔</button>
+            <button id="platica-host-push-preview" type="button" data-host-copy="previewPush">Review festival alerts ↗</button>
+            <button id="platica-host-push-schedule" type="button" data-host-copy="schedulePush">Schedule festival alerts 🪩</button>
+            <p id="platica-host-push-result" role="status" aria-live="polite"></p>
+          </section>
+          <button id="platica-host-logout" type="button" data-host-copy="lock">Lock host tools</button>
+        </div>
+      </details>
+    </div>
+    <div class="platica-end" aria-hidden="true">≈ ♥ ≈</div>
+  </section>
+  <section class="festival-push" id="guide-push" aria-labelledby="guide-push-title" hidden>
+    <p class="eyebrow">LA OLA DE AMOR · 🔔</p>
+    <h3 id="guide-push-title"><span data-push-en>Festival alerts</span><span data-push-es hidden>Alertas del festival</span></h3>
+    <p id="guide-push-status" role="status" aria-live="polite">Preparing notifications…</p>
+    <button type="button" id="guide-push-toggle" class="festival-push-button" disabled>Enable festival alerts 🔔</button>
+    <fieldset class="festival-push-preferences" id="guide-push-preferences" disabled>
+      <legend data-push-legend>Choose your alerts</legend>
+      <label><input id="guide-push-festival" type="checkbox" checked><span data-push-festival>🌊 Festival announcements</span></label>
+      <label><input id="guide-push-platica" type="checkbox" checked><span data-push-platica>💌 New La Plática messages</span></label>
+      <p class="festival-push-help" data-push-platica-note>Guestbook alerts are optional. Festival notices stay separate.</p>
+    </fieldset>
+    <p class="festival-push-help" id="guide-push-instructions">Optional. You can pause alerts any time.</p>
+  </section>
+  <aside class="all-day guest-connections"><p class="eyebrow" data-i18n="guestConnectionsEyebrow">KEEP THE WAVE TOGETHER</p><h3 data-i18n="guestConnectionsTitle">Photos &amp; conversations</h3><p data-i18n="guestConnectionsBody">The wedding’s existing guest links, also available on Linkie.</p><div class="guest-links"><a class="ribbon" href="https://photos.app.goo.gl/kJ8Z6H8yZbG11K7o6" target="_blank" rel="noopener noreferrer" data-i18n="guestPhotos">Google Photos collection ↗</a><a class="text-button" href="https://linkie.to/laoladeamor" target="_blank" rel="noopener noreferrer" data-i18n="guestWhatsApp">WhatsApp group via Linkie ↗</a></div><p class="small-note" data-i18n="guestPhotosNote">Google sign-in is needed to contribute photos. Contributions depend on the album’s settings. External links need internet.</p></aside>
+  <div class="section-intro"><a class="ribbon" href="#tornaboda" data-i18n="viewDayTwo">Explore Day 2 →</a><br><a class="text-button" href="#today" data-i18n="returnFriday">Return to Friday’s festival →</a></div>
+</section>
+<section id="today" class="panel" hidden aria-labelledby="today-title"><img class="section-art" src="art/header-04.webp" data-i18n-alt="timelineAlt" alt="La Ola de Amor · Festival Timeline · The flow of our day and night"><div class="section-intro"><h2 id="today-title" data-i18n="todayTitle">Today</h2><p data-i18n-html="approxTimes">All times are approximate.<br>The best moments happen when you go with the flow.</p><div class="actions"><button class="text-button" data-open="timeline-source" data-i18n="viewSchedule">Ver página del horario ↗</button><a class="text-button" href="#food" data-i18n="foodWavesLink">Las olas de comida →</a></div></div><ol class="timeline" id="timeline"></ol><aside class="all-day"><h3 data-i18n="allDayTitle">Experiencias todo el día</h3><p data-i18n="allDayBody">Comida y puestos · Barra y bebidas · Espejo Mágico (cabina de fotos) · Juegos y actividades · Detalles por confirmar · Sorpresas y detalles en cada rincón.</p><a class="ribbon" href="#plaza" data-i18n="explorePlaza">Explora la Plaza →</a></aside></section>
+<section id="music" class="panel" hidden aria-labelledby="music-title"><img class="section-art" src="art/header-07.webp" data-i18n-alt="musicAlt" alt="Meet the Artists · Six sounds. One night. One wave."><div class="section-intro"><p class="eyebrow" data-i18n="sixSounds">SEIS SONIDOS. UNA NOCHE. UNA OLA.</p><h2 id="music-title" data-i18n="musicTitle">Música</h2><p data-i18n-html="musicIntro">De tradición a festival. De día a noche.<br>Toca un artista para conocer su ola.</p></div><div class="art-grid artists" id="artists"></div><aside class="all-day"><h3 data-i18n="betweenActs">Between the acts</h3><p data-i18n="betweenActsBody">8:00–9:00 PM · A moment for toasts, first dances, and the best speeches.</p><a class="text-button" href="#today" data-i18n="backSchedule">Back to the timeline →</a></aside><button class="album-banner" data-open="music/album"><span class="album-banner-kicker" data-i18n="albumKicker">OFFICIAL ALBUM · OLA</span><strong>La Ola de Amor</strong><span class="album-banner-cta" data-i18n="albumCTA">Enter the album world ↗</span></button></section>
+<section id="plaza" class="panel" hidden aria-labelledby="plaza-title"><div class="section-intro"><p class="eyebrow" data-i18n="plazaEyebrow">ESTE ES NUESTRO RINCÓN FAVORITO. HOY ES TUYO.</p><h2 id="plaza-title"><span class="plaza-title-main">La Plaza</span> <span class="plaza-title-name">San Roberto</span></h2><p data-i18n-html="plazaIntro">Toca los números del mapa o elige un lugar.<br>Pregunta qué hay aquí. Sigue la música.</p><button class="text-button" data-open="map-source" data-i18n="enlargeMap">Ampliar el mapa ↗</button></div><div class="map" id="map"><img src="art/page-05.webp" data-i18n-alt="mapAlt" alt="Official illustrated map: games at upper left, Casa Sol in the center, stalls on the left, Sol y Luna stage on the right, and the entrance at the bottom" width="1400" height="2182"><div id="hotspots"></div></div><ol class="map-key" id="map-key"></ol><div class="section-intro"><h3 data-i18n="meetWaveTitle">Meet the Wave</h3><p data-i18n-html="meetWaveBody">Cada nombre que ves en La Ola tiene una historia.<br>Conoce las historias detrás de La Ola.</p></div><div class="art-grid identities" id="identities"></div><button class="source-footer" data-open="shug"><img src="art/shug-shugy.webp" data-i18n-alt="shugAlt" alt="SHUG + SHUGY · The two who became the wave"></button></section>
+<section id="food" class="panel" hidden aria-labelledby="food-title"><img class="section-art" src="art/header-12.webp" data-i18n-alt="foodAlt" alt="Don’t Wait for Dinner · and don’t fill up too soon"><div class="section-intro"><p class="eyebrow" data-i18n="foodEyebrow">PRUEBA UN POQUITO DE TODO. VUELVE POR MÁS.</p><h2 id="food-title" data-i18n="foodTitle">Food</h2><p data-i18n-html="foodIntro">Food arrives in waves throughout the night.<br>Don’t fill up on the first one. Share the experience.</p></div><div class="art-grid food" id="food-cards"></div><div class="section-intro"><h3 data-i18n="foodWavesTitle">Las olas de comida</h3><p data-i18n="foodWavesBody">El ritmo aproximado de la noche · Festival Timeline</p></div><div class="food-waves" id="food-waves"></div></section>
+</div>
+<footer><p class="closing" data-i18n="closing">EAT · DANCE · LAUGH · LOVE · ENJOY</p><a href="../../#/chapter/guadalajara" data-i18n="backLaOla">← La Ola de Amor</a><a href="../../../">OLA HQ ↑</a><a href="https://linkie.to/laoladeamor" target="_blank" rel="noopener noreferrer" data-i18n="linkieLabel">Linkie · Wedding Home ↗</a><a href="https://www.zola.com/wedding/brianna-and-jonathan" target="_blank" rel="noopener noreferrer" data-i18n="weddingDetails">Wedding Details + RSVP ↗</a><button class="text-button" data-open="ride" data-i18n="rideFooter">How to ride La Ola</button><p class="offline-note" data-i18n="offlineNote">El modo sin conexión guarda esta guía en tu dispositivo. Los sitios externos necesitan internet.</p></footer>
+</main>
+<nav class="bottomnav" aria-label="Guide sections"><a href="#today" aria-current="page"><span aria-hidden="true">◷</span><b data-i18n="navToday">Today</b></a><a href="#music"><span aria-hidden="true">♫</span><b data-i18n="navMusic">Music</b></a><a href="#plaza"><span aria-hidden="true">⌂</span><b>Plaza</b></a><a href="#food"><span aria-hidden="true">✦</span><b data-i18n="navFood">Food</b></a><a class="updates-nav-tab" href="#updates"><span aria-hidden="true">✉</span><b data-i18n="updatesTitle">Updates</b><i class="updates-nav-dot" aria-hidden="true"></i></a></nav>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><p id="detail-kicker" class="eyebrow"></p><button id="close-detail" aria-label="Close detail">×</button></div><h2 id="detail-title"></h2><div id="detail-body"></div></dialog>
+
+<dialog id="guide-install-dialog" aria-labelledby="guide-install-title">
+  <div class="install-panel">
+    <button type="button" id="guide-install-close" class="install-close" aria-label="Close installation instructions">×</button>
+    <h2 id="guide-install-title"><span data-install-en>Take the festival home.</span><span data-install-es hidden>Llévate el festival contigo.</span></h2>
+    <div data-install-en>
+      <p><strong>iPhone:</strong> Open the Festival Guide in Safari, tap Share, then <strong>Add to Home Screen</strong>. If offered, select <strong>Open as Web App</strong> and tap Add.</p>
+      <p><strong>Android:</strong> Tap Install Festival Guide below if available, or use your browser menu → Install app / Add to Home Screen.</p>
+      <p>Open your home-screen La Ola icon to return directly to the guide. Save the guide online first for prepared offline pages. External links still need internet.</p>
+    </div>
+    <div data-install-es hidden lang="es">
+      <p><strong>iPhone:</strong> Abre la Guía del Festival en Safari, toca Compartir y luego <strong>Agregar a pantalla de inicio</strong>. Si aparece, activa <strong>Abrir como app web</strong> y toca Agregar.</p>
+      <p><strong>Android:</strong> Toca Instalar guía abajo si está disponible o usa el menú del navegador → Instalar aplicación / Agregar a pantalla de inicio.</p>
+      <p>El ícono de La Ola abre directamente la guía. Conéctate una vez para guardar las páginas sin conexión. Los enlaces externos necesitan internet.</p>
+    </div>
+    <button id="guide-native-install" type="button" class="native-install" hidden>Install Festival Guide / Instalar la guía</button>
+  </div>
+</dialog>
+<script id="guide-install-script">
+(()=>{
+  'use strict';
+  const openButton=document.getElementById('guide-get-app');
+  const dialog=document.getElementById('guide-install-dialog');
+  const closeButton=document.getElementById('guide-install-close');
+  const nativeButton=document.getElementById('guide-native-install');
+  const installedMode=matchMedia('(display-mode: standalone)');
+  let deferredInstall=null;
+  const isInstalled=()=>installedMode.matches||navigator.standalone===true;
+  const syncInstalled=()=>{openButton.hidden=isInstalled();};
+  const syncLanguage=()=>{
+    const spanish=document.documentElement.lang.toLowerCase().startsWith('es');
+    dialog.querySelectorAll('[data-install-en]').forEach(el=>el.hidden=spanish);
+    dialog.querySelectorAll('[data-install-es]').forEach(el=>el.hidden=!spanish);
+    openButton.textContent=spanish?'Instalar la app ↗':'Get the app ↗';
+    closeButton.setAttribute('aria-label',spanish?'Cerrar instrucciones':'Close installation instructions');
+  };
+  syncInstalled();
+  syncLanguage();
+  new MutationObserver(syncLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  installedMode.addEventListener?.('change',syncInstalled);
+  addEventListener('appinstalled',()=>{openButton.hidden=true;});
+  openButton.addEventListener('click',()=>dialog.showModal());
+  closeButton.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredInstall=e;
+    nativeButton.hidden=false;
+  });
+  nativeButton.addEventListener('click',async()=>{
+    if(!deferredInstall)return;
+    const prompt=deferredInstall;deferredInstall=null;nativeButton.hidden=true;
+    try{await prompt.prompt();await prompt.userChoice;}catch{}
+    dialog.close();
+  });
+})();
+</script>
+<noscript><p>Para las fichas y el mapa interactivo, activa JavaScript. / For interactive cards and the map, enable JavaScript. <a href="art/page-04.webp">Horario · Timeline</a> · <a href="art/page-05.webp">Mapa · Map</a> · <a href="art/page-07.webp">Artistas · Artists</a> · <a href="art/page-12.webp">Comida · Food</a></p></noscript>
+<script src="../../../analytics.js" defer></script></body></html>
+

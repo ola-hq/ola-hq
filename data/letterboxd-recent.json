@@ -1,0 +1,82 @@
+{
+  "account": "ourpolaroidproj",
+  "source": "https://letterboxd.com/ourpolaroidproj/rss/",
+  "scope": "recent_public_diary_entries_not_complete_library",
+  "checkedAt": "2027-01-02T00:48:06.695822Z",
+  "status": "ok",
+  "entries": [
+    {
+      "title": "The Debut",
+      "year": "2026",
+      "score": 5.0,
+      "watchedDate": "2026-12-29",
+      "activityDate": "2026-12-30",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/the-debut-2026/"
+    },
+    {
+      "title": "Trespass",
+      "year": "2011",
+      "score": 2.5,
+      "watchedDate": "2026-12-28",
+      "activityDate": "2026-12-29",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/trespass-2011/"
+    },
+    {
+      "title": "Jumanji: Open World",
+      "year": "2026",
+      "score": 3.0,
+      "watchedDate": "2026-12-24",
+      "activityDate": "2026-12-27",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/jumanji-open-world/"
+    },
+    {
+      "title": "Send Help",
+      "year": "2026",
+      "score": 4.0,
+      "watchedDate": "2026-12-26",
+      "activityDate": "2026-12-27",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/send-help/1/"
+    },
+    {
+      "title": "Pendulum",
+      "year": "2026",
+      "score": 2.0,
+      "watchedDate": "2026-12-21",
+      "activityDate": "2026-12-22",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/pendulum-2026/"
+    },
+    {
+      "title": "Awake",
+      "year": "2007",
+      "score": 3.5,
+      "watchedDate": "2026-12-20",
+      "activityDate": "2026-12-21",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/awake/"
+    },
+    {
+      "title": "Avengers: Doomsday",
+      "year": "2026",
+      "score": 2.5,
+      "watchedDate": "2026-12-18",
+      "activityDate": "2026-12-19",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/avengers-doomsday/"
+    },
+    {
+      "title": "Dear Santa",
+      "year": "2024",
+      "score": 4.0,
+      "watchedDate": "2026-12-15",
+      "activityDate": "2026-12-17",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/dear-santa-2024/"
+    },
+    {
+      "title": "Bobby Lee: Finally",
+      "year": "2026",
+      "score": 3.5,
+      "watchedDate": "2026-12-15",
+      "activityDate": "2026-12-17",
+      "url": "https://letterboxd.com/ourpolaroidproj/film/bobby-lee-finally/"
+    }
+  ],
+  "totalEntries": 9
+}

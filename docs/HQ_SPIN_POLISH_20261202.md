@@ -1,0 +1,21 @@
+# HQ homepage: spin response and globe history
+
+## December 3 correction — latest owner direction
+
+Jonathan rejected the published fictional v8 globe and requested an undo, reporting that the spaceship and background barely moved during actual use. The active runtime returns to the original, unchanged `ola-hq-sculpted-globe-v7.glb`: its raised original logo artwork, solid sphere and floating marquee. The v8 model, builder and 4K still export remain historical work; they are not the selected public globe. A 4K still export establishes image resolution, not artistic acceptance or a changed dimension of the live model.
+
+Actual live browser input reproduced the weak response: two arrow-key turns changed decorative energy to .538 but shifted the resident ship less than one pixel. The corrective response gives the first real rotation a visible bounded energy envelope, a wider safe ship traverse, brighter turning stars with movement independent of hover, and a clearer aurora breath. Idle phase, quick settling, reduced motion, phone bounds, input/coasting, saved mileage, constellation thresholds and the secret courier schedule stay intact. Village-first WORLDS and all newer peer changes are preserved. Current publication and rendered acceptance remain separate in the corrective release receipt.
+
+## Historical December 2 candidate — v8 visual direction retired
+
+Jonathan requested space and ship movement responding to globe spinning, a cleaner logo-inspired 3D globe with imaginary geography, the small secret ship matching the larger vessel at about half its previous size, varied arrival locations, and WORLDS showing the full Village immediately. This candidate follows that latest direction; the official original logo and v7 model remain intact.
+
+The new native GLB reuses the closed sphere, orbit, gold satellites and original raised wave artwork. A seamless 4096×2048 procedural ocean atlas invents archipelagos and engraved sea currents; no Earth map is sampled. The marquee is rebuilt from existing public Cinzel vector outlines as closed cream-and-gold extrusions, including its small tagline. Original wave faces and their gold backs/walls remain in the model. The model builder records the source model and font hashes. Native 4096×4096 front-render PNG and original before/after screenshots are retained in private QA, outside the public projection.
+
+Actual globe travel drives star depth offsets, a restrained aurora breathing envelope and the resident vessel. Idle pointer movement does not drive homepage stars; other pages retain their existing hover atmosphere. Decorative phase does not advance while idle; the response eases out quickly after motion stops. Reduced motion suppresses the added displacement/breathing. Existing mileage, spin input, coasting, earned constellations, scoring, saved progress, progression and surprise-world controls are retained. The secret courier still first appears after 12 active visible seconds for its finite 16-second two-lap encounter, then waits 30–50 seconds; the door is still caught by selecting it. Its image is now the same approved vessel artwork, at 46px desktop/38px phone, with an independent minimum 44px touch target. Arrival phase varies per encounter and the resident has a safe varied home position. Existing alternate direction remains; old courier artwork stays archived.
+
+WebGL rendering retains antialiasing, high-precision texture sampling and bounded anisotropic filtering; large rendering can reach 4096 pixels. Ordinary phone and desktop sizes keep bounded render buffers, and the software fallback retains its lower moving resolution. No audio autoplay, new service, cursor installation, visitor-data export or gameplay is added.
+
+WORLDS changes only its initial index state, from the runtime owner’s sanitized checkpoint 71507edf2c5780e9ea2e18996365267d2a304b70. The Village is the first view; Welcome remains available through its existing controls. All other 24 package files and the approved doorway banner are unchanged. This also makes the existing inert portal preview show the Village immediately.
+
+Private preparation, automated/browser verification, accepted source and actual publication are recorded separately in the release receipt. Physical phone/Safari/trackpad/speaker/screenreader acceptance is not inferred from viewport or event-fixture checks.

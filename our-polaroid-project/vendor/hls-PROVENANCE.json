@@ -1,0 +1,12 @@
+{
+  "package": "hls.js",
+  "version": "1.7.4",
+  "officialSource": "https://github.com/video-dev/hls.js/releases/tag/v1.7.4",
+  "npmTarball": "https://registry.npmjs.org/hls.js/-/hls.js-1.7.4.tgz",
+  "integrity": "sha512-3GlxGdPvT2YHvQYOt+yOzT/DEior/qJVNIylHA77kgeoBTdQQqi70GwefNEUmHQeNGyjC8U62+bruqW/Tpm+tg==",
+  "verification": "RegistrySHA512 matchesfulltarball;onlydistmodule+license extracted",
+  "assets": {
+    "hls-LICENSE.txt": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db",
+    "hls-1.7.4.light.mjs": "a97541cfd861767edebf3a31a659a661ec7b4a52744337e28cde93e7b0abc5ab"
+  }
+}
