@@ -168,8 +168,8 @@
     },
     "lab/games/index.html": {
       "source": "games/index.html",
-      "bytes": 7554,
-      "sha256": "05de68109849f055ba34a1b96df97b1296ebdbf8782712573d8dbe208be4e592",
+      "bytes": 7664,
+      "sha256": "8160ae652220052751a426b5cb36b532daaaaac4bed8bed60bece470026cb862",
       "privacy": "Exact six-game cabinet outside the journal worker/cache; five original Canvas games and the original Classic link. Device-only scores; no tracking/shared injection, ROMs or remote game code.",
       "assets": {
         "cabinet.js": {
@@ -190,8 +190,8 @@
     },
     "lab/binhola/index.html": {
       "source": "binhola/index.html",
-      "bytes": 26302,
-      "sha256": "da0ee1d9fc0d8076c0ae96a95b8fd396017c221ec879946a55c9cf1f97c16936",
+      "bytes": 28015,
+      "sha256": "bca9f19fe593c55c033495e2ae395fc6cfdedda9937805b3d7db90aa3557b3da",
       "privacy": "Standalone physical board companion. Device-local match history, no journal access, no analytics or shared runtime; export/import backups only."
     }
   }
