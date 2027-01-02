@@ -47,7 +47,7 @@ function addAnalytics(folder) {
     if(entry.isDirectory()){addAnalytics(file);continue;}
     if(!entry.name.endsWith('.html'))continue;
     const path=relative(output,file).split('\\').join('/');
-    if(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html'].includes(path)||(path==='lab/wave-relay/index.html'||path==='lab/games/index.html'||path==='lab/flight/index.html'||path==='lab/pnut/index.html')||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
+    if(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html'].includes(path)||(path==='lab/wave-relay/index.html'||path==='lab/games/index.html'||path==='lab/flight/index.html'||path==='lab/wave-relay-pocket/index.html'||path==='lab/homeward/index.html'||path==='lab/pnut/index.html')||path.startsWith('analytics/')||path==='analytics-privacy.html')continue;
     const html=readFileSync(file,'utf8').replace(/(<script\b[^>]*\bsrc=["'])([^"']+)(["'])/gi,(full,prefix,value,quote)=>{
       let resolved;try{resolved=new URL(value,'https://projection.invalid/'+path).pathname.replace(/^\/ola-hq(?=\/)/,'');}catch{return full;}
       return ['/our-polaroid-project/portfolio.js','/shared/gallery/gallery.js','/our-polaroid-project/events/curated-memory.js'].includes(resolved)?prefix+value.split('?')[0]+'?v='+source.slice(0,12)+quote:full;
@@ -212,7 +212,9 @@ protectedPaths.push('gdb-university/records.html','gdb-university/records.css');
 protectedPaths.push('gdb-university/faculty.css',...['ayybo','chris-lorenzo','chris-lake','pawsa','cloonee'].map(name=>'gdb-university/assets/faculty-202612/'+name+'.jpg'));
 protectedPaths.push(...["warehouse-night","orientation-front","orientation-back","low-end-front","low-end-back","record-ring","folding-fan"].map(name=>'gdb-university/assets/after-hours/'+name+'.webp'));
 protectedPaths.push(...['arcade-views.b4e3b6c086db.mjs','arcade.513e1321f2de.mjs','arcade.f21e3febf4e7.css','assets/wave-relay-classic.d2a1f73c836e.jpg'].flatMap(name=>['studio/arcade/'+name,'lab/arcade/'+name]));
-protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html','studio/games/index.html','studio/flight/index.html');
+protectedPaths.push(...labProjection.publicPaths,'studio/001/index.html','studio/wave-relay/index.html','studio/games/index.html','studio/flight/index.html','studio/wave-relay-pocket/index.html','studio/homeward/index.html');
+// The journal remains functional at its legacy doorway; protect its complete runtime too.
+protectedPaths.push(...labProjection.publicPaths.filter(path=>path.startsWith('lab/arcade/')).map(path=>'studio/'+path.slice(4)));
 protectedPaths.push('gdb-university/assets/artist-feed.css','gdb-university/assets/artist-feed.js','gdb-university/assets/artist-feed.json');
 protectedPaths.push(...JSON.parse(readFileSync('gdb-university/assets/artist-feed.json','utf8')).items.map(item=>'gdb-university/'+item.thumbnail));
 protectedPaths.push('assets/shared/gdb-bulletin.css','assets/shared/gdb-bulletin.js',...['recap-tobehonest.png','recap-nights-that-traveled.png','recap-still-in-the-groove.png'].map(name=>'gdb-university/assets/bulletin-202611/'+name));

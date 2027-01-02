@@ -59,12 +59,14 @@ function save(){
  temp[k]=v;try{localStorage.setItem(k,JSON.stringify(v));failedWrites.delete(k)}catch{saved=false;failedWrites.add(k)}
 }
 function button(parent,title,fn,cls=''){let b=document.createElement('button');b.textContent=title;b.className=cls;b.onclick=fn;parent.append(b);return b}
-function lobby(){
+const quickMusic=[0,3,0,2,1];
+function quickCue(){window.olaScore(mode==='play'||mode==='paused'?quickMusic[id]:-1,mode==='paused')}
+function lobby(){window.olaScore();
  mode='lobby';id=-1;keys.clear();$('arena').hidden=true;document.querySelector('header').hidden=$('lobby').hidden=false;
  $('cards').replaceChildren();hero();
  games.forEach(([name,genre,desc],i)=>{
- const pick=button($('cards'),'',()=>openGame(i),'card');
- pick.innerHTML='<canvas width="420" height="300" aria-hidden="true"></canvas><div><small>0'+(i+2)+' / '+genre+'</small><h3>'+name+'</h3><p>'+desc+'</p></div><b>▶ Play'+(bestScores(i).length?' · '+bestScores(i)[0]+' pts':'')+'</b>';
+ const pick=button($('cards'),'',null,'card');shelf.bind(pick,i);
+ pick.innerHTML='<canvas width="420" height="300" aria-hidden="true"></canvas><div><small>0'+(i+2)+' / '+genre+'</small><h3>'+name+'</h3><p>'+desc+'</p></div><b>Preview'+(bestScores(i).length?' · '+bestScores(i)[0]+' pts':'')+'</b>';
  cover(i,pick.firstChild)
  });c=board.getContext('2d')
 }
@@ -75,8 +77,170 @@ $('scores').onclick=()=>{
  $('scoresheet').showModal()
 };
 $('done').onclick=()=>$('scoresheet').close();
-$('sound').onclick=()=>{try{audio=audio||new AudioContext();audio.resume();sound=!sound;tone();$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound)}catch{$('sound').textContent='Silent'}};
-$('back').onclick=lobby;
+$('sound').onclick=()=>{try{audio=audio||new AudioContext();audio.resume();sound=!sound;tone();$('sound').textContent=sound?'FX on':'FX off';$('sound').setAttribute('aria-pressed',sound)}catch{$('sound').textContent='Silent'}};
+// Shelf navigation only. The journal, game engines and score keys own their own state.
+// Shared, UI-only return contract. Embedded identically to keep Pocket self-contained.
+function arcadeReturnNavigation(href, storage, clock=()=>Date.now()){
+ const url=new URL(href),owned=/^(\/ola-hq)?\/(?:lab|studio)\/(games|wave-relay-pocket|homeward)\/(?:index\.html)?$/;
+ const match=owned.exec(url.pathname),prefix=match?.[1]||'',scope=match?prefix+'/lab/games/':url.pathname.replace(/index\.html$/,'');
+ const key='ola.arcade.shelf-return.v1:'+scope,hintKey='ola.arcade.shelf-return-hint.v1:'+scope;
+ const editions=['original','ordered','link'];
+ const launch=item=>item==='homeward'?prefix+'/lab/homeward/':editions.includes(item)?prefix+'/lab/wave-relay-pocket/?edition='+item:null;
+ const valid=s=>!!s&&s.v===1&&s.scope===scope&&(editions.includes(s.item)||s.item==='homeward')&&s.launch===launch(s.item)&&Number.isInteger(s.y)&&s.y>=0&&s.y<=1000000&&Number.isSafeInteger(s.at)&&s.at<=clock()&&clock()-s.at<7200000;
+ const read=k=>{try{const text=storage().getItem(k);return typeof text==='string'&&text.length<=512?JSON.parse(text):null}catch{return null}};
+ const remove=k=>{try{storage().removeItem(k)}catch{}};
+ const values=[...url.searchParams];
+ const entry=match?.[2]==='homeward'&&/^https?:$/.test(url.protocol)&&!url.search&&!url.hash?'homeward':
+  match?.[2]==='wave-relay-pocket'&&/^https?:$/.test(url.protocol)&&!url.hash&&values.length===1&&values[0][0]==='edition'&&editions.includes(values[0][1])?values[0][1]:null;
+ function markReturn(e){
+  // Native modified-click/new-tab behavior never carries a same-tab return hint.
+  if(!entry||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const s=read(key);if(!valid(s)||s.item!==entry||s.launch!==launch(entry))return;
+  const hint={v:1,scope,item:s.item,launch:s.launch,recordAt:s.at,at:clock()};
+  try{storage().setItem(hintKey,JSON.stringify(hint))}catch{}
+ }
+ function takeHint(s){
+  const h=read(hintKey);remove(hintKey);
+  return valid(s)&&!!h&&h.v===1&&h.scope===scope&&h.item===s.item&&h.launch===s.launch&&h.recordAt===s.at&&Number.isSafeInteger(h.at)&&h.at>=s.at&&h.at<=clock()&&clock()-h.at<60000;
+ }
+ return {scope,key,launch,markReturn,takeHint,dropHint:()=>remove(hintKey),destination:match&&/^https?:$/.test(url.protocol)?scope:null};
+}
+
+function makeShelf(){
+ const navigation=arcadeReturnNavigation(location.href,()=>sessionStorage);
+ const scope=navigation.scope,key=navigation.key;
+ const ids=['sun-break','orbit-run','twin-prints','la-ola-fc','night-beat'];
+ const pocket=['original','ordered','link'];
+ const external={
+  homeward:['Homeward · Flight 26','3D story flight','Pilot the last ferry through five night skies. Press A to leave the cabin, read your route, then launch. Steer with the arrows and shield with A. Your flight log stays in this tab.','../homeward/'],
+  original:['Wave Relay Original','Pocket · Browser adaptation','Choose a starting world and clear 48 gates. Steer with the arrows or tap a lane. Collect gold bolts to recharge Burst.','../wave-relay-pocket/?edition=original'],
+  ordered:['Ordered Campaign','Pocket · Browser adaptation','Dodge obstacles on your board. Each set of 12 gates locks in your score. Retry from the last checkpoint.','../wave-relay-pocket/?edition=ordered'],
+  link:['Link Run','Pocket · Browser adaptation','Bring a blue diamond to the green ring. Three deliveries restore each world. Choose Score Rush for a short run.','../wave-relay-pocket/?edition=link'],
+  classic:['Wave Relay','Browser Classic','Switch lanes, dodge drones and collect lightning to power your shield.','../wave-relay/index.html'],
+  flight:['Flight','Experimental','A separate flight experiment. Work in progress.','../flight/']
+ };
+ const preview=$('preview'),more=$('preview-art'),launch=$('preview-launch'),go=$('preview-route');
+ let chosen=null,inArena=null,serial=0;
+ const nodeOf=k=>$(k==='homeward'?'homeward-link':pocket.includes(k)?'pocket-'+k:k==='classic'?'classic-link':k==='flight'?'flight-bonus':'pick-'+k);
+ function valid(s){
+  return !!s && s.v===1 && s.scope===scope && typeof s.item==='string' &&
+   (ids.includes(s.item)||Object.hasOwn(external,s.item)) && (!(pocket.includes(s.item)||s.item==='homeward')||s.launch===navigation.launch(s.item)) &&
+   Number.isInteger(s.y) && s.y>=0 && s.y<=1000000 && Number.isSafeInteger(s.at) &&
+   s.at<=Date.now() && Date.now()-s.at<7200000;
+ }
+ function remember(item){
+  return {v:1,scope,item,y:Math.max(0,Math.min(1000000,Math.round(window.scrollY))),at:Date.now(),...((pocket.includes(item)||item==='homeward')?{launch:navigation.launch(item)}:{})};
+ }
+ function mark(item){
+  for(const k of [...ids,'classic','flight','homeward',...pocket]){
+   const el=nodeOf(k);
+   if(el)el.classList.toggle('previewed',k===item);
+  }
+ }
+ function restore(s){
+  if(!valid(s))return;
+  const node=nodeOf(s.item);
+  if(!node)return;
+  mark(s.item);
+  const ticket=++serial;
+  requestAnimationFrame(()=>{
+   if(ticket!==serial||mode!=='lobby'||preview.open)return;
+   node.focus({preventScroll:true});window.scrollTo(0,s.y);
+  });
+ }
+ function discard(){try{sessionStorage.removeItem(key)}catch{}navigation.dropHint()}
+ function resume(e){
+  let saved;
+  try{const text=sessionStorage.getItem(key);if(text&&text.length<=512)saved=JSON.parse(text)}catch{}
+  const hinted=navigation.takeHint(saved);
+  discard();
+  if(!valid(saved)||!Object.hasOwn(external,saved.item))return;
+  const href=new URL(external[saved.item][3],location.href);
+  let fromGame=false;
+  if(document.referrer){
+   const from=new URL(document.referrer);
+   const norm=p=>p.replace(/index\.html$/,'').replace(/^(\/ola-hq)?\/studio\//,'$1/lab/');
+   fromGame=from.origin===href.origin&&norm(from.pathname)===norm(href.pathname)&&(saved.item!=='homeward'||(!from.search&&!from.hash))&&(!pocket.includes(saved.item)||!from.search||(from.searchParams.size===1&&from.searchParams.get('edition')===saved.item));
+  }
+  if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward'||fromGame||(!document.referrer&&hinted))restore(saved);
+ }
+ function select(item,source){
+  if(mode!=='lobby'||preview.open)return;
+  ++serial;discard();mark(item);chosen=remember(item);
+  const i=ids.indexOf(item);
+  const [title,tag,help,href]=i<0?external[item]:[games[i][0],games[i][1],games[i][3]];
+  $('preview-title').textContent=title;
+  $('preview-kind').textContent=tag+' • Online only';
+  $('preview-copy').textContent=help;
+  more.replaceChildren();
+  if(pocket.includes(item)||item==='homeward'){
+   const art=$('art-'+item);
+   if(art?.cloneNode){const copy=art.cloneNode(true);copy.removeAttribute('id');more.append(copy)}
+  }
+  const canvas=i<0?(item==='classic'?$('cover'):null):source.firstChild;
+  if(canvas){
+   const art=document.createElement('canvas');art.width=canvas.width;art.height=canvas.height;
+   art.setAttribute('aria-hidden','true');art.getContext('2d').drawImage(canvas,0,0);more.append(art);
+  }
+  launch.hidden=i<0;go.hidden=i>=0;
+  if(i<0){go.href=href;go.textContent=pocket.includes(item)?'Open '+title:item==='homeward'?'Open Homeward':item==='classic'?'Open Classic':'Open Flight'}
+  else{go.removeAttribute('href');launch.textContent='Open '+title}
+  preview.showModal();$('preview-close').focus({preventScroll:true});
+ }
+ function close(){
+  const s=chosen;chosen=null;preview.close();restore(s);
+ }
+ preview.oncancel=e=>{e.preventDefault();close()};
+ $('preview-close').onclick=close;
+ launch.onclick=()=>{
+  if(!preview.open||!chosen||!ids.includes(chosen.item))return;
+  const s=chosen;chosen=null;preview.close();
+  inArena={s,back:false};
+  try{
+   history.pushState({olaShelf:s},'',location.href);inArena.back=true;
+  }catch{}
+  openGame(ids.indexOf(s.item));
+  window.scrollTo(0,0);$('back').focus({preventScroll:true});
+ };
+ go.onclick=e=>{
+  if(!preview.open||!chosen||!Object.hasOwn(external,chosen.item)){e.preventDefault();return}
+  if(e.button||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  try{sessionStorage.setItem(key,JSON.stringify(chosen))}catch{}
+  chosen=null;preview.close();
+ };
+ function returnHere(){
+  const s=inArena?.s;inArena=null;lobby();if(s)restore({...s,at:Date.now()});
+ }
+ $('back').onclick=()=>{
+  if(inArena?.back&&history.state?.olaShelf?.item===inArena.s.item){
+   try{if(!inArena.leaving){inArena.leaving=true;history.back()}return}catch{}
+  }
+  returnHere();
+ };
+ window.addEventListener('popstate',e=>{
+  if(inArena)returnHere();
+  else if(mode==='lobby'&&valid(e.state?.olaShelf))restore(e.state.olaShelf);
+ });
+ window.addEventListener('pageshow',resume);
+ function attach(el,item){
+  if(!Object.hasOwn(external,item))el.id='pick-'+item;
+  el.setAttribute('aria-haspopup','dialog');
+  el.onclick=e=>{
+   if(Object.hasOwn(external,item)&&(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
+   e.preventDefault();select(item,el);
+  };
+ }
+ for(const [target,item] of [['classic-link','classic'],['flight-bonus','flight']]){
+  const el=$(target);
+  el.textContent=item==='classic'?'Preview Classic':'Preview Flight';
+  attach(el,item);
+ }
+ attach($('homeward-link'),'homeward');
+ for(const item of pocket)attach(nodeOf(item),item);
+ return {bind:(el,i)=>attach(el,ids[i])};
+}
+const shelf=makeShelf();
+
 function openGame(i){
  id=i;mode='ready';$('arena').hidden=false;document.querySelector('header').hidden=$('lobby').hidden=true;
  $('name').textContent=games[i][0];$('help').textContent=games[i][3];board.setAttribute('aria-label',games[i][0]+' • '+games[i][3]);
@@ -106,12 +270,12 @@ function controls(){
  }
  })
 }
-function begin(){if(mode==='end')reset();mode='play';controls();board.focus({preventScroll:true});tone(660)}
-function pause(){if(mode==='play'){mode='paused';controls();render()}else if(mode==='paused')begin()}
+function begin(){if(mode==='end')reset();mode='play';quickCue();controls();board.focus({preventScroll:true});tone(660)}
+function pause(){if(mode==='play'){mode='paused';quickCue();controls();render()}else if(mode==='paused')begin()}
 $('hold').onclick=pause;
 window.addEventListener('blur',()=>{if(mode==='play')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()});
-function end(reason){if(mode!=='play')return;s.result=reason;mode='end';save();tone(330);controls()}
+function end(reason){if(mode!=='play')return;s.result=reason;mode='end';quickCue();save();tone(330);controls()}
 function feedback(msg,hz){s.msg=msg;s.flash=.52;tone(hz)}
 function flip(i){
  if(mode!=='play'||s.wait>0||s.matched.has(i)||s.turned.includes(i)||i<0||i>15)return;

@@ -75,7 +75,7 @@ jobs:
           node --test scripts/gdb-classroom.test.mjs scripts/gdb-classroom-input.test.mjs scripts/gdb-classroom-library.test.mjs scripts/gdb-artist-feed.test.mjs
           node --test scripts/pages-frontend-target.test.mjs scripts/frontend-remote-origin.test.mjs
           node --test scripts/hq-return.test.mjs scripts/approved-logo-roles.test.mjs scripts/cinema-compact-header.test.mjs scripts/cinema-rating-comparison.test.mjs scripts/cinema-discovery.test.mjs
-          node --test scripts/arcade-labs-integration.test.mjs scripts/lab-document-projection.test.mjs scripts/pnut-projection.test.mjs scripts/pnut-runtime.test.cjs scripts/wave-relay-public.test.mjs scripts/wave-relay-seamless.test.mjs scripts/arcade-six-games.test.mjs
+          node --test scripts/arcade-soundtrack.test.mjs scripts/arcade-world.test.mjs scripts/arcade-labs-integration.test.mjs scripts/lab-document-projection.test.mjs scripts/pnut-projection.test.mjs scripts/pnut-runtime.test.cjs scripts/wave-relay-public.test.mjs scripts/wave-relay-seamless.test.mjs scripts/arcade-six-games.test.mjs
           node --test scripts/polaroid-usability.test.mjs
       - name: Record exact source
         id: source

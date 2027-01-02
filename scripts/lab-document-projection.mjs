@@ -11,6 +11,14 @@ const documents=new Map(routeMap.documents.flatMap(name=>{
 }));
 const standalone=new Set(['studio/arcade/index.html','lab/arcade/index.html','lab/musica-axolotl/index.html','lab/musica-axolotl/press.html']);
 const publicGames=routeMap.publicGames??{};
+const publicAudio=routeMap.publicAudio??{};
+const audioEntries=Object.entries(publicAudio);
+if(audioEntries.length!==0&&audioEntries.length!==4)throw Error('Unexpected public game audio count');
+for(const [canonical,binding]of audioEntries){
+ if(canonical!=='lab/'+binding.source||!/^games\/music\/[a-z]+(?:-[a-z]+)*-[a-f0-9]{12}\.m4a$/.test(binding.source)||binding.mime!=='audio/mp4'||!Number.isSafeInteger(binding.bytes)||binding.bytes<=0||!/^[a-f0-9]{64}$/.test(binding.sha256)||!binding.source.endsWith('-'+binding.sha256.slice(0,12)+'.m4a'))throw Error('Unbound public game audio declaration');
+}
+const audioSources=new Set(audioEntries.map(([,binding])=>binding.source));
+for(const name of routeMap.publicFiles)if(/\.(?:m4a|mp3|ogg|wav)$/i.test(name)&&!audioSources.has(name))throw Error('Unmapped public game audio source');
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function verifyLabStandalone(output,expected){
  for(const [name,sha]of Object.entries(expected))if(digest(readFileSync(join(output,name)))!==sha)throw Error('Standalone Lab bytes changed: '+name);
@@ -82,12 +90,18 @@ export function projectLabDocuments(output,site='https://ola-hq.com/'){
    standaloneHashes['lab/'+name]=digest(readFileSync(target));
    continue;
   }
-  mkdirSync(dirname(target),{recursive:true});copyFileSync(join(output,'studio',name),target);
+  mkdirSync(dirname(target),{recursive:true});
+  if(audioSources.has(name))renameSync(join(output,'studio',name),target);else copyFileSync(join(output,'studio',name),target);
   if(name.startsWith('arcade/')){const sha=digest(readFileSync(target));standaloneHashes['studio/'+name]=sha;standaloneHashes['lab/'+name]=sha;}
  }
  for(const [canonical,binding]of Object.entries(publicGames)){
   const bytes=readFileSync(join(output,canonical));if(canonical!=='lab/'+binding.source||bytes.length!==binding.bytes||digest(bytes)!==binding.sha256)throw Error('Unbound public game bytes: '+canonical);gameHashes[canonical]=binding.sha256;
   for(const [name,asset]of Object.entries(binding.assets??{})){if(!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(name))throw Error('Unsafe public game asset');const relative=posix.dirname(binding.source)+'/'+name;if(!expected.has(relative))throw Error('Unmapped public game asset');const canonicalAsset='lab/'+relative,body=readFileSync(join(output,canonicalAsset));if(body.length!==asset.bytes||digest(body)!==asset.sha256)throw Error('Unbound public game asset: '+canonicalAsset);gameHashes[canonicalAsset]=asset.sha256;}
+ }
+ for(const [canonical,binding]of audioEntries){
+  if(!expected.has(binding.source))throw Error('Unmapped public game audio');
+  const body=readFileSync(join(output,canonical));if(body.length!==binding.bytes||digest(body)!==binding.sha256)throw Error('Unbound public game audio bytes: '+canonical);
+  gameHashes[canonical]=binding.sha256;
  }
  for(const name of routeMap.documents){
   const canonical='lab/'+name,file=join(output,canonical);
